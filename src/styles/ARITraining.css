@@ -33,8 +33,9 @@
 
 .ari-page--training .ari-replay-voice {
   position: absolute;
-  top: 0;
-  right: 0;
+  bottom: max(0px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 5;
   width: clamp(64px, 9vw, 92px);
   height: clamp(64px, 9vw, 92px);
@@ -54,6 +55,9 @@
 
 .ari-page--training .ari-replay-voice:disabled { opacity: .45; cursor: default; }
 .ari-page--training .ari-replay-voice:focus-visible { outline: 4px solid #89511e; outline-offset: 5px; border-radius: 50%; }
+.ari-page--training .ari-stage:has(.ari-replay-voice) .ari-retry-audio {
+  bottom: calc(clamp(64px, 9vw, 92px) + max(0px, env(safe-area-inset-bottom)) + 16px);
+}
 .ari-page--training .ari-animal-choice.is-direct-hint { animation: none; }
 .ari-page--training .ari-animal-choice.is-direct-hint > img:first-child,
 .ari-page--training .ari-animal-choice.is-feedback > img:first-child {

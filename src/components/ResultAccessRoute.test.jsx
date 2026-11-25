@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { act, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, useLocation, useNavigate } from "react-router-dom";
 import ResultAccessRoute from "./ResultAccessRoute";
 import { supabase } from "../lib/supabaseClient";
-import { areResultMirrorsReady } from "../utils/resultSync";
+import { areResultMirrorsReady, retryResultStorage } from "../utils/resultSync";
 
 let mockAuthChanged;
 jest.mock("../lib/supabaseClient", () => ({ supabase: { auth: {
@@ -12,7 +12,7 @@ jest.mock("../lib/supabaseClient", () => ({ supabase: { auth: {
     return { data: { subscription: { unsubscribe: jest.fn() } } };
   }),
 }, from: jest.fn() } }));
-jest.mock("../utils/resultSync", () => ({ areResultMirrorsReady: jest.fn(), RESULT_SYNC_EVENT: "ef-game-result-sync" }));
+jest.mock("../utils/resultSync", () => ({ areResultMirrorsReady: jest.fn(), retryResultStorage: jest.fn(), RESULT_SYNC_EVENT: "ef-game-result-sync" }));
 jest.mock("../temporaryGameTesting/runtime", () => ({ isTemporaryGameTesting: () => false }));
 
 let patient;
@@ -22,11 +22,20 @@ beforeEach(() => {
   localStorage.clear(); sessionStorage.clear();
   supabase.auth.getUser.mockResolvedValue({ data: { user: { id: "owner-a" } } });
   areResultMirrorsReady.mockReturnValue(true);
+  retryResultStorage.mockResolvedValue({});
   patient = { id: "child-a", guardian_id: "owner-a" };
   supabase.from.mockImplementation((table) => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({
     data: table === "profiles" ? { role: "guardian" } : patient,
   }) }) }) }));
 });
+
+afterEach(() => { jest.useRealTimers(); });
+
+function deferred() {
+  let resolve;
+  const promise = new Promise((done) => { resolve = done; });
+  return { promise, resolve };
+}
 
 function open(props = {}, child = <div>private trial history</div>) {
   return render(<MemoryRouter initialEntries={[{ pathname: "/result-pa", state: { childId: "child-a" } }]}>
@@ -83,5 +92,132 @@ test("routine outbox notifications preserve an authorized result page selection"
   const button = await screen.findByRole("button", { name: "selection 0" });
   await act(async () => { button.click(); });
   await act(async () => { window.dispatchEvent(new CustomEvent("ef-game-result-sync")); });
+  await act(async () => {
+    window.dispatchEvent(new Event("focus"));
+    mockAuthChanged("SIGNED_IN", { user: { id: "owner-a" } });
+    mockAuthChanged("TOKEN_REFRESHED", { user: { id: "owner-a" } });
+  });
   expect(screen.getByRole("button", { name: "selection 1" })).toBeInTheDocument();
+  expect(supabase.auth.getUser).toHaveBeenCalledTimes(1);
+});
+
+test("sync, focus and initial-session events do not restart a pending check", async () => {
+  const auth = deferred();
+  supabase.auth.getUser.mockReturnValueOnce(auth.promise);
+  open();
+  await act(async () => {
+    mockAuthChanged("INITIAL_SESSION", { user: { id: "owner-a" } });
+    mockAuthChanged("TOKEN_REFRESHED", { user: { id: "owner-a" } });
+    for (let index = 0; index < 5; index += 1) {
+      window.dispatchEvent(new CustomEvent("ef-game-result-sync"));
+      window.dispatchEvent(new Event("focus"));
+    }
+  });
+  expect(supabase.auth.getUser).toHaveBeenCalledTimes(1);
+  await act(async () => { auth.resolve({ data: { user: { id: "owner-a" } } }); });
+  expect(await screen.findByText("private trial history")).toBeInTheDocument();
+});
+
+test("a hanging auth check times out and can be retried without reloading", async () => {
+  jest.useFakeTimers();
+  const auth = deferred();
+  supabase.auth.getUser.mockReturnValueOnce(auth.promise);
+  open();
+  await act(async () => { jest.advanceTimersByTime(10000); });
+  expect(screen.getByRole("alert")).toHaveTextContent("連線時間較長");
+  expect(screen.queryByText("private trial history")).toBeNull();
+  await act(async () => { screen.getByRole("button", { name: "重新嘗試" }).click(); });
+  expect(retryResultStorage).toHaveBeenCalledTimes(1);
+  expect(await screen.findByText("private trial history")).toBeInTheDocument();
+  // A late response from the timed-out request cannot replace the new grant.
+  await act(async () => { auth.resolve({ data: { user: { id: "owner-b" } } }); });
+  expect(screen.getByText("private trial history")).toBeInTheDocument();
+});
+
+test.each(["profiles", "patients"])("a hanging %s request is aborted at the deadline", async (slowTable) => {
+  jest.useFakeTimers();
+  const pending = deferred();
+  let signal;
+  supabase.from.mockImplementation((table) => ({ select: () => ({ eq: () => ({ maybeSingle: () => ({
+    abortSignal: (nextSignal) => {
+      if (table === slowTable) { signal = nextSignal; return pending.promise; }
+      return Promise.resolve({ data: table === "profiles" ? { role: "guardian" } : patient });
+    },
+  }) }) }) }));
+  open();
+  await waitFor(() => expect(signal).toBeDefined());
+  expect(signal.aborted).toBe(false);
+  await act(async () => { jest.advanceTimersByTime(10000); });
+  expect(signal.aborted).toBe(true);
+  expect(screen.getByRole("alert")).toHaveTextContent("連線時間較長");
+  await act(async () => { pending.resolve({ data: slowTable === "profiles" ? { role: "guardian" } : patient }); });
+  expect(screen.queryByText("private trial history")).toBeNull();
+});
+
+test("sign-out immediately blocks an authorized page and ignores a late request", async () => {
+  jest.useFakeTimers();
+  open();
+  expect(await screen.findByText("private trial history")).toBeInTheDocument();
+  const auth = deferred();
+  supabase.auth.getUser.mockReturnValueOnce(auth.promise);
+  await act(async () => {
+    jest.advanceTimersByTime(31000);
+    window.dispatchEvent(new Event("focus"));
+  });
+  await act(async () => { mockAuthChanged("SIGNED_OUT", null); });
+  expect(screen.getByRole("alert")).toHaveTextContent("無法讀取");
+  await act(async () => { auth.resolve({ data: { user: { id: "owner-a" } } }); });
+  expect(screen.queryByText("private trial history")).toBeNull();
+});
+
+test("focus rechecks an older grant and respects revoked patient access", async () => {
+  jest.useFakeTimers();
+  open();
+  expect(await screen.findByText("private trial history")).toBeInTheDocument();
+  patient = null;
+  await act(async () => {
+    jest.advanceTimersByTime(31000);
+    window.dispatchEvent(new Event("focus"));
+  });
+  expect(screen.getByRole("alert")).toHaveTextContent("無法讀取");
+  expect(screen.queryByText("private trial history")).toBeNull();
+});
+
+test("only recovered isolation restarts a storage-blocked check", async () => {
+  areResultMirrorsReady.mockReturnValue(false);
+  open();
+  expect(await screen.findByRole("alert")).toHaveTextContent("帳號隔離");
+  await act(async () => {
+    for (let index = 0; index < 5; index += 1) window.dispatchEvent(new CustomEvent("ef-game-result-sync"));
+  });
+  expect(supabase.auth.getUser).toHaveBeenCalledTimes(1);
+  areResultMirrorsReady.mockReturnValue(true);
+  await act(async () => {
+    for (let index = 0; index < 5; index += 1) window.dispatchEvent(new CustomEvent("ef-game-result-sync"));
+  });
+  expect(await screen.findByText("private trial history")).toBeInTheDocument();
+  expect(supabase.auth.getUser).toHaveBeenCalledTimes(2);
+});
+
+test("navigating to another patient cannot reuse the previous route grant", async () => {
+  function Fixture() {
+    const navigate = useNavigate();
+    const { state } = useLocation();
+    return <>
+      <button onClick={() => navigate("/result-pa", { state: { childId: "child-b" } })}>next patient</button>
+      <ResultAccessRoute><div>private {state.childId}</div></ResultAccessRoute>
+    </>;
+  }
+  render(<MemoryRouter initialEntries={[{ pathname: "/result-pa", state: { childId: "child-a" } }]}><Fixture /></MemoryRouter>);
+  expect(await screen.findByText("private child-a")).toBeInTheDocument();
+  const auth = deferred();
+  supabase.auth.getUser.mockReturnValueOnce(auth.promise);
+  patient = null;
+  await act(async () => { screen.getByRole("button", { name: "next patient" }).click(); });
+  expect(screen.queryByText("private child-a")).toBeNull();
+  expect(screen.queryByText("private child-b")).toBeNull();
+  expect(screen.getByRole("status")).toHaveTextContent("正在準備頁面");
+  await act(async () => { auth.resolve({ data: { user: { id: "owner-a" } } }); });
+  expect(await screen.findByRole("alert")).toHaveTextContent("無法讀取");
+  expect(screen.queryByText("private child-b")).toBeNull();
 });

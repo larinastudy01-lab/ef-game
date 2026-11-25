@@ -23,7 +23,8 @@
 }
 
 .ari-practice--with-animals {
-  padding: var(--ari-practice-inset);
+  padding: var(--ari-practice-inset) var(--ari-practice-inset)
+    calc(var(--ari-replay-size) + max(var(--ari-practice-inset), env(safe-area-inset-bottom)) + 12px);
   overflow: hidden;
 }
 
@@ -73,7 +74,8 @@
 
 .ari-practice-animal {
   position: relative;
-  width: min(100%, 370px, calc((100svh - 2 * var(--ari-practice-inset)) / 1.6));
+  width: min(100%, 370px, calc((100svh - var(--ari-practice-inset)
+    - max(var(--ari-practice-inset), env(safe-area-inset-bottom)) - var(--ari-replay-size) - 12px) / 1.6));
   aspect-ratio: 5 / 8;
   min-width: 0;
   padding: 0;
@@ -106,8 +108,9 @@
 
 .ari-practice-toolbar {
   position: absolute;
-  top: var(--ari-practice-inset);
-  right: var(--ari-practice-inset);
+  bottom: max(var(--ari-practice-inset), env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 3;
   display: flex;
 }
