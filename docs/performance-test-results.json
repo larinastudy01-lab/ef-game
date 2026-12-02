@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T17:56:47.937Z",
+  "generatedAt": "2026-12-02T18:08:30.226Z",
   "sourceBaseline": "d529fe96f22d033216b4b0db03703bf6a7d8cd1b",
   "productionUrl": "https://larinastudy01-lab.github.io/ef-game/site/",
   "methodology": {
@@ -17,7 +17,7 @@
     "bytes": "completed ResourceTiming transferSize including resource headers; navigation document is separate; cached resources have transferSize 0",
     "script": "CDP Performance.ScriptDuration per document, not total main-thread work",
     "realSupabase": "Authenticated production measurements unavailable: no approved test credentials supplied; user instructed direct upload. Mocks are never reported as production Supabase performance.",
-    "actionable": "Seven authenticated routes use an in-page rAF probe and 100ms continuously ready state. Parent results waits for a populated child selector and completed result load; research waits for enabled refresh and rendered overview; clinician waits for verified profile greeting. Other nine simple entries use the original visible-entry/control probe. Only same-route cohorts are compared."
+    "actionable": "Seven authenticated routes use in-page rAF probes with page-specific data readiness continuously true for 100ms; the other nine simple entries use visible-entry/control probes. Comparisons are always same-route and same-probe. This is not Lighthouse TTI."
   },
   "mock": {
     "before": {
@@ -142447,7 +142447,8 @@
       "passed": 48,
       "failed": 0,
       "total": 48,
-      "additionalOwnerCacheCases": 2
+      "additionalOwnerCacheCases": 2,
+      "effectiveUniquePassed": 1063
     },
     "networkGuard": [
       {
@@ -143791,8 +143792,3072 @@
       "reason": "No approved authenticated test account; direct publication requested."
     },
     "release": {
-      "status": "AWAITING_DEPLOYMENT_VERIFICATION",
-      "versionUrl": "https://larinastudy01-lab.github.io/ef-game/site/version.json"
+      "at": "2026-12-02T18:03:39.595Z",
+      "status": "VERIFIED",
+      "commit": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+      "version": {
+        "commit": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+        "base": "/ef-game/site",
+        "main": "/ef-game/site/static/js/main.b6d93c36.js",
+        "mainSha256": "c4bc656fa4218dc455852e561de966e08afd5d77dbb6a57124e237f53e320c0e"
+      },
+      "mainSha256": "c4bc656fa4218dc455852e561de966e08afd5d77dbb6a57124e237f53e320c0e",
+      "bundleMatches": true,
+      "htmlCommitMatches": true,
+      "rootRedirectsToSite": true,
+      "pagesBuildType": "workflow",
+      "deepLinks": [
+        {
+          "path": "/ef-game/site/login",
+          "status": 404,
+          "hasAppRoot": true,
+          "commitMatches": true
+        },
+        {
+          "path": "/ef-game/site/clinician-login",
+          "status": 404,
+          "hasAppRoot": true,
+          "commitMatches": true
+        },
+        {
+          "path": "/ef-game/site/child-select",
+          "status": 404,
+          "hasAppRoot": true,
+          "commitMatches": true
+        },
+        {
+          "path": "/ef-game/site/mode-select",
+          "status": 404,
+          "hasAppRoot": true,
+          "commitMatches": true
+        },
+        {
+          "path": "/ef-game/site/research-tools",
+          "status": 404,
+          "hasAppRoot": true,
+          "commitMatches": true
+        }
+      ],
+      "attempts": 4,
+      "productionDataWrites": 0,
+      "workflowRun": "https://github.com/larinastudy01-lab/ef-game/actions/runs/46935389973",
+      "failedInstallRun": "https://github.com/larinastudy01-lab/ef-game/actions/runs/46935248125",
+      "ciRemediation": "ONNXRUNTIME_NODE_INSTALL=skip only during static Pages npm ci. RAG code/dependency versions unchanged."
+    },
+    "publicAfter": {
+      "at": "2026-12-02T18:05:43.512Z",
+      "source": "production-public-pages-read-only",
+      "base": "https://larinastudy01-lab.github.io/ef-game/site",
+      "noAuthenticatedSession": true,
+      "externalRequestsBlocked": true,
+      "samples": [
+        {
+          "name": "home",
+          "route": "/",
+          "cache": "cold",
+          "index": 1,
+          "readyMs": 6770.426,
+          "timeout": null,
+          "documentStatus": 200,
+          "consoleErrors": [],
+          "vitals": {
+            "lcp": 7788,
+            "cls": 0
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 7224
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 7224
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 6531.299999952316,
+            "navigationId": 8813,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 18.200000047683716,
+            "domainLookupStart": 52.5,
+            "domainLookupEnd": 2620.600000023842,
+            "connectStart": 2620.600000023842,
+            "secureConnectionStart": 3145.2999999523163,
+            "connectEnd": 4360.700000047684,
+            "requestStart": 4361.399999976158,
+            "responseStart": 4669.100000023842,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 4669.100000023842,
+            "responseEnd": 4672.799999952316,
+            "transferSize": 1106,
+            "encodedBodySize": 806,
+            "decodedBodySize": 1480,
+            "responseStatus": 200,
+            "serverTiming": [],
+            "unloadEventStart": 0,
+            "unloadEventEnd": 0,
+            "domInteractive": 4708.100000023842,
+            "domContentLoadedEventStart": 6530.700000047684,
+            "domContentLoadedEventEnd": 6530.899999976158,
+            "domComplete": 6531.200000047684,
+            "loadEventStart": 6531.299999952316,
+            "loadEventEnd": 6531.299999952316,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "low"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 131161,
+              "encodedBytes": 130861,
+              "ms": 1786.7999999523163
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 4647,
+              "encodedBytes": 4347,
+              "ms": 1195.3000000715256
+            },
+            {
+              "path": "/ef-game/site/static/media/register.771ab6e440fdeaf33baf.webp",
+              "bytes": 19932,
+              "encodedBytes": 19632,
+              "ms": 2017.1000000238419
+            },
+            {
+              "path": "/ef-game/site/static/media/login.13ed1760feebd3ba1020.webp",
+              "bytes": 20624,
+              "encodedBytes": 20324,
+              "ms": 2041.2999999523163
+            },
+            {
+              "path": "/ef-game/site/static/media/dc_register.42bce1aebfe53f177959.webp",
+              "bytes": 25364,
+              "encodedBytes": 25064,
+              "ms": 2223.100000023842
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 10455,
+              "encodedBytes": 10155,
+              "ms": 523
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 2257,
+              "encodedBytes": 1957,
+              "ms": 449
+            },
+            {
+              "path": "/ef-game/site/static/media/database.1bd3427af950b1737b47.webp",
+              "bytes": 224774,
+              "encodedBytes": 224474,
+              "ms": 2898.2999999523163
+            },
+            {
+              "path": "/ef-game/site/static/media/Set_icon.ac452ee5f24d51a76b2f.webp",
+              "bytes": 6402,
+              "encodedBytes": 6102,
+              "ms": 535.2999999523163
+            },
+            {
+              "path": "/ef-game/site/static/media/dashboard_background.39c45143feb5289729e6.webp",
+              "bytes": 323626,
+              "encodedBytes": 323326,
+              "ms": 5368.700000047684
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 93.624,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "home",
+          "route": "/",
+          "cache": "warm",
+          "index": 1,
+          "readyMs": 194.46789999999964,
+          "timeout": null,
+          "documentStatus": 200,
+          "consoleErrors": [],
+          "vitals": {
+            "lcp": 240,
+            "cls": 0
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 240
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 240
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 94.20000004768372,
+            "navigationId": 2447,
+            "initiatorType": "navigation",
+            "deliveryType": "cache",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 5.799999952316284,
+            "domainLookupStart": 5.799999952316284,
+            "domainLookupEnd": 5.799999952316284,
+            "connectStart": 5.799999952316284,
+            "secureConnectionStart": 5.799999952316284,
+            "connectEnd": 5.799999952316284,
+            "requestStart": 18.700000047683716,
+            "responseStart": 18.700000047683716,
+            "firstInterimResponseStart": 18.700000047683716,
+            "finalResponseHeadersStart": 0,
+            "responseEnd": 20.399999976158142,
+            "transferSize": 0,
+            "encodedBodySize": 806,
+            "decodedBodySize": 1480,
+            "responseStatus": 200,
+            "serverTiming": [],
+            "unloadEventStart": 45.799999952316284,
+            "unloadEventEnd": 45.799999952316284,
+            "domInteractive": 65.29999995231628,
+            "domContentLoadedEventStart": 91.39999997615814,
+            "domContentLoadedEventEnd": 91.89999997615814,
+            "domComplete": 94.10000002384186,
+            "loadEventStart": 94.20000004768372,
+            "loadEventEnd": 94.20000004768372,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 0,
+              "encodedBytes": 130861,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 0,
+              "encodedBytes": 4347,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/register.771ab6e440fdeaf33baf.webp",
+              "bytes": 0,
+              "encodedBytes": 19632,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/login.13ed1760feebd3ba1020.webp",
+              "bytes": 0,
+              "encodedBytes": 20324,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/dc_register.42bce1aebfe53f177959.webp",
+              "bytes": 0,
+              "encodedBytes": 25064,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/database.1bd3427af950b1737b47.webp",
+              "bytes": 0,
+              "encodedBytes": 224474,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/Set_icon.ac452ee5f24d51a76b2f.webp",
+              "bytes": 0,
+              "encodedBytes": 6102,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/dashboard_background.39c45143feb5289729e6.webp",
+              "bytes": 0,
+              "encodedBytes": 323326,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 10155,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 5980,
+              "encodedBytes": 5680,
+              "ms": 101.89999997615814
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 4379,
+              "encodedBytes": 4079,
+              "ms": 251.70000004768372
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 1957,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 158105,
+              "encodedBytes": 157805,
+              "ms": 863
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 42.243,
+          "errors": [],
+          "failures": [
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "error": "net::ERR_ABORTED"
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "error": "net::ERR_ABORTED"
+            }
+          ]
+        },
+        {
+          "name": "home",
+          "route": "/",
+          "cache": "cold",
+          "index": 2,
+          "readyMs": 823.7139999999999,
+          "timeout": null,
+          "documentStatus": 200,
+          "consoleErrors": [],
+          "vitals": {
+            "lcp": 772,
+            "cls": 0
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 772
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 772
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 652.3999999761581,
+            "navigationId": 7327,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 4.599999904632568,
+            "domainLookupStart": 16.199999928474426,
+            "domainLookupEnd": 16.199999928474426,
+            "connectStart": 16.199999928474426,
+            "secureConnectionStart": 56.699999928474426,
+            "connectEnd": 105.09999990463257,
+            "requestStart": 105.59999990463257,
+            "responseStart": 163.29999995231628,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 163.29999995231628,
+            "responseEnd": 165.29999995231628,
+            "transferSize": 1106,
+            "encodedBodySize": 806,
+            "decodedBodySize": 1480,
+            "responseStatus": 200,
+            "serverTiming": [],
+            "unloadEventStart": 0,
+            "unloadEventEnd": 0,
+            "domInteractive": 191.09999990463257,
+            "domContentLoadedEventStart": 652,
+            "domContentLoadedEventEnd": 652.0999999046326,
+            "domComplete": 652.3999999761581,
+            "loadEventStart": 652.3999999761581,
+            "loadEventEnd": 652.3999999761581,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 131161,
+              "encodedBytes": 130861,
+              "ms": 437.60000002384186
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 4647,
+              "encodedBytes": 4347,
+              "ms": 290.10000002384186
+            },
+            {
+              "path": "/ef-game/site/static/media/register.771ab6e440fdeaf33baf.webp",
+              "bytes": 19932,
+              "encodedBytes": 19632,
+              "ms": 140.89999997615814
+            },
+            {
+              "path": "/ef-game/site/static/media/login.13ed1760feebd3ba1020.webp",
+              "bytes": 20624,
+              "encodedBytes": 20324,
+              "ms": 133.70000004768372
+            },
+            {
+              "path": "/ef-game/site/static/media/dc_register.42bce1aebfe53f177959.webp",
+              "bytes": 25364,
+              "encodedBytes": 25064,
+              "ms": 427.39999997615814
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 10455,
+              "encodedBytes": 10155,
+              "ms": 183.5
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 5980,
+              "encodedBytes": 5680,
+              "ms": 146.80000007152557
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 4379,
+              "encodedBytes": 4079,
+              "ms": 418.6999999284744
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 2257,
+              "encodedBytes": 1957,
+              "ms": 419.10000002384186
+            },
+            {
+              "path": "/ef-game/site/static/media/database.1bd3427af950b1737b47.webp",
+              "bytes": 224774,
+              "encodedBytes": 224474,
+              "ms": 1213.6000000238419
+            },
+            {
+              "path": "/ef-game/site/static/media/Set_icon.ac452ee5f24d51a76b2f.webp",
+              "bytes": 6402,
+              "encodedBytes": 6102,
+              "ms": 361.3000000715256
+            },
+            {
+              "path": "/ef-game/site/static/media/dashboard_background.39c45143feb5289729e6.webp",
+              "bytes": 323626,
+              "encodedBytes": 323326,
+              "ms": 1868
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 158105,
+              "encodedBytes": 157805,
+              "ms": 440.10000002384186
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 70.908,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "home",
+          "route": "/",
+          "cache": "warm",
+          "index": 2,
+          "readyMs": 205.78490000000238,
+          "timeout": null,
+          "documentStatus": 200,
+          "consoleErrors": [],
+          "vitals": {
+            "lcp": 176,
+            "cls": 0
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 176
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 176
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 80.10000002384186,
+            "navigationId": 1237,
+            "initiatorType": "navigation",
+            "deliveryType": "cache",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 10,
+            "domainLookupStart": 10,
+            "domainLookupEnd": 10,
+            "connectStart": 10,
+            "secureConnectionStart": 10,
+            "connectEnd": 10,
+            "requestStart": 16.899999976158142,
+            "responseStart": 16.899999976158142,
+            "firstInterimResponseStart": 16.899999976158142,
+            "finalResponseHeadersStart": 0,
+            "responseEnd": 18.200000047683716,
+            "transferSize": 0,
+            "encodedBodySize": 806,
+            "decodedBodySize": 1480,
+            "responseStatus": 200,
+            "serverTiming": [],
+            "unloadEventStart": 38.89999997615814,
+            "unloadEventEnd": 38.89999997615814,
+            "domInteractive": 57.10000002384186,
+            "domContentLoadedEventStart": 78,
+            "domContentLoadedEventEnd": 78.5,
+            "domComplete": 80.10000002384186,
+            "loadEventStart": 80.10000002384186,
+            "loadEventEnd": 80.10000002384186,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 0,
+              "encodedBytes": 130861,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 0,
+              "encodedBytes": 4347,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/register.771ab6e440fdeaf33baf.webp",
+              "bytes": 0,
+              "encodedBytes": 19632,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/login.13ed1760feebd3ba1020.webp",
+              "bytes": 0,
+              "encodedBytes": 20324,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/dc_register.42bce1aebfe53f177959.webp",
+              "bytes": 0,
+              "encodedBytes": 25064,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/database.1bd3427af950b1737b47.webp",
+              "bytes": 0,
+              "encodedBytes": 224474,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/Set_icon.ac452ee5f24d51a76b2f.webp",
+              "bytes": 0,
+              "encodedBytes": 6102,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/dashboard_background.39c45143feb5289729e6.webp",
+              "bytes": 0,
+              "encodedBytes": 323326,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 10155,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 5680,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 4079,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 1957,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 0,
+              "encodedBytes": 157805,
+              "ms": 6.800000071525574
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 29.7,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "home",
+          "route": "/",
+          "cache": "cold",
+          "index": 3,
+          "readyMs": 1520.389900000002,
+          "timeout": null,
+          "documentStatus": 200,
+          "consoleErrors": [],
+          "vitals": {
+            "lcp": 1480,
+            "cls": 0
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 1480
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 1480
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 1388.3999999761581,
+            "navigationId": 6163,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 2.700000047683716,
+            "domainLookupStart": 10.200000047683716,
+            "domainLookupEnd": 55.799999952316284,
+            "connectStart": 55.799999952316284,
+            "secureConnectionStart": 100.5,
+            "connectEnd": 171.89999997615814,
+            "requestStart": 172.20000004768372,
+            "responseStart": 493.2999999523163,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 493.2999999523163,
+            "responseEnd": 494.39999997615814,
+            "transferSize": 1106,
+            "encodedBodySize": 806,
+            "decodedBodySize": 1480,
+            "responseStatus": 200,
+            "serverTiming": [],
+            "unloadEventStart": 0,
+            "unloadEventEnd": 0,
+            "domInteractive": 513.5,
+            "domContentLoadedEventStart": 1388,
+            "domContentLoadedEventEnd": 1388.1000000238419,
+            "domComplete": 1388.3999999761581,
+            "loadEventStart": 1388.3999999761581,
+            "loadEventEnd": 1388.3999999761581,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "low"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 131161,
+              "encodedBytes": 130861,
+              "ms": 850
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 4647,
+              "encodedBytes": 4347,
+              "ms": 119.89999997615814
+            },
+            {
+              "path": "/ef-game/site/static/media/register.771ab6e440fdeaf33baf.webp",
+              "bytes": 19932,
+              "encodedBytes": 19632,
+              "ms": 134.5
+            },
+            {
+              "path": "/ef-game/site/static/media/dc_register.42bce1aebfe53f177959.webp",
+              "bytes": 25364,
+              "encodedBytes": 25064,
+              "ms": 253.80000007152557
+            },
+            {
+              "path": "/ef-game/site/static/media/login.13ed1760feebd3ba1020.webp",
+              "bytes": 20624,
+              "encodedBytes": 20324,
+              "ms": 261.39999997615814
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 10455,
+              "encodedBytes": 10155,
+              "ms": 168.70000004768372
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 5980,
+              "encodedBytes": 5680,
+              "ms": 207.89999997615814
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 4379,
+              "encodedBytes": 4079,
+              "ms": 417.10000002384186
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 2257,
+              "encodedBytes": 1957,
+              "ms": 416.8000000715256
+            },
+            {
+              "path": "/ef-game/site/static/media/database.1bd3427af950b1737b47.webp",
+              "bytes": 224774,
+              "encodedBytes": 224474,
+              "ms": 1173.6000000238419
+            },
+            {
+              "path": "/ef-game/site/static/media/Set_icon.ac452ee5f24d51a76b2f.webp",
+              "bytes": 6402,
+              "encodedBytes": 6102,
+              "ms": 412.89999997615814
+            },
+            {
+              "path": "/ef-game/site/static/media/dashboard_background.39c45143feb5289729e6.webp",
+              "bytes": 323626,
+              "encodedBytes": 323326,
+              "ms": 3710.7000000476837
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 158105,
+              "encodedBytes": 157805,
+              "ms": 5010.899999976158
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 61.42100000000001,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "home",
+          "route": "/",
+          "cache": "warm",
+          "index": 3,
+          "readyMs": 141.33589999999822,
+          "timeout": null,
+          "documentStatus": 200,
+          "consoleErrors": [],
+          "vitals": {
+            "lcp": 96,
+            "cls": 0
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 96
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 96
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 49.800000071525574,
+            "navigationId": 9050,
+            "initiatorType": "navigation",
+            "deliveryType": "cache",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 3.100000023841858,
+            "domainLookupStart": 3.100000023841858,
+            "domainLookupEnd": 3.100000023841858,
+            "connectStart": 3.100000023841858,
+            "secureConnectionStart": 3.100000023841858,
+            "connectEnd": 3.100000023841858,
+            "requestStart": 11,
+            "responseStart": 11.100000023841858,
+            "firstInterimResponseStart": 11.100000023841858,
+            "finalResponseHeadersStart": 0,
+            "responseEnd": 12.700000047683716,
+            "transferSize": 0,
+            "encodedBodySize": 806,
+            "decodedBodySize": 1480,
+            "responseStatus": 200,
+            "serverTiming": [],
+            "unloadEventStart": 23.5,
+            "unloadEventEnd": 23.5,
+            "domInteractive": 34.40000009536743,
+            "domContentLoadedEventStart": 48.60000002384186,
+            "domContentLoadedEventEnd": 48.90000009536743,
+            "domComplete": 49.800000071525574,
+            "loadEventStart": 49.800000071525574,
+            "loadEventEnd": 49.800000071525574,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 0,
+              "encodedBytes": 130861,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 0,
+              "encodedBytes": 4347,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/register.771ab6e440fdeaf33baf.webp",
+              "bytes": 0,
+              "encodedBytes": 19632,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/login.13ed1760feebd3ba1020.webp",
+              "bytes": 0,
+              "encodedBytes": 20324,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/dc_register.42bce1aebfe53f177959.webp",
+              "bytes": 0,
+              "encodedBytes": 25064,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/database.1bd3427af950b1737b47.webp",
+              "bytes": 0,
+              "encodedBytes": 224474,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/Set_icon.ac452ee5f24d51a76b2f.webp",
+              "bytes": 0,
+              "encodedBytes": 6102,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/dashboard_background.39c45143feb5289729e6.webp",
+              "bytes": 0,
+              "encodedBytes": 323326,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 10155,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 5680,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 4079,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 1957,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 0,
+              "encodedBytes": 157805,
+              "ms": 5.399999976158142
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 20.299,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "parent-login",
+          "route": "/login",
+          "cache": "cold",
+          "index": 1,
+          "readyMs": 1015.751099999994,
+          "timeout": null,
+          "documentStatus": 404,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "vitals": {
+            "lcp": 1848,
+            "cls": 0
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 1212
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 1212
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/login",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 780,
+            "navigationId": 941,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 2.399999976158142,
+            "domainLookupStart": 11.299999952316284,
+            "domainLookupEnd": 11.299999952316284,
+            "connectStart": 11.299999952316284,
+            "secureConnectionStart": 57.799999952316284,
+            "connectEnd": 135.69999992847443,
+            "requestStart": 135.89999997615814,
+            "responseStart": 197,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 197,
+            "responseEnd": 198.5,
+            "transferSize": 1187,
+            "encodedBodySize": 887,
+            "decodedBodySize": 1673,
+            "responseStatus": 404,
+            "serverTiming": [],
+            "unloadEventStart": 0,
+            "unloadEventEnd": 0,
+            "domInteractive": 216,
+            "domContentLoadedEventStart": 779.5,
+            "domContentLoadedEventEnd": 779.6000000238419,
+            "domComplete": 780,
+            "loadEventStart": 780,
+            "loadEventEnd": 780,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 131161,
+              "encodedBytes": 130861,
+              "ms": 544.8999999761581
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 4647,
+              "encodedBytes": 4347,
+              "ms": 546
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 5980,
+              "encodedBytes": 5680,
+              "ms": 331.7000000476837
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 2257,
+              "encodedBytes": 1957,
+              "ms": 328.10000002384186
+            },
+            {
+              "path": "/ef-game/site/static/media/Set_icon.ac452ee5f24d51a76b2f.webp",
+              "bytes": 6402,
+              "encodedBytes": 6102,
+              "ms": 1255.7000000476837
+            },
+            {
+              "path": "/ef-game/site/static/media/login_dashboard.f2b87450d03b45242b30.webp",
+              "bytes": 198390,
+              "encodedBytes": 198090,
+              "ms": 1024.1000000238419
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [
+            "/ef-game/site/static/media/login_again.27931b120c79874fd113.webp"
+          ],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 47.586999999999996,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "parent-login",
+          "route": "/login",
+          "cache": "warm",
+          "index": 1,
+          "readyMs": 312.488400000002,
+          "timeout": null,
+          "documentStatus": 404,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "vitals": {
+            "lcp": 3172,
+            "cls": 0
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 288
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 288
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/login",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 247.10000002384186,
+            "navigationId": 808,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 5.100000023841858,
+            "domainLookupStart": 5.100000023841858,
+            "domainLookupEnd": 5.100000023841858,
+            "connectStart": 5.100000023841858,
+            "secureConnectionStart": 5.100000023841858,
+            "connectEnd": 5.100000023841858,
+            "requestStart": 18.899999976158142,
+            "responseStart": 205.70000004768372,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 205.70000004768372,
+            "responseEnd": 214.89999997615814,
+            "transferSize": 1187,
+            "encodedBodySize": 887,
+            "decodedBodySize": 1673,
+            "responseStatus": 404,
+            "serverTiming": [],
+            "unloadEventStart": 221.10000002384186,
+            "unloadEventEnd": 221.10000002384186,
+            "domInteractive": 231.70000004768372,
+            "domContentLoadedEventStart": 246.30000007152557,
+            "domContentLoadedEventEnd": 246.39999997615814,
+            "domComplete": 247.10000002384186,
+            "loadEventStart": 247.10000002384186,
+            "loadEventEnd": 247.10000002384186,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 0,
+              "encodedBytes": 130861,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 0,
+              "encodedBytes": 4347,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/Set_icon.ac452ee5f24d51a76b2f.webp",
+              "bytes": 0,
+              "encodedBytes": 6102,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/login_dashboard.f2b87450d03b45242b30.webp",
+              "bytes": 0,
+              "encodedBytes": 198090,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 10455,
+              "encodedBytes": 10155,
+              "ms": 466.60000002384186
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 5680,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 4379,
+              "encodedBytes": 4079,
+              "ms": 2213.1999999284744
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 1957,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/background.08a394169ae1f775591b.webp",
+              "bytes": 781,
+              "encodedBytes": 481,
+              "ms": 972.6999999284744
+            },
+            {
+              "path": "/ef-game/site/static/media/login_again.27931b120c79874fd113.webp",
+              "bytes": 207989,
+              "encodedBytes": 207689,
+              "ms": 2883.5
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 158105,
+              "encodedBytes": 157805,
+              "ms": 1663.8999999761581
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 22.432000000000002,
+          "errors": [],
+          "failures": [
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "error": "net::ERR_ABORTED"
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "error": "net::ERR_ABORTED"
+            },
+            {
+              "path": "/ef-game/site/static/media/background.08a394169ae1f775591b.webp",
+              "error": "net::ERR_ABORTED"
+            },
+            {
+              "path": "/ef-game/site/static/media/login_again.27931b120c79874fd113.webp",
+              "error": "net::ERR_ABORTED"
+            }
+          ]
+        },
+        {
+          "name": "parent-login",
+          "route": "/login",
+          "cache": "cold",
+          "index": 2,
+          "readyMs": 900.7366000000038,
+          "timeout": null,
+          "documentStatus": 404,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "vitals": {
+            "lcp": 2336,
+            "cls": 0
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 872
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 872
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/login",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 684.7000000476837,
+            "navigationId": 7725,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 3.600000023841858,
+            "domainLookupStart": 11.200000047683716,
+            "domainLookupEnd": 77.5,
+            "connectStart": 77.5,
+            "secureConnectionStart": 206,
+            "connectEnd": 274,
+            "requestStart": 274.3000000715256,
+            "responseStart": 352.2000000476837,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 352.2000000476837,
+            "responseEnd": 353.39999997615814,
+            "transferSize": 1187,
+            "encodedBodySize": 887,
+            "decodedBodySize": 1673,
+            "responseStatus": 404,
+            "serverTiming": [],
+            "unloadEventStart": 0,
+            "unloadEventEnd": 0,
+            "domInteractive": 375.2000000476837,
+            "domContentLoadedEventStart": 684.2000000476837,
+            "domContentLoadedEventEnd": 684.3000000715256,
+            "domComplete": 684.6000000238419,
+            "loadEventStart": 684.7000000476837,
+            "loadEventEnd": 684.7000000476837,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 131161,
+              "encodedBytes": 130861,
+              "ms": 292.90000009536743
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 4647,
+              "encodedBytes": 4347,
+              "ms": 129.10000002384186
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 10455,
+              "encodedBytes": 10155,
+              "ms": 189.89999997615814
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 5980,
+              "encodedBytes": 5680,
+              "ms": 166.79999995231628
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 4379,
+              "encodedBytes": 4079,
+              "ms": 166.5
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 2257,
+              "encodedBytes": 1957,
+              "ms": 167.79999995231628
+            },
+            {
+              "path": "/ef-game/site/static/media/Set_icon.ac452ee5f24d51a76b2f.webp",
+              "bytes": 6402,
+              "encodedBytes": 6102,
+              "ms": 161.60000002384186
+            },
+            {
+              "path": "/ef-game/site/static/media/login_dashboard.f2b87450d03b45242b30.webp",
+              "bytes": 198390,
+              "encodedBytes": 198090,
+              "ms": 414
+            },
+            {
+              "path": "/ef-game/site/static/media/background.08a394169ae1f775591b.webp",
+              "bytes": 273094,
+              "encodedBytes": 272794,
+              "ms": 1594.3999999761581
+            },
+            {
+              "path": "/ef-game/site/static/media/login_again.27931b120c79874fd113.webp",
+              "bytes": 211995,
+              "encodedBytes": 211695,
+              "ms": 1470.8999999761581
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 158105,
+              "encodedBytes": 157805,
+              "ms": 1165.6999999284744
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 55.375,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "parent-login",
+          "route": "/login",
+          "cache": "warm",
+          "index": 2,
+          "readyMs": 206.0972000000038,
+          "timeout": null,
+          "documentStatus": 404,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "vitals": {
+            "lcp": 212,
+            "cls": 0
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 212
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 212
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/login",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 111.59999990463257,
+            "navigationId": 504,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 8.099999904632568,
+            "domainLookupStart": 8.099999904632568,
+            "domainLookupEnd": 8.099999904632568,
+            "connectStart": 8.099999904632568,
+            "secureConnectionStart": 8.099999904632568,
+            "connectEnd": 8.099999904632568,
+            "requestStart": 15.599999904632568,
+            "responseStart": 74.89999997615814,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 74.89999997615814,
+            "responseEnd": 76.5,
+            "transferSize": 1187,
+            "encodedBodySize": 887,
+            "decodedBodySize": 1673,
+            "responseStatus": 404,
+            "serverTiming": [],
+            "unloadEventStart": 83.5,
+            "unloadEventEnd": 83.5,
+            "domInteractive": 93.39999997615814,
+            "domContentLoadedEventStart": 110.79999995231628,
+            "domContentLoadedEventEnd": 110.89999997615814,
+            "domComplete": 111.59999990463257,
+            "loadEventStart": 111.59999990463257,
+            "loadEventEnd": 111.59999990463257,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 0,
+              "encodedBytes": 130861,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 0,
+              "encodedBytes": 4347,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/Set_icon.ac452ee5f24d51a76b2f.webp",
+              "bytes": 0,
+              "encodedBytes": 6102,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/login_dashboard.f2b87450d03b45242b30.webp",
+              "bytes": 0,
+              "encodedBytes": 198090,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/login_again.27931b120c79874fd113.webp",
+              "bytes": 0,
+              "encodedBytes": 211695,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 10155,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 5680,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 4079,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 1957,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/background.08a394169ae1f775591b.webp",
+              "bytes": 0,
+              "encodedBytes": 272794,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 0,
+              "encodedBytes": 157805,
+              "ms": 5.399999976158142
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 21.174,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "parent-login",
+          "route": "/login",
+          "cache": "cold",
+          "index": 3,
+          "readyMs": 877.8959000000032,
+          "timeout": null,
+          "documentStatus": 404,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "vitals": {
+            "lcp": 1912,
+            "cls": 0
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 828
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 828
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/login",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 631.5,
+            "navigationId": 453,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 3.299999952316284,
+            "domainLookupStart": 11.100000023841858,
+            "domainLookupEnd": 24.100000023841858,
+            "connectStart": 24.100000023841858,
+            "secureConnectionStart": 71.29999995231628,
+            "connectEnd": 176.20000004768372,
+            "requestStart": 176.5,
+            "responseStart": 242.10000002384186,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 242.10000002384186,
+            "responseEnd": 243.5,
+            "transferSize": 1187,
+            "encodedBodySize": 887,
+            "decodedBodySize": 1673,
+            "responseStatus": 404,
+            "serverTiming": [],
+            "unloadEventStart": 0,
+            "unloadEventEnd": 0,
+            "domInteractive": 268.89999997615814,
+            "domContentLoadedEventStart": 631,
+            "domContentLoadedEventEnd": 631.2000000476837,
+            "domComplete": 631.5,
+            "loadEventStart": 631.5,
+            "loadEventEnd": 631.5,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 131161,
+              "encodedBytes": 130861,
+              "ms": 337.7000000476837
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 4647,
+              "encodedBytes": 4347,
+              "ms": 133.60000002384186
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 10455,
+              "encodedBytes": 10155,
+              "ms": 246
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 5980,
+              "encodedBytes": 5680,
+              "ms": 246.19999992847443
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 4379,
+              "encodedBytes": 4079,
+              "ms": 245.89999997615814
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 2257,
+              "encodedBytes": 1957,
+              "ms": 244.19999992847443
+            },
+            {
+              "path": "/ef-game/site/static/media/Set_icon.ac452ee5f24d51a76b2f.webp",
+              "bytes": 6402,
+              "encodedBytes": 6102,
+              "ms": 238.39999997615814
+            },
+            {
+              "path": "/ef-game/site/static/media/login_dashboard.f2b87450d03b45242b30.webp",
+              "bytes": 198390,
+              "encodedBytes": 198090,
+              "ms": 625.8999999761581
+            },
+            {
+              "path": "/ef-game/site/static/media/background.08a394169ae1f775591b.webp",
+              "bytes": 273094,
+              "encodedBytes": 272794,
+              "ms": 1110.3000000715256
+            },
+            {
+              "path": "/ef-game/site/static/media/login_again.27931b120c79874fd113.webp",
+              "bytes": 211995,
+              "encodedBytes": 211695,
+              "ms": 1088.2000000476837
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 158105,
+              "encodedBytes": 157805,
+              "ms": 1534.5999999046326
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 76.547,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "parent-login",
+          "route": "/login",
+          "cache": "warm",
+          "index": 3,
+          "readyMs": 236.19130000000587,
+          "timeout": null,
+          "documentStatus": 404,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "vitals": {
+            "lcp": 248,
+            "cls": 0
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 248
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 248
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/login",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 153.59999990463257,
+            "navigationId": 1632,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 2.0999999046325684,
+            "domainLookupStart": 2.0999999046325684,
+            "domainLookupEnd": 2.0999999046325684,
+            "connectStart": 2.0999999046325684,
+            "secureConnectionStart": 2.0999999046325684,
+            "connectEnd": 2.0999999046325684,
+            "requestStart": 9,
+            "responseStart": 119.59999990463257,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 119.59999990463257,
+            "responseEnd": 120.79999995231628,
+            "transferSize": 1187,
+            "encodedBodySize": 887,
+            "decodedBodySize": 1673,
+            "responseStatus": 404,
+            "serverTiming": [],
+            "unloadEventStart": 128.09999990463257,
+            "unloadEventEnd": 128.09999990463257,
+            "domInteractive": 138.29999995231628,
+            "domContentLoadedEventStart": 152.69999992847443,
+            "domContentLoadedEventEnd": 152.79999995231628,
+            "domComplete": 153.59999990463257,
+            "loadEventStart": 153.59999990463257,
+            "loadEventEnd": 153.59999990463257,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 0,
+              "encodedBytes": 130861,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 0,
+              "encodedBytes": 4347,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/Set_icon.ac452ee5f24d51a76b2f.webp",
+              "bytes": 0,
+              "encodedBytes": 6102,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/login_dashboard.f2b87450d03b45242b30.webp",
+              "bytes": 0,
+              "encodedBytes": 198090,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/login_again.27931b120c79874fd113.webp",
+              "bytes": 0,
+              "encodedBytes": 211695,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 10155,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 5680,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 4079,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 1957,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 0,
+              "encodedBytes": 157805,
+              "ms": 4.100000023841858
+            },
+            {
+              "path": "/ef-game/site/static/media/background.08a394169ae1f775591b.webp",
+              "bytes": 0,
+              "encodedBytes": 272794,
+              "ms": 0
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 17.77,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "clinician-login",
+          "route": "/clinician-login",
+          "cache": "cold",
+          "index": 1,
+          "readyMs": 946.4157999999879,
+          "timeout": null,
+          "documentStatus": 404,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "vitals": {
+            "lcp": 1328,
+            "cls": 0.00019924640685504698
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 1328
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 1328
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/clinician-login",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 664.7999999523163,
+            "navigationId": 7380,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 2.100000023841858,
+            "domainLookupStart": 7.899999976158142,
+            "domainLookupEnd": 7.899999976158142,
+            "connectStart": 7.899999976158142,
+            "secureConnectionStart": 52.700000047683716,
+            "connectEnd": 124,
+            "requestStart": 124.20000004768372,
+            "responseStart": 193.60000002384186,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 193.60000002384186,
+            "responseEnd": 194.60000002384186,
+            "transferSize": 1187,
+            "encodedBodySize": 887,
+            "decodedBodySize": 1673,
+            "responseStatus": 404,
+            "serverTiming": [],
+            "unloadEventStart": 0,
+            "unloadEventEnd": 0,
+            "domInteractive": 209.20000004768372,
+            "domContentLoadedEventStart": 664.3999999761581,
+            "domContentLoadedEventEnd": 664.5,
+            "domComplete": 664.7000000476837,
+            "loadEventStart": 664.7000000476837,
+            "loadEventEnd": 664.7999999523163,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 131161,
+              "encodedBytes": 130861,
+              "ms": 435.5
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 4647,
+              "encodedBytes": 4347,
+              "ms": 76.89999997615814
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 10455,
+              "encodedBytes": 10155,
+              "ms": 365
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 5980,
+              "encodedBytes": 5680,
+              "ms": 364.2000000476837
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 4379,
+              "encodedBytes": 4079,
+              "ms": 363.5
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 2257,
+              "encodedBytes": 1957,
+              "ms": 364.5
+            },
+            {
+              "path": "/ef-game/site/static/media/Home_background.1a16f573f3691cb6c9fb.webp",
+              "bytes": 71898,
+              "encodedBytes": 71598,
+              "ms": 779.6000000238419
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 158105,
+              "encodedBytes": 157805,
+              "ms": 429.89999997615814
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 46.422,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "clinician-login",
+          "route": "/clinician-login",
+          "cache": "warm",
+          "index": 1,
+          "readyMs": 216.7488000000012,
+          "timeout": null,
+          "documentStatus": 404,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "vitals": {
+            "lcp": 192,
+            "cls": 0.00019924640685504698
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 192
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 192
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/clinician-login",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 124.79999995231628,
+            "navigationId": 2401,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 3.6999999284744263,
+            "domainLookupStart": 3.6999999284744263,
+            "domainLookupEnd": 3.6999999284744263,
+            "connectStart": 3.6999999284744263,
+            "secureConnectionStart": 3.6999999284744263,
+            "connectEnd": 3.6999999284744263,
+            "requestStart": 7.899999976158142,
+            "responseStart": 91.5,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 91.5,
+            "responseEnd": 92.39999997615814,
+            "transferSize": 1187,
+            "encodedBodySize": 887,
+            "decodedBodySize": 1673,
+            "responseStatus": 404,
+            "serverTiming": [],
+            "unloadEventStart": 99.39999997615814,
+            "unloadEventEnd": 99.39999997615814,
+            "domInteractive": 108.89999997615814,
+            "domContentLoadedEventStart": 123.79999995231628,
+            "domContentLoadedEventEnd": 123.89999997615814,
+            "domComplete": 124.79999995231628,
+            "loadEventStart": 124.79999995231628,
+            "loadEventEnd": 124.79999995231628,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 0,
+              "encodedBytes": 130861,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 0,
+              "encodedBytes": 4347,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 10155,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 5680,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 4079,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 1957,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/Home_background.1a16f573f3691cb6c9fb.webp",
+              "bytes": 0,
+              "encodedBytes": 71598,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 0,
+              "encodedBytes": 157805,
+              "ms": 5.800000071525574
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 19.083,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "clinician-login",
+          "route": "/clinician-login",
+          "cache": "cold",
+          "index": 2,
+          "readyMs": 1338.673700000014,
+          "timeout": null,
+          "documentStatus": 404,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "vitals": {
+            "lcp": 1316,
+            "cls": 0.00019924640685504698
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 1316
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 1316
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/clinician-login",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 1053.6999999284744,
+            "navigationId": 3313,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 2.299999952316284,
+            "domainLookupStart": 7.799999952316284,
+            "domainLookupEnd": 25.199999928474426,
+            "connectStart": 25.199999928474426,
+            "secureConnectionStart": 105.69999992847443,
+            "connectEnd": 184.79999995231628,
+            "requestStart": 185,
+            "responseStart": 254.60000002384186,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 254.60000002384186,
+            "responseEnd": 255.69999992847443,
+            "transferSize": 1187,
+            "encodedBodySize": 887,
+            "decodedBodySize": 1673,
+            "responseStatus": 404,
+            "serverTiming": [],
+            "unloadEventStart": 0,
+            "unloadEventEnd": 0,
+            "domInteractive": 270.39999997615814,
+            "domContentLoadedEventStart": 1053.3999999761581,
+            "domContentLoadedEventEnd": 1053.5,
+            "domComplete": 1053.6999999284744,
+            "loadEventStart": 1053.6999999284744,
+            "loadEventEnd": 1053.6999999284744,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "low"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 131161,
+              "encodedBytes": 130861,
+              "ms": 771.3999999761581
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 4647,
+              "encodedBytes": 4347,
+              "ms": 85.30000007152557
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 10455,
+              "encodedBytes": 10155,
+              "ms": 153.5
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 5980,
+              "encodedBytes": 5680,
+              "ms": 183.20000004768372
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 4379,
+              "encodedBytes": 4079,
+              "ms": 201.39999997615814
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 2257,
+              "encodedBytes": 1957,
+              "ms": 370.2000000476837
+            },
+            {
+              "path": "/ef-game/site/static/media/Home_background.1a16f573f3691cb6c9fb.webp",
+              "bytes": 71898,
+              "encodedBytes": 71598,
+              "ms": 546.6999999284744
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 158105,
+              "encodedBytes": 157805,
+              "ms": 705.4000000953674
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 40.505,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "clinician-login",
+          "route": "/clinician-login",
+          "cache": "warm",
+          "index": 2,
+          "readyMs": 283.4698999999964,
+          "timeout": null,
+          "documentStatus": 404,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "vitals": {
+            "lcp": 228,
+            "cls": 0
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 228
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 228
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/clinician-login",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 144,
+            "navigationId": 3457,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 2.899999976158142,
+            "domainLookupStart": 2.899999976158142,
+            "domainLookupEnd": 2.899999976158142,
+            "connectStart": 2.899999976158142,
+            "secureConnectionStart": 2.899999976158142,
+            "connectEnd": 2.899999976158142,
+            "requestStart": 9.899999976158142,
+            "responseStart": 107.89999997615814,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 107.89999997615814,
+            "responseEnd": 109.09999990463257,
+            "transferSize": 1187,
+            "encodedBodySize": 887,
+            "decodedBodySize": 1673,
+            "responseStatus": 404,
+            "serverTiming": [],
+            "unloadEventStart": 117.19999992847443,
+            "unloadEventEnd": 117.19999992847443,
+            "domInteractive": 127.39999997615814,
+            "domContentLoadedEventStart": 143.29999995231628,
+            "domContentLoadedEventEnd": 143.39999997615814,
+            "domComplete": 144,
+            "loadEventStart": 144,
+            "loadEventEnd": 144,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 0,
+              "encodedBytes": 130861,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 0,
+              "encodedBytes": 4347,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 10155,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 5680,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 4079,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 1957,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/Home_background.1a16f573f3691cb6c9fb.webp",
+              "bytes": 0,
+              "encodedBytes": 71598,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 0,
+              "encodedBytes": 157805,
+              "ms": 48
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 17.957,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "clinician-login",
+          "route": "/clinician-login",
+          "cache": "cold",
+          "index": 3,
+          "readyMs": 965.1370999999926,
+          "timeout": null,
+          "documentStatus": 404,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "vitals": {
+            "lcp": 956,
+            "cls": 0.00019924640685504698
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 956
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 956
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/clinician-login",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 695,
+            "navigationId": 7476,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 2.399999976158142,
+            "domainLookupStart": 9,
+            "domainLookupEnd": 81.29999995231628,
+            "connectStart": 81.29999995231628,
+            "secureConnectionStart": 143.10000002384186,
+            "connectEnd": 195,
+            "requestStart": 195.39999997615814,
+            "responseStart": 240.10000002384186,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 240.10000002384186,
+            "responseEnd": 241.69999992847443,
+            "transferSize": 1187,
+            "encodedBodySize": 887,
+            "decodedBodySize": 1673,
+            "responseStatus": 404,
+            "serverTiming": [],
+            "unloadEventStart": 0,
+            "unloadEventEnd": 0,
+            "domInteractive": 255.29999995231628,
+            "domContentLoadedEventStart": 694.6999999284744,
+            "domContentLoadedEventEnd": 694.6999999284744,
+            "domComplete": 695,
+            "loadEventStart": 695,
+            "loadEventEnd": 695,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 131161,
+              "encodedBytes": 130861,
+              "ms": 414.39999997615814
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 4647,
+              "encodedBytes": 4347,
+              "ms": 75.69999992847443
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 10455,
+              "encodedBytes": 10155,
+              "ms": 108.70000004768372
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 5980,
+              "encodedBytes": 5680,
+              "ms": 119.89999997615814
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 4379,
+              "encodedBytes": 4079,
+              "ms": 181.70000004768372
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 2257,
+              "encodedBytes": 1957,
+              "ms": 182
+            },
+            {
+              "path": "/ef-game/site/static/media/Home_background.1a16f573f3691cb6c9fb.webp",
+              "bytes": 71898,
+              "encodedBytes": 71598,
+              "ms": 224.80000007152557
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 158105,
+              "encodedBytes": 157805,
+              "ms": 318.10000002384186
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 42.395,
+          "errors": [],
+          "failures": []
+        },
+        {
+          "name": "clinician-login",
+          "route": "/clinician-login",
+          "cache": "warm",
+          "index": 3,
+          "readyMs": 178.42600000000675,
+          "timeout": null,
+          "documentStatus": 404,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 404 ()"
+          ],
+          "vitals": {
+            "lcp": 148,
+            "cls": 0.00019924640685504698
+          },
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 148
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 148
+            }
+          ],
+          "navigation": {
+            "name": "https://larinastudy01-lab.github.io/ef-game/site/clinician-login",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 89.70000004768372,
+            "navigationId": 7182,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "h2",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "gzip",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedRouterSource": "",
+            "workerFinalRouterSource": "",
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 2.700000047683716,
+            "domainLookupStart": 2.700000047683716,
+            "domainLookupEnd": 2.700000047683716,
+            "connectStart": 2.700000047683716,
+            "secureConnectionStart": 2.700000047683716,
+            "connectEnd": 2.700000047683716,
+            "requestStart": 10,
+            "responseStart": 52.300000071525574,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 52.300000071525574,
+            "responseEnd": 53.5,
+            "transferSize": 1187,
+            "encodedBodySize": 887,
+            "decodedBodySize": 1673,
+            "responseStatus": 404,
+            "serverTiming": [],
+            "unloadEventStart": 60.89999997615814,
+            "unloadEventEnd": 60.89999997615814,
+            "domInteractive": 72,
+            "domContentLoadedEventStart": 88.89999997615814,
+            "domContentLoadedEventEnd": 89,
+            "domComplete": 89.60000002384186,
+            "loadEventStart": 89.70000004768372,
+            "loadEventEnd": 89.70000004768372,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "low"
+            }
+          },
+          "resources": [
+            {
+              "path": "/ef-game/site/static/js/main.b6d93c36.js",
+              "bytes": 0,
+              "encodedBytes": 130861,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/css/main.2ffd76e6.css",
+              "bytes": 0,
+              "encodedBytes": 4347,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/7732.145ca641.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 10155,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/1230.19c78602.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 5680,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/8697.b9fb4c5f.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 4079,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/js/303.638e2e21.chunk.js",
+              "bytes": 0,
+              "encodedBytes": 1957,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/static/media/Home_background.1a16f573f3691cb6c9fb.webp",
+              "bytes": 0,
+              "encodedBytes": 71598,
+              "ms": 0
+            },
+            {
+              "path": "/ef-game/site/favicon.ico",
+              "bytes": 0,
+              "encodedBytes": 157805,
+              "ms": 10.299999952316284
+            }
+          ],
+          "fontStatus": "loaded",
+          "pendingImages": [],
+          "version": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+          "jsExecutionMs": 19.012999999999998,
+          "errors": [],
+          "failures": []
+        }
+      ],
+      "measuredBuildCommit": "6d8fc75fc803ae6d24f46d54812a0f638c6501fa",
+      "observation": "No throttle; last observed LCP after actionable plus about 5.6 seconds. Pending DOM images imply censored LCP. Three samples per cache; nearest-rank P95 equals max.",
+      "groups": [
+        {
+          "name": "home",
+          "cache": "cold",
+          "actionableMs": {
+            "n": 3,
+            "p50": 1520.389900000002,
+            "p95": 6770.426
+          },
+          "observedLcpMs": {
+            "n": 3,
+            "p50": 1480,
+            "p95": 7788
+          },
+          "fcpMs": {
+            "n": 3,
+            "p50": 1480,
+            "p95": 7224
+          },
+          "jsExecutionMs": {
+            "n": 3,
+            "p50": 70.908,
+            "p95": 93.624
+          },
+          "transferBytes": {
+            "n": 3,
+            "p50": 937706,
+            "p95": 937706
+          },
+          "requests": {
+            "n": 3,
+            "p50": 13,
+            "p95": 13
+          },
+          "timeouts": 0,
+          "pendingImages": 0,
+          "pageErrors": 0,
+          "consoleErrors": 0,
+          "fontRequests": 0
+        },
+        {
+          "name": "home",
+          "cache": "warm",
+          "actionableMs": {
+            "n": 3,
+            "p50": 194.46789999999964,
+            "p95": 205.78490000000238
+          },
+          "observedLcpMs": {
+            "n": 3,
+            "p50": 176,
+            "p95": 240
+          },
+          "fcpMs": {
+            "n": 3,
+            "p50": 176,
+            "p95": 240
+          },
+          "jsExecutionMs": {
+            "n": 3,
+            "p50": 29.7,
+            "p95": 42.243
+          },
+          "transferBytes": {
+            "n": 3,
+            "p50": 0,
+            "p95": 168464
+          },
+          "requests": {
+            "n": 3,
+            "p50": 13,
+            "p95": 13
+          },
+          "timeouts": 0,
+          "pendingImages": 0,
+          "pageErrors": 0,
+          "consoleErrors": 0,
+          "fontRequests": 0
+        },
+        {
+          "name": "parent-login",
+          "cache": "cold",
+          "actionableMs": {
+            "n": 3,
+            "p50": 900.7366000000038,
+            "p95": 1015.751099999994
+          },
+          "observedLcpMs": {
+            "n": 3,
+            "p50": 1912,
+            "p95": 2336
+          },
+          "fcpMs": {
+            "n": 3,
+            "p50": 872,
+            "p95": 1212
+          },
+          "jsExecutionMs": {
+            "n": 3,
+            "p50": 55.375,
+            "p95": 76.547
+          },
+          "transferBytes": {
+            "n": 3,
+            "p50": 1006865,
+            "p95": 1006865
+          },
+          "requests": {
+            "n": 3,
+            "p50": 11,
+            "p95": 11
+          },
+          "timeouts": 0,
+          "pendingImages": 1,
+          "pageErrors": 0,
+          "consoleErrors": 3,
+          "fontRequests": 0
+        },
+        {
+          "name": "parent-login",
+          "cache": "warm",
+          "actionableMs": {
+            "n": 3,
+            "p50": 236.19130000000587,
+            "p95": 312.488400000002
+          },
+          "observedLcpMs": {
+            "n": 3,
+            "p50": 248,
+            "p95": 3172
+          },
+          "fcpMs": {
+            "n": 3,
+            "p50": 248,
+            "p95": 288
+          },
+          "jsExecutionMs": {
+            "n": 3,
+            "p50": 21.174,
+            "p95": 22.432000000000002
+          },
+          "transferBytes": {
+            "n": 3,
+            "p50": 0,
+            "p95": 381709
+          },
+          "requests": {
+            "n": 3,
+            "p50": 11,
+            "p95": 11
+          },
+          "timeouts": 0,
+          "pendingImages": 0,
+          "pageErrors": 0,
+          "consoleErrors": 3,
+          "fontRequests": 0
+        },
+        {
+          "name": "clinician-login",
+          "cache": "cold",
+          "actionableMs": {
+            "n": 3,
+            "p50": 965.1370999999926,
+            "p95": 1338.673700000014
+          },
+          "observedLcpMs": {
+            "n": 3,
+            "p50": 1316,
+            "p95": 1328
+          },
+          "fcpMs": {
+            "n": 3,
+            "p50": 1316,
+            "p95": 1328
+          },
+          "jsExecutionMs": {
+            "n": 3,
+            "p50": 42.395,
+            "p95": 46.422
+          },
+          "transferBytes": {
+            "n": 3,
+            "p50": 388882,
+            "p95": 388882
+          },
+          "requests": {
+            "n": 3,
+            "p50": 8,
+            "p95": 8
+          },
+          "timeouts": 0,
+          "pendingImages": 0,
+          "pageErrors": 0,
+          "consoleErrors": 3,
+          "fontRequests": 0
+        },
+        {
+          "name": "clinician-login",
+          "cache": "warm",
+          "actionableMs": {
+            "n": 3,
+            "p50": 216.7488000000012,
+            "p95": 283.4698999999964
+          },
+          "observedLcpMs": {
+            "n": 3,
+            "p50": 192,
+            "p95": 228
+          },
+          "fcpMs": {
+            "n": 3,
+            "p50": 192,
+            "p95": 228
+          },
+          "jsExecutionMs": {
+            "n": 3,
+            "p50": 19.012999999999998,
+            "p95": 19.083
+          },
+          "transferBytes": {
+            "n": 3,
+            "p50": 0,
+            "p95": 0
+          },
+          "requests": {
+            "n": 3,
+            "p50": 8,
+            "p95": 8
+          },
+          "timeouts": 0,
+          "pendingImages": 0,
+          "pageErrors": 0,
+          "consoleErrors": 3,
+          "fontRequests": 0
+        }
+      ],
+      "consoleExplanation": "12 console messages correspond to the 12 authenticated-entry document navigations receiving GitHub Pages custom 404 fallback; all forms rendered, no JavaScript exceptions. HTTP 200 rewrites are unavailable on static Pages without a routing strategy change."
+    },
+    "remaining": {
+      "homeLcpTargetConsistentlyMet": false,
+      "homeColdObservedLcp": {
+        "n": 3,
+        "p50": 1480,
+        "p95": 7788
+      },
+      "slowColdDocumentTtfbMs": 4669.100000023842,
+      "authenticatedApiLatency": "NOT_MEASURED",
+      "note": "At least one cold document TTFB alone exceeded the 2.5s LCP target. Earlier live baseline had unfinished images/fonts, so a valid production before/after percentage is unavailable."
     }
-  }
+  },
+  "changedFiles": [
+    ".github/workflows/deploy-pages.yml",
+    "public/index.html",
+    "src/App.css",
+    "src/components/ProtectedRoute.jsx",
+    "src/components/ProtectedRouteRecovery.test.jsx",
+    "src/components/ResultAccessRoute.jsx",
+    "src/components/ResultAccessRoute.test.jsx",
+    "src/components/TrainingAccessRoute.jsx",
+    "src/components/professional/ProfessionalWorkspaceContext.jsx",
+    "src/lib/accessVerification.js",
+    "src/lib/accessVerification.test.js",
+    "src/lib/performance.js",
+    "src/lib/database.js",
+    "src/lib/database.test.js",
+    "src/lib/supabaseClient.js",
+    "src/pages/ChildSelectPage.jsx",
+    "src/pages/ChildSelectPerformance.test.jsx",
+    "src/pages/ClinicianAiConnectionFlow.test.jsx",
+    "src/pages/ClinicianDashboard.jsx",
+    "src/pages/ClinicianProfessionalWorkspace.test.jsx",
+    "src/pages/ParentFlow.test.jsx",
+    "src/pages/assistantEmailFlow.test.jsx",
+    "src/pages/GameMenuPage.jsx",
+    "src/utils/activePatientStorage.js",
+    "src/utils/resultSync.js",
+    "scripts/ef-site-performance.cjs",
+    "scripts/prepare-pages-artifact.mjs",
+    "docs/performance-audit.md",
+    "docs/performance-before-after.md",
+    "docs/performance-test-results.json",
+    "docs/ef-home-performance.md",
+    "docs/ef-performance-report.md"
+  ]
 }

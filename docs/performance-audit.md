@@ -54,6 +54,14 @@ Actions 以 /ef-game/site 建置，發布 pages-artifact/site，根 index 轉址
 
 正式登入後 API P50／P95、真實跨帳號回歸與裝置／跨裝置測試未執行，原因為缺乏獲准帳號；使用者選擇直接上傳。Mock 合成資料與固定延遲不代表 Supabase 正式服務。正式公開頁若仍受 CDN／連線延遲或圖片下載未完成影響，須保留截尾標記，不得宣稱首頁 LCP 已達 2.5 秒。
 
-最終安全重跑 48/48 PASS，另新增的 2 項 owner cache 隔離／空快取案例亦通過；有效回歸合計 1,063 項。5 個全量測試網路 guard 程序皆為 0 次未 mock 對外請求。發布包本機驗證通過：254.17 MiB。
+## 最終部署與公開頁驗收
 
-量測覆核：7 個登入後頁面以頁內 rAF 與 100 ms 持續可用條件重測，取代較早只量頁框與輪詢的樣本。醫療頁等待本人 profile 問候；研究區等待 overview 與可用重新整理；家長結果等待幼兒選項與結果同步完成。每頁只和同條件前測比較，原始 readinessDefinition 記於各 sample。
+已發布並實際驗證 commit `6d8fc75fc803ae6d24f46d54812a0f638c6501fa`（[成功流程](https://github.com/larinastudy01-lab/ef-game/actions/runs/46935389973)）。HTML、version.json 與下載主程式 SHA256 一致，Pages 為 workflow，根入口轉至 /site/；5 個深連結均載入同版本 app。
+
+第一次發布因 ONNX Linux CUDA 套件 NuGet 下載 ETIMEDOUT 失敗；已只在靜態 Pages npm ci 設定官方 ONNXRUNTIME_NODE_INSTALL=skip。RAG 程式與依賴版本保留。重跑成功，發布包 254.17 MiB。
+
+公開首頁、家長登入、醫療登入各冷／暖 3 次共 18 個樣本，無 JavaScript 例外，字型請求 0。12 筆 console error 均為登入深連結 document 的 GitHub Pages 404 fallback；實際表單可用，HTTP 狀態仍是 404，未把它寫成全部 console 零錯誤。1 筆樣本的 DOM 圖片尚未完成，相關 LCP 為觀察下限。
+
+首頁冷快取觀察 LCP P50 1480 ms／P95 7788 ms，尚未穩定達 2.5 秒；第一筆 document TTFB 4669 ms，已足以超標。這是沒有登入、沒有 Supabase 查詢的公開頁，因此該筆等待發生於靜態文件／網路傳輸階段；不能指稱是 RLS 或 Auth 的實測故障。
+
+最終安全重跑 48/48 PASS，包含另新增 2 個 owner cache 案例；有效回歸合計 1,063。5 個全量測試網路 guard 程序皆為 0 次未 mock 對外請求。效能樣本對應上述應用程式部署；後續報告提交只更新文件，最新部署版本由 /site/version.json 公開。
