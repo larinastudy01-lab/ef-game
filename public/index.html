@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <% htmlWebpackPlugin.tags.headTags.concat(htmlWebpackPlugin.tags.bodyTags).forEach(function (tag) {
+      if (tag.tagName === "script" && tag.attributes.src) tag.attributes.fetchpriority = "high";
+    }); %>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,6 +18,28 @@
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
     -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <script>
+      // Discover the home entry buttons before the application bundle runs.
+      // Deep links keep their bandwidth for the page the user actually opened.
+      (function () {
+        var homePath = "%PUBLIC_URL%".replace(/\/$/, "") + "/";
+        if (window.location.pathname !== homePath &&
+            window.location.pathname !== homePath + "index.html") return;
+        var artwork = [
+          <%= JSON.stringify(require("../src/asset/home/register.webp")) %>,
+          <%= JSON.stringify(require("../src/asset/home/login.webp")) %>,
+          <%= JSON.stringify(require("../src/asset/home/dc_register.webp")) %>
+        ];
+        artwork.forEach(function (href) {
+          var link = document.createElement("link");
+          link.rel = "preload";
+          link.as = "image";
+          link.href = href;
+          link.setAttribute("fetchpriority", "high");
+          document.head.appendChild(link);
+        });
+      })();
+    </script>
     <style>
       @font-face {
         font-family: "ProjectFont";

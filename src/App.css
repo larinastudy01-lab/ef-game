@@ -23,6 +23,16 @@ option {
   font-weight: 800;
 }
 
+/* The home screen is illustrated artwork. Do not fetch the 22 MB project font
+   for image alt text or its small settings controls during first paint. */
+html:has(.app-home),
+body:has(.app-home),
+#root:has(.app-home),
+#root .app-settings-shell.app-home,
+#root .app-settings-shell.app-home * {
+  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif !important;
+}
+
 .app-settings-shell {
   min-height: 100vh;
   filter: brightness(var(--app-brightness, 1));
