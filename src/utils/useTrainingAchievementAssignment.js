@@ -25,7 +25,8 @@ export function createTrainingAchievementAssignment({ gameId, difficulty, diffic
     policyVersion: ACHIEVEMENT_POLICY_VERSION,
     id: `${gameId}-${issuedAt}-${Math.random().toString(36).slice(2, 10)}`,
     gameId, childId: String(childId), source, difficulty, difficultyLabel, trainingLevel,
-    stageId: plan?.stageId || state.trainingStageId || params.get("stage") || null, issuedAt,
+    stageId: plan?.stageId || state.trainingStageId || params.get("stage") || null,
+    recommendationId: plan?.recommendationId || null, issuedAt,
   };
 }
 

@@ -1,0 +1,5 @@
+
+> ef-game@0.1.0 check:assets
+> node scripts/check-asset-imports.mjs
+
+Asset import check passed.

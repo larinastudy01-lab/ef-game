@@ -1,0 +1,29 @@
+{
+  "scope": "actual extracted saveDisplayCache bodies; 200 synthetic history records, 20 trials each; progress projection excluded in both timings",
+  "results": [
+    {
+      "version": "before",
+      "samples": 80,
+      "medianMs": 6.370799999999917,
+      "p95Ms": 8.923999999999978,
+      "maximumMs": 13.557399999999916,
+      "approximateUtf16Bytes": 556746,
+      "errorRate": 0,
+      "requestCount": 0,
+      "timeoutCount": 0,
+      "pendingResearchRecordsRemoved": 0
+    },
+    {
+      "version": "after",
+      "samples": 80,
+      "medianMs": 3.48700000000008,
+      "p95Ms": 5.681999999999789,
+      "maximumMs": 9.468499999999949,
+      "approximateUtf16Bytes": 556746,
+      "errorRate": 0,
+      "requestCount": 0,
+      "timeoutCount": 0,
+      "pendingResearchRecordsRemoved": 0
+    }
+  ]
+}

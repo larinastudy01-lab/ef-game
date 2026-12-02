@@ -1,0 +1,2 @@
+Validation target: .tmp/ef-core-pages-build (CI=true, PUBLIC_URL=/ef-game).
+Deployment check passed: 254.16 MiB, no forbidden paths, source maps, oversized assets, or LFS pointers.

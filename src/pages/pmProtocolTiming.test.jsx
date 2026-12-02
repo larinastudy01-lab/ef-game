@@ -466,3 +466,51 @@ test("assessment preserves a blocked selection at the limit without changing ans
   });
   expect(first.clickLogs).toEqual(first.tapLogs);
 });
+
+test.each([["beginner", 1, 2], ["easy", 2, 3], ["medium", 3, 4], ["hard", 4, 5], ["expert", 5, 6]])(
+  "map %s holds a fixed %s level with %s objects until completion", (difficulty, level, memorySpan) => {
+    startTraining(`${difficulty}&level=${level}&stage=isolated-map-stage`);
+    const loads = [];
+    for (let question = 0; question < 2; question++) {
+      loads.push(Number(stage().dataset.memoryCount));
+      submitIds(observe(Number(stage().dataset.showTime)));
+      if (question === 0) nextTrainingRound();
+    }
+    expect(loads).toEqual([memorySpan, memorySpan]);
+    expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
+    expect(trainingResult().records).toHaveLength(2);
+    expect(trainingResult().stageId).toBe("isolated-map-stage");
+  }
+);
+
+test("map PM queue failure cannot mark the stage complete", () => {
+  saveUnifiedResult.mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
+  const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+  startTraining("beginner&level=1&stage=unsafe-map-stage");
+  submitIds(observe(3)); nextTrainingRound(); submitIds(observe(3));
+  expect(localStorage.getItem("ef_game_unsafe-map-stage_completed")).toBeNull();
+  expect(stage()).not.toHaveAttribute("data-phase", "endingVideo");
+  warn.mockRestore();
+});
+
+test.each(["mixed", "all-wrong"])("map PM retains both fixed-load trials with %s answers", (pattern) => {
+  startTraining("beginner&level=1&stage=pm-response-matrix");
+  for (let index = 0; index < 2; index++) {
+    const targets = observe(3);
+    const wrong = options().map((button) => button.dataset.itemId).filter((id) => !targets.includes(id)).slice(0, targets.length);
+    submitIds(pattern === "mixed" && index === 1 ? targets : wrong);
+    if (index === 0) nextTrainingRound();
+  }
+  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
+  expect(trainingResult().trials).toHaveLength(2);
+  expect(trainingResult().trials.map((trial) => trial.memoryCount)).toEqual([2, 2]);
+  expect(trainingResult().trials.filter((trial) => trial.isCorrect)).toHaveLength(pattern === "mixed" ? 1 : 0);
+});
+
+test("leaving map PM after one answered trial cancels timers without marking the stage complete", () => {
+  startTraining("beginner&stage=abandoned-pm-stage"); submitIds(observe(3));
+  cleanup(); advance(60000);
+  expect(saveUnifiedResult).not.toHaveBeenCalled();
+  expect(localStorage.getItem("ef_game_abandoned-pm-stage_completed")).toBeNull();
+  expect(jest.getTimerCount()).toBe(0);
+});

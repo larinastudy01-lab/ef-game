@@ -73,6 +73,27 @@ function finishRemaining(startIndex) {
   }
 }
 
+test.each(["all-correct", "mixed", "all-wrong"])("training records all twelve %s responses exactly once", (pattern) => {
+  start("medium&stage=ari-response-matrix&level=3"); play();
+  for (let index = 0; index < 12; index++) {
+    answer(pattern === "all-correct" || (pattern === "mixed" && index % 2 === 0));
+    if (index < 11) nextTrial(); else advance(420);
+  }
+  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
+  expect(result()).toMatchObject({ completed: true, totalTrials: 12, trainingStageId: "ari-response-matrix" });
+  expect(result().records).toHaveLength(12);
+  expect(result().records.filter((record) => record.isCorrect)).toHaveLength(pattern === "all-correct" ? 12 : pattern === "mixed" ? 6 : 0);
+});
+
+test("training queue failure cannot write the legacy result or enter the ending", () => {
+  saveUnifiedResult.mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
+  jest.spyOn(console, "warn").mockImplementation(() => {});
+  start("medium&stage=unsafe-ari-stage"); play(); finishRemaining(0);
+  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
+  expect(localStorage.getItem("ariTrainingResult")).toBeNull();
+  expect(screen.queryByRole("region", { name: "結束影片" })).not.toBeInTheDocument();
+});
+
 test("training plays START, STEP and END around the challenge without interactive teaching", () => {
   renderPage(<TrainingARI />, "/training-ari?difficulty=medium");
   expect(screen.getByRole("img", { name: "開始角色" })).toHaveAttribute("src", "ARI_icon.webp");

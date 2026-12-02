@@ -1,0 +1,2010 @@
+{
+  "mode": "after",
+  "scope": "fresh synthetic profiles; all external requests intercepted",
+  "productionWrites": 0,
+  "scenes": [
+    {
+      "mockedBrowserUsers": 1,
+      "durationMs": 696.7801999999999,
+      "readiness": "acknowledged recommendation decision and idle active stage",
+      "medianMs": 696.6022,
+      "p95Ms": 696.6022,
+      "maximumMs": 696.6022,
+      "interceptedApiRequests": 10,
+      "timeouts": 0
+    },
+    {
+      "mockedBrowserUsers": 3,
+      "durationMs": 1491.2665000000002,
+      "readiness": "acknowledged recommendation decision and idle active stage",
+      "medianMs": 1477.1154,
+      "p95Ms": 1491.0156,
+      "maximumMs": 1491.0156,
+      "interceptedApiRequests": 30,
+      "timeouts": 0
+    },
+    {
+      "mockedBrowserUsers": 5,
+      "durationMs": 2216.5466,
+      "readiness": "acknowledged recommendation decision and idle active stage",
+      "medianMs": 2211.5253999999995,
+      "p95Ms": 2216.3007000000002,
+      "maximumMs": 2216.3007000000002,
+      "interceptedApiRequests": 50,
+      "timeouts": 0
+    },
+    {
+      "mockedBrowserUsers": 10,
+      "durationMs": 4689.4653,
+      "readiness": "acknowledged recommendation decision and idle active stage",
+      "medianMs": 4686.599799999999,
+      "p95Ms": 4689.147500000001,
+      "maximumMs": 4689.147500000001,
+      "interceptedApiRequests": 100,
+      "timeouts": 0
+    },
+    {
+      "mockedBrowserUsers": 20,
+      "durationMs": 9656.2301,
+      "readiness": "acknowledged recommendation decision and idle active stage",
+      "medianMs": 9653.304100000001,
+      "p95Ms": 9655.827599999999,
+      "maximumMs": 9656.106500000002,
+      "interceptedApiRequests": 200,
+      "timeouts": 0
+    }
+  ],
+  "pageErrors": [],
+  "interceptedRequests": [
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    }
+  ]
+}

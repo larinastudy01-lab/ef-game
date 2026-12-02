@@ -5,6 +5,7 @@ import TrainingPageSRT from "./TrainingPage_SRT";
 import TestPageSRT from "./TestPage_SRT";
 import { saveUnifiedResult } from "../utils/resultManager";
 import { useTestAttempt } from "../utils/useTestAttempt";
+import { SRT_TRAINING_SETTINGS } from "../utils/srtProtocol";
 
 jest.mock("../utils/resultManager", () => ({ saveUnifiedResult: jest.fn() }));
 jest.mock("../utils/useTestAttempt", () => ({ useTestAttempt: jest.fn() }));
@@ -277,4 +278,38 @@ test("formal starts alternate 01 → 02 → 01 across visits, while training lea
     expect(localStorage.getItem("srtTestLastVersion_child-srt")).toBe(version);
     cleanup();
   }
+});
+
+test.each(["all-correct", "mixed", "all-wrong"])("training completes a full hard session with %s responses", (pattern) => {
+  startTraining("hard&level=4&stage=srt-response-matrix");
+  const seen = new Set();
+  const maxTicks = Math.ceil(SRT_TRAINING_SETTINGS.hard.totalTime / 100) + 100;
+  for (let tick = 0; tick < maxTicks && !saveUnifiedResult.mock.calls.length; tick++) {
+    advance(100);
+    const stimulus = acorn();
+    const index = screen.queryByTestId("srt-target")?.dataset.trialIndex;
+    if (!stimulus || seen.has(index)) continue;
+    seen.add(index);
+    const shouldClick = screen.getByTestId("srt-target").getAttribute("aria-label") !== "壞掉橡實";
+    const respondCorrectly = pattern === "all-correct" || (pattern === "mixed" && seen.size % 2 === 0);
+    if (shouldClick === respondCorrectly) { advance(200); fireEvent.click(stimulus); }
+  }
+  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
+  const raw = saveUnifiedResult.mock.calls[0][0].rawResult;
+  expect(raw).toMatchObject({ completed: true, difficulty: "hard", stageId: "srt-response-matrix", trainingLevel: 4 });
+  expect(raw.trials.length).toBeGreaterThan(40);
+  const correct = raw.trials.filter((trial) => trial.isCorrect).length;
+  if (pattern === "all-correct") expect(correct).toBe(raw.trials.length);
+  if (pattern === "all-wrong") expect(correct).toBe(0);
+  if (pattern === "mixed") { expect(correct).toBeGreaterThan(0); expect(correct).toBeLessThan(raw.trials.length); }
+  expect(new Set(raw.trials.map((trial) => trial.trialIndex)).size).toBe(raw.trials.length);
+});
+
+test("training queue failure does not write a completion flag or show the ending", () => {
+  saveUnifiedResult.mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
+  jest.spyOn(console, "error").mockImplementation(() => {});
+  startTraining("beginner&stage=unsafe-srt-stage"); advance(180000);
+  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
+  expect(localStorage.getItem("ef_game_unsafe-srt-stage_completed")).toBeNull();
+  expect(screen.queryByRole("region", { name: "結束動畫" })).not.toBeInTheDocument();
 });

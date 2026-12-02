@@ -1633,6 +1633,15 @@ function TrainingPage_DCCS() {
 
   const saveTrainingResult = (resultWithStage, stars) => {
     try {
+      saveUnifiedResult({
+        rawResult: resultWithStage,
+        gameId: "DCCS",
+        mode: "training",
+        difficulty: levelId || "normal",
+        child: getStoredCurrentChild(),
+        route: RESULT_ROUTE,
+        visibleRoles: ["child", "parent", "clinician"],
+      });
       const serializedResult = JSON.stringify(resultWithStage);
       const currentChild = getStoredCurrentChild();
       const currentChildId =
@@ -1660,17 +1669,9 @@ function TrainingPage_DCCS() {
         stars,
       });
 
-      saveUnifiedResult({
-        rawResult: resultWithStage,
-        gameId: "DCCS",
-        mode: "training",
-        difficulty: levelId || "normal",
-        child: currentChild,
-        route: RESULT_ROUTE,
-        visibleRoles: ["child", "parent", "clinician"],
-      });
     } catch (error) {
       console.warn("DCCS training result save failed:", error);
+      return false;
     }
   };
 
@@ -1679,7 +1680,6 @@ function TrainingPage_DCCS() {
 
     setFeedback(null);
     setSelectedPosition(null);
-    setIsLocked(false);
 
     if (nextIndex >= currentLevel.trials.length) {
       const finalResult = buildDccsTrainingResult({
@@ -1726,7 +1726,7 @@ function TrainingPage_DCCS() {
       };
 
       setFinalResult(resultWithStage);
-      saveTrainingResult(resultWithStage, stars);
+      if (saveTrainingResult(resultWithStage, stars) === false) return;
 
       clearPendingTiming();
       voicePlayer.stop();
@@ -1734,6 +1734,9 @@ function TrainingPage_DCCS() {
       return;
     }
 
+    // Keep the final response locked if its durable save fails. Unlocking it
+    // first would restart the last trial and append a duplicate response.
+    setIsLocked(false);
     const transition = getRuleTransition(nextIndex);
 
     if (transition === "type") {

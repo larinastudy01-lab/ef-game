@@ -372,3 +372,44 @@ test("training without hints still enforces the same fifteen-second answer limit
   expect(trials).toHaveLength(2);
   expect(trials.every((trial) => trial.timeout && trial.promptCount === 0)).toBe(true);
 });
+
+test.each([["beginner", 1, 2], ["easy", 2, 3], ["medium", 3, 4], ["hard", 4, 5], ["expert", 5, 6]])(
+  "map %s keeps its %s level and %s-step load for the full stage", (difficulty, level, memorySpan) => {
+    startTraining(`${difficulty}&level=${level}&stage=isolated-map-stage`);
+    const lengths = [];
+    for (let question = 0; question < 2; question++) {
+      const sequence = playSequence(difficulty === "beginner" ? 1000 : 800);
+      lengths.push(sequence.length); answer(sequence); nextTrainingRound();
+    }
+    expect(lengths).toEqual([memorySpan, memorySpan]);
+    expect(board()).not.toBeInTheDocument();
+    expect(screen.getByText("完成了！")).toBeInTheDocument();
+  }
+);
+
+test.each(["mixed", "all-wrong"])("map CBT retains two fixed-load trials with %s answers", (pattern) => {
+  startTraining("beginner&level=1&stage=cbt-response-matrix");
+  for (let index = 0; index < 2; index++) {
+    const sequence = playSequence(1000);
+    // A wrong first stone ends this trial immediately; it does not accept the
+    // rest of the sequence while the next-round countdown is mounted.
+    answer(pattern === "mixed" && index === 1 ? sequence : [(sequence[0] + 1) % stones().length]);
+    nextTrainingRound();
+  }
+  advance(550); fireEvent.click(screen.getByRole("button", { name: "跳過動畫" }));
+  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
+  const raw = saveUnifiedResult.mock.calls[0][0].rawResult;
+  expect(raw.history).toHaveLength(2);
+  expect(raw.history.map((trial) => trial.sequence.length)).toEqual([2, 2]);
+  expect(raw.history.filter((trial) => trial.isCorrect)).toHaveLength(pattern === "mixed" ? 1 : 0);
+});
+
+test("map CBT queue failure cannot write a completion flag", () => {
+  saveUnifiedResult.mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
+  jest.spyOn(console, "warn").mockImplementation(() => {});
+  startTraining("beginner&stage=unsafe-cbt-stage");
+  for (let index = 0; index < 2; index++) { answer(playSequence(1000)); nextTrainingRound(); }
+  advance(550); fireEvent.click(screen.getByRole("button", { name: "跳過動畫" }));
+  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
+  expect(localStorage.getItem("ef_game_unsafe-cbt-stage_completed")).toBeNull();
+});

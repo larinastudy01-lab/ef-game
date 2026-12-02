@@ -1,0 +1,55 @@
+{
+  "scope": "in-process synthetic policy + progress batches, NOT concurrent login, network or RLS load",
+  "runs": [
+    {
+      "users": 1,
+      "samples": 40,
+      "medianMs": 0.06439999999997781,
+      "p95Ms": 0.20990000000006148,
+      "maximumMs": 0.5964999999998781,
+      "errors": 0,
+      "requestCount": 0,
+      "timeouts": 0
+    },
+    {
+      "users": 3,
+      "samples": 40,
+      "medianMs": 0.13059999999995853,
+      "p95Ms": 0.2621000000001459,
+      "maximumMs": 0.4595999999999094,
+      "errors": 0,
+      "requestCount": 0,
+      "timeouts": 0
+    },
+    {
+      "users": 5,
+      "samples": 40,
+      "medianMs": 0.30529999999998836,
+      "p95Ms": 0.40020000000004075,
+      "maximumMs": 0.6697000000001481,
+      "errors": 0,
+      "requestCount": 0,
+      "timeouts": 0
+    },
+    {
+      "users": 10,
+      "samples": 40,
+      "medianMs": 0.3731999999999971,
+      "p95Ms": 0.6436999999998534,
+      "maximumMs": 2.7345000000000255,
+      "errors": 0,
+      "requestCount": 0,
+      "timeouts": 0
+    },
+    {
+      "users": 20,
+      "samples": 40,
+      "medianMs": 0.730600000000095,
+      "p95Ms": 1.0502999999998792,
+      "maximumMs": 1.141800000000103,
+      "errors": 0,
+      "requestCount": 0,
+      "timeouts": 0
+    }
+  ]
+}

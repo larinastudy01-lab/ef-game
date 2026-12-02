@@ -8,6 +8,7 @@ import { analyzeErrors } from "../ai/errorAnalyzer";
 import { analyzeFatigue } from "../ai/fatigueAnalyzer";
 import { analyzePMTraining, calculatePMAIScore } from "../ai/pmTrainingAnalyzer";
 import { calculatePMScore } from "../utils/pmScoring";
+import { getPMMapSpanPlan } from "../utils/trainingDifficulty";
 import { saveUnifiedResult } from "../utils/resultManager";
 import { PM_ITEM_BY_ID, getPMItemPool, buildPMQuestion, analyzePMConfusions } from "../utils/pmItems";
 import { PM_TRAINING_VERSIONS, getPMStimulusMetadata } from "../config/pmStimulusConfig";
@@ -118,6 +119,8 @@ const getTrainingStageInfo = (location) => {
   return {
     level,
     stageId,
+    fromMap: Boolean(state.fromTrainingMap || state.trainingStageId || getQueryValue(search, "stage")),
+    memorySpan: state.memorySpan,
     order: Number(state.trainingOrder || getQueryValue(search, "order") || level),
     total: Number(state.trainingTotal || getQueryValue(search, "total") || MAX_LEVEL_PER_GAME),
     todayKey: state.todayKey || getQueryValue(search, "todayKey") || "",
@@ -246,7 +249,8 @@ const saveTrainingStageProgress = ({ stageId, level, stars, finalResult }) => {
   const resultMap = safeParse(safeStorageGet(localStorage, "ef_game_training_stage_results"), {});
   safeStorageSetJson("ef_game_training_stage_results", {
     ...(resultMap && typeof resultMap === "object" && !Array.isArray(resultMap) ? resultMap : {}),
-    [stageId]: finalResult,
+    [stageId]: resultMap?.[stageId] || { gameId: "PM", stars: safeStars, level,
+      createdAt: finalResult.createdAt, trainingStageId: stageId },
   });
 
   dispatchStorageRefresh();
@@ -315,9 +319,8 @@ export default function TrainingPage_PM() {
     const requested = normalizePMDifficulty(trainingStage.difficulty);
     return requested ? PM_DIFFICULTY_ORDER.indexOf(requested) + 1 : getStageDifficulty(trainingStage.level);
   });
-  const trainingSpanPlan = Number.isFinite(baseDifficulty)
-    ? getTrainingMemorySpanPlan(baseDifficulty)
-    : getTrainingMemorySpanPlan(1);
+  const trainingSpanPlan = trainingStage.fromMap ? getPMMapSpanPlan(baseDifficulty, trainingStage.memorySpan)
+    : getTrainingMemorySpanPlan(baseDifficulty);
   const trainingTotalRounds = trainingSpanPlan.length > 0
     ? trainingSpanPlan.length * SPAN_TRIALS_PER_MEMORY_COUNT
     : DEFAULT_TRAINING_TOTAL_ROUNDS;
@@ -379,6 +382,7 @@ export default function TrainingPage_PM() {
     const difficultyLevel = baseDifficulty;
     const preset = DIFFICULTY_CONFIGS[difficultyLevel] || DIFFICULTY_CONFIGS[1];
     const spanInfo = getSpanInfoForRound(round, baseDifficulty);
+    if (trainingStage.fromMap) Object.assign(spanInfo, { memorySpan: trainingSpanPlan[0], memorySpanIndex: 1, memorySpanTotal: 1, spanPlan: trainingSpanPlan });
 
     // Only memory load changes within the selected level.
     const memoryCount = Math.min(spanInfo.memorySpan, stimulusPool.length);
@@ -869,7 +873,7 @@ export default function TrainingPage_PM() {
     });
 
     const officialScore = safeNonNegative(scoring?.totalScore, 0);
-    const stars = clampStarCount(scoring?.stars || 1);
+    const stars = Math.max(0, Math.min(3, Number(scoring?.stars) || 0));
 
     const totalWrongTapCount = records.reduce(
       (sum, record) => sum + safeNonNegative(record.wrongTapCount, 0),
@@ -928,7 +932,8 @@ export default function TrainingPage_PM() {
       timeoutRate: pmAIResult.timeoutRate,
       wrongTapRate: pmAIResult.wrongTapRate,
       aiScore: pmAIResult.aiScore,
-      nextMemorySpan: pmAIResult.nextMemorySpan,
+      nextMemorySpan: trainingStage.fromMap && !earlyStopReason && pmAIResult.difficultyDecision === "maintain"
+        ? Math.min(currentConfig.maxMemoryCount, currentConfig.memoryCount + 1) : pmAIResult.nextMemorySpan,
       nextDifficultyLevel: pmAIResult.nextDifficultyLevel,
       aiClinicalNotes: pmAIResult.clinicianNotes,
       aiDifficultyDecision: pmAIResult.difficultyDecision,
@@ -966,6 +971,7 @@ export default function TrainingPage_PM() {
       });
     } catch (error) {
       console.warn("[TrainingPage_PM] 統一結果儲存失敗：", error);
+      return;
     }
 
     safeStorageSetJson("pmTrainingResult", finalResult);

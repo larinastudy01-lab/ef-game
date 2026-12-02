@@ -2,6 +2,8 @@ import { getPatientById, saveGameResultToCloud } from "../lib/database";
 import { supabase } from "../lib/supabaseClient";
 import { createBehavioralId } from "../analytics/trials/buildBehavioralHierarchy";
 import { isTemporaryGameTesting } from "../temporaryGameTesting/runtime";
+import { completeActiveRecommendation, readActiveRecommendation } from "../analytics/recommendation/onlineRecommendation";
+import { recordTrainingStageProgress } from "./trainingStageProgress";
 
 export const RESULT_OUTBOX_PREFIX = "efGameResultOutbox:";
 export const RESULT_SYNC_EVENT = "ef-game-result-sync";
@@ -17,6 +19,7 @@ const fallbackTabId = createBehavioralId();
 let accountId = null;
 let worker = null;
 const storageFailures = new Map();
+const retryAfter = new Map();
 
 function storageErrorKind(error) {
   if (error?.name === "QuotaExceededError" || /quota/i.test(error?.message || "")) return "quota";
@@ -109,8 +112,7 @@ export function reportResultStorageFailure(error, { source = "cache", retry, own
 }
 
 export function reportResultStorageRecovered(source) {
-  storageFailures.delete(source);
-  notify();
+  if (storageFailures.delete(source)) notify();
 }
 
 export async function retryResultStorage() {
@@ -183,15 +185,28 @@ export function getResultSyncState() {
       storageError: failures.length > 0,
       storageErrorKind: failure ? storageErrorKind(failure.error) : null,
       storageErrorSource,
+      unsafeToContinue: failures.some(([source]) => source.startsWith("outbox:") || source === "read" || source === "mirrors"),
     };
   } catch (error) {
     return { pending: 0, active: 0, online: navigator.onLine !== false, syncing: false, storageError: true,
-      storageErrorKind: storageErrorKind(error), storageErrorSource: "read" };
+      storageErrorKind: storageErrorKind(error), storageErrorSource: "read", unsafeToContinue: true };
   }
 }
 
 function notify() {
   window.dispatchEvent(new CustomEvent(RESULT_SYNC_EVENT));
+}
+
+export function assertResultStorageCapacity() {
+  const key = `efGameStorageCapacityProbe:${fallbackTabId}`;
+  try {
+    localStorage.setItem(key, "0".repeat(1024));
+    if (localStorage.getItem(key)?.length !== 1024) throw new Error("Storage write not acknowledged");
+    storageFailures.delete("outbox:capacity");
+  } catch (error) {
+    reportResultStorageFailure(error, { source: "outbox:capacity", retry: assertResultStorageCapacity });
+    throw error;
+  } finally { localStorage.removeItem(key); }
 }
 
 export function queueGameResult(result, options = {}) {
@@ -208,6 +223,7 @@ export function queueGameResult(result, options = {}) {
     activeTabId: options.activeTabId || null,
     revision: createBehavioralId(),
     updatedAt: new Date().toISOString(),
+    recommendation: result.session?.mode === "training" ? readActiveRecommendation(result.child?.childId) : null,
   };
   try {
     // Each record has its own key. Pending uploads are never truncated with the
@@ -216,7 +232,10 @@ export function queueGameResult(result, options = {}) {
     storageFailures.delete(`outbox:${result.resultId}`);
   } catch (error) {
     reportResultStorageFailure(error, { source: `outbox:${result.resultId}`, ownerId,
-      retry: () => queueGameResult(result, { ownerId, activeTabId: entry.activeTabId }) });
+      retry: () => {
+        queueGameResult(result, { ownerId, activeTabId: entry.activeTabId });
+        recordTrainingStageProgress(result);
+      } });
     throw error;
   }
   notify();
@@ -285,13 +304,14 @@ function markLocalResultSynced(resultId, syncState, syncStatus = "synced") {
   });
 }
 
-async function uploadPendingResults() {
+async function uploadPendingResults({ respectBackoff = false } = {}) {
   const ownerId = accountId;
   if (!ownerId || navigator.onLine === false) return;
   const attempted = new Set();
   while (navigator.onLine !== false && accountId === ownerId) {
     const entry = readResultOutbox().find((candidate) =>
       !candidate.activeTabId && (!candidate.ownerId || candidate.ownerId === ownerId) && !attempted.has(candidate.revision)
+        && (!respectBackoff || (retryAfter.get(candidate.result.resultId)?.at || 0) <= Date.now())
     );
     if (!entry) break;
     attempted.add(entry.revision);
@@ -313,6 +333,10 @@ async function uploadPendingResults() {
         || saved.syncState?.researchHierarchy !== "verified"
         || saved.syncState.expectedTrialCount !== entry.result.trials?.length
         || saved.syncState.verifiedTrialCount !== saved.syncState.expectedTrialCount) continue;
+      // Retry the persisted decision even after reload or a display-cache failure.
+      // If its outcome is unavailable, retain the full acquisition for retry.
+      if (entry.recommendation) await completeActiveRecommendation(entry.result, entry.recommendation);
+      retryAfter.delete(entry.result.resultId);
       const key = `${RESULT_OUTBOX_PREFIX}${entry.result.resultId}`;
       const latest = JSON.parse(localStorage.getItem(key) || "null");
       // A completion or a new checkpoint can arrive during an older upload.
@@ -322,6 +346,8 @@ async function uploadPendingResults() {
         notify();
       }
     } catch (error) {
+      const failures = (retryAfter.get(entry.result.resultId)?.failures || 0) + 1;
+      retryAfter.set(entry.result.resultId, { failures, at: Date.now() + Math.min(300000, RETRY_MS * (2 ** Math.min(failures - 1, 4))) });
       if (error.syncState) {
         const key = `${RESULT_OUTBOX_PREFIX}${entry.result.resultId}`;
         const latest = JSON.parse(localStorage.getItem(key) || "null");
@@ -337,15 +363,15 @@ async function uploadPendingResults() {
   }
 }
 
-export function flushResultOutbox() {
+export function flushResultOutbox(options = {}) {
   if (worker) return worker;
   worker = Promise.resolve().then(async () => {
     if (navigator.locks?.request) {
       await navigator.locks.request("ef-game-result-upload", { ifAvailable: true }, async (lock) => {
-        if (lock) await uploadPendingResults();
+        if (lock) await uploadPendingResults(options);
       });
     } else {
-      await uploadPendingResults();
+      await uploadPendingResults(options);
     }
   }).catch(() => {
     // Storage or connectivity may disappear while the worker is running.
@@ -362,7 +388,7 @@ export function flushResultOutbox() {
 
 function scheduleSync() {
   // Supabase auth callbacks must return before starting another auth operation.
-  window.setTimeout(() => { void flushResultOutbox(); }, 0);
+  window.setTimeout(() => { void flushResultOutbox({ respectBackoff: true }); }, 0);
 }
 
 export function startResultSync() {

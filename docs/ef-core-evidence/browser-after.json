@@ -1,0 +1,552 @@
+{
+  "mode": "after",
+  "scope": "fresh synthetic profiles; all external requests intercepted",
+  "productionWrites": 0,
+  "scenes": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "padRepairs": [
+        {
+          "width": 108,
+          "height": 108,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        },
+        {
+          "width": 108,
+          "height": 108,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        },
+        {
+          "width": 108,
+          "height": 108,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        },
+        {
+          "width": 108,
+          "height": 108,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        },
+        {
+          "width": 108,
+          "height": 108,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        }
+      ],
+      "nodeCount": 6,
+      "stars": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "lockCount": 0,
+      "activeCount": 1,
+      "overflow": false,
+      "starsBelowPaw": true
+    },
+    {
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      },
+      "padRepairs": [
+        {
+          "width": 92,
+          "height": 92,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        },
+        {
+          "width": 92,
+          "height": 92,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        },
+        {
+          "width": 92,
+          "height": 92,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        },
+        {
+          "width": 92,
+          "height": 92,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        },
+        {
+          "width": 92,
+          "height": 92,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        }
+      ],
+      "nodeCount": 6,
+      "stars": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "lockCount": 0,
+      "activeCount": 1,
+      "overflow": false,
+      "starsBelowPaw": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "padRepairs": [
+        {
+          "width": 46.796875,
+          "height": 46.796875,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        },
+        {
+          "width": 46.796875,
+          "height": 46.796875,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        },
+        {
+          "width": 46.796875,
+          "height": 46.796875,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        },
+        {
+          "width": 46.796875,
+          "height": 46.796875,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        },
+        {
+          "width": 46.796875,
+          "height": 46.796875,
+          "clip": "polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%)",
+          "background": "url(\"http://127.0.0.1:61433/static/media/%E9%97%9C%E5%8D%A1%20%E9%BB%83_no_bg.78343849366e38f1c1f2.webp\")",
+          "zIndex": "1"
+        }
+      ],
+      "nodeCount": 6,
+      "stars": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "lockCount": 0,
+      "activeCount": 1,
+      "overflow": false,
+      "starsBelowPaw": true
+    },
+    {
+      "actualPMCompletion": true,
+      "memoryLoads": [
+        2,
+        2
+      ],
+      "progressCount": 1,
+      "stars": 3,
+      "outboxCount": 1,
+      "trialCount": 2,
+      "allSameLoad": true,
+      "completedPaws": 1
+    },
+    {
+      "reloadRestored": true
+    },
+    {
+      "realLocalStorageQuota": {
+        "errorName": "QuotaExceededError",
+        "fillCharacters": 4769079,
+        "outboxRecords": 1,
+        "unsentContentUnchanged": true,
+        "originEstimate": {
+          "quota": 10737418240,
+          "usage": 0,
+          "usageDetails": {}
+        }
+      },
+      "stayedOnMap": true
+    },
+    {
+      "actualBrowserRestartRestored": true,
+      "outboxRecords": 1
+    }
+  ],
+  "pageErrors": [],
+  "interceptedRequests": [
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/game_results",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/patients",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/ensure_research_participant",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/recommendation_decisions",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/game_results",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/game_results",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/game_results",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "mocked": true
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/honey_mission_progress",
+      "mocked": true
+    }
+  ]
+}

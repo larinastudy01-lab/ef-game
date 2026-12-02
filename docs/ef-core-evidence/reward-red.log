@@ -1,0 +1,181 @@
+node : FAIL src/utils/trainingPersistence.integration.test.js
+位於 線路:2 字元:209
++ ... guard.cjs'; node node_modules/react-scripts/scripts/test.js --watchAl ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FAIL src/utils/...gration.test.js:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  SRT real training persistence pipeline
+    √ offline completion survives sync restart and uploads the same trials and IDs (62 ms)
+    √ failed and partially acknowledged uploads retain the source until verified retry (7 ms)
+    √ duplicate save awards once; a zero-star replay replaces only its own stage (11 ms)
+    √ interrupted attempt preserves trials without advancing progress or awarding coins (7 ms)
+    √ quota failure retries the complete save with stable IDs, progress, mirrors and one reward (50 ms)
+    √ display-cache failure retries after upload without re-awarding or replacing a newer attempt (11 ms)
+    √ account switch cannot upload or expose the original child's result under another guardian (7 ms)
+    × quota during the reward write resumes the completion effects after the result is durable (7 ms)
+    √ a failed recommendation outcome retains the verified acquisition until outcome retry succeeds (7 ms)
+  PM real training persistence pipeline
+    √ offline completion survives sync restart and uploads the same trials and IDs (15 ms)
+    √ failed and partially acknowledged uploads retain the source until verified retry (5 ms)
+    √ duplicate save awards once; a zero-star replay replaces only its own stage (7 ms)
+    √ interrupted attempt preserves trials without advancing progress or awarding coins (3 ms)
+    √ quota failure retries the complete save with stable IDs, progress, mirrors and one reward (11 ms)
+    √ display-cache failure retries after upload without re-awarding or replacing a newer attempt (7 ms)
+    √ account switch cannot upload or expose the original child's result under another guardian (4 ms)
+    × quota during the reward write resumes the completion effects after the result is durable (5 ms)
+    √ a failed recommendation outcome retains the verified acquisition until outcome retry succeeds (4 ms)
+  CBT real training persistence pipeline
+    √ offline completion survives sync restart and uploads the same trials and IDs (7 ms)
+    √ failed and partially acknowledged uploads retain the source until verified retry (5 ms)
+    √ duplicate save awards once; a zero-star replay replaces only its own stage (7 ms)
+    √ interrupted attempt preserves trials without advancing progress or awarding coins (3 ms)
+    √ quota failure retries the complete save with stable IDs, progress, mirrors and one reward (8 ms)
+    √ display-cache failure retries after upload without re-awarding or replacing a newer attempt (8 ms)
+    √ account switch cannot upload or expose the original child's result under another guardian (5 ms)
+    × quota during the reward write resumes the completion effects after the result is durable (5 ms)
+    √ a failed recommendation outcome retains the verified acquisition until outcome retry succeeds (6 ms)
+  DCCS real training persistence pipeline
+    √ offline completion survives sync restart and uploads the same trials and IDs (7 ms)
+    √ failed and partially acknowledged uploads retain the source until verified retry (5 ms)
+    √ duplicate save awards once; a zero-star replay replaces only its own stage (7 ms)
+    √ interrupted attempt preserves trials without advancing progress or awarding coins (4 ms)
+    √ quota failure retries the complete save with stable IDs, progress, mirrors and one reward (9 ms)
+    √ display-cache failure retries after upload without re-awarding or replacing a newer attempt (7 ms)
+    √ account switch cannot upload or expose the original child's result under another guardian (4 ms)
+    × quota during the reward write resumes the completion effects after the result is durable (4 ms)
+    √ a failed recommendation outcome retains the verified acquisition until outcome retry succeeds (4 ms)
+  ARI real training persistence pipeline
+    √ offline completion survives sync restart and uploads the same trials and IDs (5 ms)
+    √ failed and partially acknowledged uploads retain the source until verified retry (4 ms)
+    √ duplicate save awards once; a zero-star replay replaces only its own stage (7 ms)
+    √ interrupted attempt preserves trials without advancing progress or awarding coins (3 ms)
+    √ quota failure retries the complete save with stable IDs, progress, mirrors and one reward (8 ms)
+    √ display-cache failure retries after upload without re-awarding or replacing a newer attempt (9 ms)
+    √ account switch cannot upload or expose the original child's result under another guardian (5 ms)
+    × quota during the reward write resumes the completion effects after the result is durable (4 ms)
+    √ a failed recommendation outcome retains the verified acquisition until outcome retry succeeds (5 ms)
+  LB real training persistence pipeline
+    √ offline completion survives sync restart and uploads the same trials and IDs (6 ms)
+    √ failed and partially acknowledged uploads retain the source until verified retry (6 ms)
+    √ duplicate save awards once; a zero-star replay replaces only its own stage (7 ms)
+    √ interrupted attempt preserves trials without advancing progress or awarding coins (3 ms)
+    √ quota failure retries the complete save with stable IDs, progress, mirrors and one reward (18 ms)
+    √ display-cache failure retries after upload without re-awarding or replacing a newer attempt (12 ms)
+    √ account switch cannot upload or expose the original child's result under another guardian (5 ms)
+    × quota during the reward write resumes the completion effects after the result is durable (13 ms)
+    √ a failed recommendation outcome retains the verified acquisition until outcome retry succeeds (6 ms)
+
+  ● SRT real training persistence pipeline › quota during the reward write resumes the completion effects after the res
+ult is durable
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 30
+    Received: 0
+
+      201 |     expect(progress()?.resultId).toBe(result.resultId);
+      202 |     expect(getAllUnifiedResults()[0].resultId).toBe(result.resultId);
+    > 203 |     expect(getEconomy(child.childId).coins).toBe(calculateCoinReward({ stars: 3, difficulty: "easy" }));
+          |                                             ^
+      204 |     await retryResultStorage();
+      205 |     expect(getEconomy(child.childId).rewardedResults).toEqual([result.resultId]);
+      206 |     expect(getResultSyncState().storageError).toBe(false);
+
+      at Object.<anonymous> (src/utils/trainingPersistence.integration.test.js:203:45)
+
+  ● PM real training persistence pipeline › quota during the reward write resumes the completion effects after the resu
+lt is durable
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 30
+    Received: 0
+
+      201 |     expect(progress()?.resultId).toBe(result.resultId);
+      202 |     expect(getAllUnifiedResults()[0].resultId).toBe(result.resultId);
+    > 203 |     expect(getEconomy(child.childId).coins).toBe(calculateCoinReward({ stars: 3, difficulty: "easy" }));
+          |                                             ^
+      204 |     await retryResultStorage();
+      205 |     expect(getEconomy(child.childId).rewardedResults).toEqual([result.resultId]);
+      206 |     expect(getResultSyncState().storageError).toBe(false);
+
+      at Object.<anonymous> (src/utils/trainingPersistence.integration.test.js:203:45)
+
+  ● CBT real training persistence pipeline › quota during the reward write resumes the completion effects after the res
+ult is durable
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 30
+    Received: 0
+
+      201 |     expect(progress()?.resultId).toBe(result.resultId);
+      202 |     expect(getAllUnifiedResults()[0].resultId).toBe(result.resultId);
+    > 203 |     expect(getEconomy(child.childId).coins).toBe(calculateCoinReward({ stars: 3, difficulty: "easy" }));
+          |                                             ^
+      204 |     await retryResultStorage();
+      205 |     expect(getEconomy(child.childId).rewardedResults).toEqual([result.resultId]);
+      206 |     expect(getResultSyncState().storageError).toBe(false);
+
+      at Object.<anonymous> (src/utils/trainingPersistence.integration.test.js:203:45)
+
+  ● DCCS real training persistence pipeline › quota during the reward write resumes the completion effects after the re
+sult is durable
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 30
+    Received: 0
+
+      201 |     expect(progress()?.resultId).toBe(result.resultId);
+      202 |     expect(getAllUnifiedResults()[0].resultId).toBe(result.resultId);
+    > 203 |     expect(getEconomy(child.childId).coins).toBe(calculateCoinReward({ stars: 3, difficulty: "easy" }));
+          |                                             ^
+      204 |     await retryResultStorage();
+      205 |     expect(getEconomy(child.childId).rewardedResults).toEqual([result.resultId]);
+      206 |     expect(getResultSyncState().storageError).toBe(false);
+
+      at Object.<anonymous> (src/utils/trainingPersistence.integration.test.js:203:45)
+
+  ● ARI real training persistence pipeline › quota during the reward write resumes the completion effects after the res
+ult is durable
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 30
+    Received: 0
+
+      201 |     expect(progress()?.resultId).toBe(result.resultId);
+      202 |     expect(getAllUnifiedResults()[0].resultId).toBe(result.resultId);
+    > 203 |     expect(getEconomy(child.childId).coins).toBe(calculateCoinReward({ stars: 3, difficulty: "easy" }));
+          |                                             ^
+      204 |     await retryResultStorage();
+      205 |     expect(getEconomy(child.childId).rewardedResults).toEqual([result.resultId]);
+      206 |     expect(getResultSyncState().storageError).toBe(false);
+
+      at Object.<anonymous> (src/utils/trainingPersistence.integration.test.js:203:45)
+
+  ● LB real training persistence pipeline › quota during the reward write resumes the completion effects after the resu
+lt is durable
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 30
+    Received: 0
+
+      201 |     expect(progress()?.resultId).toBe(result.resultId);
+      202 |     expect(getAllUnifiedResults()[0].resultId).toBe(result.resultId);
+    > 203 |     expect(getEconomy(child.childId).coins).toBe(calculateCoinReward({ stars: 3, difficulty: "easy" }));
+          |                                             ^
+      204 |     await retryResultStorage();
+      205 |     expect(getEconomy(child.childId).rewardedResults).toEqual([result.resultId]);
+      206 |     expect(getResultSyncState().storageError).toBe(false);
+
+      at Object.<anonymous> (src/utils/trainingPersistence.integration.test.js:203:45)
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 48 passed, 54 total
+Snapshots:   0 total
+Time:        4.502 s
+Ran all test suites within paths "src/utils/trainingPersistence.integration.test.js".

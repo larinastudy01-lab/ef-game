@@ -831,6 +831,8 @@ export default function TrainingPage_ARI() {
       errorAnalysis: errorResult,
       fatigueAnalysis: fatigueResult,
       records: recordsWithMeta,
+      trainingStageId: location.state?.trainingStageId || new URLSearchParams(location.search).get("stage"),
+      trainingLevel: location.state?.trainingLevel || Number(new URLSearchParams(location.search).get("level")) || 1,
       startedFrom: "TrainingPage_ARI",
       finishedAt,
       generatedAt: ariScoring.generatedAt || ariAiAnalysis.generatedAt || finishedAt,
@@ -845,7 +847,7 @@ export default function TrainingPage_ARI() {
         route: "/training-ari",
         visibleRoles: ["child", "parent", "clinician"],
       });
-    } catch {}
+    } catch (error) { console.warn("ARI 紀錄尚未安全保存，請重試。", error); return; }
 
     try {
       localStorage.setItem("ariTrainingResult", JSON.stringify(result));

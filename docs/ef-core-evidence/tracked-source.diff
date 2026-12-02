@@ -1,0 +1,1788 @@
+diff --git a/src/App.js b/src/App.js
+index af441d3..7d22887 100644
+--- a/src/App.js
++++ b/src/App.js
+@@ -34,6 +34,7 @@ const GameTestingMenu = lazy(() => import("./temporaryGameTesting/GameTestingMen
+ 
+ const ProtectedRoute = lazy(() => import("./components/ProtectedRoute"));
+ const ResultAccessRoute = lazy(() => import("./components/ResultAccessRoute"));
++const TrainingAccessRoute = lazy(() => import("./components/TrainingAccessRoute"));
+ const ResultSyncStatus = lazy(() => import("./components/ResultSyncStatus"));
+ const GameMenuPage = lazy(() => import("./pages/GameMenuPage"));
+ const ChildSelectPage = lazy(() => import("./pages/ChildSelectPage"));
+@@ -447,7 +448,7 @@ function AppContent() {
+         <Route path="/result-dc" element={<ResultAccessRoute audience="clinical"><ResultPageDC /></ResultAccessRoute>} />
+ 
+         {/* SRT */}
+-        <Route path="/training-srt" element={<TrainingPageSRT />} />
++        <Route path="/training-srt" element={<TrainingAccessRoute><TrainingPageSRT /></TrainingAccessRoute>} />
+         <Route path="/test-srt" element={<TestPageSRT />} />
+         <Route path="/result-srt" element={<ResultAccessRoute audience="shared" allowGameTesting><ResultPageSRT /></ResultAccessRoute>} />
+ 
+@@ -460,7 +461,7 @@ function AppContent() {
+         {/* Picture Memory */}
+         <Route
+           path="/training-picture-memory"
+-          element={<TrainingPagePM />}
++          element={<TrainingAccessRoute><TrainingPagePM /></TrainingAccessRoute>}
+         />
+         <Route
+           path="/test-picture-memory"
+@@ -472,14 +473,14 @@ function AppContent() {
+         />
+ 
+         {/* CBT */}
+-        <Route path="/training-cbt" element={<TrainingPageCBT />} />
++        <Route path="/training-cbt" element={<TrainingAccessRoute><TrainingPageCBT /></TrainingAccessRoute>} />
+         <Route path="/test-cbt" element={<TestPageCBT />} />
+         <Route path="/result-cbt" element={<ResultAccessRoute audience="shared" allowGameTesting><ResultPageCBT /></ResultAccessRoute>} />
+ 
+         {/* Linking Balloons */}
+         <Route
+           path="/training-linking-balloons"
+-          element={<TrainingPageLB />}
++          element={<TrainingAccessRoute><TrainingPageLB /></TrainingAccessRoute>}
+         />
+         <Route
+           path="/test-linking-balloons"
+@@ -490,7 +491,7 @@ function AppContent() {
+         {/* ARI */}
+         <Route
+           path="/training-ari"
+-          element={<TrainingPageARI />}
++          element={<TrainingAccessRoute><TrainingPageARI /></TrainingAccessRoute>}
+         />
+         <Route path="/test-ari" element={<TestPageARI />} />
+         <Route path="/result-ari" element={<ResultAccessRoute audience="shared" allowGameTesting><ResultPageARI /></ResultAccessRoute>} />
+@@ -498,7 +499,7 @@ function AppContent() {
+         {/* DCCS */}
+         <Route
+           path="/training-dccs"
+-          element={<TrainingPageDCCS />}
++          element={<TrainingAccessRoute><TrainingPageDCCS /></TrainingAccessRoute>}
+         />
+         <Route path="/test-dccs" element={<TestPageDCCS />} />
+         <Route path="/result-dccs" element={<ResultAccessRoute audience="shared" allowGameTesting><ResultPageDCCS /></ResultAccessRoute>} />
+diff --git a/src/AppAudio.test.jsx b/src/AppAudio.test.jsx
+index 1241d5b..02be19d 100644
+--- a/src/AppAudio.test.jsx
++++ b/src/AppAudio.test.jsx
+@@ -9,6 +9,7 @@ function MockGamePage() {
+ jest.mock("./components/ResultSyncStatus", () => () => null);
+ jest.mock("./components/ResultAccessRoute", () => ({ children }) => children);
+ jest.mock("./components/ProtectedRoute", () => ({ children }) => children);
++jest.mock("./components/TrainingAccessRoute", () => ({ children }) => children);
+ jest.mock("./pages/ResearchTools", () => ({ __esModule: true, default: MockGamePage }));
+ jest.mock("./pages/HomePage", () => () => (
+   <main>首頁<button>操作</button><video aria-label="教學影片" muted /><audio aria-label="旁白" /></main>
+diff --git a/src/analytics/recommendation/actions.js b/src/analytics/recommendation/actions.js
+index 8dd2cc9..59e4ce8 100644
+--- a/src/analytics/recommendation/actions.js
++++ b/src/analytics/recommendation/actions.js
+@@ -7,10 +7,11 @@ export const buildActionCatalog = (tasks = TRAINING_TASKS, difficulties = DIFFIC
+   })));
+ 
+ /** Exploration may change at most one level; no current level starts at 1 or 2. */
+-export function allowedActionBoundary(actions, { current_difficulty = null, allowed_tasks = TRAINING_TASKS, max_step = 1 } = {}) {
++export function allowedActionBoundary(actions, { current_difficulty = null, allowed_tasks = TRAINING_TASKS, max_step = 1, task_difficulties = null } = {}) {
+   const current = Number(current_difficulty);
+   const allowedTaskSet = new Set(allowed_tasks);
+-  return actions.filter((action) => allowedTaskSet.has(action.task_code) && (Number.isFinite(current)
++  return actions.filter((action) => allowedTaskSet.has(action.task_code) && (task_difficulties
++    ? action.difficulty_level === task_difficulties[action.task_code] : Number.isFinite(current)
+     ? Math.abs(action.difficulty_level - current) <= max_step : action.difficulty_level <= 2));
+ }
+ 
+diff --git a/src/analytics/recommendation/decisionLog.js b/src/analytics/recommendation/decisionLog.js
+index e65c386..d0004f2 100644
+--- a/src/analytics/recommendation/decisionLog.js
++++ b/src/analytics/recommendation/decisionLog.js
+@@ -1,21 +1,31 @@
+ import { applyRecommendationOutcome, makeRecommendation } from "./engine";
+ import { calculateReward } from "./rewards";
++import { boundedRecommendationRequest } from "../../utils/recommendationRequest";
+ 
+ export async function persistRecommendation(supabase, decision) {
+   if (decision.simulation) throw new Error("Simulation decisions must not be persisted as observed recommendation history.");
+-  const { data, error } = await supabase.from("recommendation_decisions").insert({
++  const { data, error } = await boundedRecommendationRequest(supabase.from("recommendation_decisions").insert({
+     id: decision.recommendation_id, participant_id: decision.participant_id, recommendation_timestamp: decision.timestamp,
+     recommendation_version: decision.recommendation_version, policy_name: decision.policy, policy_version: decision.policy_version,
+     reward_version: decision.reward_version, context: decision.context, available_actions: decision.available_actions,
+     selected_action: decision.selected_action, predicted_reward: decision.predicted_reward, exploration: decision.exploration,
+-  }).select().single(); if (error) throw error; return data;
++  }).select().single()); if (error) throw error; return data;
+ }
+ 
+ export async function persistRecommendationOutcome(supabase, decision) {
+-  const { data, error } = await supabase.from("recommendation_decisions").update({ actual_outcome: decision.actual_outcome,
++  const { data, error } = await boundedRecommendationRequest(supabase.from("recommendation_decisions").update({ actual_outcome: decision.actual_outcome,
+     actual_reward: decision.actual_reward, reward_components: decision.reward_components, outcome_recorded_at: decision.outcome_recorded_at })
+-    .eq("id", decision.recommendation_id).is("actual_outcome", null).select().single();
+-  if (error) throw error; return data;
++    .eq("id", decision.recommendation_id).is("actual_outcome", null).select().maybeSingle());
++  if (error) throw error;
++  if (data) return data;
++  // A lost successful response or another tab may have recorded this outcome.
++  const existing = await boundedRecommendationRequest(supabase.from("recommendation_decisions")
++    .select("actual_outcome").eq("id", decision.recommendation_id).single());
++  if (existing.error) throw existing.error;
++  if (existing.data?.actual_outcome?.source_result_id !== decision.actual_outcome?.source_result_id) {
++    throw new Error("Recommendation outcome belongs to a different attempt.");
++  }
++  return existing.data;
+ }
+ 
+ export async function loadRecommendationHistory(supabase, limit = 200) {
+@@ -25,7 +35,10 @@ export async function loadRecommendationHistory(supabase, limit = 200) {
+ 
+ /** Preferred online entry point: a new adaptive decision is persisted before it is returned. */
+ export async function recommendAndLog(supabase, request) {
+-  const decision = makeRecommendation(request); await persistRecommendation(supabase, decision); return decision;
++  const decision = makeRecommendation(request);
++  if (typeof request.context?.training_session_id === "string") decision.context.training_session_id = request.context.training_session_id;
++  if (typeof request.context?.training_stage_id === "string") decision.context.training_stage_id = request.context.training_stage_id;
++  await persistRecommendation(supabase, decision); return decision;
+ }
+ 
+ /** Appends the observed outcome once, computes the versioned reward, and updates policy state. */
+diff --git a/src/analytics/recommendation/onlineRecommendation.js b/src/analytics/recommendation/onlineRecommendation.js
+index 3af96b2..97a9c4a 100644
+--- a/src/analytics/recommendation/onlineRecommendation.js
++++ b/src/analytics/recommendation/onlineRecommendation.js
+@@ -1,6 +1,8 @@
+ import { supabase } from "../../lib/supabaseClient";
+ import { UCBPolicy } from "./policies/UCBPolicy";
+ import { recommendAndLog, recordOutcomeAndUpdatePolicy } from "./decisionLog";
++import { boundedRecommendationRequest } from "../../utils/recommendationRequest";
++import { buildTrainingActionCatalog } from "../../utils/trainingStageProgress";
+ 
+ export const ACTIVE_RECOMMENDATION_KEY = "ef_game_active_recommendation_v1";
+ const clamp01 = (value) => Math.max(0, Math.min(1, Number(value) || 0));
+@@ -10,20 +12,25 @@ const asLevel = (value, fallback = 1) => {
+   return Number.isFinite(level) ? Math.max(1, Math.min(5, Math.round(level))) : fallback;
+ };
+ const storageKey = (patientId) => `${ACTIVE_RECOMMENDATION_KEY}:${patientId}`;
+-const outcomesInFlight = new Set();
++const outcomesInFlight = new Map();
+ const recommendationsInFlight = new Map();
++export { RECOMMENDATION_TIMEOUT_MS, boundedRecommendationRequest } from "../../utils/recommendationRequest";
+ 
+ export function readActiveRecommendation(patientId) {
+   if (typeof window === "undefined" || !patientId) return null;
+-  try { return JSON.parse(window.sessionStorage.getItem(storageKey(patientId)) || "null"); }
++  try { return JSON.parse(window.localStorage.getItem(storageKey(patientId)) || window.sessionStorage.getItem(storageKey(patientId)) || "null"); }
+   catch { return null; }
+ }
+ const storeActiveRecommendation = (patientId, decision) =>
+-  window.sessionStorage.setItem(storageKey(patientId), JSON.stringify(decision));
+-const clearActiveRecommendation = (patientId) => window.sessionStorage.removeItem(storageKey(patientId));
++  window.localStorage.setItem(storageKey(patientId), JSON.stringify(decision));
++const clearActiveRecommendation = (patientId) => {
++  window.localStorage.removeItem(storageKey(patientId));
++  window.sessionStorage.removeItem(storageKey(patientId));
++};
+ 
+ export function buildRecommendationContext(results = [], currentDifficulty = 1) {
+-  const training = results.filter((row) => row?.session?.mode === "training");
++  const training = results.filter((row) => row?.session?.mode === "training"
++    && row.session.status !== "interrupted" && row.rawResult?.completed !== false);
+   const taskHistory = {};
+   for (const result of training) {
+     const task = String(result?.game?.gameId || "").toUpperCase();
+@@ -62,7 +69,7 @@ export function buildRecommendationOutcome(result) {
+ }
+ 
+ async function ensureParticipant(patientId) {
+-  const { data: authData, error: authError } = await supabase.auth.getUser();
++  const { data: authData, error: authError } = await boundedRecommendationRequest(supabase.auth.getUser());
+   if (authError) throw authError;
+   if (!authData?.user) {
+     const error = new Error("Please sign in before requesting an online recommendation.");
+@@ -70,8 +77,8 @@ async function ensureParticipant(patientId) {
+     throw error;
+   }
+ 
+-  const { data: patient, error: patientError } = await supabase.from("patients")
+-    .select("id").eq("id", patientId).maybeSingle();
++  const { data: patient, error: patientError } = await boundedRecommendationRequest(supabase.from("patients")
++    .select("id").eq("id", patientId).maybeSingle());
+   if (patientError) throw patientError;
+   if (!patient?.id) {
+     const error = new Error("The selected patient does not exist in the authenticated user's cloud account.");
+@@ -82,42 +89,64 @@ async function ensureParticipant(patientId) {
+   // The RPC performs the ownership check and the create-or-return operation in
+   // one transaction. This avoids RLS/race failures when React mounts the menu
+   // twice or two tabs request a recommendation at the same time.
+-  const { data: rpcParticipantId, error: rpcError } = await supabase
+-    .rpc("ensure_research_participant", { target_patient_id: patientId });
++  const { data: rpcParticipantId, error: rpcError } = await boundedRecommendationRequest(supabase
++    .rpc("ensure_research_participant", { target_patient_id: patientId }));
+   if (!rpcError && rpcParticipantId) return rpcParticipantId;
+   if (rpcError && rpcError.code !== "PGRST202" && rpcError.code !== "42883") throw rpcError;
+ 
+   // Compatibility path for deployments that have not applied the RPC yet.
+-  const { data: existing, error: selectError } = await supabase.from("research_participants")
+-    .select("id").eq("patient_id", patientId).maybeSingle();
++  const { data: existing, error: selectError } = await boundedRecommendationRequest(supabase.from("research_participants")
++    .select("id").eq("patient_id", patientId).maybeSingle());
+   if (selectError) throw selectError;
+   if (existing?.id) return existing.id;
+-  const { data, error } = await supabase.from("research_participants")
+-    .upsert({ patient_id: patientId }, { onConflict: "patient_id" }).select("id").single();
++  const { data, error } = await boundedRecommendationRequest(supabase.from("research_participants")
++    .upsert({ patient_id: patientId }, { onConflict: "patient_id" }).select("id").single());
+   if (error) throw error;
+   return data.id;
+ }
+ 
+ async function hydratedPolicy(participantId) {
+   const policy = new UCBPolicy();
+-  const { data, error } = await supabase.from("recommendation_decisions")
+-    .select("selected_action,actual_reward,context").eq("participant_id", participantId)
+-    .eq("policy_version", policy.version).not("actual_reward", "is", null)
+-    .order("recommendation_timestamp", { ascending: true }).limit(1000);
+-  if (error) throw error;
+-  (data || []).forEach((row) => policy.update(row.selected_action, row.actual_reward, row.context));
++  // Read every completed pull, including new history after the first 1000.
++  for (let offset = 0; ; offset += 1000) {
++    const { data, error } = await boundedRecommendationRequest(supabase.from("recommendation_decisions")
++      .select("id,selected_action,actual_reward,context").eq("participant_id", participantId)
++      .eq("policy_version", policy.version).not("actual_reward", "is", null)
++      .order("recommendation_timestamp", { ascending: true }).order("id", { ascending: true }).range(offset, offset + 999));
++    if (error) throw error;
++    (data || []).forEach((row) => policy.update(row.selected_action, row.actual_reward, row.context));
++    if (!data || data.length < 1000) break;
++  }
+   return policy;
+ }
+ 
+-async function createOnlineRecommendationRequest({ patientId, allowedTasks, currentDifficulty = 1, results = [] }) {
++async function createOnlineRecommendationRequest({ patientId, allowedTasks, currentDifficulty = 1, results = [], sessionId = null, stageId = null }) {
+   if (!patientId) throw new Error("A patient id is required for online recommendation.");
+   const active = readActiveRecommendation(patientId);
+-  if (active && !active.actual_outcome) return active;
+   const participantId = await ensureParticipant(patientId);
++  if (active && !active.actual_outcome && active.participant_id === participantId
++      && allowedTasks.includes(active.selected_action?.task_code)
++      && (active.context?.training_session_id || null) === sessionId
++      && (active.context?.training_stage_id || null) === stageId) return active;
+   const policy = await hydratedPolicy(participantId);
++  const startedAt = performance.now();
++  const catalog = buildTrainingActionCatalog(results, allowedTasks);
+   const decision = await recommendAndLog(supabase, { participant_id: participantId, policy,
+-    context: buildRecommendationContext(results, currentDifficulty),
+-    boundary: { allowed_tasks: allowedTasks, max_step: 1 } });
++    catalog,
++    context: { ...buildRecommendationContext(results, currentDifficulty), training_session_id: sessionId, training_stage_id: stageId },
++    boundary: { allowed_tasks: allowedTasks, task_difficulties: Object.fromEntries(catalog.map((action) => [action.task_code, action.difficulty_level])) } });
++  decision.context.training_session_id = sessionId;
++  decision.context.training_stage_id = stageId;
++  if (process.env.NODE_ENV !== "production" && window.sessionStorage.getItem("ef_recommendation_diagnostics") === "1") {
++    window.dispatchEvent(new CustomEvent("ef-recommendation-diagnostics", { detail: {
++      sessionId, candidates: allowedTasks, selected: decision.selected_action, cache: false,
++      updatedAt: decision.timestamp, durationMs: performance.now() - startedAt,
++      arms: allowedTasks.map((task) => ({ task, pulls: policy.counts[task] || 0,
++        averageReward: policy.values[task] ?? null, explorationBonus: policy.counts[task]
++          ? Math.sqrt(policy.exploration * Math.log(Math.max(policy.total, 1)) / policy.counts[task]) : null,
++        score: policy.counts[task] ? policy.score(task) : null })),
++    } }));
++  }
+   storeActiveRecommendation(patientId, decision);
+   return decision;
+ }
+@@ -125,28 +154,37 @@ async function createOnlineRecommendationRequest({ patientId, allowedTasks, curr
+ export async function createOnlineRecommendation(request) {
+   const patientId = request?.patientId;
+   if (!patientId) return createOnlineRecommendationRequest(request || {});
+-  if (recommendationsInFlight.has(patientId)) return recommendationsInFlight.get(patientId);
+-  const pending = createOnlineRecommendationRequest(request).finally(() => {
+-    recommendationsInFlight.delete(patientId);
++  const key = JSON.stringify([patientId, request.allowedTasks, request.sessionId, request.stageId]);
++  if (recommendationsInFlight.has(key)) return recommendationsInFlight.get(key);
++  const operation = () => createOnlineRecommendationRequest(request);
++  const pending = (navigator.locks?.request ? navigator.locks.request(`ef-recommendation:${patientId}`, operation)
++    : operation()).finally(() => {
++    recommendationsInFlight.delete(key);
+   });
+-  recommendationsInFlight.set(patientId, pending);
++  recommendationsInFlight.set(key, pending);
+   return pending;
+ }
+ 
+-export async function completeActiveRecommendation(result) {
+-  if (result?.session?.mode !== "training") return null;
++export async function completeActiveRecommendation(result, persistedDecision = null) {
++  if (result?.session?.mode !== "training" || result.session.status !== "completed"
++      || result.rawResult?.completed === false) return null;
+   const patientId = result?.child?.childId || result?.child?.id;
+-  const decision = readActiveRecommendation(patientId);
++  const decision = persistedDecision || readActiveRecommendation(patientId);
+   if (!decision) return null;
++  const raw = result.rawResult || {};
++  const resultStage = raw.trainingStageId || raw.stageId || raw.achievementAssignment?.stageId;
++  if (decision.context?.training_stage_id && decision.context.training_stage_id !== resultStage) return null;
++  if (raw.achievementAssignment?.recommendationId && raw.achievementAssignment.recommendationId !== decision.recommendation_id) return null;
+   if (String(result?.game?.gameId || "").toUpperCase() !== decision?.selected_action?.task_code) return null;
+-  if (outcomesInFlight.has(decision.recommendation_id)) return null;
+-  outcomesInFlight.add(decision.recommendation_id);
+-  try {
++  if (outcomesInFlight.has(decision.recommendation_id)) return outcomesInFlight.get(decision.recommendation_id);
++  const pending = (async () => {
+     const policy = await hydratedPolicy(decision.participant_id);
+     const completed = await recordOutcomeAndUpdatePolicy(supabase, decision, buildRecommendationOutcome(result), policy);
+-    clearActiveRecommendation(patientId);
++    if (readActiveRecommendation(patientId)?.recommendation_id === decision.recommendation_id) clearActiveRecommendation(patientId);
+     return completed;
+-  } finally {
++  })().finally(() => {
+     outcomesInFlight.delete(decision.recommendation_id);
+-  }
++  });
++  outcomesInFlight.set(decision.recommendation_id, pending);
++  return pending;
+ }
+diff --git a/src/components/ResultSyncStatus.jsx b/src/components/ResultSyncStatus.jsx
+index 36f39bc..e408571 100644
+--- a/src/components/ResultSyncStatus.jsx
++++ b/src/components/ResultSyncStatus.jsx
+@@ -1,9 +1,11 @@
+ import { useEffect, useState } from "react";
+ import { getResultSyncState, RESULT_SYNC_EVENT, retryResultStorage, startResultSync } from "../utils/resultSync";
++import { getStorageDiagnostics } from "../utils/storageDiagnostics";
+ 
+ export default function ResultSyncStatus() {
+   const [state, setState] = useState(getResultSyncState);
+   const [retrying, setRetrying] = useState(false);
++  const [diagnostic, setDiagnostic] = useState(null);
+   useEffect(() => {
+     const refresh = () => setState(getResultSyncState());
+     window.addEventListener(RESULT_SYNC_EVENT, refresh);
+@@ -39,5 +41,10 @@ export default function ResultSyncStatus() {
+   }}>{message}{state.pending > 0 || state.storageError ? "請勿清除瀏覽器資料，以免遺失尚未上傳的紀錄。" : ""}
+     {state.storageError && <button type="button" onClick={retry} disabled={retrying}
+       style={{ display: "block", marginTop: 8, padding: "4px 10px", cursor: "pointer" }}>{retrying ? "正在重試…" : "重試儲存"}</button>}
++    {state.storageError && <details><summary>家長儲存說明</summary>
++      <p>先保持此頁開啟並恢復網路。若持續失敗，請將下方不含個資的儲存資訊提供給管理者。</p>
++      <button type="button" onClick={async () => setDiagnostic(await getStorageDiagnostics())}>查看儲存資訊</button>
++      {diagnostic && <pre style={{ whiteSpace: "pre-wrap", maxHeight: 200, overflow: "auto" }}>{JSON.stringify(diagnostic, null, 2)}</pre>}
++    </details>}
+   </div>;
+ }
+diff --git a/src/pages/GameMenuPage.jsx b/src/pages/GameMenuPage.jsx
+index 2e7ef11..02d3858 100644
+--- a/src/pages/GameMenuPage.jsx
++++ b/src/pages/GameMenuPage.jsx
+@@ -4,7 +4,9 @@ import { supabase } from "../lib/supabaseClient";
+ import "../styles/GameMenuPage.css";
+ import useTemporaryTestUnlock from "../utils/useTemporaryTestUnlock";
+ import { getResultsByChild } from "../utils/resultManager";
+-import { createOnlineRecommendation } from "../analytics/recommendation/onlineRecommendation";
++import { readTrainingStageProgress, TRAINING_PROGRESS_EVENT } from "../utils/trainingStageProgress";
++import { assertResultStorageCapacity, getResultSyncState, readResultOutbox, reportResultStorageFailure, reportResultStorageRecovered } from "../utils/resultSync";
++import { completeActiveRecommendation, createOnlineRecommendation } from "../analytics/recommendation/onlineRecommendation";
+ import { SHOW_AVATAR_ROOM } from "../config/featureFlags";
+ import { getLBTrainingConfig } from "../utils/lbProtocol";
+ import { getAriTrainingConfig } from "../utils/ariProtocol";
+@@ -32,7 +34,6 @@ import goalIcon from "../asset/home/goal.webp";
+ import avatarHomeImg from "../asset/home/avatar_home.webp";
+ import returnIcon from "../asset/return.webp";
+ 
+-const COMPLETED_LEVELS_STORAGE_KEY = "ef_game_completed_training_levels";
+ const COMPLETION_VIDEO_SEEN_KEY = "ef_game_today_training_completion_video_seen";
+ const TRAINING_MENU_SESSION_STORAGE_KEY = "ef_game_training_menu_session";
+ const GAME_MENU_START_VIDEO_SEEN_KEY = "ef_game_menu_start_video_seen";
+@@ -83,9 +84,10 @@ const safeParse = (value, fallback = null) => {
+   }
+ };
+ 
+-const readJsonArray = (key) => {
+-  const value = safeParse(localStorage.getItem(key), []);
+-  return Array.isArray(value) ? value : [];
++const writeMapCache = (key, value) => {
++  const source = `cache:map:${key}`;
++  try { localStorage.setItem(key, value); reportResultStorageRecovered(source); return true; }
++  catch (error) { reportResultStorageFailure(error, { source, retry: () => localStorage.setItem(key, value) }); return false; }
+ };
+ 
+ const getRecommendationErrorNotice = (error, selectedChild) => {
+@@ -131,22 +133,31 @@ export const getTrainingRoute = (stage) => {
+   return gameId ? TRAINING_ROUTE_BY_GAME_ID[gameId] || null : null;
+ };
+ 
+-const readTrainingMenuSessionId = (locationState = {}) => {
++const readTrainingMenuSessionId = (locationState = {}, childId = "unassigned") => {
++  const scopedKey = `${TRAINING_MENU_SESSION_STORAGE_KEY}:${childId}`;
++  const freshKey = `${scopedKey}:request`;
++  const requestId = locationState.trainingMenuRequestId || locationState.sessionId || null;
+   const shouldStartFreshSession =
+     (locationState?.mode === "training" && locationState?.fromResult !== true) ||
+     locationState?.resetTrainingMenuSession === true;
+ 
+-  if (shouldStartFreshSession) {
++  if (shouldStartFreshSession && requestId && localStorage.getItem(freshKey) !== requestId) {
+     const sessionId = createTrainingMenuSessionId();
+-    sessionStorage.setItem(TRAINING_MENU_SESSION_STORAGE_KEY, sessionId);
++    localStorage.setItem(scopedKey, sessionId);
++    localStorage.setItem(freshKey, requestId);
+     return sessionId;
+   }
+ 
+-  const existingSessionId = sessionStorage.getItem(TRAINING_MENU_SESSION_STORAGE_KEY);
++  const existingSessionId = localStorage.getItem(scopedKey);
+   if (existingSessionId) return existingSessionId;
+ 
+-  const sessionId = createTrainingMenuSessionId();
+-  sessionStorage.setItem(TRAINING_MENU_SESSION_STORAGE_KEY, sessionId);
++  const legacySession = sessionStorage.getItem(TRAINING_MENU_SESSION_STORAGE_KEY);
++  const ownResults = [...getResultsByChild(childId), ...readResultOutbox()
++    .filter((entry) => entry.result.child?.childId === childId).map((entry) => entry.result)];
++  const legacyVerified = legacySession && ownResults.some((result) => String(result.rawResult?.trainingStageId
++    || result.rawResult?.stageId || result.rawResult?.achievementAssignment?.stageId || "").includes(legacySession));
++  const sessionId = legacyVerified ? legacySession : createTrainingMenuSessionId();
++  localStorage.setItem(scopedKey, sessionId);
+   return sessionId;
+ };
+ 
+@@ -181,8 +192,8 @@ const readTodayTrainingSeconds = (todayKey) => {
+ 
+ const writeTodayTrainingSeconds = (todayKey, seconds) => {
+   const safeSeconds = Math.max(0, Math.floor(Number(seconds) || 0));
+-  localStorage.setItem(getDailyTrainingSecondsKey(todayKey), String(safeSeconds));
+-  localStorage.setItem(DAILY_TRAINING_SECONDS_STORAGE_KEY, String(safeSeconds));
++  writeMapCache(getDailyTrainingSecondsKey(todayKey), String(safeSeconds));
++  writeMapCache(DAILY_TRAINING_SECONDS_STORAGE_KEY, String(safeSeconds));
+ };
+ 
+ const formatTrainingDuration = (seconds) => {
+@@ -244,7 +255,8 @@ const readHoneyMissionProgress = (childId) => {
+   if (!childId) return normalizeHoneyMissionProgress(legacy);
+   const migrationOwnerKey = `${HONEY_MISSION_STORAGE_KEY}:migration-owner`;
+   const migrationOwner = localStorage.getItem(migrationOwnerKey);
+-  if (legacy && (!migrationOwner || migrationOwner === String(childId))) {
++  if (legacy && (migrationOwner === String(childId)
++    || String(legacy.childId || legacy.patientId || "") === String(childId))) {
+     localStorage.setItem(migrationOwnerKey, String(childId));
+     return normalizeHoneyMissionProgress(legacy);
+   }
+@@ -252,7 +264,7 @@ const readHoneyMissionProgress = (childId) => {
+ };
+ 
+ const saveHoneyMissionProgress = (progress, childId) => {
+-  localStorage.setItem(getHoneyMissionStorageKey(childId), JSON.stringify(progress));
++  writeMapCache(getHoneyMissionStorageKey(childId), JSON.stringify(progress));
+ };
+ 
+ const mergeHoneyMissionProgress = (localProgress, cloudProgress) => {
+@@ -629,69 +641,12 @@ const createCurvedRoutePath = (points) => {
+   }, "");
+ };
+ 
+-const isTrainingStageCompletedFromStorage = (stage) => {
+-  const completedLevels = readJsonArray(COMPLETED_LEVELS_STORAGE_KEY);
+-
+-  return (
+-    completedLevels.includes(stage.stageId) ||
+-    localStorage.getItem(`ef_game_${stage.stageId}_completed`) === "true"
+-  );
+-};
+-
+ const clampStarCount = (value) => {
+   const stars = Number(value);
+   if (!Number.isFinite(stars)) return 0;
+   return Math.min(3, Math.max(0, Math.round(stars)));
+ };
+ 
+-const readStarFromObject = (source, stage) => {
+-  if (!source || typeof source !== "object" || Array.isArray(source)) return 0;
+-
+-  const starKeys = [
+-    stage.stageId,
+-  ];
+-
+-  for (const key of starKeys) {
+-    const value = source[key];
+-    if (typeof value === "object" && value !== null) {
+-      const nestedStar = clampStarCount(value.stars ?? value.star ?? value.rating ?? value.scoreStars);
+-      if (nestedStar > 0) return nestedStar;
+-    }
+-
+-    const directStar = clampStarCount(value);
+-    if (directStar > 0) return directStar;
+-  }
+-
+-  return 0;
+-};
+-
+-const getTrainingStageStarsFromStorage = (stage, completed) => {
+-  const directKeys = [
+-    `ef_game_${stage.stageId}_stars`,
+-  ];
+-
+-  for (const key of directKeys) {
+-    const stars = clampStarCount(localStorage.getItem(key));
+-    if (stars > 0) return stars;
+-  }
+-
+-  const objectKeys = [
+-    "ef_game_training_stage_stars",
+-    "ef_game_stage_stars",
+-    "ef_game_level_stars",
+-    "trainingStageStars",
+-    "trainingLevelStars",
+-    "gameStars",
+-  ];
+-
+-  for (const key of objectKeys) {
+-    const stars = readStarFromObject(safeParse(localStorage.getItem(key), {}), stage);
+-    if (stars > 0) return stars;
+-  }
+-
+-  return completed ? 1 : 0;
+-};
+-
+ function GameMenuPage() {
+   const navigate = useNavigate();
+   const location = useLocation();
+@@ -715,8 +670,8 @@ function GameMenuPage() {
+     childId: selectedChildId,
+   }));
+   const [honeyCloudReady, setHoneyCloudReady] = useState(false);
+-  const [adaptiveRecommendation, setAdaptiveRecommendation] = useState(null);
+   const [adaptiveRecommendationNotice, setAdaptiveRecommendationNotice] = useState("");
++  const [recommendationPending, setRecommendationPending] = useState(false);
+ 
+   useEffect(() => {
+     let active = true;
+@@ -856,7 +811,7 @@ function GameMenuPage() {
+   ], []);
+ 
+   const todayKey = useMemo(() => getTodayKey(), []);
+-  const [trainingMenuSessionId] = useState(() => readTrainingMenuSessionId(location.state));
++  const [trainingMenuSessionId] = useState(() => readTrainingMenuSessionId({ ...location.state, trainingMenuRequestId: location.key }, selectedChildId));
+ 
+   useEffect(() => {
+     const seenKey = `${GAME_MENU_START_VIDEO_SEEN_KEY}_${trainingMenuSessionId}`;
+@@ -883,27 +838,6 @@ function GameMenuPage() {
+     [trainingGames, trainingSettings]
+   );
+ 
+-  useEffect(() => {
+-    let active = true;
+-    setAdaptiveRecommendation(null);
+-    setAdaptiveRecommendationNotice("");
+-    const patientId = selectedChild?.childId || selectedChild?.id || null;
+-    const allowedTasks = selectedTrainingGames.map((game) => game.shortName);
+-    if (!patientId || allowedTasks.length === 0) return undefined;
+-    createOnlineRecommendation({
+-      patientId,
+-      allowedTasks,
+-      currentDifficulty: recommendedTrainingPlan[0]?.level || 1,
+-      results: getResultsByChild(patientId),
+-    }).then((decision) => {
+-      if (active) { setAdaptiveRecommendation(decision); setAdaptiveRecommendationNotice(""); }
+-    }).catch((error) => {
+-      console.warn("Online recommendation unavailable; using the configured training plan:", error);
+-      if (!active) return;
+-      setAdaptiveRecommendationNotice(getRecommendationErrorNotice(error, selectedChild));
+-    });
+-    return () => { active = false; };
+-  }, [recommendedTrainingPlan, selectedChild, selectedTrainingGames]);
+   const selectedTrainingLabel = useMemo(() => {
+     return selectedTrainingGames.map((game) => game.shortName).join("、") || "自動安排";
+   }, [selectedTrainingGames]);
+@@ -971,18 +905,49 @@ function GameMenuPage() {
+     return stages;
+   }, [recommendedTrainingPlan, selectedTrainingGames, todayKey, trainingGames, trainingMenuSessionId, trainingMinutes]);
+ 
+-  const dailyTrainingStages = useMemo(() => {
+-    const selected = adaptiveRecommendation?.selected_action;
+-    if (!selected || baseDailyTrainingStages.length === 0) return baseDailyTrainingStages;
+-    const game = selectedTrainingGames.find((item) => item.shortName === selected.task_code);
+-    if (!game) return baseDailyTrainingStages;
+-    const first = baseDailyTrainingStages[0];
+-    return [{ ...first, ...game, gameId: game.id, level: selected.difficulty_level,
+-      stageId: `${todayKey}-${trainingMenuSessionId}-1-${game.id}-L${selected.difficulty_level}`,
+-      difficultyLabel: game.id === "ari" ? getAriTrainingConfig(selected.difficulty_level).label : game.id === "lb" ? getLBTrainingConfig(selected.difficulty_level).difficultyLabel : LEVEL_COPY[selected.difficulty_level], source: "adaptive-ucb-v1",
+-      recommendationId: adaptiveRecommendation.recommendation_id,
+-      recommendationScore: adaptiveRecommendation.predicted_reward }, ...baseDailyTrainingStages.slice(1)];
+-  }, [adaptiveRecommendation, baseDailyTrainingStages, selectedTrainingGames, todayKey, trainingMenuSessionId]);
++  const assignmentKey = `ef_training_plan_v1:${selectedChildId}:${trainingMenuSessionId}`;
++  const [assignments, setAssignments] = useState(() => safeParse(localStorage.getItem(assignmentKey), {}));
++  const dailyTrainingStages = useMemo(() => baseDailyTrainingStages.map((stage, index) => {
++    const assignment = assignments[index];
++    if (!assignment) return stage;
++    const game = trainingGames.find((item) => item.id === assignment.id);
++    if (!game) return stage;
++    return { ...stage, ...game, ...assignment, gameId: game.id,
++      difficultyLabel: game.id === "ari" ? getAriTrainingConfig(assignment.level).label
++        : game.id === "lb" ? getLBTrainingConfig(assignment.level).difficultyLabel : LEVEL_COPY[assignment.level] };
++  }), [baseDailyTrainingStages, assignments, trainingGames]);
++
++  useEffect(() => {
++    let active = true;
++    const results = [...getResultsByChild(selectedChildId), ...readResultOutbox()
++      .filter((entry) => entry.result.child?.childId === selectedChildId).map((entry) => entry.result)];
++    const index = dailyTrainingStages.findIndex((stage) => !readTrainingStageProgress(selectedChildId, stage.stageId, results));
++    if (!selectedChildId || index < 0 || dailyTrainingStages[index].recommendationId) { setRecommendationPending(false); return undefined; }
++    const allowedTasks = selectedTrainingGames.map((game) => game.shortName);
++    if (!allowedTasks.length) { setRecommendationPending(false); return undefined; }
++    setAdaptiveRecommendationNotice("");
++    setRecommendationPending(true);
++    // Settle the previous durable outcome before hydrating UCB counts.
++    const outcomes = readResultOutbox().filter((entry) => entry.result.child?.childId === selectedChildId && entry.recommendation);
++    Promise.all(outcomes.map((entry) => completeActiveRecommendation(entry.result, entry.recommendation)))
++      .then(() => createOnlineRecommendation({ patientId: selectedChildId, allowedTasks,
++      currentDifficulty: dailyTrainingStages[index].level, results, sessionId: trainingMenuSessionId, stageId: dailyTrainingStages[index].stageId,
++    })).then((decision) => {
++      if (!active) return;
++      const game = trainingGames.find((item) => item.shortName === decision.selected_action?.task_code);
++      if (!game || !allowedTasks.includes(game.shortName)) return;
++      const assignment = { id: game.id, level: decision.selected_action.difficulty_level,
++        stageId: dailyTrainingStages[index].stageId, recommendationId: decision.recommendation_id,
++        recommendationScore: decision.predicted_reward, memorySpan: decision.selected_action.memory_span, source: "adaptive-ucb-v1" };
++      const next = { ...assignments, [index]: assignment };
++      localStorage.setItem(assignmentKey, JSON.stringify(next));
++      setAssignments(next);
++    }).catch((error) => {
++      if (active) setAdaptiveRecommendationNotice(getRecommendationErrorNotice(error, selectedChild));
++    }).finally(() => { if (active) setRecommendationPending(false); });
++    return () => { active = false; };
++  }, [assignmentKey, assignments, dailyTrainingStages, selectedChild, selectedChildId, selectedTrainingGames,
++    storageRefreshToken, trainingGames, trainingMenuSessionId]);
+ 
+   useEffect(() => {
+     const refreshLocalStorageBackedState = () => {
+@@ -994,11 +959,13 @@ function GameMenuPage() {
+       if (document.visibilityState === "visible") refreshLocalStorageBackedState();
+     };
+ 
++    window.addEventListener(TRAINING_PROGRESS_EVENT, refreshLocalStorageBackedState);
+     window.addEventListener("focus", refreshLocalStorageBackedState);
+     window.addEventListener("pageshow", refreshLocalStorageBackedState);
+     document.addEventListener("visibilitychange", handleVisibilityChange);
+ 
+     return () => {
++      window.removeEventListener(TRAINING_PROGRESS_EVENT, refreshLocalStorageBackedState);
+       window.removeEventListener("focus", refreshLocalStorageBackedState);
+       window.removeEventListener("pageshow", refreshLocalStorageBackedState);
+       document.removeEventListener("visibilitychange", handleVisibilityChange);
+@@ -1030,9 +997,12 @@ function GameMenuPage() {
+       const completedIds = [];
+       const nextStageStarMap = {};
+ 
++      const durableResults = [...getResultsByChild(selectedChildId), ...readResultOutbox()
++        .filter((entry) => entry.result.child?.childId === selectedChildId).map((entry) => entry.result)];
+       dailyTrainingStages.forEach((stage) => {
+-        const completed = isTrainingStageCompletedFromStorage(stage);
+-        const stars = getTrainingStageStarsFromStorage(stage, completed);
++        const progress = readTrainingStageProgress(selectedChildId, stage.stageId, durableResults);
++        const completed = Boolean(progress?.completed);
++        const stars = progress?.stars || 0;
+ 
+         if (completed) completedIds.push(stage.stageId);
+         nextStageStarMap[stage.stageId] = stars;
+@@ -1062,12 +1032,14 @@ function GameMenuPage() {
+     };
+ 
+     refreshCompletedStages();
++    window.addEventListener(TRAINING_PROGRESS_EVENT, refreshCompletedStages);
+     window.addEventListener("storage", refreshCompletedStages);
+     window.addEventListener("focus", refreshCompletedStages);
+     window.addEventListener("pageshow", refreshCompletedStages);
+     document.addEventListener("visibilitychange", refreshWhenVisible);
+ 
+     return () => {
++      window.removeEventListener(TRAINING_PROGRESS_EVENT, refreshCompletedStages);
+       window.removeEventListener("storage", refreshCompletedStages);
+       window.removeEventListener("focus", refreshCompletedStages);
+       window.removeEventListener("pageshow", refreshCompletedStages);
+@@ -1159,6 +1131,13 @@ function GameMenuPage() {
+   }, []);
+ 
+   const handleTrainingStageClick = (stage) => {
++    if (recommendationPending) return;
++    try { assertResultStorageCapacity(); }
++    catch { setAdaptiveRecommendationNotice("請家長先協助儲存紀錄，再繼續遊戲。請勿清除瀏覽器資料。"); return; }
++    if (getResultSyncState().unsafeToContinue) {
++      setAdaptiveRecommendationNotice("請家長先協助重試儲存，再繼續下一關。請勿清除瀏覽器資料。");
++      return;
++    }
+     const stageIndex = dailyTrainingStages.findIndex((item) => item.stageId === stage.stageId);
+     const previousStagePassed =
+       stageIndex <= 0 ||
+@@ -1187,22 +1166,29 @@ function GameMenuPage() {
+       return;
+     }
+ 
+-    navigate(`${trainingRoute}?level=${stage.level}&stage=${stage.stageId}`, {
++    const persistedPlan = Object.fromEntries(dailyTrainingStages.map((item, index) => [index, {
++      id: item.id, level: item.level, stageId: item.stageId, recommendationId: item.recommendationId,
++      recommendationScore: item.recommendationScore, memorySpan: item.memorySpan, source: item.source,
++    }]));
++    try { localStorage.setItem(assignmentKey, JSON.stringify(persistedPlan)); }
++    catch { setAdaptiveRecommendationNotice("訓練安排尚未保存，請家長協助確認儲存空間後重試。"); return; }
++    navigate(`${trainingRoute}?level=${stage.level}&stage=${stage.stageId}&difficulty=${["beginner", "easy", "medium", "hard", "expert"][stage.level - 1]}`, {
+       state: {
+         child: selectedChild,
+         currentChild: selectedChild,
+         childId: selectedChild?.childId || selectedChild?.id || null,
+         trainingLevel: stage.level,
+         trainingStageId: stage.stageId,
++        memorySpan: stage.memorySpan,
+         trainingOrder: stage.globalOrder,
+         trainingTotal: dailyTrainingStages.length,
+         trainingGameId: stage.id,
+-        difficulty: stage.id === "ari" ? getAriTrainingConfig(stage.level).difficulty : undefined,
++        difficulty: ["beginner", "easy", "medium", "hard", "expert"][stage.level - 1],
+         trainingAssignment: {
+           source: stage.source === "clinician" ? "clinician" : "system_plan",
+           gameId: String(stage.shortName || stage.id).toUpperCase(),
+           childId: selectedChild?.childId || selectedChild?.id,
+-          trainingLevel: stage.level, stageId: stage.stageId,
++          trainingLevel: stage.level, stageId: stage.stageId, recommendationId: stage.recommendationId,
+         },
+         trainingAbility: stage.ability,
+         abilityLabel: stage.abilityLabel,
+@@ -1243,6 +1229,9 @@ function GameMenuPage() {
+         }
+ 
+         .training-map-page-v2 {
++          min-width: 0;
++          padding: 0;
++          box-sizing: border-box;
+           width: 100vw;
+           height: 100vh;
+           min-height: 100vh;
+@@ -1253,6 +1242,8 @@ function GameMenuPage() {
+         }
+ 
+         .training-stage-bg {
++          min-width: 0;
++          min-height: 0;
+           position: fixed;
+           inset: 0;
+           width: 100vw;
+@@ -1868,6 +1859,23 @@ function GameMenuPage() {
+           pointer-events: none;
+         }
+ 
++        .training-stage-node .training-stage-paw-wrap {
++          height: auto;
++          aspect-ratio: 1;
++        }
++
++        .training-stage-paw-pad {
++          position: absolute;
++          z-index: 1;
++          inset: 0;
++          background-position: center;
++          background-size: contain;
++          background-repeat: no-repeat;
++          clip-path: polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%);
++          filter: grayscale(1);
++          pointer-events: none;
++        }
++
+         .training-stage-number {
+           position: absolute;
+           left: 50%;
+@@ -1916,22 +1924,12 @@ function GameMenuPage() {
+           z-index: 14;
+           width: clamp(58px, 4.2vw, 82px);
+           height: auto;
+-          transform: translate(24px, -108px) rotate(-12deg);
++          transform: translate(10px, -55px) rotate(-12deg);
+           filter: drop-shadow(0 9px 8px rgba(50, 43, 28, 0.28));
+           pointer-events: none;
+           animation: mouseGuideTap 1.15s ease-in-out infinite;
+         }
+ 
+-        .training-stage-lock {
+-          position: absolute;
+-          left: 50%;
+-          bottom: -6px;
+-          z-index: 4;
+-          transform: translateX(-50%);
+-          font-size: clamp(1.3rem, 2vw, 2rem);
+-          filter: drop-shadow(0 4px 3px rgba(58, 53, 39, 0.25));
+-        }
+-
+         .current-stage-companion,
+         .training-helper-card,
+         .training-left-panel,
+@@ -2110,8 +2108,8 @@ function GameMenuPage() {
+         }
+ 
+         @keyframes mouseGuideTap {
+-          0%, 100% { transform: translate(24px, -108px) rotate(-12deg) scale(1); }
+-          50% { transform: translate(8px, -88px) rotate(-12deg) scale(0.94); }
++          0%, 100% { transform: translate(10px, -55px) rotate(-12deg) scale(1); }
++          50% { transform: translate(2px, -45px) rotate(-12deg) scale(0.94); }
+         }
+ 
+         @media (max-width: 1180px), (max-height: 760px) {
+@@ -2138,14 +2136,20 @@ function GameMenuPage() {
+         }
+ 
+         @media (max-width: 640px) {
++          .map-mouse-guide { width: 38px; animation: none; transform: translate(8px, -35px) rotate(-12deg); }
++          .training-stage-node { width: 13vw; min-height: 76px; }
++          .training-stage-paw-wrap { width: 12vw; height: 10.5vw; }
++          .training-stage-number { font-size: 1.2rem; }
++          .training-stage-stars { gap: 2px; margin-top: 0; min-height: 18px; }
++          .training-stage-stars img { width: 3.5vw; height: 3.5vw; }
+           .map-home-button { width: 58px; height: 58px; border-width: 4px; font-size: 1.8rem; }
+-          .map-top-progress { top: 12px; left: 58%; width: 54vw; height: 58px; padding: 7px 12px; grid-template-columns: 38px 1fr 38px; gap: 8px; border-radius: 22px; }
++          .map-top-progress { top: 12px; left: 52%; width: 60vw; height: 58px; padding: 7px 12px; grid-template-columns: 38px 1fr 38px; gap: 8px; border-radius: 22px; }
+           .map-progress-track { height: 28px; }
+           .map-title-board { top: 82px; width: 62vw; }
+           .map-title-wood { min-height: 46px; border-radius: 14px; }
+           .map-title-wood h1 { font-size: 1.25rem; }
+           .map-title-subtitle { width: 92%; font-size: 0.76rem; padding: 7px 8px 9px; }
+-          .map-player-button { right: 72px; top: 12px; min-width: 92px; height: 54px; padding: 6px; border-width: 4px; }
++          .map-player-button { right: 12px; top: 92px; min-width: 58px; height: 54px; padding: 6px; border-width: 4px; }
+           .map-player-avatar { width: 38px; height: 38px; }
+           .map-player-name { display: none; }
+           .map-story-button { right: 10px; top: 136px; width: 58px; min-height: 58px; border-radius: 18px; }
+@@ -2215,10 +2219,11 @@ function GameMenuPage() {
+         }
+ 
+       `}</style>
+-      {adaptiveRecommendationNotice && (
++      {(adaptiveRecommendationNotice || recommendationPending) && (
+         <div role="status" style={{ position: "fixed", zIndex: 30, top: 12, left: "50%", transform: "translateX(-50%)",
+           padding: "8px 14px", borderRadius: 12, background: "rgba(255,255,255,.94)", color: "#70451f" }}>
+-          {adaptiveRecommendationNotice}
++          {adaptiveRecommendationNotice || "正在安排下一關…"}
++          <button type="button" disabled={recommendationPending} onClick={() => setStorageRefreshToken((value) => value + 1)}>重試推薦</button>
+         </div>
+       )}
+ 
+@@ -2282,13 +2287,15 @@ function GameMenuPage() {
+                 type="button"
+                 className={`training-stage-node ${stateClass} ${lockedHintStageId === stage.stageId ? "is-shaking" : ""}`}
+                 onClick={() => handleTrainingStageClick(stage)}
++                aria-busy={stageState.active && recommendationPending}
+                 aria-label={`${stage.title} 第 ${stage.level} 關，${stageState.unlocked ? "進入訓練" : "尚未解鎖"}${starCount > 0 ? `，已得到 ${starCount} 顆星` : ""}`}
+                 style={{ "--node-x": `${stage.mapX}%`, "--node-y": `${stage.mapY}%` }}
+               >
+                 <span className="training-stage-paw-wrap">
+                   <img loading="lazy" className="training-stage-paw" src={pawAsset} alt="" />
++                  {!stageState.completed && !stageState.active && <span className="training-stage-paw-pad"
++                    aria-hidden="true" style={{ backgroundImage: `url("${pawActiveAsset}")` }} />}
+                   <span className="training-stage-number" aria-hidden="true">{stage.globalOrder}</span>
+-                  {!stageState.unlocked && <span className="training-stage-lock" aria-hidden="true">🔒</span>}
+                 </span>
+                 <span className="training-stage-stars" aria-hidden="true">
+                   {[0, 1, 2].map((index) => (
+diff --git a/src/pages/TrainingPage_ARI.jsx b/src/pages/TrainingPage_ARI.jsx
+index 9736316..646bf3a 100644
+--- a/src/pages/TrainingPage_ARI.jsx
++++ b/src/pages/TrainingPage_ARI.jsx
+@@ -831,6 +831,8 @@ export default function TrainingPage_ARI() {
+       errorAnalysis: errorResult,
+       fatigueAnalysis: fatigueResult,
+       records: recordsWithMeta,
++      trainingStageId: location.state?.trainingStageId || new URLSearchParams(location.search).get("stage"),
++      trainingLevel: location.state?.trainingLevel || Number(new URLSearchParams(location.search).get("level")) || 1,
+       startedFrom: "TrainingPage_ARI",
+       finishedAt,
+       generatedAt: ariScoring.generatedAt || ariAiAnalysis.generatedAt || finishedAt,
+@@ -845,7 +847,7 @@ export default function TrainingPage_ARI() {
+         route: "/training-ari",
+         visibleRoles: ["child", "parent", "clinician"],
+       });
+-    } catch {}
++    } catch (error) { console.warn("ARI 紀錄尚未安全保存，請重試。", error); return; }
+ 
+     try {
+       localStorage.setItem("ariTrainingResult", JSON.stringify(result));
+diff --git a/src/pages/TrainingPage_CBT.jsx b/src/pages/TrainingPage_CBT.jsx
+index a63e819..c6ef8b7 100644
+--- a/src/pages/TrainingPage_CBT.jsx
++++ b/src/pages/TrainingPage_CBT.jsx
+@@ -1933,14 +1933,8 @@ export default function TrainingPage_CBT() {
+       hideMedicalResult: false,
+     };
+ 
+-    unifiedResultSavedRef.current = true;
+-
+-    // 舊版會把同一份大型結果存三次，容易迅速耗盡瀏覽器配額。
+-    // 保留目前各結果頁優先讀取的主鍵，並清掉兩份重複快取。
+-    localStorage.removeItem(CBT_TRAINING_RESULT_KEY);
+-    localStorage.removeItem("latestCBTTrainingResult");
+-    safeLocalStorageSet("cbtTrainingResult", JSON.stringify(resultPayload));
+ 
++    // Keep existing copies until remote persistence has been verified.
+     saveUnifiedResult({
+       rawResult: resultPayload,
+       gameId: "CBT",
+@@ -1950,6 +1944,7 @@ export default function TrainingPage_CBT() {
+       visibleRoles: ["child", "parent", "clinician"],
+       saveLegacy: false,
+     });
++    unifiedResultSavedRef.current = true;
+   }
+ 
+   function goResultPage(finalHistory = historyRef.current, showDetail = false) {
+@@ -2018,6 +2013,8 @@ export default function TrainingPage_CBT() {
+       updatedAt: new Date().toISOString(),
+     };
+ 
++    try { saveUnifiedCbtTrainingResult(summary, finalHistory); }
++    catch (error) { console.warn("CBT 紀錄尚未安全保存，請重試。", error); return; }
+     saveTrainingStageResult({
+       stageId: trainingStageId,
+       gameId: "cbt",
+@@ -2028,7 +2025,6 @@ export default function TrainingPage_CBT() {
+       summary,
+     });
+ 
+-    saveUnifiedCbtTrainingResult(summary, finalHistory);
+ 
+     if (!showDetail) {
+       setFinalSummary(summary);
+@@ -2117,6 +2113,11 @@ export default function TrainingPage_CBT() {
+       return { shouldFinish: true };
+     }
+ 
++    if (location.state?.fromTrainingMap || new URLSearchParams(location.search).has("stage")) {
++      stopReasonRef.current = "map_stage_completed";
++      return { shouldFinish: true };
++    }
++
+     if (currentMemorySpanRef.current >= config.maxLevel) {
+       stopReasonRef.current = "max_memory_span_reached";
+       return { shouldFinish: true };
+diff --git a/src/pages/TrainingPage_DCCS.jsx b/src/pages/TrainingPage_DCCS.jsx
+index 5c3b043..2fa1e3d 100644
+--- a/src/pages/TrainingPage_DCCS.jsx
++++ b/src/pages/TrainingPage_DCCS.jsx
+@@ -1633,6 +1633,15 @@ function TrainingPage_DCCS() {
+ 
+   const saveTrainingResult = (resultWithStage, stars) => {
+     try {
++      saveUnifiedResult({
++        rawResult: resultWithStage,
++        gameId: "DCCS",
++        mode: "training",
++        difficulty: levelId || "normal",
++        child: getStoredCurrentChild(),
++        route: RESULT_ROUTE,
++        visibleRoles: ["child", "parent", "clinician"],
++      });
+       const serializedResult = JSON.stringify(resultWithStage);
+       const currentChild = getStoredCurrentChild();
+       const currentChildId =
+@@ -1660,17 +1669,9 @@ function TrainingPage_DCCS() {
+         stars,
+       });
+ 
+-      saveUnifiedResult({
+-        rawResult: resultWithStage,
+-        gameId: "DCCS",
+-        mode: "training",
+-        difficulty: levelId || "normal",
+-        child: currentChild,
+-        route: RESULT_ROUTE,
+-        visibleRoles: ["child", "parent", "clinician"],
+-      });
+     } catch (error) {
+       console.warn("DCCS training result save failed:", error);
++      return false;
+     }
+   };
+ 
+@@ -1679,7 +1680,6 @@ function TrainingPage_DCCS() {
+ 
+     setFeedback(null);
+     setSelectedPosition(null);
+-    setIsLocked(false);
+ 
+     if (nextIndex >= currentLevel.trials.length) {
+       const finalResult = buildDccsTrainingResult({
+@@ -1726,7 +1726,7 @@ function TrainingPage_DCCS() {
+       };
+ 
+       setFinalResult(resultWithStage);
+-      saveTrainingResult(resultWithStage, stars);
++      if (saveTrainingResult(resultWithStage, stars) === false) return;
+ 
+       clearPendingTiming();
+       voicePlayer.stop();
+@@ -1734,6 +1734,9 @@ function TrainingPage_DCCS() {
+       return;
+     }
+ 
++    // Keep the final response locked if its durable save fails. Unlocking it
++    // first would restart the last trial and append a duplicate response.
++    setIsLocked(false);
+     const transition = getRuleTransition(nextIndex);
+ 
+     if (transition === "type") {
+diff --git a/src/pages/TrainingPage_LB.jsx b/src/pages/TrainingPage_LB.jsx
+index 7780db3..c13ac32 100644
+--- a/src/pages/TrainingPage_LB.jsx
++++ b/src/pages/TrainingPage_LB.jsx
+@@ -2046,6 +2046,16 @@ export default function TrainingPage_LB() {
+       finishedAt: new Date().toISOString(),
+     };
+ 
++    try {
++    saveUnifiedResult({
++      rawResult: payload,
++      gameId: "LB",
++      mode: TRAINING_CONFIG.mode,
++      difficulty: adaptiveDifficulty,
++      route: "/training-linking-balloons",
++      visibleRoles: ["child", "parent", "clinician"],
++    });
++    } catch (error) { console.warn("LB 紀錄尚未安全保存，請重試。", error); return; }
+     const serializedPayload = JSON.stringify(payload);
+     const serializedCompactPayload = JSON.stringify(compactTrainingResult(payload));
+     try {
+@@ -2063,14 +2073,6 @@ export default function TrainingPage_LB() {
+       completed: isLevelCompleted,
+     });
+ 
+-    saveUnifiedResult({
+-      rawResult: payload,
+-      gameId: "LB",
+-      mode: TRAINING_CONFIG.mode,
+-      difficulty: adaptiveDifficulty,
+-      route: "/training-linking-balloons",
+-      visibleRoles: ["child", "parent", "clinician"],
+-    });
+ 
+     setSummary(payload);
+     setTrainingPhase("endingVideo");
+diff --git a/src/pages/TrainingPage_PM.jsx b/src/pages/TrainingPage_PM.jsx
+index 994ec9f..cd2cf70 100644
+--- a/src/pages/TrainingPage_PM.jsx
++++ b/src/pages/TrainingPage_PM.jsx
+@@ -8,6 +8,7 @@ import { analyzeErrors } from "../ai/errorAnalyzer";
+ import { analyzeFatigue } from "../ai/fatigueAnalyzer";
+ import { analyzePMTraining, calculatePMAIScore } from "../ai/pmTrainingAnalyzer";
+ import { calculatePMScore } from "../utils/pmScoring";
++import { getPMMapSpanPlan } from "../utils/trainingDifficulty";
+ import { saveUnifiedResult } from "../utils/resultManager";
+ import { PM_ITEM_BY_ID, getPMItemPool, buildPMQuestion, analyzePMConfusions } from "../utils/pmItems";
+ import { PM_TRAINING_VERSIONS, getPMStimulusMetadata } from "../config/pmStimulusConfig";
+@@ -118,6 +119,8 @@ const getTrainingStageInfo = (location) => {
+   return {
+     level,
+     stageId,
++    fromMap: Boolean(state.fromTrainingMap || state.trainingStageId || getQueryValue(search, "stage")),
++    memorySpan: state.memorySpan,
+     order: Number(state.trainingOrder || getQueryValue(search, "order") || level),
+     total: Number(state.trainingTotal || getQueryValue(search, "total") || MAX_LEVEL_PER_GAME),
+     todayKey: state.todayKey || getQueryValue(search, "todayKey") || "",
+@@ -246,7 +249,8 @@ const saveTrainingStageProgress = ({ stageId, level, stars, finalResult }) => {
+   const resultMap = safeParse(safeStorageGet(localStorage, "ef_game_training_stage_results"), {});
+   safeStorageSetJson("ef_game_training_stage_results", {
+     ...(resultMap && typeof resultMap === "object" && !Array.isArray(resultMap) ? resultMap : {}),
+-    [stageId]: finalResult,
++    [stageId]: resultMap?.[stageId] || { gameId: "PM", stars: safeStars, level,
++      createdAt: finalResult.createdAt, trainingStageId: stageId },
+   });
+ 
+   dispatchStorageRefresh();
+@@ -315,9 +319,8 @@ export default function TrainingPage_PM() {
+     const requested = normalizePMDifficulty(trainingStage.difficulty);
+     return requested ? PM_DIFFICULTY_ORDER.indexOf(requested) + 1 : getStageDifficulty(trainingStage.level);
+   });
+-  const trainingSpanPlan = Number.isFinite(baseDifficulty)
+-    ? getTrainingMemorySpanPlan(baseDifficulty)
+-    : getTrainingMemorySpanPlan(1);
++  const trainingSpanPlan = trainingStage.fromMap ? getPMMapSpanPlan(baseDifficulty, trainingStage.memorySpan)
++    : getTrainingMemorySpanPlan(baseDifficulty);
+   const trainingTotalRounds = trainingSpanPlan.length > 0
+     ? trainingSpanPlan.length * SPAN_TRIALS_PER_MEMORY_COUNT
+     : DEFAULT_TRAINING_TOTAL_ROUNDS;
+@@ -379,6 +382,7 @@ export default function TrainingPage_PM() {
+     const difficultyLevel = baseDifficulty;
+     const preset = DIFFICULTY_CONFIGS[difficultyLevel] || DIFFICULTY_CONFIGS[1];
+     const spanInfo = getSpanInfoForRound(round, baseDifficulty);
++    if (trainingStage.fromMap) Object.assign(spanInfo, { memorySpan: trainingSpanPlan[0], memorySpanIndex: 1, memorySpanTotal: 1, spanPlan: trainingSpanPlan });
+ 
+     // Only memory load changes within the selected level.
+     const memoryCount = Math.min(spanInfo.memorySpan, stimulusPool.length);
+@@ -869,7 +873,7 @@ export default function TrainingPage_PM() {
+     });
+ 
+     const officialScore = safeNonNegative(scoring?.totalScore, 0);
+-    const stars = clampStarCount(scoring?.stars || 1);
++    const stars = Math.max(0, Math.min(3, Number(scoring?.stars) || 0));
+ 
+     const totalWrongTapCount = records.reduce(
+       (sum, record) => sum + safeNonNegative(record.wrongTapCount, 0),
+@@ -928,7 +932,8 @@ export default function TrainingPage_PM() {
+       timeoutRate: pmAIResult.timeoutRate,
+       wrongTapRate: pmAIResult.wrongTapRate,
+       aiScore: pmAIResult.aiScore,
+-      nextMemorySpan: pmAIResult.nextMemorySpan,
++      nextMemorySpan: trainingStage.fromMap && !earlyStopReason && pmAIResult.difficultyDecision === "maintain"
++        ? Math.min(currentConfig.maxMemoryCount, currentConfig.memoryCount + 1) : pmAIResult.nextMemorySpan,
+       nextDifficultyLevel: pmAIResult.nextDifficultyLevel,
+       aiClinicalNotes: pmAIResult.clinicianNotes,
+       aiDifficultyDecision: pmAIResult.difficultyDecision,
+@@ -966,6 +971,7 @@ export default function TrainingPage_PM() {
+       });
+     } catch (error) {
+       console.warn("[TrainingPage_PM] 統一結果儲存失敗：", error);
++      return;
+     }
+ 
+     safeStorageSetJson("pmTrainingResult", finalResult);
+diff --git a/src/pages/TrainingPage_SRT.jsx b/src/pages/TrainingPage_SRT.jsx
+index b80e772..09e7a14 100644
+--- a/src/pages/TrainingPage_SRT.jsx
++++ b/src/pages/TrainingPage_SRT.jsx
+@@ -1163,6 +1163,7 @@ const TrainingPage_SRT = () => {
+       sessionId: trainingStageInfo.sessionId,
+       stageId: trainingStageInfo.stageId,
+       level: trainingStageInfo.level,
++      trainingLevel: trainingStageInfo.level,
+       trainingOrder: trainingStageInfo.order,
+       trainingTotal: trainingStageInfo.total,
+       todayKey: trainingStageInfo.todayKey,
+@@ -1238,16 +1239,6 @@ const TrainingPage_SRT = () => {
+       aiAnalysis,
+     };
+ 
+-    saveTrainingStageProgress(finalStars, resultPayload);
+-    localStorage.setItem(
+-      getChildStorageKey("srtTrainingResult", currentChild.childId),
+-      JSON.stringify(resultPayload)
+-    );
+-    localStorage.setItem(
+-      getChildStorageKey("lastSrtTrainingResult", currentChild.childId),
+-      JSON.stringify(resultPayload)
+-    );
+-
+     try {
+       const saveResult = saveUnifiedResult({
+         rawResult: resultPayload,
+@@ -1263,9 +1254,21 @@ const TrainingPage_SRT = () => {
+         console.error("SRT 雲端同步失敗，結果已保存在本機：", error);
+       });
+     } catch (error) {
+-      console.error("SRT 結果同步失敗，結果已保存在本機：", error);
++      console.error("SRT 紀錄尚未安全保存，請重試：", error);
++      return;
+     }
+ 
++    saveTrainingStageProgress(finalStars, resultPayload);
++    localStorage.setItem(
++      getChildStorageKey("srtTrainingResult", currentChild.childId),
++      JSON.stringify(resultPayload)
++    );
++    localStorage.setItem(
++      getChildStorageKey("lastSrtTrainingResult", currentChild.childId),
++      JSON.stringify(resultPayload)
++    );
++
++
+     setGamePhase("ending");
+   };
+ 
+diff --git a/src/pages/ariProtocolTiming.test.jsx b/src/pages/ariProtocolTiming.test.jsx
+index 4afa5c1..6c230c4 100644
+--- a/src/pages/ariProtocolTiming.test.jsx
++++ b/src/pages/ariProtocolTiming.test.jsx
+@@ -73,6 +73,27 @@ function finishRemaining(startIndex) {
+   }
+ }
+ 
++test.each(["all-correct", "mixed", "all-wrong"])("training records all twelve %s responses exactly once", (pattern) => {
++  start("medium&stage=ari-response-matrix&level=3"); play();
++  for (let index = 0; index < 12; index++) {
++    answer(pattern === "all-correct" || (pattern === "mixed" && index % 2 === 0));
++    if (index < 11) nextTrial(); else advance(420);
++  }
++  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
++  expect(result()).toMatchObject({ completed: true, totalTrials: 12, trainingStageId: "ari-response-matrix" });
++  expect(result().records).toHaveLength(12);
++  expect(result().records.filter((record) => record.isCorrect)).toHaveLength(pattern === "all-correct" ? 12 : pattern === "mixed" ? 6 : 0);
++});
++
++test("training queue failure cannot write the legacy result or enter the ending", () => {
++  saveUnifiedResult.mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
++  jest.spyOn(console, "warn").mockImplementation(() => {});
++  start("medium&stage=unsafe-ari-stage"); play(); finishRemaining(0);
++  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
++  expect(localStorage.getItem("ariTrainingResult")).toBeNull();
++  expect(screen.queryByRole("region", { name: "結束影片" })).not.toBeInTheDocument();
++});
++
+ test("training plays START, STEP and END around the challenge without interactive teaching", () => {
+   renderPage(<TrainingARI />, "/training-ari?difficulty=medium");
+   expect(screen.getByRole("img", { name: "開始角色" })).toHaveAttribute("src", "ARI_icon.webp");
+diff --git a/src/pages/cbtProtocolTiming.test.jsx b/src/pages/cbtProtocolTiming.test.jsx
+index 6a98c31..7e8da25 100644
+--- a/src/pages/cbtProtocolTiming.test.jsx
++++ b/src/pages/cbtProtocolTiming.test.jsx
+@@ -372,3 +372,44 @@ test("training without hints still enforces the same fifteen-second answer limit
+   expect(trials).toHaveLength(2);
+   expect(trials.every((trial) => trial.timeout && trial.promptCount === 0)).toBe(true);
+ });
++
++test.each([["beginner", 1, 2], ["easy", 2, 3], ["medium", 3, 4], ["hard", 4, 5], ["expert", 5, 6]])(
++  "map %s keeps its %s level and %s-step load for the full stage", (difficulty, level, memorySpan) => {
++    startTraining(`${difficulty}&level=${level}&stage=isolated-map-stage`);
++    const lengths = [];
++    for (let question = 0; question < 2; question++) {
++      const sequence = playSequence(difficulty === "beginner" ? 1000 : 800);
++      lengths.push(sequence.length); answer(sequence); nextTrainingRound();
++    }
++    expect(lengths).toEqual([memorySpan, memorySpan]);
++    expect(board()).not.toBeInTheDocument();
++    expect(screen.getByText("完成了！")).toBeInTheDocument();
++  }
++);
++
++test.each(["mixed", "all-wrong"])("map CBT retains two fixed-load trials with %s answers", (pattern) => {
++  startTraining("beginner&level=1&stage=cbt-response-matrix");
++  for (let index = 0; index < 2; index++) {
++    const sequence = playSequence(1000);
++    // A wrong first stone ends this trial immediately; it does not accept the
++    // rest of the sequence while the next-round countdown is mounted.
++    answer(pattern === "mixed" && index === 1 ? sequence : [(sequence[0] + 1) % stones().length]);
++    nextTrainingRound();
++  }
++  advance(550); fireEvent.click(screen.getByRole("button", { name: "跳過動畫" }));
++  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
++  const raw = saveUnifiedResult.mock.calls[0][0].rawResult;
++  expect(raw.history).toHaveLength(2);
++  expect(raw.history.map((trial) => trial.sequence.length)).toEqual([2, 2]);
++  expect(raw.history.filter((trial) => trial.isCorrect)).toHaveLength(pattern === "mixed" ? 1 : 0);
++});
++
++test("map CBT queue failure cannot write a completion flag", () => {
++  saveUnifiedResult.mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
++  jest.spyOn(console, "warn").mockImplementation(() => {});
++  startTraining("beginner&stage=unsafe-cbt-stage");
++  for (let index = 0; index < 2; index++) { answer(playSequence(1000)); nextTrainingRound(); }
++  advance(550); fireEvent.click(screen.getByRole("button", { name: "跳過動畫" }));
++  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
++  expect(localStorage.getItem("ef_game_unsafe-cbt-stage_completed")).toBeNull();
++});
+diff --git a/src/pages/dccsTraining.test.jsx b/src/pages/dccsTraining.test.jsx
+index 2dbb587..49c282e 100644
+--- a/src/pages/dccsTraining.test.jsx
++++ b/src/pages/dccsTraining.test.jsx
+@@ -85,6 +85,31 @@ function complete(difficulty) {
+   expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
+ }
+ 
++test.each(["mixed", "all-wrong"])("training completes all selected-level trials with %s answers", (pattern) => {
++  start("medium");
++  let index = 0;
++  while (screen.queryByTestId("dccs-training") && index < 20) {
++    const correct = getDccsTrainingCorrectPosition(currentTrial("medium"));
++    fireEvent.click(sideButton(pattern === "mixed" && index % 2 === 0 ? correct : correct === "top" ? "bottom" : "top"));
++    settle(); index++;
++  }
++  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
++  expect(result().trialLogs).toHaveLength(DCCS_TRAINING_LEVELS.medium.totalTrials);
++  expect(result().completed).toBe(true);
++  expect(result().trialLogs.filter((trial) => trial.isCorrect)).toHaveLength(pattern === "mixed" ? Math.ceil(index / 2) : 0);
++});
++
++test("training queue failure cannot enter the ending or write a completion flag", () => {
++  saveUnifiedResult.mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
++  jest.spyOn(console, "warn").mockImplementation(() => {});
++  start("beginner", false, { trainingStageId: "unsafe-dccs-stage" });
++  complete("beginner");
++  expect(localStorage.getItem("ef_game_unsafe-dccs-stage_completed")).toBeNull();
++  expect(localStorage.getItem("dccsTrainingResult")).toBeNull();
++  expect(sideButton("top")).toBeDisabled(); expect(sideButton("bottom")).toBeDisabled();
++  expect(saveUnifiedResult.mock.calls[0][0].rawResult.trialLogs).toHaveLength(DCCS_TRAINING_LEVELS.beginner.totalTrials);
++});
++
+ test.each(DCCS_DIFFICULTY_ORDER)("%s uses the selected level, rule order and time limit", (difficulty) => {
+   const config = DCCS_TRAINING_LEVELS[difficulty];
+   expect(Object.keys(DCCS_TRAINING_LEVELS)).toHaveLength(5);
+diff --git a/src/pages/lbProtocolTiming.test.jsx b/src/pages/lbProtocolTiming.test.jsx
+index 7faf37e..0813bc8 100644
+--- a/src/pages/lbProtocolTiming.test.jsx
++++ b/src/pages/lbProtocolTiming.test.jsx
+@@ -62,6 +62,32 @@ const trainingPositions = () => Object.fromEntries(
+   ])
+ );
+ 
++test.each(["mixed", "all-wrong"])("training retains %s clicks and times out without completing an unfinished route", (pattern) => {
++  start("beginner");
++  fireEvent.click(plate(2)); advance(100);
++  if (pattern === "mixed") {
++    fireEvent.click(plate(1)); advance(420); nextTimer(); fireEvent.click(plate(3));
++  }
++  advance(20000);
++  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
++  expect(result()).toMatchObject({ completed: false, status: "interrupted", finishReason: "timeout", completedSteps: pattern === "mixed" ? 1 : 0 });
++  expect(result().logs.some((log) => log.isCorrect === false)).toBe(true);
++  expect(localStorage.getItem("training_lb_level_1_completed")).toBeNull();
++});
++
++test("training queue failure cannot mark the route complete", () => {
++  saveUnifiedResult.mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
++  jest.spyOn(console, "warn").mockImplementation(() => {});
++  start("beginner");
++  for (let number = 1; number <= 10; number++) {
++    fireEvent.click(plate(number)); advance(420); if (number < 10) nextTimer();
++  }
++  for (let number = 1; number <= 10; number++) advance(700);
++  advance(1000);
++  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
++  expect(localStorage.getItem("training_lb_level_1_completed")).toBeNull();
++});
++
+ test.each([["beginner", 10], ["easy", 20]])("%s keeps shuffled positions through answers and hints, then reshuffles on replay", (difficulty, count) => {
+   const random = jest.spyOn(Math, "random").mockReturnValue(0);
+   start(difficulty);
+diff --git a/src/pages/pmProtocolTiming.test.jsx b/src/pages/pmProtocolTiming.test.jsx
+index c8b9a1a..dd51226 100644
+--- a/src/pages/pmProtocolTiming.test.jsx
++++ b/src/pages/pmProtocolTiming.test.jsx
+@@ -466,3 +466,51 @@ test("assessment preserves a blocked selection at the limit without changing ans
+   });
+   expect(first.clickLogs).toEqual(first.tapLogs);
+ });
++
++test.each([["beginner", 1, 2], ["easy", 2, 3], ["medium", 3, 4], ["hard", 4, 5], ["expert", 5, 6]])(
++  "map %s holds a fixed %s level with %s objects until completion", (difficulty, level, memorySpan) => {
++    startTraining(`${difficulty}&level=${level}&stage=isolated-map-stage`);
++    const loads = [];
++    for (let question = 0; question < 2; question++) {
++      loads.push(Number(stage().dataset.memoryCount));
++      submitIds(observe(Number(stage().dataset.showTime)));
++      if (question === 0) nextTrainingRound();
++    }
++    expect(loads).toEqual([memorySpan, memorySpan]);
++    expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
++    expect(trainingResult().records).toHaveLength(2);
++    expect(trainingResult().stageId).toBe("isolated-map-stage");
++  }
++);
++
++test("map PM queue failure cannot mark the stage complete", () => {
++  saveUnifiedResult.mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
++  const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
++  startTraining("beginner&level=1&stage=unsafe-map-stage");
++  submitIds(observe(3)); nextTrainingRound(); submitIds(observe(3));
++  expect(localStorage.getItem("ef_game_unsafe-map-stage_completed")).toBeNull();
++  expect(stage()).not.toHaveAttribute("data-phase", "endingVideo");
++  warn.mockRestore();
++});
++
++test.each(["mixed", "all-wrong"])("map PM retains both fixed-load trials with %s answers", (pattern) => {
++  startTraining("beginner&level=1&stage=pm-response-matrix");
++  for (let index = 0; index < 2; index++) {
++    const targets = observe(3);
++    const wrong = options().map((button) => button.dataset.itemId).filter((id) => !targets.includes(id)).slice(0, targets.length);
++    submitIds(pattern === "mixed" && index === 1 ? targets : wrong);
++    if (index === 0) nextTrainingRound();
++  }
++  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
++  expect(trainingResult().trials).toHaveLength(2);
++  expect(trainingResult().trials.map((trial) => trial.memoryCount)).toEqual([2, 2]);
++  expect(trainingResult().trials.filter((trial) => trial.isCorrect)).toHaveLength(pattern === "mixed" ? 1 : 0);
++});
++
++test("leaving map PM after one answered trial cancels timers without marking the stage complete", () => {
++  startTraining("beginner&stage=abandoned-pm-stage"); submitIds(observe(3));
++  cleanup(); advance(60000);
++  expect(saveUnifiedResult).not.toHaveBeenCalled();
++  expect(localStorage.getItem("ef_game_abandoned-pm-stage_completed")).toBeNull();
++  expect(jest.getTimerCount()).toBe(0);
++});
+diff --git a/src/pages/srtTiming.test.jsx b/src/pages/srtTiming.test.jsx
+index 46d73ba..0baf43b 100644
+--- a/src/pages/srtTiming.test.jsx
++++ b/src/pages/srtTiming.test.jsx
+@@ -5,6 +5,7 @@ import TrainingPageSRT from "./TrainingPage_SRT";
+ import TestPageSRT from "./TestPage_SRT";
+ import { saveUnifiedResult } from "../utils/resultManager";
+ import { useTestAttempt } from "../utils/useTestAttempt";
++import { SRT_TRAINING_SETTINGS } from "../utils/srtProtocol";
+ 
+ jest.mock("../utils/resultManager", () => ({ saveUnifiedResult: jest.fn() }));
+ jest.mock("../utils/useTestAttempt", () => ({ useTestAttempt: jest.fn() }));
+@@ -278,3 +279,37 @@ test("formal starts alternate 01 → 02 → 01 across visits, while training lea
+     cleanup();
+   }
+ });
++
++test.each(["all-correct", "mixed", "all-wrong"])("training completes a full hard session with %s responses", (pattern) => {
++  startTraining("hard&level=4&stage=srt-response-matrix");
++  const seen = new Set();
++  const maxTicks = Math.ceil(SRT_TRAINING_SETTINGS.hard.totalTime / 100) + 100;
++  for (let tick = 0; tick < maxTicks && !saveUnifiedResult.mock.calls.length; tick++) {
++    advance(100);
++    const stimulus = acorn();
++    const index = screen.queryByTestId("srt-target")?.dataset.trialIndex;
++    if (!stimulus || seen.has(index)) continue;
++    seen.add(index);
++    const shouldClick = screen.getByTestId("srt-target").getAttribute("aria-label") !== "壞掉橡實";
++    const respondCorrectly = pattern === "all-correct" || (pattern === "mixed" && seen.size % 2 === 0);
++    if (shouldClick === respondCorrectly) { advance(200); fireEvent.click(stimulus); }
++  }
++  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
++  const raw = saveUnifiedResult.mock.calls[0][0].rawResult;
++  expect(raw).toMatchObject({ completed: true, difficulty: "hard", stageId: "srt-response-matrix", trainingLevel: 4 });
++  expect(raw.trials.length).toBeGreaterThan(40);
++  const correct = raw.trials.filter((trial) => trial.isCorrect).length;
++  if (pattern === "all-correct") expect(correct).toBe(raw.trials.length);
++  if (pattern === "all-wrong") expect(correct).toBe(0);
++  if (pattern === "mixed") { expect(correct).toBeGreaterThan(0); expect(correct).toBeLessThan(raw.trials.length); }
++  expect(new Set(raw.trials.map((trial) => trial.trialIndex)).size).toBe(raw.trials.length);
++});
++
++test("training queue failure does not write a completion flag or show the ending", () => {
++  saveUnifiedResult.mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
++  jest.spyOn(console, "error").mockImplementation(() => {});
++  startTraining("beginner&stage=unsafe-srt-stage"); advance(180000);
++  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
++  expect(localStorage.getItem("ef_game_unsafe-srt-stage_completed")).toBeNull();
++  expect(screen.queryByRole("region", { name: "結束動畫" })).not.toBeInTheDocument();
++});
+diff --git a/src/utils/resultManager.js b/src/utils/resultManager.js
+index 311329a..65efa73 100644
+--- a/src/utils/resultManager.js
++++ b/src/utils/resultManager.js
+@@ -6,6 +6,7 @@ import { awardTrainingCoins } from "./economyManager";
+ import { completeActiveRecommendation } from "../analytics/recommendation/onlineRecommendation";
+ import { getAttemptKeys } from "./resultIdentity";
+ import { recordAchievementResult } from "./achievementProtocol";
++import { recordTrainingStageProgress } from "./trainingStageProgress";
+ 
+ const savedResultObjects = new WeakMap();
+ 
+@@ -506,13 +507,15 @@ export const saveUnifiedResult = ({
+       normalized.syncState = syncUpdate.syncState;
+       normalized.rawResult = { ...normalized.rawResult, syncStatus: syncUpdate.syncStatus };
+     }
++    recordTrainingStageProgress(normalized);
++    const serialized = JSON.stringify(normalized);
+     // Retrying a display cache never queues another acquisition or awards a reward.
+     // Read current history again so a delayed retry cannot replace newer results.
+     for (const storage of [localStorage, sessionStorage]) {
+       for (const key of [unifiedLatestKey, childScopedLatestKey]) {
+         const current = safeParse(storage?.getItem(key));
+         if (!current || getResultTimestamp(current) <= getResultTimestamp(normalized)) {
+-          storage?.setItem(key, JSON.stringify(normalized));
++          storage?.setItem(key, serialized);
+         }
+       }
+     }
+@@ -523,10 +526,10 @@ export const saveUnifiedResult = ({
+       }
+     }
+     const history = safeArray(safeParse(localStorage?.getItem(ALL_RESULTS_KEY), []));
++    const seen = new Set();
+     const nextResults = [normalized, ...history]
+-      .map((item) => sanitizeForStorage(item))
+       .filter((item) => item?.resultId)
+-      .filter((item, index, array) => array.findIndex((candidate) => candidate.resultId === item.resultId) === index)
++      .filter((item) => { if (seen.has(item.resultId)) return false; seen.add(item.resultId); return true; })
+       .sort((a, b) => getResultTimestamp(b) - getResultTimestamp(a))
+       .slice(0, MAX_LOCAL_RESULTS);
+     localStorage?.setItem(ALL_RESULTS_KEY, JSON.stringify(nextResults));
+@@ -534,6 +537,48 @@ export const saveUnifiedResult = ({
+ 
+   let queued = false;
+   let queueAttempted = false;
++  let completionEffectsApplied = false;
++  const finishLocalSave = (syncUpdate) => {
++    if (!completionEffectsApplied) {
++      if (normalized.session.mode === "training" && normalized.session.status === "completed"
++          && normalized.rawResult.completed !== false) {
++        try {
++          const achievement = recordAchievementResult(normalized);
++          normalized.achievement = achievement;
++          normalized.rawResult = { ...normalized.rawResult, achievementEligibility: achievement };
++        } catch (error) {
++          console.warn("徽章進度暫存失敗，訓練結果仍會保存：", error);
++        }
++      }
++      const safeRawResult = sanitizeForStorage({
++        ...normalized.rawResult, resultId: normalized.resultId, behavioral: normalized.behavioral,
++      });
++      normalized.rawResult = safeRawResult;
++
++      if (normalized?.session?.mode === "training" && normalized.session.status === "completed"
++          && normalized.rawResult.completed !== false) {
++        const reward = awardTrainingCoins({
++          resultId: normalized.resultId,
++          stars: normalized.summary?.stars,
++          difficulty: normalized.session?.difficulty,
++          childId: normalized.child?.childId || "default",
++        });
++        normalized.reward = {
++          coins: reward.awarded ? reward.amount : 0,
++          coinBalance: reward.economy?.coins || 0,
++          awarded: reward.awarded,
++        };
++      }
++
++      completionEffectsApplied = true;
++    }
++    if (normalized?.session?.mode === "training") {
++      completeActiveRecommendation(normalized).catch((recommendationError) => {
++        console.warn("Adaptive recommendation outcome sync failed:", recommendationError);
++      });
++    }
++    saveDisplayCache(syncUpdate);
++  };
+   try {
+     const allResults = safeArray(
+       safeParse(localStorage?.getItem(ALL_RESULTS_KEY), [])
+@@ -555,51 +600,28 @@ export const saveUnifiedResult = ({
+       };
+     }
+     if (isPlainObject(rawResult)) savedResultObjects.set(rawResult, normalized);
+-    if (normalized.session.mode === "training") {
+-      try {
+-        const achievement = recordAchievementResult(normalized);
+-        normalized.achievement = achievement;
+-        normalized.rawResult = { ...normalized.rawResult, achievementEligibility: achievement };
+-      } catch (error) {
+-        console.warn("徽章進度暫存失敗，訓練結果仍會保存：", error);
+-      }
+-    }
+-    const safeRawResult = sanitizeForStorage({
+-      ...normalized.rawResult, resultId: normalized.resultId, behavioral: normalized.behavioral,
+-    });
+-    normalized.rawResult = safeRawResult;
+-
+-    if (normalized?.session?.mode === "training") {
+-      const reward = awardTrainingCoins({
+-        resultId: normalized.resultId,
+-        stars: normalized.summary?.stars,
+-        difficulty: normalized.session?.difficulty,
+-        childId: normalized.child?.childId || "default",
+-      });
+-      normalized.reward = {
+-        coins: reward.awarded ? reward.amount : 0,
+-        coinBalance: reward.economy?.coins || 0,
+-        awarded: reward.awarded,
+-      };
+-    }
+-
++    // The research acquisition must be durable before any reward or progress.
+     normalized.syncStatus = "pending";
+-    normalized.rawResult.syncStatus = "pending";
++    normalized.rawResult = { ...normalized.rawResult, resultId: normalized.resultId,
++      behavioral: normalized.behavioral, syncStatus: "pending" };
+     queueAttempted = true;
+     queueGameResult(normalized);
+     queued = true;
+ 
+-    saveDisplayCache();
++    finishLocalSave();
+     reportResultStorageRecovered(`cache:${normalized.resultId}`);
+-
+-    if (normalized?.session?.mode === "training") {
+-      completeActiveRecommendation(normalized).catch((recommendationError) => {
+-        console.warn("Adaptive recommendation outcome sync failed:", recommendationError);
+-      });
+-    }
+   } catch (error) {
+     console.warn("統一結果資料儲存失敗：", error);
+-    if (queued) reportResultStorageFailure(error, { source: `cache:${normalized.resultId}`, retry: saveDisplayCache });
++    if (queued) reportResultStorageFailure(error, { source: `cache:${normalized.resultId}`,
++      retry: completionEffectsApplied ? saveDisplayCache : finishLocalSave });
++    else if (queueAttempted) {
++      // A queue-only retry would skip the completion pipeline (history,
++      // achievements and reward). Resume the same acquisition after storage
++      // recovers; its persisted IDs keep reward and upload retries idempotent.
++      reportResultStorageFailure(error, { source: `outbox:${normalized.resultId}`,
++        retry: () => saveUnifiedResult({ rawResult: normalized.rawResult,
++          gameId, mode, difficulty, child, route, visibleRoles, saveLegacy }) });
++    }
+     else if (!queueAttempted) reportResultStorageFailure(error, { source: "read" });
+     if (!queued) throw error;
+   }
+diff --git a/src/utils/resultManager.test.js b/src/utils/resultManager.test.js
+index 8a78840..5997e9a 100644
+--- a/src/utils/resultManager.test.js
++++ b/src/utils/resultManager.test.js
+@@ -19,6 +19,16 @@ const save = (rawResult, mode = "training", childId = "child-1") => saveUnifiedR
+   rawResult, mode, gameId: "DCCS", child: { childId },
+ });
+ 
++test("failed durable queue cannot award coins or advance a stage", () => {
++  queueGameResult.mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
++  const warning = jest.spyOn(console, "warn").mockImplementation(() => {});
++  expect(() => save({ stageId: "must-stay-incomplete", completed: true, stars: 3 })).toThrow("Full");
++  expect(awardTrainingCoins).not.toHaveBeenCalled();
++  expect(completeActiveRecommendation).not.toHaveBeenCalled();
++  expect(Object.keys(localStorage).some((key) => key.startsWith("ef_training_progress_v1:"))).toBe(false);
++  warning.mockRestore();
++});
++
+ test("LB keeps its official finalScore and averageReactionTime in the saved summary", () => {
+   const raw = { finalScore: 98, averageReactionTime: 290, accuracy: 100,
+     trials: [{ stageId: "forward", stepIndex: 0, isCorrect: true }] };
+diff --git a/src/utils/resultSync.js b/src/utils/resultSync.js
+index 89c55ce..efb2185 100644
+--- a/src/utils/resultSync.js
++++ b/src/utils/resultSync.js
+@@ -2,6 +2,8 @@ import { getPatientById, saveGameResultToCloud } from "../lib/database";
+ import { supabase } from "../lib/supabaseClient";
+ import { createBehavioralId } from "../analytics/trials/buildBehavioralHierarchy";
+ import { isTemporaryGameTesting } from "../temporaryGameTesting/runtime";
++import { completeActiveRecommendation, readActiveRecommendation } from "../analytics/recommendation/onlineRecommendation";
++import { recordTrainingStageProgress } from "./trainingStageProgress";
+ 
+ export const RESULT_OUTBOX_PREFIX = "efGameResultOutbox:";
+ export const RESULT_SYNC_EVENT = "ef-game-result-sync";
+@@ -17,6 +19,7 @@ const fallbackTabId = createBehavioralId();
+ let accountId = null;
+ let worker = null;
+ const storageFailures = new Map();
++const retryAfter = new Map();
+ 
+ function storageErrorKind(error) {
+   if (error?.name === "QuotaExceededError" || /quota/i.test(error?.message || "")) return "quota";
+@@ -109,8 +112,7 @@ export function reportResultStorageFailure(error, { source = "cache", retry, own
+ }
+ 
+ export function reportResultStorageRecovered(source) {
+-  storageFailures.delete(source);
+-  notify();
++  if (storageFailures.delete(source)) notify();
+ }
+ 
+ export async function retryResultStorage() {
+@@ -183,10 +185,11 @@ export function getResultSyncState() {
+       storageError: failures.length > 0,
+       storageErrorKind: failure ? storageErrorKind(failure.error) : null,
+       storageErrorSource,
++      unsafeToContinue: failures.some(([source]) => source.startsWith("outbox:") || source === "read" || source === "mirrors"),
+     };
+   } catch (error) {
+     return { pending: 0, active: 0, online: navigator.onLine !== false, syncing: false, storageError: true,
+-      storageErrorKind: storageErrorKind(error), storageErrorSource: "read" };
++      storageErrorKind: storageErrorKind(error), storageErrorSource: "read", unsafeToContinue: true };
+   }
+ }
+ 
+@@ -194,6 +197,18 @@ function notify() {
+   window.dispatchEvent(new CustomEvent(RESULT_SYNC_EVENT));
+ }
+ 
++export function assertResultStorageCapacity() {
++  const key = `efGameStorageCapacityProbe:${fallbackTabId}`;
++  try {
++    localStorage.setItem(key, "0".repeat(1024));
++    if (localStorage.getItem(key)?.length !== 1024) throw new Error("Storage write not acknowledged");
++    storageFailures.delete("outbox:capacity");
++  } catch (error) {
++    reportResultStorageFailure(error, { source: "outbox:capacity", retry: assertResultStorageCapacity });
++    throw error;
++  } finally { localStorage.removeItem(key); }
++}
++
+ export function queueGameResult(result, options = {}) {
+   if (isTemporaryGameTesting()) return null;
+   const ownerId = options.ownerId !== undefined
+@@ -208,6 +223,7 @@ export function queueGameResult(result, options = {}) {
+     activeTabId: options.activeTabId || null,
+     revision: createBehavioralId(),
+     updatedAt: new Date().toISOString(),
++    recommendation: result.session?.mode === "training" ? readActiveRecommendation(result.child?.childId) : null,
+   };
+   try {
+     // Each record has its own key. Pending uploads are never truncated with the
+@@ -216,7 +232,10 @@ export function queueGameResult(result, options = {}) {
+     storageFailures.delete(`outbox:${result.resultId}`);
+   } catch (error) {
+     reportResultStorageFailure(error, { source: `outbox:${result.resultId}`, ownerId,
+-      retry: () => queueGameResult(result, { ownerId, activeTabId: entry.activeTabId }) });
++      retry: () => {
++        queueGameResult(result, { ownerId, activeTabId: entry.activeTabId });
++        recordTrainingStageProgress(result);
++      } });
+     throw error;
+   }
+   notify();
+@@ -285,13 +304,14 @@ function markLocalResultSynced(resultId, syncState, syncStatus = "synced") {
+   });
+ }
+ 
+-async function uploadPendingResults() {
++async function uploadPendingResults({ respectBackoff = false } = {}) {
+   const ownerId = accountId;
+   if (!ownerId || navigator.onLine === false) return;
+   const attempted = new Set();
+   while (navigator.onLine !== false && accountId === ownerId) {
+     const entry = readResultOutbox().find((candidate) =>
+       !candidate.activeTabId && (!candidate.ownerId || candidate.ownerId === ownerId) && !attempted.has(candidate.revision)
++        && (!respectBackoff || (retryAfter.get(candidate.result.resultId)?.at || 0) <= Date.now())
+     );
+     if (!entry) break;
+     attempted.add(entry.revision);
+@@ -313,6 +333,10 @@ async function uploadPendingResults() {
+         || saved.syncState?.researchHierarchy !== "verified"
+         || saved.syncState.expectedTrialCount !== entry.result.trials?.length
+         || saved.syncState.verifiedTrialCount !== saved.syncState.expectedTrialCount) continue;
++      // Retry the persisted decision even after reload or a display-cache failure.
++      // If its outcome is unavailable, retain the full acquisition for retry.
++      if (entry.recommendation) await completeActiveRecommendation(entry.result, entry.recommendation);
++      retryAfter.delete(entry.result.resultId);
+       const key = `${RESULT_OUTBOX_PREFIX}${entry.result.resultId}`;
+       const latest = JSON.parse(localStorage.getItem(key) || "null");
+       // A completion or a new checkpoint can arrive during an older upload.
+@@ -322,6 +346,8 @@ async function uploadPendingResults() {
+         notify();
+       }
+     } catch (error) {
++      const failures = (retryAfter.get(entry.result.resultId)?.failures || 0) + 1;
++      retryAfter.set(entry.result.resultId, { failures, at: Date.now() + Math.min(300000, RETRY_MS * (2 ** Math.min(failures - 1, 4))) });
+       if (error.syncState) {
+         const key = `${RESULT_OUTBOX_PREFIX}${entry.result.resultId}`;
+         const latest = JSON.parse(localStorage.getItem(key) || "null");
+@@ -337,15 +363,15 @@ async function uploadPendingResults() {
+   }
+ }
+ 
+-export function flushResultOutbox() {
++export function flushResultOutbox(options = {}) {
+   if (worker) return worker;
+   worker = Promise.resolve().then(async () => {
+     if (navigator.locks?.request) {
+       await navigator.locks.request("ef-game-result-upload", { ifAvailable: true }, async (lock) => {
+-        if (lock) await uploadPendingResults();
++        if (lock) await uploadPendingResults(options);
+       });
+     } else {
+-      await uploadPendingResults();
++      await uploadPendingResults(options);
+     }
+   }).catch(() => {
+     // Storage or connectivity may disappear while the worker is running.
+@@ -362,7 +388,7 @@ export function flushResultOutbox() {
+ 
+ function scheduleSync() {
+   // Supabase auth callbacks must return before starting another auth operation.
+-  window.setTimeout(() => { void flushResultOutbox(); }, 0);
++  window.setTimeout(() => { void flushResultOutbox({ respectBackoff: true }); }, 0);
+ }
+ 
+ export function startResultSync() {
+diff --git a/src/utils/useTrainingAchievementAssignment.js b/src/utils/useTrainingAchievementAssignment.js
+index cbcea1d..c94b1df 100644
+--- a/src/utils/useTrainingAchievementAssignment.js
++++ b/src/utils/useTrainingAchievementAssignment.js
+@@ -25,7 +25,8 @@ export function createTrainingAchievementAssignment({ gameId, difficulty, diffic
+     policyVersion: ACHIEVEMENT_POLICY_VERSION,
+     id: `${gameId}-${issuedAt}-${Math.random().toString(36).slice(2, 10)}`,
+     gameId, childId: String(childId), source, difficulty, difficultyLabel, trainingLevel,
+-    stageId: plan?.stageId || state.trainingStageId || params.get("stage") || null, issuedAt,
++    stageId: plan?.stageId || state.trainingStageId || params.get("stage") || null,
++    recommendationId: plan?.recommendationId || null, issuedAt,
+   };
+ }
+ 

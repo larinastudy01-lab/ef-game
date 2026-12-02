@@ -1163,6 +1163,7 @@ const TrainingPage_SRT = () => {
       sessionId: trainingStageInfo.sessionId,
       stageId: trainingStageInfo.stageId,
       level: trainingStageInfo.level,
+      trainingLevel: trainingStageInfo.level,
       trainingOrder: trainingStageInfo.order,
       trainingTotal: trainingStageInfo.total,
       todayKey: trainingStageInfo.todayKey,
@@ -1238,16 +1239,6 @@ const TrainingPage_SRT = () => {
       aiAnalysis,
     };
 
-    saveTrainingStageProgress(finalStars, resultPayload);
-    localStorage.setItem(
-      getChildStorageKey("srtTrainingResult", currentChild.childId),
-      JSON.stringify(resultPayload)
-    );
-    localStorage.setItem(
-      getChildStorageKey("lastSrtTrainingResult", currentChild.childId),
-      JSON.stringify(resultPayload)
-    );
-
     try {
       const saveResult = saveUnifiedResult({
         rawResult: resultPayload,
@@ -1263,8 +1254,20 @@ const TrainingPage_SRT = () => {
         console.error("SRT 雲端同步失敗，結果已保存在本機：", error);
       });
     } catch (error) {
-      console.error("SRT 結果同步失敗，結果已保存在本機：", error);
+      console.error("SRT 紀錄尚未安全保存，請重試：", error);
+      return;
     }
+
+    saveTrainingStageProgress(finalStars, resultPayload);
+    localStorage.setItem(
+      getChildStorageKey("srtTrainingResult", currentChild.childId),
+      JSON.stringify(resultPayload)
+    );
+    localStorage.setItem(
+      getChildStorageKey("lastSrtTrainingResult", currentChild.childId),
+      JSON.stringify(resultPayload)
+    );
+
 
     setGamePhase("ending");
   };
