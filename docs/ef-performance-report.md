@@ -32,3 +32,8 @@
 ## 尚未量測／不可推論
 
 真實 Trial／Game Result 保存、PostgREST／Supabase、reward/pull 更新、下一關媒體載入及完整切換的 production Median／P95／Maximum 均尚無有效前後比較。已建立獨立 native DB 並執行 28 項整合，但尚無完整負載前後比較及原裝置資料；這些效能項目仍為 BLOCKED；沒有證據認定「多人上線」是原問題主因。origin estimate 與 LocalStorage quota 不能互換。正式庫壓測與跨裝置恢復未執行；真實 native DB 的 RLS 已測出兩項跨個案關聯缺口，並未宣稱與標準 Docker Supabase 完全等價。
+
+
+## 後續全站稽核（2026-12-03）
+
+此文件保留前次量測背景。最新全站帳號隔離快取、系統字型、/site/ 發布來源修復與實測，請看 [全站稽核](performance-audit.md)、[前後比較](performance-before-after.md) 與 [原始數據](performance-test-results.json)。新舊測試條件不同，不能直接混合為同一組正式服務改善幅度。

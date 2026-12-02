@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
+import { currentVerificationTicket, getVerifiedPatient, getVerifiedRole, getVerifiedUser, invalidateVerifiedAccess, invalidateVerifiedPatients, isVerificationCurrent, observeVerifiedAuth } from "../lib/accessVerification";
+import { measurePhase, measureSync } from "../lib/performance";
+import { ACTIVE_PATIENT_EVENT } from "../utils/activePatientStorage";
 import { areResultMirrorsReady, RESULT_SYNC_EVENT, retryResultStorage } from "../utils/resultSync";
 import { isTemporaryGameTesting } from "../temporaryGameTesting/runtime";
 import "./ResultAccessRoute.css";
@@ -9,13 +12,17 @@ const FAMILY_ROLES = ["guardian", "parent"];
 const CLINICAL_ROLES = ["clinician", "medical", "doctor"];
 const CHECK_TIMEOUT_MS = 10000;
 const FOCUS_CHECK_INTERVAL_MS = 30000;
+const mirrorsReady = (owner) => measureSync("access.mirrors", () => areResultMirrorsReady(owner));
 
 function resultPatientId(state) {
   const result = state.resultData || state.result || {};
   const explicit = [state.childId, state.patientId, result.childId, result.patientId,
     result.patient_id, result.child?.childId, result.child?.id].filter(Boolean).map(String);
   if (new Set(explicit).size > 1) return null;
-  if (explicit.length) return explicit[0];
+  if (explicit.length) {
+    const active = localStorage.getItem("ef_active_patient_id") || sessionStorage.getItem("ef_active_patient_id");
+    return !active || active === explicit[0] ? explicit[0] : null;
+  }
   for (const storage of [localStorage, sessionStorage]) {
     for (const key of ["ef_active_patient_id", "currentChildId", "selectedChildId", "currentPatientId", "selectedPatientId"]) {
       const id = storage.getItem(key);
@@ -38,6 +45,7 @@ export default function ResultAccessRoute({ children, audience = "family", allow
   const scope = `${location.key}:${audience}:${requirePatient}`;
   const [access, setAccess] = useState({ state: "checking", ownerId: null });
   const [retryCount, setRetryCount] = useState(0);
+  const [patientRevision, setPatientRevision] = useState(0);
   const testing = allowGameTesting && isTemporaryGameTesting();
   useEffect(() => {
     if (testing) return undefined;
@@ -51,7 +59,7 @@ export default function ResultAccessRoute({ children, audience = "family", allow
     let recoverStorage = retryCount > 0;
     const commit = (state, ownerId = null) => {
       currentState = state;
-      if (active) setAccess({ state, ownerId, scope, locationState: location.state });
+      if (active) setAccess({ state, ownerId, scope, locationState: location.state, ticket: currentVerificationTicket() });
     };
     const invalidate = () => {
       ++revision;
@@ -76,7 +84,7 @@ export default function ResultAccessRoute({ children, audience = "family", allow
           // An account/mirror change during either database request must not
           // authorize a legacy reader with another account's cached results.
           if (observedOwner !== ownerId) return;
-          if (!areResultMirrorsReady(ownerId)) { commit("storage", ownerId); return; }
+          if (!mirrorsReady(ownerId)) { commit("storage", ownerId); return; }
           lastValidatedAt = Date.now();
         }
         commit(state, ownerId);
@@ -86,36 +94,35 @@ export default function ResultAccessRoute({ children, audience = "family", allow
         invalidate();
         commit("timeout");
       }, CHECK_TIMEOUT_MS);
-      const read = (query) => query.abortSignal ? query.abortSignal(request.controller.signal) : query;
       try {
         if (recoverStorage) {
           recoverStorage = false;
-          await retryResultStorage();
+          invalidateVerifiedAccess();
+          await measurePhase("access.storage-retry", retryResultStorage);
           if (!current()) return;
         }
-        const auth = await supabase.auth.getUser();
+        const user = await getVerifiedUser();
         if (!current()) return;
-        if (auth.error || !auth.data?.user) { finish("denied"); return; }
-        const ownerId = auth.data.user.id;
+        if (!user) { finish("denied"); return; }
+        const ownerId = user.id;
         if (observedOwner !== undefined && observedOwner !== ownerId) { finish("denied"); return; }
         observedOwner = ownerId;
-        if (!areResultMirrorsReady(ownerId)) { finish("storage", ownerId); return; }
-        const profile = await read(supabase.from("profiles").select("role").eq("id", ownerId).maybeSingle());
+        if (!mirrorsReady(ownerId)) { finish("storage", ownerId); return; }
+        const role = await getVerifiedRole(user);
         if (!current()) return;
-        const role = String(profile.data?.role || "").trim().toLowerCase();
         const allowed = audience === "clinical" ? CLINICAL_ROLES
           : audience === "shared" ? [...FAMILY_ROLES, ...CLINICAL_ROLES] : FAMILY_ROLES;
-        if (profile.error || !allowed.includes(role)) { finish("denied"); return; }
+        if (!allowed.includes(role)) { finish("denied"); return; }
         if (!requirePatient) { finish("allowed", ownerId); return; }
         const patientId = resultPatientId(location.state || {});
         if (!patientId) { finish("denied"); return; }
-        const patient = await read(supabase.from("patients").select("id,guardian_id").eq("id", patientId).maybeSingle());
+        const patient = await getVerifiedPatient(user, patientId);
         if (!current()) return;
-        if (patient.error || !patient.data || (FAMILY_ROLES.includes(role) && patient.data.guardian_id !== ownerId)) {
+        if (!patient || (FAMILY_ROLES.includes(role) && patient.guardian_id !== ownerId)) {
           finish("denied"); return;
         }
         finish("allowed", ownerId);
-      } catch { finish("denied"); }
+      } catch (error) { finish(error?.code === "VERIFICATION_TIMEOUT" ? "timeout" : "denied"); }
       finally {
         window.clearTimeout(request.timer);
         if (inFlight === request) inFlight = null;
@@ -128,7 +135,7 @@ export default function ResultAccessRoute({ children, audience = "family", allow
     };
     const syncChanged = () => {
       if (!observedOwner) return;
-      const ready = areResultMirrorsReady(observedOwner);
+      const ready = mirrorsReady(observedOwner);
       if (currentState === "allowed" && !ready) {
         invalidate();
         commit("storage", observedOwner);
@@ -138,13 +145,16 @@ export default function ResultAccessRoute({ children, audience = "family", allow
       }
     };
     const focusChanged = () => {
+      measureSync("access.focus-online", () => undefined);
       if (currentState === "allowed" && areResultMirrorsReady(observedOwner)
         && Date.now() - lastValidatedAt < FOCUS_CHECK_INTERVAL_MS) return;
       refresh();
     };
+    refresh(); // Establish the shared observer before this route's subscription.
     // Auth callbacks must return before making another Supabase auth request.
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       if (!active) return;
+      measureSync("access.auth-event", () => observeVerifiedAuth(event, session));
       const nextOwner = session?.user?.id || null;
       if (event === "SIGNED_OUT") {
         observedOwner = null;
@@ -163,10 +173,17 @@ export default function ResultAccessRoute({ children, audience = "family", allow
       commit("checking");
       scheduleRefresh();
     });
-    refresh();
     window.addEventListener(RESULT_SYNC_EVENT, syncChanged);
     window.addEventListener("focus", focusChanged);
     window.addEventListener("online", focusChanged);
+    const patientChanged = () => {
+      if (!requirePatient) return;
+      invalidateVerifiedPatients();
+      invalidate(); commit("checking"); setPatientRevision(value => value + 1);
+    };
+    const storageChanged = (event) => { if (event.key === "ef_active_patient_id") patientChanged(); };
+    window.addEventListener(ACTIVE_PATIENT_EVENT, patientChanged);
+    window.addEventListener("storage", storageChanged);
     return () => {
       active = false;
       invalidate();
@@ -174,14 +191,16 @@ export default function ResultAccessRoute({ children, audience = "family", allow
       window.removeEventListener(RESULT_SYNC_EVENT, syncChanged);
       window.removeEventListener("focus", focusChanged);
       window.removeEventListener("online", focusChanged);
+      window.removeEventListener(ACTIVE_PATIENT_EVENT, patientChanged);
+      window.removeEventListener("storage", storageChanged);
     };
-  }, [audience, location.key, location.state, testing, requirePatient, scope, retryCount]);
+  }, [audience, location.key, location.state, testing, requirePatient, scope, retryCount, patientRevision]);
 
   if (testing) return children;
   // A route/selected-patient change must not reuse the preceding page's grant
   // for the render before its new effect begins.
   const state = access.scope === scope && access.locationState === location.state ? access.state : "checking";
-  if (state === "allowed" && areResultMirrorsReady(access.ownerId)) return children;
+  if (state === "allowed" && isVerificationCurrent(access.ticket) && areResultMirrorsReady(access.ownerId)) return children;
   const storageBlocked = state === "storage" || state === "allowed";
   const checking = state === "checking";
   const title = checking ? "正在準備頁面" : state === "timeout" ? "連線時間較長"

@@ -7,6 +7,9 @@ import StartButton from "../asset/home/start.webp";
 import BuildStartButton from "../asset/home/bu_start.webp";
 import DeleteButton from "../asset/home/delete.webp";
 import ReturnButton from "../asset/return.webp";
+import { currentVerificationTicket, getVerifiedPatient, getVerifiedUser, invalidateVerifiedPatients, isVerificationCurrent } from "../lib/accessVerification";
+import { areResultMirrorsReady } from "../utils/resultSync";
+import { measurePhase } from "../lib/performance";
 import {
   getMyPatients,
   createMyPatient,
@@ -86,7 +89,6 @@ const AVATAR_OPTIONS = [
   { key: "meerkats", label: "狐獴", src: MeerkatsAvatar, legacy: "🐿️" },
 ];
 
-const DEFAULT_CHILDREN = [];
 
 const legacyAvatarMap = AVATAR_OPTIONS.reduce((map, avatar) => {
   map[avatar.legacy] = avatar.key;
@@ -399,32 +401,24 @@ const normalizeChild = (child, index = 0) => {
   };
 };
 
-const getInitialChildren = () => {
-  const childrenProfiles = safeParse(localStorage.getItem(STORAGE_KEYS.children), []);
+const childCacheKey = (owner) => `efChildrenProfiles:${owner}`;
+const readOwnedChildren = (owner) => {
+  if (!owner || !areResultMirrorsReady(owner)) return [];
+  const owned = localStorage.getItem(childCacheKey(owner));
+  if (owned !== null) { const rows = safeParse(owned, []); return Array.isArray(rows) ? rows : []; }
+  // Legacy mirrors are readable only after the current account's isolation gate.
+  // Never delete the legacy source while migrating unsynced local children.
+  const legacy = safeParse(localStorage.getItem(STORAGE_KEYS.children), []);
+  if (Array.isArray(legacy) && legacy.length) return legacy.filter(child => !child.guardian_id || child.guardian_id === owner);
   const patients = safeParse(localStorage.getItem(STORAGE_KEYS.patients), []);
-  const source = Array.isArray(childrenProfiles) && childrenProfiles.length > 0 ? childrenProfiles : patients;
-
-  if (!Array.isArray(source) || source.length === 0) {
-    localStorage.setItem(STORAGE_KEYS.children, JSON.stringify(DEFAULT_CHILDREN));
-    return DEFAULT_CHILDREN;
-  }
-
-  const normalized = source.map(normalizeChild);
-  localStorage.setItem(STORAGE_KEYS.children, JSON.stringify(normalized));
-  return normalized;
+  return Array.isArray(patients) ? patients.filter(child => child.guardian_id === owner) : [];
 };
-
-const mergeCloudPatientsWithLocalCache = (cloudPatients = []) => {
-  const localChildren = safeParse(localStorage.getItem(STORAGE_KEYS.children), []);
-  const normalizedCloud = Array.isArray(cloudPatients) ? cloudPatients.map(normalizeChild) : [];
-  const normalizedLocal = Array.isArray(localChildren) ? localChildren.map(normalizeChild) : [];
-
-  const cloudIds = new Set(normalizedCloud.map((child) => child.childId));
-  const localOnlyChildren = normalizedLocal.filter(
-    (child) => child.syncStatus === "local-only" && !cloudIds.has(child.childId)
-  );
-
-  return [...localOnlyChildren, ...normalizedCloud];
+const getInitialChildren = () => readOwnedChildren(currentVerificationTicket().ownerId).map(normalizeChild);
+const mergeCloudPatientsWithLocalCache = (cloudPatients = [], owner) => {
+  const local = readOwnedChildren(owner).map(normalizeChild);
+  const cloud = Array.isArray(cloudPatients) ? cloudPatients.map(normalizeChild) : [];
+  const cloudIds = new Set(cloud.map(child => child.childId));
+  return [...local.filter(child => child.syncStatus === "local-only" && !cloudIds.has(child.childId)), ...cloud];
 };
 
 const ChildSelectPage = () => {
@@ -433,6 +427,11 @@ const ChildSelectPage = () => {
   const [isAdding, setIsAdding] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [syncError, setSyncError] = useState("");
+  const [syncRevision, setSyncRevision] = useState(0);
+  const [isWriting, setIsWriting] = useState(false);
+  const [selecting, setSelecting] = useState(null);
+  const [ownerTicket] = useState(currentVerificationTicket);
   const [formData, setFormData] = useState({
     nickname: "",
     birthday: "",
@@ -444,9 +443,10 @@ const ChildSelectPage = () => {
   const birthdayLimits = getBirthdayLimits();
 
   const saveChildren = (nextChildren) => {
+    if (!isVerificationCurrent(ownerTicket) || !areResultMirrorsReady(ownerTicket.ownerId)) throw new Error("登入狀態已變更，請重新登入。");
     const normalized = nextChildren.map(normalizeChild);
     setChildren(normalized);
-    localStorage.setItem(STORAGE_KEYS.children, JSON.stringify(normalized));
+    localStorage.setItem(childCacheKey(ownerTicket.ownerId), JSON.stringify(normalized));
   };
 
   useEffect(() => {
@@ -454,33 +454,42 @@ const ChildSelectPage = () => {
 
     const loadCloudPatients = async () => {
       setIsSyncing(true);
+      setSyncError("");
       try {
         const cloudPatients = await getMyPatients();
-        if (ignore) return;
+        if (ignore || !isVerificationCurrent(ownerTicket) || !areResultMirrorsReady(ownerTicket.ownerId)) return;
 
-        const merged = mergeCloudPatientsWithLocalCache(cloudPatients);
+        const merged = mergeCloudPatientsWithLocalCache(cloudPatients, ownerTicket.ownerId);
         setChildren(merged);
-        localStorage.setItem(STORAGE_KEYS.children, JSON.stringify(merged));
+        localStorage.setItem(childCacheKey(ownerTicket.ownerId), JSON.stringify(merged));
       } catch (error) {
-        console.warn("Supabase 兒童資料讀取失敗，改用本機快取：", error);
+        if (!ignore && isVerificationCurrent(ownerTicket)) setSyncError("幼兒資料同步未完成。已保留本機資料；請檢查網路後重試。選擇角色時仍需確認個案權限。");
       } finally {
         if (!ignore) setIsSyncing(false);
       }
     };
 
-    loadCloudPatients();
+    void measurePhase("patients.first-render", () => new Promise(resolve => requestAnimationFrame(resolve)));
+    void loadCloudPatients();
 
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [ownerTicket, syncRevision]);
 
   const saveCurrentChild = (child) => {
     return setActivePatient(child);
   };
 
-  const selectChild = (child) => {
-    if (isSyncing) return;
+  const selectChild = async (child) => {
+    if (isWriting || selecting) return;
+    setSelecting(child.childId); setSyncError("");
+    try {
+      const user = await getVerifiedUser();
+      const patient = user && await getVerifiedPatient(user, child.childId);
+      if (!isVerificationCurrent(ownerTicket) || !patient || patient.guardian_id !== user?.id) {
+        throw new Error("目前無法確認這個幼兒的存取權限，請同步後再試。尚未同步的本機資料會保留。");
+      }
 
     const previousChildId = getActivePatientId();
     const childToSave = { ...child, selectedAt: new Date().toISOString() };
@@ -499,6 +508,8 @@ const ChildSelectPage = () => {
         child: childToSave,
       },
     });
+    } catch (error) { if (isVerificationCurrent(ownerTicket)) setSyncError(error?.message || "無法確認個案權限，請重試。"); }
+    finally { setSelecting(null); }
   };
 
   const openAddChildModal = () => {
@@ -532,6 +543,7 @@ const ChildSelectPage = () => {
 
     const avatarIcon = normalizeAvatarKey(formData.avatarIcon, children.length);
     setIsSyncing(true);
+    setIsWriting(true);
     setErrorMessage("");
 
     try {
@@ -602,6 +614,7 @@ const ChildSelectPage = () => {
       });
     } finally {
       setIsSyncing(false);
+      setIsWriting(false);
     }
   };
 
@@ -619,6 +632,7 @@ const ChildSelectPage = () => {
     const nextChildren = children.filter((item) => item.childId !== childId);
 
     setIsSyncing(true);
+    setIsWriting(true);
     setErrorMessage("");
 
     try {
@@ -644,6 +658,7 @@ const ChildSelectPage = () => {
       setErrorMessage("刪除失敗，請確認網路或稍後再試。");
     } finally {
       setIsSyncing(false);
+      setIsWriting(false);
     }
   };
 
@@ -1285,6 +1300,7 @@ const ChildSelectPage = () => {
       </button>
 
       <section className="child-board" aria-label="兒童角色卡選擇" aria-busy={isSyncing}>
+        {syncError && <div role="alert"><p>{syncError}</p><button type="button" onClick={() => { invalidateVerifiedPatients(); setSyncRevision(value => value + 1); }}>重新同步</button></div>}
         <div className="child-tag">選擇角色</div>
 
         <header className="child-header">
@@ -1331,7 +1347,7 @@ const ChildSelectPage = () => {
                       className="role-card-main"
                       onClick={() => selectChild(child)}
                       aria-label={`選擇 ${child.nickname || child.name}`}
-                      disabled={isSyncing}
+                      disabled={isWriting || Boolean(selecting)}
                     >
                       <div className="role-avatar-frame">
                         <div className="role-avatar" aria-hidden="true">
@@ -1348,7 +1364,7 @@ const ChildSelectPage = () => {
                     </button>
 
                     <div className="role-actions">
-                      <button type="button" className="image-button" onClick={() => selectChild(child)} aria-label="開始任務" disabled={isSyncing}>
+                      <button type="button" className="image-button" onClick={() => selectChild(child)} aria-label="開始任務" disabled={isWriting || Boolean(selecting)}>
                         <img width={1024} height={341} src={StartButton} alt="開始任務" className="start-img" />
                       </button>
 

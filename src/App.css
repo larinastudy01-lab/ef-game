@@ -2,7 +2,7 @@ html,
 body,
 #root,
 #root * {
-  font-family: "ProjectFont", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif !important;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif !important;
 }
 
 button,
@@ -10,7 +10,7 @@ input,
 textarea,
 select,
 option {
-  font-family: "ProjectFont", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif !important;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif !important;
 }
 
 .route-loading {
@@ -23,8 +23,8 @@ option {
   font-weight: 800;
 }
 
-/* The home screen is illustrated artwork. Do not fetch the 22 MB project font
-   for image alt text or its small settings controls during first paint. */
+/* Illustrated screens and text pages share installed system fonts. The original
+   font remains available but is no longer a mandatory 22 MB page dependency. */
 html:has(.app-home),
 body:has(.app-home),
 #root:has(.app-home),

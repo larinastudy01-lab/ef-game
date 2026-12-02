@@ -2,6 +2,7 @@ export const ACTIVE_PATIENT_ID_KEY = "ef_active_patient_id";
 export const ACTIVE_PATIENT_KEY = "ef_active_patient";
 export const ACTIVE_PATIENT_VERSION_KEY = "ef_active_patient_version";
 export const ACTIVE_PATIENT_STORAGE_VERSION = 1;
+export const ACTIVE_PATIENT_EVENT = "ef-active-patient-changed";
 
 const LEGACY_ID_KEYS = [
   "currentChildId", "selectedChildId", "childId",
@@ -78,6 +79,7 @@ export function setActivePatient(patient) {
   const normalized = normalizePatient(patient);
   if (!normalized) throw new Error("Cannot activate a patient without an id.");
 
+  const previousId = safeGet(availableStorages()[0], ACTIVE_PATIENT_ID_KEY);
   const serialized = JSON.stringify(normalized);
   // Do not use Array#some here: it would stop after localStorage succeeds and
   // leave sessionStorage aliases stale for pages that still read that store.
@@ -89,6 +91,7 @@ export function setActivePatient(patient) {
   if (!wroteToStorage) {
     throw new Error("Active patient could not be saved in browser storage.");
   }
+  if (previousId !== normalized.childId) window.dispatchEvent(new Event(ACTIVE_PATIENT_EVENT));
   return normalized;
 }
 
@@ -136,6 +139,7 @@ export function getActivePatientId() {
 }
 
 export function clearActivePatient() {
+  const previousId = safeGet(availableStorages()[0], ACTIVE_PATIENT_ID_KEY);
   const allKeys = [
     ACTIVE_PATIENT_VERSION_KEY,
     ACTIVE_PATIENT_ID_KEY,
@@ -153,4 +157,5 @@ export function clearActivePatient() {
       }
     }
   }
+  if (previousId) window.dispatchEvent(new Event(ACTIVE_PATIENT_EVENT));
 }

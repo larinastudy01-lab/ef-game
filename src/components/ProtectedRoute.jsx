@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
 import { isSessionExpiredError } from "../lib/authErrors";
+import { currentVerificationTicket, getVerifiedRole, getVerifiedUser, invalidateVerifiedAccess, isVerificationCurrent, observeVerifiedAuth } from "../lib/accessVerification";
 
 const ACCESS_STATE = {
   checking: "checking",
@@ -24,44 +25,47 @@ function ProtectedRoute({ children, allowedRoles = NO_ROLE_RESTRICTIONS, redirec
   const location = useLocation();
   const [accessState, setAccessState] = useState(ACCESS_STATE.checking);
   const [authExpired, setAuthExpired] = useState(false);
+  const [ticket, setTicket] = useState(null);
+  const [retry, setRetry] = useState(0);
+  const roleScope = allowedRoles.map(normalizeRole).sort().join(",");
+  const [verifiedScope, setVerifiedScope] = useState("");
 
   useEffect(() => {
     let active = true;
     let revision = 0;
     let authTimer;
+    let deadline;
+    let observedOwner;
+    let pending = false;
+    let lastValidated = 0;
 
-    const validateUser = async (knownUser) => {
+    const validateUser = async () => {
+      if (pending) return;
+      pending = true;
       const request = ++revision;
       const current = () => active && request === revision;
+      deadline = window.setTimeout(() => { if (current()) { ++revision; pending = false; setAccessState("timeout"); } }, 10000);
       try {
-        let user = knownUser;
-        if (!user) {
-          const { data, error } = await supabase.auth.getUser();
-          if (error) throw error;
-          user = data.user;
-        }
+        const user = await getVerifiedUser();
+        if (!current()) return;
+        observedOwner = user?.id || null;
 
         if (!user) {
           if (current()) { setAuthExpired(true); setAccessState(ACCESS_STATE.denied); }
           return;
         }
 
-        if (allowedRoles.length === 0) {
-          if (current()) { setAuthExpired(false); setAccessState(ACCESS_STATE.allowed); }
+        if (!roleScope) {
+          if (current()) { setAuthExpired(false); setTicket(currentVerificationTicket()); setVerifiedScope(roleScope); lastValidated = Date.now(); setAccessState(ACCESS_STATE.allowed); }
           return;
         }
 
-        const { data: profile, error: profileError } = await supabase
-          .from("profiles")
-          .select("role")
-          .eq("id", user.id)
-          .maybeSingle();
-
-        if (profileError) throw profileError;
+        const role = await getVerifiedRole(user);
         if (current()) {
           setAuthExpired(false);
+          setTicket(currentVerificationTicket()); setVerifiedScope(roleScope); lastValidated = Date.now();
           setAccessState(
-            isAllowedRole(profile?.role, allowedRoles)
+            isAllowedRole(role, roleScope ? roleScope.split(",") : [])
               ? ACCESS_STATE.allowed
               : ACCESS_STATE.denied
           );
@@ -69,7 +73,9 @@ function ProtectedRoute({ children, allowedRoles = NO_ROLE_RESTRICTIONS, redirec
       } catch (error) {
         // Fail closed: a profile/network error must never reveal a protected page.
         console.warn("Protected route validation failed:", error);
-        if (current()) { setAuthExpired(isSessionExpiredError(error)); setAccessState(ACCESS_STATE.denied); }
+        if (current()) { setAuthExpired(isSessionExpiredError(error)); setAccessState(error?.code === "VERIFICATION_TIMEOUT" ? "timeout" : isSessionExpiredError(error) ? ACCESS_STATE.denied : "error"); }
+      } finally {
+        if (request === revision) { window.clearTimeout(deadline); pending = false; }
       }
     };
 
@@ -77,8 +83,11 @@ function ProtectedRoute({ children, allowedRoles = NO_ROLE_RESTRICTIONS, redirec
 
     const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
       if (!active) return;
+      observeVerifiedAuth(event, session);
       if (event === "SIGNED_OUT") {
         ++revision;
+        pending = false;
+        window.clearTimeout(deadline);
         window.clearTimeout(authTimer);
         setAuthExpired(true);
         setAccessState(ACCESS_STATE.denied);
@@ -88,25 +97,38 @@ function ProtectedRoute({ children, allowedRoles = NO_ROLE_RESTRICTIONS, redirec
       // INITIAL_SESSION can arrive before getUser() finishes. Ignore an empty
       // initial event so it cannot race the authoritative validation above.
       if (!session?.user) return;
+      if (event === "INITIAL_SESSION" && observedOwner === undefined) { observedOwner = session.user.id; return; }
+      if (session.user.id === observedOwner && ["INITIAL_SESSION", "SIGNED_IN", "TOKEN_REFRESHED"].includes(event)) return;
+      observedOwner = session.user.id;
 
       setAccessState(ACCESS_STATE.checking);
       const scheduled = ++revision;
+      pending = false;
+      window.clearTimeout(deadline);
       window.clearTimeout(authTimer);
       // Return from the auth callback before requesting authenticated data.
       authTimer = window.setTimeout(() => {
-        if (active && scheduled === revision) void validateUser(session.user);
+        if (active && scheduled === revision) void validateUser();
       }, 0);
     });
 
+    const refresh = () => {
+      if (Date.now() - lastValidated < 30000 || pending) return;
+      setAccessState(ACCESS_STATE.checking); void validateUser();
+    };
+    window.addEventListener("focus", refresh); window.addEventListener("online", refresh);
     return () => {
       active = false;
       ++revision;
       window.clearTimeout(authTimer);
+      window.clearTimeout(deadline);
+      window.removeEventListener("focus", refresh); window.removeEventListener("online", refresh);
       authListener.subscription.unsubscribe();
     };
-  }, [allowedRoles]);
+  }, [roleScope, retry]);
 
-  if (accessState === ACCESS_STATE.checking) {
+  if (accessState === "timeout" || accessState === "error") return <div className="route-loading" role="alert"><div><p>連線時間較長，請檢查網路後重試。</p><button onClick={() => { invalidateVerifiedAccess(); setAccessState(ACCESS_STATE.checking); setRetry(value => value + 1); }}>重新嘗試</button></div></div>;
+  if (accessState === ACCESS_STATE.checking || (accessState === ACCESS_STATE.allowed && (verifiedScope !== roleScope || !isVerificationCurrent(ticket)))) {
     return <div className="route-loading">載入中...</div>;
   }
 

@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { supabase } from "../../lib/supabaseClient";
+import { getVerifiedUser, observeVerifiedAuth } from "../../lib/accessVerification";
 
 const Context = createContext(null);
 export const useProfessionalWorkspace = () => useContext(Context);
@@ -14,8 +15,8 @@ export function ProfessionalWorkspaceProvider({ children }) {
   useEffect(() => {
     let active = true; let authEventSeen = false;
     const assign = (owner) => { if (active) setState((current) => current.owner === owner ? current : { owner, patientId: "", drafts: {} }); };
-    supabase.auth.getUser().then(({ data }) => { if (!authEventSeen) assign(data?.user?.id || null); }).catch(() => assign(null));
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => { authEventSeen = true; assign(session?.user?.id || null); });
+    getVerifiedUser().then((user) => { if (!authEventSeen) assign(user?.id || null); }).catch(() => assign(null));
+    const { data } = supabase.auth.onAuthStateChange((event, session) => { observeVerifiedAuth(event, session); authEventSeen = true; assign(session?.user?.id || null); });
     return () => { active = false; data?.subscription?.unsubscribe(); };
   }, []);
   const selectPatient = useCallback((owner, patientId) => setState((current) => current.owner === owner ? { ...current, patientId } : current), []);
