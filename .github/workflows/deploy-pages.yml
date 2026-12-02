@@ -30,6 +30,9 @@ jobs:
           cache: npm
 
       - name: Install dependencies
+        env:
+          # Static Pages does not execute the server-side ONNX CUDA backend.
+          ONNXRUNTIME_NODE_INSTALL: skip
         run: npm ci --legacy-peer-deps --no-audit --no-fund
 
       - name: Build game
