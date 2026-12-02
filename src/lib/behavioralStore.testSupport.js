@@ -97,7 +97,13 @@ export function createBehavioralStore() {
       }
     }
   }
-  store.client = { from: jest.fn((table) => new Query(table)) };
+  store.client = { from: jest.fn((table) => new Query(table)),
+    rpc: jest.fn(async (name, { target_patient_id: patientId }) => {
+      if (name !== "ensure_research_participant") throw new Error("Unexpected RPC " + name);
+      const { data, error } = await new Query("research_participants")
+        .upsert({ patient_id: patientId }, { onConflict: "patient_id" }).select("id").single();
+      return { data: data?.id || null, error };
+    }) };
   return store;
 }
 

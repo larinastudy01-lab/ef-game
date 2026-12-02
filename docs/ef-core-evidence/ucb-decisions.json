@@ -18,7 +18,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 1,
-      "durationMs": 1.3684000000000651
+      "durationMs": 1.200900000000047
     },
     {
       "candidates": [
@@ -37,7 +37,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 2,
-      "durationMs": 0.12350000000014916
+      "durationMs": 0.11560000000008586
     },
     {
       "candidates": [
@@ -56,7 +56,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 3,
-      "durationMs": 0.06309999999984939
+      "durationMs": 0.06340000000000146
     },
     {
       "candidates": [
@@ -75,7 +75,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 4,
-      "durationMs": 0.048900000000003274
+      "durationMs": 0.04820000000017899
     },
     {
       "candidates": [
@@ -94,7 +94,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 5,
-      "durationMs": 0.04419999999981883
+      "durationMs": 0.044100000000071304
     },
     {
       "candidates": [
@@ -113,7 +113,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 6,
-      "durationMs": 0.04169999999999163
+      "durationMs": 0.042200000000093496
     },
     {
       "candidates": [
@@ -132,7 +132,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 7,
-      "durationMs": 0.04980000000000473
+      "durationMs": 0.03910000000018954
     },
     {
       "candidates": [
@@ -151,7 +151,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 8,
-      "durationMs": 0.04070000000001528
+      "durationMs": 0.05529999999998836
     },
     {
       "candidates": [
@@ -170,7 +170,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 9,
-      "durationMs": 0.07999999999992724
+      "durationMs": 0.08999999999991815
     },
     {
       "candidates": [
@@ -189,7 +189,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 10,
-      "durationMs": 0.10140000000001237
+      "durationMs": 0.11130000000002838
     },
     {
       "candidates": [
@@ -208,7 +208,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 11,
-      "durationMs": 0.07539999999994507
+      "durationMs": 0.08169999999995525
     },
     {
       "candidates": [
@@ -227,7 +227,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 12,
-      "durationMs": 0.024100000000089494
+      "durationMs": 0.02659999999991669
     },
     {
       "candidates": [
@@ -246,7 +246,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 13,
-      "durationMs": 0.015599999999949432
+      "durationMs": 0.01880000000005566
     },
     {
       "candidates": [
@@ -265,7 +265,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 14,
-      "durationMs": 0.01269999999999527
+      "durationMs": 0.01890000000003056
     },
     {
       "candidates": [
@@ -284,7 +284,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 15,
-      "durationMs": 0.017200000000002547
+      "durationMs": 0.018500000000130967
     },
     {
       "candidates": [
@@ -303,7 +303,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 16,
-      "durationMs": 0.025599999999940337
+      "durationMs": 0.011400000000094224
     },
     {
       "candidates": [
@@ -322,7 +322,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 17,
-      "durationMs": 0.013799999999946522
+      "durationMs": 0.021700000000009823
     },
     {
       "candidates": [
@@ -341,7 +341,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 18,
-      "durationMs": 0.011200000000144428
+      "durationMs": 0.010300000000142973
     },
     {
       "candidates": [
@@ -360,7 +360,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 19,
-      "durationMs": 0.012799999999970169
+      "durationMs": 0.010200000000168075
     },
     {
       "candidates": [
@@ -379,7 +379,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 20,
-      "durationMs": 0.01269999999999527
+      "durationMs": 0.009900000000016007
     },
     {
       "candidates": [
@@ -398,7 +398,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 21,
-      "durationMs": 0.011500000000069122
+      "durationMs": 0.00980000000004111
     },
     {
       "candidates": [
@@ -417,7 +417,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 22,
-      "durationMs": 0.013300000000072032
+      "durationMs": 0.009499999999889042
     },
     {
       "candidates": [
@@ -436,7 +436,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 23,
-      "durationMs": 0.012899999999945067
+      "durationMs": 0.00980000000004111
     },
     {
       "candidates": [
@@ -455,7 +455,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 24,
-      "durationMs": 0.014699999999947977
+      "durationMs": 0.00980000000004111
     },
     {
       "candidates": [
@@ -474,7 +474,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 25,
-      "durationMs": 0.010200000000168075
+      "durationMs": 0.014400000000023283
     },
     {
       "candidates": [
@@ -493,7 +493,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 26,
-      "durationMs": 0.010399999999890497
+      "durationMs": 0.009700000000066211
     },
     {
       "candidates": [
@@ -512,7 +512,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 27,
-      "durationMs": 0.01759999999990214
+      "durationMs": 0.00959999999986394
     },
     {
       "candidates": [
@@ -531,7 +531,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 28,
-      "durationMs": 0.016800000000102955
+      "durationMs": 0.009899999999788633
     },
     {
       "candidates": [
@@ -550,7 +550,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 29,
-      "durationMs": 0.018100000000004002
+      "durationMs": 0.009900000000016007
     },
     {
       "candidates": [
@@ -569,7 +569,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 30,
-      "durationMs": 0.009900000000016007
+      "durationMs": 0.009600000000091313
     },
     {
       "candidates": [
@@ -588,7 +588,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 31,
-      "durationMs": 0.009400000000141517
+      "durationMs": 0.00980000000004111
     },
     {
       "candidates": [
@@ -607,7 +607,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 32,
-      "durationMs": 0.009900000000016007
+      "durationMs": 0.009700000000066211
     },
     {
       "candidates": [
@@ -626,7 +626,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 33,
-      "durationMs": 0.009600000000091313
+      "durationMs": 0.009500000000116415
     },
     {
       "candidates": [
@@ -645,7 +645,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 34,
-      "durationMs": 0.010099999999965803
+      "durationMs": 0.013500000000021828
     },
     {
       "candidates": [
@@ -664,7 +664,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 35,
-      "durationMs": 0.009500000000116415
+      "durationMs": 0.009600000000091313
     },
     {
       "candidates": [
@@ -683,7 +683,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 36,
-      "durationMs": 0.009400000000141517
+      "durationMs": 0.009500000000116415
     },
     {
       "candidates": [
@@ -710,7 +710,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 1,
-      "durationMs": 0.028599999999869397
+      "durationMs": 0.02769999999986794
     },
     {
       "candidates": [
@@ -737,7 +737,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 2,
-      "durationMs": 0.030600000000049477
+      "durationMs": 0.023500000000012733
     },
     {
       "candidates": [
@@ -764,7 +764,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 3,
-      "durationMs": 0.05330000000003565
+      "durationMs": 0.0705000000000382
     },
     {
       "candidates": [
@@ -791,7 +791,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 4,
-      "durationMs": 0.01340000000004693
+      "durationMs": 0.015899999999874126
     },
     {
       "candidates": [
@@ -818,7 +818,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 5,
-      "durationMs": 0.01520000000004984
+      "durationMs": 0.015599999999949432
     },
     {
       "candidates": [
@@ -845,7 +845,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 6,
-      "durationMs": 0.017899999999826832
+      "durationMs": 0.012100000000145883
     },
     {
       "candidates": [
@@ -872,7 +872,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 7,
-      "durationMs": 0.011400000000094224
+      "durationMs": 0.019900000000006912
     },
     {
       "candidates": [
@@ -899,7 +899,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 8,
-      "durationMs": 0.011799999999993815
+      "durationMs": 0.015199999999822467
     },
     {
       "candidates": [
@@ -926,7 +926,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 9,
-      "durationMs": 0.011199999999917054
+      "durationMs": 0.09969999999998436
     },
     {
       "candidates": [
@@ -953,7 +953,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 10,
-      "durationMs": 0.012500000000045475
+      "durationMs": 0.02779999999984284
     },
     {
       "candidates": [
@@ -980,7 +980,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 11,
-      "durationMs": 0.014099999999871216
+      "durationMs": 0.02359999999998763
     },
     {
       "candidates": [
@@ -1007,7 +1007,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 12,
-      "durationMs": 0.015299999999797365
+      "durationMs": 0.02349999999978536
     },
     {
       "candidates": [
@@ -1034,7 +1034,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 13,
-      "durationMs": 0.013300000000072032
+      "durationMs": 0.017699999999877036
     },
     {
       "candidates": [
@@ -1061,7 +1061,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 14,
-      "durationMs": 0.016499999999950887
+      "durationMs": 0.02109999999993306
     },
     {
       "candidates": [
@@ -1088,7 +1088,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 15,
-      "durationMs": 0.014400000000023283
+      "durationMs": 0.011799999999993815
     },
     {
       "candidates": [
@@ -1115,7 +1115,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 16,
-      "durationMs": 0.014499999999998181
+      "durationMs": 0.011299999999891952
     },
     {
       "candidates": [
@@ -1142,7 +1142,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 17,
-      "durationMs": 0.014599999999973079
+      "durationMs": 0.011700000000018917
     },
     {
       "candidates": [
@@ -1169,7 +1169,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 18,
-      "durationMs": 0.01499999999987267
+      "durationMs": 0.011099999999942156
     },
     {
       "candidates": [
@@ -1196,7 +1196,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 19,
-      "durationMs": 0.014499999999998181
+      "durationMs": 0.011199999999917054
     },
     {
       "candidates": [
@@ -1223,7 +1223,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 20,
-      "durationMs": 0.014799999999922875
+      "durationMs": 0.011499999999841748
     },
     {
       "candidates": [
@@ -1250,7 +1250,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 21,
-      "durationMs": 0.02119999999990796
+      "durationMs": 0.011299999999891952
     },
     {
       "candidates": [
@@ -1277,7 +1277,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 22,
-      "durationMs": 0.011300000000119326
+      "durationMs": 0.015600000000176806
     },
     {
       "candidates": [
@@ -1304,7 +1304,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 23,
-      "durationMs": 0.011299999999891952
+      "durationMs": 0.01209999999991851
     },
     {
       "candidates": [
@@ -1331,7 +1331,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 24,
-      "durationMs": 0.011400000000094224
+      "durationMs": 0.011799999999993815
     },
     {
       "candidates": [
@@ -1358,7 +1358,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 25,
-      "durationMs": 0.011500000000069122
+      "durationMs": 0.011099999999942156
     },
     {
       "candidates": [
@@ -1385,7 +1385,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 26,
-      "durationMs": 0.011200000000144428
+      "durationMs": 0.011099999999942156
     },
     {
       "candidates": [
@@ -1412,7 +1412,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 27,
-      "durationMs": 0.011099999999942156
+      "durationMs": 0.01110000000016953
     },
     {
       "candidates": [
@@ -1439,7 +1439,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 28,
-      "durationMs": 0.010999999999967258
+      "durationMs": 0.011099999999942156
     },
     {
       "candidates": [
@@ -1466,7 +1466,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 29,
-      "durationMs": 0.0159000000001015
+      "durationMs": 0.015099999999847569
     },
     {
       "candidates": [
@@ -1493,7 +1493,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 30,
-      "durationMs": 0.011799999999993815
+      "durationMs": 0.011199999999917054
     },
     {
       "candidates": [
@@ -1520,7 +1520,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 31,
-      "durationMs": 0.011700000000018917
+      "durationMs": 0.011300000000119326
     },
     {
       "candidates": [
@@ -1547,7 +1547,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 32,
-      "durationMs": 0.011599999999816646
+      "durationMs": 0.011300000000119326
     },
     {
       "candidates": [
@@ -1574,7 +1574,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 33,
-      "durationMs": 0.012400000000070577
+      "durationMs": 0.01209999999991851
     },
     {
       "candidates": [
@@ -1601,7 +1601,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 34,
-      "durationMs": 0.011899999999968713
+      "durationMs": 0.011499999999841748
     },
     {
       "candidates": [
@@ -1628,7 +1628,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 35,
-      "durationMs": 0.011200000000144428
+      "durationMs": 0.011199999999917054
     },
     {
       "candidates": [
@@ -1655,7 +1655,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 36,
-      "durationMs": 0.0158000000001266
+      "durationMs": 0.011400000000094224
     },
     {
       "candidates": [
@@ -1690,7 +1690,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 1,
-      "durationMs": 0.014599999999973079
+      "durationMs": 0.020800000000008367
     },
     {
       "candidates": [
@@ -1725,7 +1725,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 2,
-      "durationMs": 0.012899999999945067
+      "durationMs": 0.018499999999903594
     },
     {
       "candidates": [
@@ -1760,7 +1760,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 3,
-      "durationMs": 0.02130000000011023
+      "durationMs": 0.031000000000176442
     },
     {
       "candidates": [
@@ -1795,7 +1795,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 4,
-      "durationMs": 0.016700000000128057
+      "durationMs": 0.024200000000064392
     },
     {
       "candidates": [
@@ -1830,7 +1830,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 5,
-      "durationMs": 0.01520000000004984
+      "durationMs": 0.022100000000136788
     },
     {
       "candidates": [
@@ -1865,7 +1865,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 6,
-      "durationMs": 0.013500000000021828
+      "durationMs": 0.02299999999991087
     },
     {
       "candidates": [
@@ -1900,7 +1900,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 7,
-      "durationMs": 0.013599999999996726
+      "durationMs": 0.019699999999829743
     },
     {
       "candidates": [
@@ -1935,7 +1935,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 8,
-      "durationMs": 0.020400000000108776
+      "durationMs": 0.020099999999956708
     },
     {
       "candidates": [
@@ -1970,7 +1970,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 9,
-      "durationMs": 0.01630000000000109
+      "durationMs": 0.014600000000200453
     },
     {
       "candidates": [
@@ -2005,7 +2005,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 10,
-      "durationMs": 0.01840000000015607
+      "durationMs": 0.013799999999946522
     },
     {
       "candidates": [
@@ -2040,7 +2040,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 11,
-      "durationMs": 0.01710000000002765
+      "durationMs": 0.012799999999970169
     },
     {
       "candidates": [
@@ -2075,7 +2075,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 12,
-      "durationMs": 0.018100000000004002
+      "durationMs": 0.013100000000122236
     },
     {
       "candidates": [
@@ -2110,7 +2110,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 13,
-      "durationMs": 0.016499999999950887
+      "durationMs": 0.013200000000097134
     },
     {
       "candidates": [
@@ -2145,7 +2145,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 14,
-      "durationMs": 0.019400000000132422
+      "durationMs": 0.013500000000021828
     },
     {
       "candidates": [
@@ -2180,7 +2180,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 15,
-      "durationMs": 0.013100000000122236
+      "durationMs": 0.017500000000154614
     },
     {
       "candidates": [
@@ -2215,7 +2215,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 16,
-      "durationMs": 0.014200000000073487
+      "durationMs": 0.013200000000097134
     },
     {
       "candidates": [
@@ -2250,7 +2250,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 17,
-      "durationMs": 0.012899999999945067
+      "durationMs": 0.012600000000020373
     },
     {
       "candidates": [
@@ -2285,7 +2285,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 18,
-      "durationMs": 0.012899999999945067
+      "durationMs": 0.013100000000122236
     },
     {
       "candidates": [
@@ -2320,7 +2320,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 19,
-      "durationMs": 0.013500000000021828
+      "durationMs": 0.013599999999996726
     },
     {
       "candidates": [
@@ -2355,7 +2355,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 20,
-      "durationMs": 0.013799999999946522
+      "durationMs": 0.01389999999992142
     },
     {
       "candidates": [
@@ -2425,7 +2425,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 22,
-      "durationMs": 0.013800000000173895
+      "durationMs": 0.017900000000054206
     },
     {
       "candidates": [
@@ -2460,7 +2460,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 23,
-      "durationMs": 0.01269999999999527
+      "durationMs": 0.0363999999999578
     },
     {
       "candidates": [
@@ -2495,7 +2495,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 24,
-      "durationMs": 0.01269999999999527
+      "durationMs": 0.035000000000081855
     },
     {
       "candidates": [
@@ -2530,7 +2530,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 25,
-      "durationMs": 0.01319999999986976
+      "durationMs": 0.026000000000067303
     },
     {
       "candidates": [
@@ -2565,7 +2565,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 26,
-      "durationMs": 0.013299999999844658
+      "durationMs": 0.023300000000062937
     },
     {
       "candidates": [
@@ -2600,7 +2600,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 27,
-      "durationMs": 0.02119999999990796
+      "durationMs": 0.02289999999993597
     },
     {
       "candidates": [
@@ -2635,7 +2635,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 28,
-      "durationMs": 0.01290000000017244
+      "durationMs": 2.903200000000197
     },
     {
       "candidates": [
@@ -2670,7 +2670,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 29,
-      "durationMs": 0.012999999999919964
+      "durationMs": 0.033599999999978536
     },
     {
       "candidates": [
@@ -2705,7 +2705,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 30,
-      "durationMs": 0.012999999999919964
+      "durationMs": 0.015499999999974534
     },
     {
       "candidates": [
@@ -2740,7 +2740,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 31,
-      "durationMs": 0.013800000000173895
+      "durationMs": 0.014300000000048385
     },
     {
       "candidates": [
@@ -2775,7 +2775,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 32,
-      "durationMs": 0.012899999999945067
+      "durationMs": 0.01340000000004693
     },
     {
       "candidates": [
@@ -2810,7 +2810,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 33,
-      "durationMs": 0.013399999999819556
+      "durationMs": 0.013499999999794454
     },
     {
       "candidates": [
@@ -2845,7 +2845,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 34,
-      "durationMs": 0.01689999999985048
+      "durationMs": 0.01340000000004693
     },
     {
       "candidates": [
@@ -2880,7 +2880,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 35,
-      "durationMs": 0.01689999999985048
+      "durationMs": 0.014699999999947977
     },
     {
       "candidates": [
@@ -2915,7 +2915,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 36,
-      "durationMs": 0.01759999999990214
+      "durationMs": 0.01269999999999527
     },
     {
       "candidates": [
@@ -2974,7 +2974,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 1,
-      "durationMs": 0.019000000000005457
+      "durationMs": 0.026700000000118962
     },
     {
       "candidates": [
@@ -3033,7 +3033,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 2,
-      "durationMs": 0.01880000000005566
+      "durationMs": 0.01630000000000109
     },
     {
       "candidates": [
@@ -3092,7 +3092,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 3,
-      "durationMs": 0.018000000000029104
+      "durationMs": 0.015100000000074942
     },
     {
       "candidates": [
@@ -3151,7 +3151,7 @@
       "selected": "ARI",
       "reward": 0.653235294117647,
       "totalPullsAfter": 4,
-      "durationMs": 0.023700000000189902
+      "durationMs": 0.028999999999996362
     },
     {
       "candidates": [
@@ -3210,7 +3210,7 @@
       "selected": "LB",
       "reward": 0.9201351351351351,
       "totalPullsAfter": 5,
-      "durationMs": 0.025200000000040745
+      "durationMs": 0.022099999999909414
     },
     {
       "candidates": [
@@ -3269,7 +3269,7 @@
       "selected": "DCCS",
       "reward": 0.5387500000000001,
       "totalPullsAfter": 6,
-      "durationMs": 0.019900000000006912
+      "durationMs": 0.019599999999854845
     },
     {
       "candidates": [
@@ -3328,7 +3328,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 7,
-      "durationMs": 0.051400000000057844
+      "durationMs": 0.06729999999993197
     },
     {
       "candidates": [
@@ -3387,7 +3387,7 @@
       "selected": "LB",
       "reward": 0.9201351351351351,
       "totalPullsAfter": 8,
-      "durationMs": 0.023099999999885767
+      "durationMs": 0.024499999999989086
     },
     {
       "candidates": [
@@ -3446,7 +3446,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 9,
-      "durationMs": 0.019000000000005457
+      "durationMs": 0.018299999999953798
     },
     {
       "candidates": [
@@ -3505,7 +3505,7 @@
       "selected": "ARI",
       "reward": 0.653235294117647,
       "totalPullsAfter": 10,
-      "durationMs": 0.026399999999966894
+      "durationMs": 0.021999999999934516
     },
     {
       "candidates": [
@@ -3564,7 +3564,7 @@
       "selected": "DCCS",
       "reward": 0.5387500000000001,
       "totalPullsAfter": 11,
-      "durationMs": 0.07889999999997599
+      "durationMs": 0.020099999999956708
     },
     {
       "candidates": [
@@ -3623,7 +3623,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 12,
-      "durationMs": 0.020199999999931606
+      "durationMs": 0.017900000000054206
     },
     {
       "candidates": [
@@ -3682,7 +3682,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 13,
-      "durationMs": 0.028699999999844295
+      "durationMs": 0.01939999999990505
     },
     {
       "candidates": [
@@ -3741,7 +3741,7 @@
       "selected": "LB",
       "reward": 0.9201351351351351,
       "totalPullsAfter": 14,
-      "durationMs": 0.04680000000007567
+      "durationMs": 0.019000000000005457
     },
     {
       "candidates": [
@@ -3800,7 +3800,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 15,
-      "durationMs": 0.0239000000001397
+      "durationMs": 0.018600000000105865
     },
     {
       "candidates": [
@@ -3859,7 +3859,7 @@
       "selected": "ARI",
       "reward": 0.653235294117647,
       "totalPullsAfter": 16,
-      "durationMs": 0.01689999999985048
+      "durationMs": 0.018299999999953798
     },
     {
       "candidates": [
@@ -3918,7 +3918,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 17,
-      "durationMs": 0.016699999999900683
+      "durationMs": 0.01869999999985339
     },
     {
       "candidates": [
@@ -3977,7 +3977,7 @@
       "selected": "LB",
       "reward": 0.9201351351351351,
       "totalPullsAfter": 18,
-      "durationMs": 0.017399999999952342
+      "durationMs": 0.019199999999955253
     },
     {
       "candidates": [
@@ -4036,7 +4036,7 @@
       "selected": "DCCS",
       "reward": 0.5387500000000001,
       "totalPullsAfter": 19,
-      "durationMs": 0.01700000000005275
+      "durationMs": 0.018000000000029104
     },
     {
       "candidates": [
@@ -4095,7 +4095,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 20,
-      "durationMs": 2.439200000000028
+      "durationMs": 0.05259999999998399
     },
     {
       "candidates": [
@@ -4154,7 +4154,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 21,
-      "durationMs": 0.0625
+      "durationMs": 0.0181999999999789
     },
     {
       "candidates": [
@@ -4213,7 +4213,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 22,
-      "durationMs": 0.04519999999979518
+      "durationMs": 0.016599999999925785
     },
     {
       "candidates": [
@@ -4272,7 +4272,7 @@
       "selected": "LB",
       "reward": 0.9201351351351351,
       "totalPullsAfter": 23,
-      "durationMs": 0.0340000000001055
+      "durationMs": 0.016700000000128057
     },
     {
       "candidates": [
@@ -4331,7 +4331,7 @@
       "selected": "ARI",
       "reward": 0.653235294117647,
       "totalPullsAfter": 24,
-      "durationMs": 0.019700000000057116
+      "durationMs": 0.024499999999989086
     },
     {
       "candidates": [
@@ -4390,7 +4390,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 25,
-      "durationMs": 0.01770000000010441
+      "durationMs": 0.01630000000000109
     },
     {
       "candidates": [
@@ -4449,7 +4449,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 26,
-      "durationMs": 0.016700000000128057
+      "durationMs": 0.015599999999949432
     },
     {
       "candidates": [
@@ -4508,7 +4508,7 @@
       "selected": "LB",
       "reward": 0.9201351351351351,
       "totalPullsAfter": 27,
-      "durationMs": 0.055600000000140426
+      "durationMs": 0.015999999999849024
     },
     {
       "candidates": [
@@ -4567,7 +4567,7 @@
       "selected": "DCCS",
       "reward": 0.5387500000000001,
       "totalPullsAfter": 28,
-      "durationMs": 0.042900000000145155
+      "durationMs": 0.01639999999997599
     },
     {
       "candidates": [
@@ -4626,7 +4626,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 29,
-      "durationMs": 0.03809999999998581
+      "durationMs": 0.015399999999999636
     },
     {
       "candidates": [
@@ -4685,7 +4685,7 @@
       "selected": "LB",
       "reward": 0.9201351351351351,
       "totalPullsAfter": 30,
-      "durationMs": 0.03509999999982938
+      "durationMs": 0.01700000000005275
     },
     {
       "candidates": [
@@ -4744,7 +4744,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 31,
-      "durationMs": 0.026499999999941792
+      "durationMs": 0.015499999999974534
     },
     {
       "candidates": [
@@ -4803,7 +4803,7 @@
       "selected": "PM",
       "reward": 0.4535714285714286,
       "totalPullsAfter": 32,
-      "durationMs": 0.017399999999952342
+      "durationMs": 0.014900000000125146
     },
     {
       "candidates": [
@@ -4862,7 +4862,7 @@
       "selected": "ARI",
       "reward": 0.653235294117647,
       "totalPullsAfter": 33,
-      "durationMs": 0.016200000000026193
+      "durationMs": 0.016499999999950887
     },
     {
       "candidates": [
@@ -4921,7 +4921,7 @@
       "selected": "CBT",
       "reward": 0.9474999999999999,
       "totalPullsAfter": 34,
-      "durationMs": 0.015799999999899228
+      "durationMs": 0.0159000000001015
     },
     {
       "candidates": [
@@ -4980,7 +4980,7 @@
       "selected": "LB",
       "reward": 0.9201351351351351,
       "totalPullsAfter": 35,
-      "durationMs": 0.016100000000051296
+      "durationMs": 0.015700000000151704
     },
     {
       "candidates": [
@@ -5039,7 +5039,7 @@
       "selected": "SRT",
       "reward": 0.8040322580645162,
       "totalPullsAfter": 36,
-      "durationMs": 0.016699999999900683
+      "durationMs": 0.015100000000074942
     }
   ]
 }

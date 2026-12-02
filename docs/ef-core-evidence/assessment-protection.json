@@ -1,6 +1,8 @@
 {
   "baseline": "70a233b91283d412a00ba627e9b94e68e34ef067",
   "normalizerUnchanged": true,
+  "participantOnlyTransportChange": true,
+  "reviewedTransportFile": "src/lib/behavioralSync.js",
   "evidence": [
     {
       "file": "src/analytics/recommendation/policies/UCBPolicy.js",
@@ -66,12 +68,6 @@
       "file": "src/config/srtAssessmentConfig.js",
       "before": "9fa30e90ac304c2f7dbb17d0694565f0e3a2a4f3fecdbfbf7a1bc0f04448e232",
       "after": "9fa30e90ac304c2f7dbb17d0694565f0e3a2a4f3fecdbfbf7a1bc0f04448e232",
-      "equal": true
-    },
-    {
-      "file": "src/lib/behavioralSync.js",
-      "before": "80062db7e16c002541466bc66dfb56b0995017ba22ecf4676d69984c2738a803",
-      "after": "80062db7e16c002541466bc66dfb56b0995017ba22ecf4676d69984c2738a803",
       "equal": true
     },
     {

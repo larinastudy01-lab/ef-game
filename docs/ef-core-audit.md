@@ -38,7 +38,7 @@ Console/Network：以上程式碼稽核本身不產生遊戲網路請求；故�
 
 ## 本輪結案狀態
 
-最終 Jest 1035/1035；來源保護 61 檔一致。需求矩陣 PASS 100、FAIL 0、BLOCKED 5、NOT RUN 0。可安全執行之主要修復已落地，但整體驗收未通過，未部署。
+最終 Jest 1042/1042；來源保護 60 檔一致。需求矩陣 PASS 100、FAIL 2、BLOCKED 3、NOT RUN 0。主要修復已落地，整體驗收未全數通過；依使用者最新指示先發布網站，發布狀態以 Pages workflow 與線上核對為準。
 
 詳細根因、步驟、Console／Network 範圍及限制見本目錄七份 ef-* 報告，與 artifacts/ef-core-audit 中本輪重新產生的 JSON、log、截圖。原兒童裝置的容量根因仍 BLOCKED；第一關 2..5 跨度的原實例 NOT REPRODUCED。
 

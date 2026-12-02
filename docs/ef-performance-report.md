@@ -1,6 +1,6 @@
 # 效能量測
 
-日期：2026-12-02（Asia/Taipei）。驗證基準：`70a233b91283d412a00ba627e9b94e68e34ef067`。本輪為修復審查版，未發布正式網站。
+更新日期：2026-12-03（Asia/Taipei）。驗證基準：`70a233b91283d412a00ba627e9b94e68e34ef067`。使用者最新指示先更新正式網址；目前為發布候選，資料庫驗收仍未全數通過。
 
 ## 顯示快取微量測
 
@@ -8,8 +8,8 @@
 
 | 版本 | Median ms | P95 ms | Maximum ms | 誤差／請求／逾時 | UTF-16 估計 bytes |
 |---|---:|---:|---:|---|---:|
-| before | 6.37 | 8.92 | 13.56 | 0 errors / 0 requests / 0 timeouts | 556746 |
-| after | 3.49 | 5.68 | 9.47 | 0 errors / 0 requests / 0 timeouts | 556746 |
+| before | 5.96 | 8.50 | 26.99 | 0 errors / 0 requests / 0 timeouts | 556746 |
+| after | 2.73 | 3.98 | 4.56 | 0 errors / 0 requests / 0 timeouts | 556746 |
 
 本輪沒有刪除原資料來降低容量，兩側 bytes 相同；改善來自重用序列化字串、Set 去重與移除重複 deep sanitize。不能把此時間換算成真實推薦 API 已快一半。詳 [原始量測](ef-core-evidence/display-cache-performance.json)。
 
@@ -31,4 +31,4 @@
 
 ## 尚未量測／不可推論
 
-真實 Trial／Game Result 保存、PostgREST／Supabase、reward/pull 更新、下一關媒體載入及完整切換的 production Median／P95／Maximum 均尚無有效前後比較。未取得隔離 DB 與原裝置，這些列為 BLOCKED；沒有證據認定「多人上線」是原問題主因。origin estimate 與 LocalStorage quota 不能互換。正式庫壓測、真實 RLS 與跨裝置恢復尚未執行。
+真實 Trial／Game Result 保存、PostgREST／Supabase、reward/pull 更新、下一關媒體載入及完整切換的 production Median／P95／Maximum 均尚無有效前後比較。已建立獨立 native DB 並執行 28 項整合，但尚無完整負載前後比較及原裝置資料；這些效能項目仍為 BLOCKED；沒有證據認定「多人上線」是原問題主因。origin estimate 與 LocalStorage quota 不能互換。正式庫壓測與跨裝置恢復未執行；真實 native DB 的 RLS 已測出兩項跨個案關聯缺口，並未宣稱與標準 Docker Supabase 完全等價。

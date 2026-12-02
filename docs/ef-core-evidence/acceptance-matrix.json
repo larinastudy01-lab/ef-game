@@ -2,10 +2,10 @@
   "scope": "requirement matrix; scope column limits each PASS",
   "tally": {
     "Total": 105,
-    "Executed": 100,
+    "Executed": 102,
     "PASS": 100,
-    "FAIL": 0,
-    "BLOCKED": 5,
+    "FAIL": 2,
+    "BLOCKED": 3,
     "NOT RUN": 0
   },
   "cases": [
@@ -749,17 +749,17 @@
       "id": "DB-01",
       "category": "共通驗收",
       "name": "實際 guardian／clinician／匿名 RLS",
-      "status": "BLOCKED",
-      "scope": "無隔離專案、測試憑證與資源聲明",
-      "proof": "isolated-integration.log"
+      "status": "FAIL",
+      "scope": "真實 native DB：一般角色正負向存取通過，但 I26／I28 跨個案關聯仍可插入；未套用 RLS 草稿",
+      "proof": "database-integration.json"
     },
     {
       "id": "DB-02",
       "category": "共通驗收",
       "name": "實際 Session／Trial／Game Result 冪等讀回",
-      "status": "BLOCKED",
-      "scope": "同上；測試在任何 HTTP 前被防護拒絕",
-      "proof": "isolated-integration.log"
+      "status": "FAIL",
+      "scope": "真實整合 25／28 PASS；六任務、穩定 ID、重試與 raw 讀回通過，I21 舊 SSG 仍被 CHECK 拒絕",
+      "proof": "database-integration.json"
     },
     {
       "id": "DB-03",
@@ -838,7 +838,7 @@
       "category": "共通驗收",
       "name": "正式頁面／protocol／scoring／SQL 不變",
       "status": "PASS",
-      "scope": "61 個來源檔 SHA-256 一致；完整 Jest 比較",
+      "scope": "60 個來源檔 SHA-256 一致；完整 Jest 比較",
       "proof": "assessment-protection.json"
     },
     {

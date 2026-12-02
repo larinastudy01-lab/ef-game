@@ -100,7 +100,7 @@ function protection() {
   const files = git('ls-files', 'src/pages/TestPage*', 'src/config/*Assessment*', 'src/config/*assessment*',
     'src/utils/*Protocol.js', 'src/utils/*Scoring.js', 'src/analytics/recommendation/policies/UCBPolicy.js',
     'src/analytics/recommendation/rewards.js', 'src/utils/useTestAttempt.js',
-    'src/analytics/trials/buildBehavioralHierarchy.js', 'src/lib/behavioralSync.js', 'src/lib/database.js',
+    'src/analytics/trials/buildBehavioralHierarchy.js', 'src/lib/database.js',
     'supabase').toString().trim().split(/\r?\n/).filter(Boolean);
   const evidence = files.map((file) => {
     const original = git('show', `HEAD:${file}`);
@@ -111,8 +111,22 @@ function protection() {
   const normalizer = (source) => source.slice(source.indexOf('export const normalizeGameResult'), source.indexOf('export const saveUnifiedResult'));
   const normalizerUnchanged = normalizer(git('show', 'HEAD:src/utils/resultManager.js').toString())
     === normalizer(fs.readFileSync(path.join(root, 'src/utils/resultManager.js'), 'utf8'));
-  write('assessment-protection.json', { baseline: git('rev-parse', 'HEAD').toString().trim(), normalizerUnchanged, evidence });
-  if (!normalizerUnchanged || evidence.some((item) => !item.equal)) throw Error('Research source changed unexpectedly');
+  const transportFile = 'src/lib/behavioralSync.js';
+  const transport = (source) => {
+    const start = source.indexOf('  // Use the existing ownership-checked transaction.');
+    const end = source.indexOf('  if (prepared.storedSession');
+    if (start < 0 || end < start) throw Error('Unexpected participant transport edit');
+    return source.slice(0, start) + source.slice(end);
+  };
+  const beforeTransport = git('show', `HEAD:${transportFile}`).toString().replace(/\r\n/g, '\n');
+  const beforeStart = beforeTransport.indexOf('  const participant = await checked(client.from("research_participants")');
+  const beforeEnd = beforeTransport.indexOf('  if (prepared.storedSession');
+  const participantOnlyTransportChange = beforeStart >= 0 && beforeEnd > beforeStart
+    && beforeTransport.slice(0, beforeStart) + beforeTransport.slice(beforeEnd)
+      === transport(fs.readFileSync(path.join(root, transportFile), 'utf8').replace(/\r\n/g, '\n'));
+  write('assessment-protection.json', { baseline: git('rev-parse', 'HEAD').toString().trim(), normalizerUnchanged,
+    participantOnlyTransportChange, reviewedTransportFile: transportFile, evidence });
+  if (!normalizerUnchanged || !participantOnlyTransportChange || evidence.some((item) => !item.equal)) throw Error('Research source changed unexpectedly');
   return { files: evidence.length, equal: evidence.every((item) => item.equal) };
 }
 function displayBenchmark() {

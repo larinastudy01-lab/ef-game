@@ -369,6 +369,101 @@ index 36f39bc..e408571 100644
 +    </details>}
    </div>;
  }
+diff --git a/src/lib/behavioralStore.testSupport.js b/src/lib/behavioralStore.testSupport.js
+index 4fec127..a713b89 100644
+--- a/src/lib/behavioralStore.testSupport.js
++++ b/src/lib/behavioralStore.testSupport.js
+@@ -97,7 +97,13 @@ export function createBehavioralStore() {
+       }
+     }
+   }
+-  store.client = { from: jest.fn((table) => new Query(table)) };
++  store.client = { from: jest.fn((table) => new Query(table)),
++    rpc: jest.fn(async (name, { target_patient_id: patientId }) => {
++      if (name !== "ensure_research_participant") throw new Error("Unexpected RPC " + name);
++      const { data, error } = await new Query("research_participants")
++        .upsert({ patient_id: patientId }, { onConflict: "patient_id" }).select("id").single();
++      return { data: data?.id || null, error };
++    }) };
+   return store;
+ }
+ 
+diff --git a/src/lib/behavioralSync.js b/src/lib/behavioralSync.js
+index b7b51a7..414e99c 100644
+--- a/src/lib/behavioralSync.js
++++ b/src/lib/behavioralSync.js
+@@ -123,10 +123,20 @@ export async function readBehavioralDerivations(client, trialIds) {
+ 
+ export async function persistVerifiedBehavioralHierarchy(client, prepared, patientId) {
+   let { hierarchy } = prepared;
+-  const participant = await checked(client.from("research_participants")
+-    .upsert({ patient_id: patientId }, { onConflict: "patient_id" }).select("id").single());
+-  if (!participant?.id) fail("participant not acknowledged");
+-  const participantId = participant.id;
++  // Use the existing ownership-checked transaction. INSERT ... RETURNING can
++  // fail the participant SELECT policy before its self-lookup sees the new row.
++  const { data: acknowledgedId, error: participantError } = await client.rpc(
++    "ensure_research_participant", { target_patient_id: patientId });
++  if (participantError && !["PGRST202", "42883"].includes(participantError.code)) throw participantError;
++  let participantId = acknowledgedId;
++  if (participantError) {
++    // Older deployments may lack the RPC. Keep their existing RLS-enforced
++    // path; an authorization or transport error must never trigger fallback.
++    const participant = await checked(client.from("research_participants")
++      .upsert({ patient_id: patientId }, { onConflict: "patient_id" }).select("id").single());
++    participantId = participant?.id;
++  }
++  if (typeof participantId !== "string" || !participantId) fail("participant not acknowledged");
+   if (prepared.storedSession && prepared.storedSession.participant_id !== participantId) fail("participant association differs");
+   const session = hierarchy.session;
+   const task = hierarchy.taskSession;
+diff --git a/src/lib/database.test.js b/src/lib/database.test.js
+index fe20b7b..892c66f 100644
+--- a/src/lib/database.test.js
++++ b/src/lib/database.test.js
+@@ -10,7 +10,7 @@ import { TRIAL_PROCESSING_VERSION } from "../analytics/trials/constants";
+ import { startResultSync, queueGameResult, flushResultOutbox, readResultOutbox } from "../utils/resultSync";
+ 
+ jest.mock("./supabaseClient", () => ({
+-  supabase: { supabaseUrl: "http://127.0.0.1:54321", auth: { getUser: jest.fn(), onAuthStateChange: jest.fn() }, from: jest.fn() },
++  supabase: { supabaseUrl: "http://127.0.0.1:54321", auth: { getUser: jest.fn(), onAuthStateChange: jest.fn() }, from: jest.fn(), rpc: jest.fn() },
+ }));
+ let store;
+ const networkError = () => ({ data: null, error: new Error("Network interrupted") });
+@@ -20,6 +20,33 @@ beforeEach(() => {
+   store.tables.profiles.push({ id: "owner-a", role: "clinician" });
+   supabase.auth.getUser.mockResolvedValue({ data: { user: { id: "owner-a" } } });
+   supabase.from.mockImplementation(store.client.from);
++  supabase.rpc.mockImplementation(store.client.rpc);
++});
++
++test("first participant uses the existing ownership RPC without a direct table upsert", async () => {
++  await saveGameResultToCloud(behavioralResult());
++  expect(supabase.rpc).toHaveBeenCalledWith("ensure_research_participant", { target_patient_id: "child-1" });
++  expect(supabase.from.mock.calls.some(([table]) => table === "research_participants")).toBe(false);
++});
++
++test.each(["42501", "PGRST301", "NETWORK_ERROR"])("participant RPC %s stays pending without a direct-table fallback", async (code) => {
++  supabase.rpc.mockResolvedValueOnce({ data: null, error: { code, message: "Participant refused" } });
++  await expect(saveGameResultToCloud(behavioralResult())).rejects.toMatchObject({ code,
++    syncState: { gameResult: "saved", researchHierarchy: "pending" } });
++  expect(store.tables.behavioral_trials).toHaveLength(0);
++  expect(supabase.from.mock.calls.some(([table]) => table === "research_participants")).toBe(false);
++});
++
++test.each(["PGRST202", "42883"])("only a missing participant RPC (%s) uses the legacy RLS path", async (code) => {
++  supabase.rpc.mockResolvedValueOnce({ data: null, error: { code } });
++  expect((await saveGameResultToCloud(behavioralResult())).syncState.researchHierarchy).toBe("verified");
++  expect(supabase.from.mock.calls.some(([table]) => table === "research_participants")).toBe(true);
++});
++
++test("an empty participant RPC acknowledgement never advances the hierarchy", async () => {
++  supabase.rpc.mockResolvedValueOnce({ data: null, error: null });
++  await expect(saveGameResultToCloud(behavioralResult())).rejects.toThrow("participant not acknowledged");
++  expect(store.tables.behavioral_trials).toHaveLength(0);
+ });
+ 
+ test("an account change before upload never writes under the other account", async () => {
 diff --git a/src/pages/GameMenuPage.jsx b/src/pages/GameMenuPage.jsx
 index 2e7ef11..02d3858 100644
 --- a/src/pages/GameMenuPage.jsx

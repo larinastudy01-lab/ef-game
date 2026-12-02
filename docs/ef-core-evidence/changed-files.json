@@ -5,6 +5,9 @@
   "src/analytics/recommendation/decisionLog.js",
   "src/analytics/recommendation/onlineRecommendation.js",
   "src/components/ResultSyncStatus.jsx",
+  "src/lib/behavioralStore.testSupport.js",
+  "src/lib/behavioralSync.js",
+  "src/lib/database.test.js",
   "src/pages/GameMenuPage.jsx",
   "src/pages/TrainingPage_ARI.jsx",
   "src/pages/TrainingPage_CBT.jsx",
@@ -74,5 +77,6 @@
   "docs/ef-core-evidence/after-map-1180x820.png",
   "docs/ef-core-evidence/after-map-390x844.png",
   "docs/ef-core-evidence/after-pm-completed-ipad.png",
-  "docs/ef-core-evidence/update-environment-preflight.json"
+  "docs/ef-core-evidence/update-environment-preflight.json",
+  "docs/ef-core-evidence/database-integration.json"
 ]

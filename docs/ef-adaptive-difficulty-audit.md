@@ -1,6 +1,6 @@
 # 適性難度及正式評測隔離
 
-日期：2026-12-02（Asia/Taipei）。驗證基準：`70a233b91283d412a00ba627e9b94e68e34ef067`。本輪為修復審查版，未發布正式網站。
+更新日期：2026-12-03（Asia/Taipei）。驗證基準：`70a233b91283d412a00ba627e9b94e68e34ef067`。使用者最新指示先更新正式網址；目前為發布候選，資料庫驗收仍未全數通過。
 
 | 任務 | 本輪訓練處理 | 保留規則與證據 |
 |---|---|---|
@@ -13,6 +13,6 @@
 
 跨任務 UCB 只選 task；每個 task 的難度來自自己的已完成結果／既有 analyzer，未探索任務從入門開始。未完成或保存失敗不推進難度。
 
-正式 TestPage、AssessmentConfig、Protocol、Scoring 及 UCB／Reward 來源均與基準一致：[61 檔來源保護](ef-core-evidence/assessment-protection.json)。本輪新增的是日常地圖訓練單位的執行邊界，不宣稱舊日常訓練與新訓練的試次分組完全相同；研究分析應保留本輪程式版本與實際 spanPlan／stage。
+正式 TestPage、AssessmentConfig、Protocol、Scoring 及 UCB／Reward 來源均與基準一致：[60 檔來源保護](ef-core-evidence/assessment-protection.json)。本輪新增的是日常地圖訓練單位的執行邊界，不宣稱舊日常訓練與新訓練的試次分組完全相同；研究分析應保留本輪程式版本與實際 spanPlan／stage。
 
 原回報「第一關 2、3、4、5 個物件」未在相同裝置重現：目前基準 level 1 僅配置 2，level 2～5 才有多跨度。程式可重現單關跨跨度，但不能據此推定幼兒當時載入的級別與部署配置。未改動 analyzer 的升降門檻或星級公式。

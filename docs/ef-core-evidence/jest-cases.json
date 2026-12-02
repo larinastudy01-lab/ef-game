@@ -665,6 +665,136 @@
     "status": "passed"
   },
   {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "training completes all selected-level trials with mixed answers",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "training completes all selected-level trials with all-wrong answers",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "training queue failure cannot enter the ending or write a completion flag",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "beginner uses the selected level, rule order and time limit",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "easy uses the selected level, rule order and time limit",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "medium uses the selected level, rule order and time limit",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "hard uses the selected level, rule order and time limit",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "expert uses the selected level, rule order and time limit",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "3-second hint counts once; 15-second timeout advances and saves no answer",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "hard times out after 10 seconds without an answer hint",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "wind ends with one correct response and never carries into the next question",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "wind ends with one wrong response and never carries into the next question",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "wind ends with one timeout response and never carries into the next question",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "each new wind waits a full calm interval after the previous affected question",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "feedback pauses a pending wind and active wind lasts until its question ends",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "early answers cancel hints, rapid double clicks save one trial, and unmount clears timers",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "leaving beginner during an active trial clears hint, wind and deadline timers",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "leaving expert during an active trial clears hint, wind and deadline timers",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "rule narration has no text, follows actual playback, and gates the full answer deadline",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "medium plays the matching bag instructions before starting the final block",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "hard plays the matching bag instructions before starting the final block",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "expert plays the matching bag instructions before starting the final block",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "a failed recording requires icon retry and stale playback cannot unlock a replay",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "wind announcements use the chicken, replace pending speech, and do not restart the answer clock",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "unmount during a synthesized rule cancels speech and every late callback",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\dccsTraining.test.jsx",
+    "name": "finishing the narrated game still shows the result and supports replay",
+    "status": "passed"
+  },
+  {
     "file": "src\\temporaryGameTesting\\AssessmentVersions.test.jsx",
     "name": "ARI QA copy 01 overrides rotation and uses matching practice images and rule audio",
     "status": "passed"
@@ -890,6 +1020,101 @@
     "status": "passed"
   },
   {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "training retains mixed clicks and times out without completing an unfinished route",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "training retains all-wrong clicks and times out without completing an unfinished route",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "training queue failure cannot mark the route complete",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "beginner keeps shuffled positions through answers and hints, then reshuffles on replay",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "easy keeps shuffled positions through answers and hints, then reshuffles on replay",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "beginner completes only its specified ten-target route and records the selected difficulty",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "easy completes only its specified ten-target route and records the selected difficulty",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "medium completes only its specified ten-target route and records the selected difficulty",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "hard completes only its specified ten-target route and records the selected difficulty",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "expert completes only its specified ten-target route and records the selected difficulty",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "leaving during route review cancels the walk and prevents a late completion save",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "beginner waits exactly three seconds, counts one visible reminder, and times out at twenty seconds despite wrong clicks",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "easy gives an immediate color-rule hint, avoids duplicates, and resets hints only for a new target",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "a partially completed timeout retains progress without earning a completion achievement",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "easy number-only errors use the three-second timer and do not extend the fifteen-second deadline",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "medium never reveals the answer after errors, finish-button presses or waiting",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "hard never reveals the answer after errors, finish-button presses or waiting",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "expert never reveals the answer after errors, finish-button presses or waiting",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\lbProtocolTiming.test.jsx",
+    "name": "formal assessment retains its two original ascending routes and red/blue parity",
+    "status": "passed"
+  },
+  {
     "file": "src\\pages\\ariProtocolTiming.test.jsx",
     "name": "training records all twelve all-correct responses exactly once",
     "status": "passed"
@@ -1000,231 +1225,6 @@
     "status": "passed"
   },
   {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "training completes all selected-level trials with mixed answers",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "training completes all selected-level trials with all-wrong answers",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "training queue failure cannot enter the ending or write a completion flag",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "beginner uses the selected level, rule order and time limit",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "easy uses the selected level, rule order and time limit",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "medium uses the selected level, rule order and time limit",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "hard uses the selected level, rule order and time limit",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "expert uses the selected level, rule order and time limit",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "3-second hint counts once; 15-second timeout advances and saves no answer",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "hard times out after 10 seconds without an answer hint",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "wind ends with one correct response and never carries into the next question",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "wind ends with one wrong response and never carries into the next question",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "wind ends with one timeout response and never carries into the next question",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "each new wind waits a full calm interval after the previous affected question",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "feedback pauses a pending wind and active wind lasts until its question ends",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "early answers cancel hints, rapid double clicks save one trial, and unmount clears timers",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "leaving beginner during an active trial clears hint, wind and deadline timers",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "leaving expert during an active trial clears hint, wind and deadline timers",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "rule narration has no text, follows actual playback, and gates the full answer deadline",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "medium plays the matching bag instructions before starting the final block",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "hard plays the matching bag instructions before starting the final block",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "expert plays the matching bag instructions before starting the final block",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "a failed recording requires icon retry and stale playback cannot unlock a replay",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "wind announcements use the chicken, replace pending speech, and do not restart the answer clock",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "unmount during a synthesized rule cancels speech and every late callback",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\dccsTraining.test.jsx",
-    "name": "finishing the narrated game still shows the result and supports replay",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "training retains mixed clicks and times out without completing an unfinished route",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "training retains all-wrong clicks and times out without completing an unfinished route",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "training queue failure cannot mark the route complete",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "beginner keeps shuffled positions through answers and hints, then reshuffles on replay",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "easy keeps shuffled positions through answers and hints, then reshuffles on replay",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "beginner completes only its specified ten-target route and records the selected difficulty",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "easy completes only its specified ten-target route and records the selected difficulty",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "medium completes only its specified ten-target route and records the selected difficulty",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "hard completes only its specified ten-target route and records the selected difficulty",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "expert completes only its specified ten-target route and records the selected difficulty",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "leaving during route review cancels the walk and prevents a late completion save",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "beginner waits exactly three seconds, counts one visible reminder, and times out at twenty seconds despite wrong clicks",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "easy gives an immediate color-rule hint, avoids duplicates, and resets hints only for a new target",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "a partially completed timeout retains progress without earning a completion achievement",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "easy number-only errors use the three-second timer and do not extend the fifteen-second deadline",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "medium never reveals the answer after errors, finish-button presses or waiting",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "hard never reveals the answer after errors, finish-button presses or waiting",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "expert never reveals the answer after errors, finish-button presses or waiting",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\lbProtocolTiming.test.jsx",
-    "name": "formal assessment retains its two original ascending routes and red/blue parity",
-    "status": "passed"
-  },
-  {
     "file": "src\\pages\\ResearchTools.test.jsx",
     "name": "five tools share a single main, dataset, theme, and current task catalog",
     "status": "passed"
@@ -1262,6 +1262,46 @@
   {
     "file": "src\\pages\\ResearchTools.test.jsx",
     "name": "a dataset consisting entirely of quarantined records is not reported as missing history",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmScatterLayout.test.js",
+    "name": "1120 × 470 boards keep up to thirteen selected cards and their halos separated and inside bounds",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmScatterLayout.test.js",
+    "name": "768 × 690 boards keep up to thirteen selected cards and their halos separated and inside bounds",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmScatterLayout.test.js",
+    "name": "980 × 460 boards keep up to thirteen selected cards and their halos separated and inside bounds",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmScatterLayout.test.js",
+    "name": "560 × 380 boards keep up to thirteen selected cards and their halos separated and inside bounds",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmScatterLayout.test.js",
+    "name": "344 × 350 boards keep up to thirteen selected cards and their halos separated and inside bounds",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmScatterLayout.test.js",
+    "name": "360 × 470 boards keep up to thirteen selected cards and their halos separated and inside bounds",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmScatterLayout.test.js",
+    "name": "740 × 350 boards keep up to thirteen selected cards and their halos separated and inside bounds",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmScatterLayout.test.js",
+    "name": "the same question and container retain their positions, and new seeds rearrange them",
     "status": "passed"
   },
   {
@@ -1420,76 +1460,6 @@
     "status": "passed"
   },
   {
-    "file": "src\\utils\\pmScatterLayout.test.js",
-    "name": "1120 × 470 boards keep up to thirteen selected cards and their halos separated and inside bounds",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmScatterLayout.test.js",
-    "name": "768 × 690 boards keep up to thirteen selected cards and their halos separated and inside bounds",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmScatterLayout.test.js",
-    "name": "980 × 460 boards keep up to thirteen selected cards and their halos separated and inside bounds",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmScatterLayout.test.js",
-    "name": "560 × 380 boards keep up to thirteen selected cards and their halos separated and inside bounds",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmScatterLayout.test.js",
-    "name": "344 × 350 boards keep up to thirteen selected cards and their halos separated and inside bounds",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmScatterLayout.test.js",
-    "name": "360 × 470 boards keep up to thirteen selected cards and their halos separated and inside bounds",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmScatterLayout.test.js",
-    "name": "740 × 350 boards keep up to thirteen selected cards and their halos separated and inside bounds",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmScatterLayout.test.js",
-    "name": "the same question and container retain their positions, and new seeds rearrange them",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\Achievement.test.jsx",
-    "name": "all six badges show the common rule, retained award, next goal and original difficulty evidence",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\Achievement.test.jsx",
-    "name": "existing legacy badges freeze permanently, stay out of new progress, and remain isolated by child",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\Achievement.test.jsx",
-    "name": "finishing an assigned LB route grants exactly one persisted credit and uploads assignment evidence",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ClinicianProfessionalWorkspace.test.jsx",
-    "name": "six task summaries remain neutral about low performance and all task/type filters still reach the default eight-column table",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ClinicianProfessionalWorkspace.test.jsx",
-    "name": "a failed note save keeps the draft and does not create a pretend saved note; switching patients restores the correct draft",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ClinicianProfessionalWorkspace.test.jsx",
-    "name": "an account change clears selected patient data and ignores a late note response from the previous owner",
-    "status": "passed"
-  },
-  {
     "file": "src\\pages\\dccsAssessment.test.jsx",
     "name": "STEP ended enters rule-one practice with existing assets",
     "status": "passed"
@@ -1575,201 +1545,6 @@
     "status": "passed"
   },
   {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "a go tap after 1.5 seconds still updates progress, and repeated taps only record one response",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "the guided example also responds immediately, without awarding independent practice credit",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "an unanswered practice acorn stays visible and accepts input for two seconds",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "each two-second acorn is followed by a 500ms blank, independent of early taps",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "tapping the example gives feedback while keeping voice cues sequential",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "leaving during the example cancels both hand and display timers",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "a tap hides the target immediately, while success speech waits for the original trial end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "missedGo plays its own correction after the response window, then retry and teaching",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "wrongNoGo plays its own correction after the response window, then retry and teaching",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "500ms visibility is independent from a longer response window, including late go responses",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "two correct go trials are insufficient; no-go only succeeds after its entire response window",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "a missed go or clicked no-go resets progress and replays only a go example between trials",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "the practice cap pauses for adult help and offers a fresh attempt without bypassing the gate",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "copy 01 uses matching rules, practice feedback and formal audio end to end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "copy 02 uses matching rules, practice feedback and formal audio end to end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "leaving during the automatic start speech never starts assessment later",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "leaving during the automatic start pause never starts assessment later",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtPractice.test.jsx",
-    "name": "leaving practice stops voice playback, clears all timers and persists only an interrupted practice",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\ariProtocol.test.js",
-    "name": "beginner keeps its identity in scoring, recommendation, and achievement evidence",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\ariProtocol.test.js",
-    "name": "easy keeps its identity in scoring, recommendation, and achievement evidence",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\ariProtocol.test.js",
-    "name": "medium keeps its identity in scoring, recommendation, and achievement evidence",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\ariProtocol.test.js",
-    "name": "hard keeps its identity in scoring, recommendation, and achievement evidence",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\ariProtocol.test.js",
-    "name": "expert keeps its identity in scoring, recommendation, and achievement evidence",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\ariProtocol.test.js",
-    "name": "legacy normal difficulty resolves to medium for training, while formal scoring retains its original definition",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\ariProtocol.test.js",
-    "name": "actual reminders and replay counts reach local/cloud clinical views and Excel in the correct units",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\ariProtocol.test.js",
-    "name": "legacy records without reminder data stay unknown, and explicit empty event lists represent zero",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\pmPracticeFlow.test.jsx",
-    "name": "React StrictMode starts the memory instruction once, and selection renders do not restart narration",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\pmPracticeFlow.test.jsx",
-    "name": "selection and cancellation keep positions fixed; empty submit is disabled and options start unselected",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\pmPracticeFlow.test.jsx",
-    "name": "a wrong answer resets the streak; only two consecutive exact answers pass, and completion waits for its recording",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\pmPracticeFlow.test.jsx",
-    "name": "automatic instructions preserve memory timing, selections and the unhurried answer stage",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\pmPracticeFlow.test.jsx",
-    "name": "audio failure unlocks the practice and unmount stops narration and all pending work",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\pmPracticeFlow.test.jsx",
-    "name": "the two chicken frames follow actual playback, pause, buffering, stage transitions, completion and errors",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\pmPracticeFlow.test.jsx",
-    "name": "every practice narration has a chicken; only the scene without question pictures centers it",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\pmPracticeFlow.test.jsx",
-    "name": "STEP goes straight to practice; one start click after passing begins the formal five-second countdown",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ariAssessment.test.jsx",
-    "name": "copy 01 stays consistent through practice, twenty scored trials, completion and next visit",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ariAssessment.test.jsx",
-    "name": "copy 02 stays consistent through practice, twenty scored trials, completion and next visit",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ariAssessment.test.jsx",
-    "name": "leaving before formal start keeps the same copy and another child starts at 01",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ariAssessment.test.jsx",
-    "name": "copy 01 balances both sounds and both answer positions",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ariAssessment.test.jsx",
-    "name": "copy 02 balances both sounds and both answer positions",
-    "status": "passed"
-  },
-  {
     "file": "src\\pages\\assistantEmailFlow.test.jsx",
     "name": "parent chat calls RAG, shows sources, and mails the returned answer only when that question opts in",
     "status": "passed"
@@ -1790,768 +1565,38 @@
     "status": "passed"
   },
   {
-    "file": "src\\pages\\ResearchToolsPresentation.test.jsx",
-    "name": "all-task statistics show distributions for every task with visible units",
+    "file": "src\\lib\\database.test.js",
+    "name": "first participant uses the existing ownership RPC without a direct table upsert",
     "status": "passed"
   },
   {
-    "file": "src\\pages\\ResearchToolsPresentation.test.jsx",
-    "name": "a single observation displays its value without drawing a box plot",
+    "file": "src\\lib\\database.test.js",
+    "name": "participant RPC 42501 stays pending without a direct-table fallback",
     "status": "passed"
   },
   {
-    "file": "src\\pages\\ResearchToolsPresentation.test.jsx",
-    "name": "participant tools include personal context and a separate quality review",
+    "file": "src\\lib\\database.test.js",
+    "name": "participant RPC PGRST301 stays pending without a direct-table fallback",
     "status": "passed"
   },
   {
-    "file": "src\\pages\\ResearchToolsPresentation.test.jsx",
-    "name": "participant tools include personal context and a separate quality review",
+    "file": "src\\lib\\database.test.js",
+    "name": "participant RPC NETWORK_ERROR stays pending without a direct-table fallback",
     "status": "passed"
   },
   {
-    "file": "src\\pages\\ResearchToolsPresentation.test.jsx",
-    "name": "AI never silently substitutes simulations for insufficient observations",
+    "file": "src\\lib\\database.test.js",
+    "name": "only a missing participant RPC (PGRST202) uses the legacy RLS path",
     "status": "passed"
   },
   {
-    "file": "src\\pages\\ResearchToolsPresentation.test.jsx",
-    "name": "adaptive research retains separate simulation and observed sections",
+    "file": "src\\lib\\database.test.js",
+    "name": "only a missing participant RPC (42883) uses the legacy RLS path",
     "status": "passed"
   },
   {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/research-tools pauses existing music and stays silent after interaction and media ends",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/research-tools/?view=statistics pauses existing music and stays silent after interaction and media ends",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/research-statistics pauses existing music and stays silent after interaction and media ends",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/research-professional-dashboard pauses existing music and stays silent after interaction and media ends",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/ai-behavioral-analysis pauses existing music and stays silent after interaction and media ends",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/adaptive-recommendation-research pauses existing music and stays silent after interaction and media ends",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/longitudinal-dashboard pauses existing music and stays silent after interaction and media ends",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/test-srt stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/training-srt stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/test-picture-memory stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/training-picture-memory stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/test-cbt stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/training-cbt stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/test-linking-balloons stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/training-linking-balloons stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/test-ari stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/training-ari stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/test-dccs stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/training-dccs stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/result-srt stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/result-pa stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/hat-sticker-game stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "/test-srt/?gameTesting=1 stays without BGM after interaction and after video/narration end",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "leaving a music page pauses BGM for the whole game, including when the user enables music",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "on other pages, overlapping foreground video/audio both have to stop before music resumes",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "manual mute is preserved after narration finishes and after returning from a game",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "removing a playing video during navigation does not leave music stuck on the map",
-    "status": "passed"
-  },
-  {
-    "file": "src\\AppAudio.test.jsx",
-    "name": "a failed narration releases music on other pages",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\GameMenuPage.test.jsx",
-    "name": "getTrainingRoute routes srt stages to their own training page",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\GameMenuPage.test.jsx",
-    "name": "getTrainingRoute routes ari stages to their own training page",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\GameMenuPage.test.jsx",
-    "name": "getTrainingRoute routes pm stages to their own training page",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\GameMenuPage.test.jsx",
-    "name": "getTrainingRoute routes cbt stages to their own training page",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\GameMenuPage.test.jsx",
-    "name": "getTrainingRoute routes dccs stages to their own training page",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\GameMenuPage.test.jsx",
-    "name": "getTrainingRoute routes lb stages to their own training page",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\GameMenuPage.test.jsx",
-    "name": "getTrainingRoute supports legacy stages that only contain a short task name",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtAssessmentAudio.test.jsx",
-    "name": "rules finish before timing starts; responses use training click feedback without extra speech",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtAssessmentAudio.test.jsx",
-    "name": "intro error keeps timing paused until a successful replay",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtAssessmentAudio.test.jsx",
-    "name": "intro timeout keeps timing paused until a successful replay",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtAssessmentAudio.test.jsx",
-    "name": "intro rejection keeps timing paused until a successful replay",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtAssessmentAudio.test.jsx",
-    "name": "02 completes with apple audio and preserves its version in the result and detailed explanation",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\srtAssessmentAudio.test.jsx",
-    "name": "leaving during introduction cancels speech and prevents late events from starting assessment",
-    "status": "passed"
-  },
-  {
-    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
-    "name": "lists six assessments, all copies, all 30 training levels, and all five hat rounds",
-    "status": "passed"
-  },
-  {
-    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
-    "name": "SRT 01 葡萄 opens the selected copy in isolated testing mode",
-    "status": "passed"
-  },
-  {
-    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
-    "name": "SRT 02 蘋果 opens the selected copy in isolated testing mode",
-    "status": "passed"
-  },
-  {
-    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
-    "name": "CBT 01 荷葉 opens the selected copy in isolated testing mode",
-    "status": "passed"
-  },
-  {
-    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
-    "name": "CBT 02 木塊 opens the selected copy in isolated testing mode",
-    "status": "passed"
-  },
-  {
-    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
-    "name": "LB 01 石頭 opens the selected copy in isolated testing mode",
-    "status": "passed"
-  },
-  {
-    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
-    "name": "LB 02 信箱 opens the selected copy in isolated testing mode",
-    "status": "passed"
-  },
-  {
-    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
-    "name": "DCCS 01 褲子／襪子 opens the selected copy in isolated testing mode",
-    "status": "passed"
-  },
-  {
-    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
-    "name": "DCCS 02 拖鞋／圍巾 opens the selected copy in isolated testing mode",
-    "status": "passed"
-  },
-  {
-    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
-    "name": "PM 01 交通工具／穿戴配件 opens the selected copy in isolated testing mode",
-    "status": "passed"
-  },
-  {
-    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
-    "name": "PM 02 交通工具／家具 opens the selected copy in isolated testing mode",
-    "status": "passed"
-  },
-  {
-    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
-    "name": "ARI 01 小豬／綿羊 opens the selected copy in isolated testing mode",
-    "status": "passed"
-  },
-  {
-    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
-    "name": "ARI 02 乳牛／猴子 opens the selected copy in isolated testing mode",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ParentFlow.test.jsx",
-    "name": "guardian login loads children and preserves the selected child for the next page",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ParentFlow.test.jsx",
-    "name": "parent login loads children and preserves the selected child for the next page",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ParentFlow.test.jsx",
-    "name": "continue session returns a parent to the requested results page",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ParentFlow.test.jsx",
-    "name": "invalid login shows a useful error and never loads children",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ParentFlow.test.jsx",
-    "name": "a clinician account is rejected from the parent entry",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ParentFlow.test.jsx",
-    "name": "results keep test and training separate, exclude incomplete attempts from totals, and switch children",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ParentFlow.test.jsx",
-    "name": "a cloud outage shows this child's local records with an explicit notice",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ParentFlow.test.jsx",
-    "name": "an older child request cannot replace the newly selected child's records",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "all 81 new assets have unique category-qualified identifiers and exclude the background",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "a 1-object question includes every target once and caps recognition options at 12",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "a 2-object question includes every target once and caps recognition options at 12",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "a 3-object question includes every target once and caps recognition options at 12",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "a 4-object question includes every target once and caps recognition options at 12",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "a 5-object question includes every target once and caps recognition options at 12",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "a 6-object question includes every target once and caps recognition options at 12",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "a 7-object question includes every target once and caps recognition options at 12",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "formal and training questions keep their category pools separate with shared unclassified objects",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "test rejects forbidden categories [ 'food' ]",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "test rejects forbidden categories [ 'ball' ]",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "practice rejects forbidden categories [ 'food' ]",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "training rejects forbidden categories [ 'car' ]",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "training rejects forbidden categories [ 'clothes' ]",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "training rejects forbidden categories [ 'furniture' ]",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "test pool [ 'car', 'clothes' ] has exactly the permitted assets",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "test pool [ 'car', 'furniture' ] has exactly the permitted assets",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "training pool [ 'food' ] has exactly the permitted assets",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "training pool [ 'ball' ] has exactly the permitted assets",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "uncategorized objects are not classified as semantically similar just because they share a folder",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "wrong selections distinguish a defined visual match, a category association, and an unrelated item",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "similarity is checked against missed targets, not targets already recalled correctly",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "one wrong selected object is counted once even when it resembles multiple missed targets",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "chopsticks share a kitchen category without inheriting the spoon and fork visual group",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmItems.test.js",
-    "name": "correct recall has no confusion errors and unknown ids do not acquire a category",
-    "status": "passed"
-  },
-  {
-    "file": "src\\App.test.js",
-    "name": "renders the home route",
-    "status": "passed"
-  },
-  {
-    "file": "src\\App.test.js",
-    "name": "the app retains the suggested AI service after a family entry link navigates away",
-    "status": "passed"
-  },
-  {
-    "file": "src\\App.test.js",
-    "name": "typing ... opens the QA menu and non-game navigation stays inside it",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmStimulusUsage.test.js",
-    "name": "read-only selection is stable; actual category exposures determine the next version",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmStimulusUsage.test.js",
-    "name": "lower category exposure takes priority; equal totals alternate away from the last version",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmStimulusUsage.test.js",
-    "name": "food/ball training usage is separate from assessment and rejects cross-mode stimuli",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmStimulusUsage.test.js",
-    "name": "QA exposures stay in memory and never alter a real child's usage history",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmScoring.test.js",
-    "name": "speed and RT variation stay observations and do not change the primary score",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmScoring.test.js",
-    "name": "actual hints, unfinished clicks and supported correct responses remain distinguishable",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmScoring.test.js",
-    "name": "final lookalike confusion uses missed targets and survives clinical and per-trial summaries",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmScoring.test.js",
-    "name": "timeout upper limits do not invent an observed RT or standard deviation",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
-    "name": "RT and variability are retained without changing the principal score or memory recommendation",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
-    "name": "recommendation uses five levels and their 2/4/5/6/7 memory ceilings",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
-    "name": "speed does not affect recommendations from complete recorded trials",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
-    "name": "actual prompts and click histories from unfinished trials survive without lowering completed-answer accuracy",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
-    "name": "assisted completion remains distinct and blocks automatic promotion",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
-    "name": "wrong selections are reported as possible visual/category confusion without making a causal impulsivity claim",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
-    "name": "timeouts are censored limits and never enter reaction-time averages or variability",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
-    "name": "interrupted sessions with no completed answers retain events and preserve the current level",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
-    "name": "two failures reduce memory load without changing the viewing rule or answer limit",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
-    "name": "legacy numeric difficulty and excessive memory counts clamp to five levels and seven objects",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\clinicianExcelExport.test.js",
-    "name": "JSON flattening preserves nested arrays, empty values and long strings",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\clinicianExcelExport.test.js",
-    "name": "single and combined records survive an actual XLSX round trip",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\clinicianExcelExport.test.js",
-    "name": "DCCS exports actual mouse counts, time limits and reverse-rule trials",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\clinicianExcelExport.test.js",
-    "name": "professional export includes definitions and refuses to calculate changes across versions",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\professional\\ProfessionalV21.test.jsx",
-    "name": "Reward defaults to UCB1, enables all six, selects round range and formats raw tooltip",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\professional\\ProfessionalV21.test.jsx",
-    "name": "sparse and incomparable results keep detail access and never create a chart",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\professional\\ProfessionalV21.test.jsx",
-    "name": "zero results show a reason while three comparable valid results enable the descriptive chart",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\professional\\ProfessionalV21.test.jsx",
-    "name": "quality issues group by task without putting UUID in the default row and explain LB ambiguity",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\professional\\ProfessionalV21.test.jsx",
-    "name": "incomplete records retain actual planned count, compact operations and source-specific difficulty",
-    "status": "passed"
-  },
-  {
-    "file": "src\\config\\dccsAssessmentVersions.test.js",
-    "name": "copy 01 uses its own normal/plastic stimuli and the identities printed on its boxes",
-    "status": "passed"
-  },
-  {
-    "file": "src\\config\\dccsAssessmentVersions.test.js",
-    "name": "copy 02 uses its own normal/plastic stimuli and the identities printed on its boxes",
-    "status": "passed"
-  },
-  {
-    "file": "src\\config\\dccsAssessmentVersions.test.js",
-    "name": "test supports only 01/02; training keeps its own hat/shirt catalog",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\cbtProtocol.test.js",
-    "name": "expert trials change visible positions even with the same random values",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\cbtProtocol.test.js",
-    "name": "variable training targets stay inside the board without overlapping at extreme offsets",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultAccessRoute.test.jsx",
-    "name": "authorized guardian can render only after real-user and patient checks",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultAccessRoute.test.jsx",
-    "name": "foreign or revoked patient cannot fall back to a local private result",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultAccessRoute.test.jsx",
-    "name": "a claimed local clinical role does not grant clinical result access",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultAccessRoute.test.jsx",
-    "name": "failed storage isolation refuses to render retained original-owner mirrors",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultAccessRoute.test.jsx",
-    "name": "an old pending authorization cannot reveal results after account replacement",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultAccessRoute.test.jsx",
-    "name": "routine outbox notifications preserve an authorized result page selection",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultAccessRoute.test.jsx",
-    "name": "sync, focus and initial-session events do not restart a pending check",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultAccessRoute.test.jsx",
-    "name": "a hanging auth check times out and can be retried without reloading",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultAccessRoute.test.jsx",
-    "name": "a hanging profiles request is aborted at the deadline",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultAccessRoute.test.jsx",
-    "name": "a hanging patients request is aborted at the deadline",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultAccessRoute.test.jsx",
-    "name": "sign-out immediately blocks an authorized page and ignores a late request",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultAccessRoute.test.jsx",
-    "name": "focus rechecks an older grant and respects revoked patient access",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultAccessRoute.test.jsx",
-    "name": "only recovered isolation restarts a storage-blocked check",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultAccessRoute.test.jsx",
-    "name": "navigating to another patient cannot reuse the previous route grant",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\AssistantEmailControls.test.jsx",
-    "name": "each question independently defaults to opt-out; choosing once sends only that question and answer",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\AssistantEmailControls.test.jsx",
-    "name": "failed delivery keeps the answer available and retries the identical record",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\AssistantEmailControls.test.jsx",
-    "name": "expired or switched account cannot send a previous account's record",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\AssistantEmailControls.test.jsx",
-    "name": "changing the patient clears opt-in and failed-delivery retry records",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\AssistantEmailControls.test.jsx",
-    "name": "sign-out clears a chosen option and disables email until login",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\AssistantEmailControls.test.jsx",
-    "name": "anonymous sessions cannot select automatic delivery",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\research\\ResearchDataExports.test.jsx",
-    "name": "preview and Excel exports follow the current scope and preserve acquisition values",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\research\\ResearchDataExports.test.jsx",
-    "name": "missing raw data disables trial export while keeping field documentation available",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ClinicianAiConnectionFlow.test.jsx",
-    "name": "a Pages share link keeps its destination through login and requires confirmation before sending",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\lbClinicalMetrics.test.js",
-    "name": "LB actual reminder counts survive normalization and both local and uploaded clinical records",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\lbClinicalMetrics.test.js",
-    "name": "LB does not invent reminder counts from legacy hintShown click rows",
+    "file": "src\\lib\\database.test.js",
+    "name": "an empty participant RPC acknowledgement never advances the hierarchy",
     "status": "passed"
   },
   {
@@ -2695,68 +1740,958 @@
     "status": "passed"
   },
   {
-    "file": "src\\components\\research\\ResearchStudioUI.test.jsx",
-    "name": "table sorting and searching operate on display copies and retain missing observations",
+    "file": "src\\pages\\ariAssessment.test.jsx",
+    "name": "copy 01 stays consistent through practice, twenty scored trials, completion and next visit",
     "status": "passed"
   },
   {
-    "file": "src\\components\\research\\ResearchStudioUI.test.jsx",
-    "name": "drawer traps keyboard focus, closes with Escape and restores the invoking control",
+    "file": "src\\pages\\ariAssessment.test.jsx",
+    "name": "copy 02 stays consistent through practice, twenty scored trials, completion and next visit",
     "status": "passed"
   },
   {
-    "file": "src\\components\\research\\ResearchStudioUI.test.jsx",
-    "name": "model progress reports observed participant readiness and never presents it as accuracy",
+    "file": "src\\pages\\ariAssessment.test.jsx",
+    "name": "leaving before formal start keeps the same copy and another child starts at 01",
     "status": "passed"
   },
   {
-    "file": "src\\components\\research\\ResearchStudioUI.test.jsx",
-    "name": "record details expose the existing trial-level fields without adding values",
+    "file": "src\\pages\\ariAssessment.test.jsx",
+    "name": "copy 01 balances both sounds and both answer positions",
     "status": "passed"
   },
   {
-    "file": "src\\config\\lbAssessmentConfig.test.js",
-    "name": "test 01 keeps practice and assessment in the same stimulus family",
+    "file": "src\\pages\\ariAssessment.test.jsx",
+    "name": "copy 02 balances both sounds and both answer positions",
     "status": "passed"
   },
   {
-    "file": "src\\config\\lbAssessmentConfig.test.js",
-    "name": "test 02 keeps practice and assessment in the same stimulus family",
+    "file": "src\\pages\\pmPracticeFlow.test.jsx",
+    "name": "React StrictMode starts the memory instruction once, and selection renders do not restart narration",
     "status": "passed"
   },
   {
-    "file": "src\\config\\lbAssessmentConfig.test.js",
-    "name": "the assessment catalog excludes training and landmark",
+    "file": "src\\pages\\pmPracticeFlow.test.jsx",
+    "name": "selection and cancellation keep positions fixed; empty submit is disabled and options start unselected",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\pmPracticeFlow.test.jsx",
+    "name": "a wrong answer resets the streak; only two consecutive exact answers pass, and completion waits for its recording",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\pmPracticeFlow.test.jsx",
+    "name": "automatic instructions preserve memory timing, selections and the unhurried answer stage",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\pmPracticeFlow.test.jsx",
+    "name": "audio failure unlocks the practice and unmount stops narration and all pending work",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\pmPracticeFlow.test.jsx",
+    "name": "the two chicken frames follow actual playback, pause, buffering, stage transitions, completion and errors",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\pmPracticeFlow.test.jsx",
+    "name": "every practice narration has a chicken; only the scene without question pictures centers it",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\pmPracticeFlow.test.jsx",
+    "name": "STEP goes straight to practice; one start click after passing begins the formal five-second countdown",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\Achievement.test.jsx",
+    "name": "all six badges show the common rule, retained award, next goal and original difficulty evidence",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\Achievement.test.jsx",
+    "name": "existing legacy badges freeze permanently, stay out of new progress, and remain isolated by child",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\Achievement.test.jsx",
+    "name": "finishing an assigned LB route grants exactly one persisted credit and uploads assignment evidence",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ClinicianProfessionalWorkspace.test.jsx",
+    "name": "six task summaries remain neutral about low performance and all task/type filters still reach the default eight-column table",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ClinicianProfessionalWorkspace.test.jsx",
+    "name": "a failed note save keeps the draft and does not create a pretend saved note; switching patients restores the correct draft",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ClinicianProfessionalWorkspace.test.jsx",
+    "name": "an account change clears selected patient data and ignores a late note response from the previous owner",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ResearchToolsPresentation.test.jsx",
+    "name": "all-task statistics show distributions for every task with visible units",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ResearchToolsPresentation.test.jsx",
+    "name": "a single observation displays its value without drawing a box plot",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ResearchToolsPresentation.test.jsx",
+    "name": "participant tools include personal context and a separate quality review",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ResearchToolsPresentation.test.jsx",
+    "name": "participant tools include personal context and a separate quality review",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ResearchToolsPresentation.test.jsx",
+    "name": "AI never silently substitutes simulations for insufficient observations",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ResearchToolsPresentation.test.jsx",
+    "name": "adaptive research retains separate simulation and observed sections",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\ariProtocol.test.js",
+    "name": "beginner keeps its identity in scoring, recommendation, and achievement evidence",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\ariProtocol.test.js",
+    "name": "easy keeps its identity in scoring, recommendation, and achievement evidence",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\ariProtocol.test.js",
+    "name": "medium keeps its identity in scoring, recommendation, and achievement evidence",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\ariProtocol.test.js",
+    "name": "hard keeps its identity in scoring, recommendation, and achievement evidence",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\ariProtocol.test.js",
+    "name": "expert keeps its identity in scoring, recommendation, and achievement evidence",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\ariProtocol.test.js",
+    "name": "legacy normal difficulty resolves to medium for training, while formal scoring retains its original definition",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\ariProtocol.test.js",
+    "name": "actual reminders and replay counts reach local/cloud clinical views and Excel in the correct units",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\ariProtocol.test.js",
+    "name": "legacy records without reminder data stay unknown, and explicit empty event lists represent zero",
+    "status": "passed"
+  },
+  {
+    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
+    "name": "lists six assessments, all copies, all 30 training levels, and all five hat rounds",
+    "status": "passed"
+  },
+  {
+    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
+    "name": "SRT 01 葡萄 opens the selected copy in isolated testing mode",
+    "status": "passed"
+  },
+  {
+    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
+    "name": "SRT 02 蘋果 opens the selected copy in isolated testing mode",
+    "status": "passed"
+  },
+  {
+    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
+    "name": "CBT 01 荷葉 opens the selected copy in isolated testing mode",
+    "status": "passed"
+  },
+  {
+    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
+    "name": "CBT 02 木塊 opens the selected copy in isolated testing mode",
+    "status": "passed"
+  },
+  {
+    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
+    "name": "LB 01 石頭 opens the selected copy in isolated testing mode",
+    "status": "passed"
+  },
+  {
+    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
+    "name": "LB 02 信箱 opens the selected copy in isolated testing mode",
+    "status": "passed"
+  },
+  {
+    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
+    "name": "DCCS 01 褲子／襪子 opens the selected copy in isolated testing mode",
+    "status": "passed"
+  },
+  {
+    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
+    "name": "DCCS 02 拖鞋／圍巾 opens the selected copy in isolated testing mode",
+    "status": "passed"
+  },
+  {
+    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
+    "name": "PM 01 交通工具／穿戴配件 opens the selected copy in isolated testing mode",
+    "status": "passed"
+  },
+  {
+    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
+    "name": "PM 02 交通工具／家具 opens the selected copy in isolated testing mode",
+    "status": "passed"
+  },
+  {
+    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
+    "name": "ARI 01 小豬／綿羊 opens the selected copy in isolated testing mode",
+    "status": "passed"
+  },
+  {
+    "file": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
+    "name": "ARI 02 乳牛／猴子 opens the selected copy in isolated testing mode",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtAssessmentAudio.test.jsx",
+    "name": "rules finish before timing starts; responses use training click feedback without extra speech",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtAssessmentAudio.test.jsx",
+    "name": "intro error keeps timing paused until a successful replay",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtAssessmentAudio.test.jsx",
+    "name": "intro timeout keeps timing paused until a successful replay",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtAssessmentAudio.test.jsx",
+    "name": "intro rejection keeps timing paused until a successful replay",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtAssessmentAudio.test.jsx",
+    "name": "02 completes with apple audio and preserves its version in the result and detailed explanation",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtAssessmentAudio.test.jsx",
+    "name": "leaving during introduction cancels speech and prevents late events from starting assessment",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/research-tools pauses existing music and stays silent after interaction and media ends",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/research-tools/?view=statistics pauses existing music and stays silent after interaction and media ends",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/research-statistics pauses existing music and stays silent after interaction and media ends",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/research-professional-dashboard pauses existing music and stays silent after interaction and media ends",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/ai-behavioral-analysis pauses existing music and stays silent after interaction and media ends",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/adaptive-recommendation-research pauses existing music and stays silent after interaction and media ends",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/longitudinal-dashboard pauses existing music and stays silent after interaction and media ends",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/test-srt stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/training-srt stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/test-picture-memory stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/training-picture-memory stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/test-cbt stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/training-cbt stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/test-linking-balloons stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/training-linking-balloons stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/test-ari stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/training-ari stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/test-dccs stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/training-dccs stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/result-srt stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/result-pa stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/hat-sticker-game stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "/test-srt/?gameTesting=1 stays without BGM after interaction and after video/narration end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "leaving a music page pauses BGM for the whole game, including when the user enables music",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "on other pages, overlapping foreground video/audio both have to stop before music resumes",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "manual mute is preserved after narration finishes and after returning from a game",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "removing a playing video during navigation does not leave music stuck on the map",
+    "status": "passed"
+  },
+  {
+    "file": "src\\AppAudio.test.jsx",
+    "name": "a failed narration releases music on other pages",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "a go tap after 1.5 seconds still updates progress, and repeated taps only record one response",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "the guided example also responds immediately, without awarding independent practice credit",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "an unanswered practice acorn stays visible and accepts input for two seconds",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "each two-second acorn is followed by a 500ms blank, independent of early taps",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "tapping the example gives feedback while keeping voice cues sequential",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "leaving during the example cancels both hand and display timers",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "a tap hides the target immediately, while success speech waits for the original trial end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "missedGo plays its own correction after the response window, then retry and teaching",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "wrongNoGo plays its own correction after the response window, then retry and teaching",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "500ms visibility is independent from a longer response window, including late go responses",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "two correct go trials are insufficient; no-go only succeeds after its entire response window",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "a missed go or clicked no-go resets progress and replays only a go example between trials",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "the practice cap pauses for adult help and offers a fresh attempt without bypassing the gate",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "copy 01 uses matching rules, practice feedback and formal audio end to end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "copy 02 uses matching rules, practice feedback and formal audio end to end",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "leaving during the automatic start speech never starts assessment later",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "leaving during the automatic start pause never starts assessment later",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\srtPractice.test.jsx",
+    "name": "leaving practice stops voice playback, clears all timers and persists only an interrupted practice",
+    "status": "passed"
+  },
+  {
+    "file": "src\\App.test.js",
+    "name": "renders the home route",
+    "status": "passed"
+  },
+  {
+    "file": "src\\App.test.js",
+    "name": "the app retains the suggested AI service after a family entry link navigates away",
+    "status": "passed"
+  },
+  {
+    "file": "src\\App.test.js",
+    "name": "typing ... opens the QA menu and non-game navigation stays inside it",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ParentFlow.test.jsx",
+    "name": "guardian login loads children and preserves the selected child for the next page",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ParentFlow.test.jsx",
+    "name": "parent login loads children and preserves the selected child for the next page",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ParentFlow.test.jsx",
+    "name": "continue session returns a parent to the requested results page",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ParentFlow.test.jsx",
+    "name": "invalid login shows a useful error and never loads children",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ParentFlow.test.jsx",
+    "name": "a clinician account is rejected from the parent entry",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ParentFlow.test.jsx",
+    "name": "results keep test and training separate, exclude incomplete attempts from totals, and switch children",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ParentFlow.test.jsx",
+    "name": "a cloud outage shows this child's local records with an explicit notice",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ParentFlow.test.jsx",
+    "name": "an older child request cannot replace the newly selected child's records",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\professional\\ProfessionalV21.test.jsx",
+    "name": "Reward defaults to UCB1, enables all six, selects round range and formats raw tooltip",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\professional\\ProfessionalV21.test.jsx",
+    "name": "sparse and incomparable results keep detail access and never create a chart",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\professional\\ProfessionalV21.test.jsx",
+    "name": "zero results show a reason while three comparable valid results enable the descriptive chart",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\professional\\ProfessionalV21.test.jsx",
+    "name": "quality issues group by task without putting UUID in the default row and explain LB ambiguity",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\professional\\ProfessionalV21.test.jsx",
+    "name": "incomplete records retain actual planned count, compact operations and source-specific difficulty",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "all 81 new assets have unique category-qualified identifiers and exclude the background",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "a 1-object question includes every target once and caps recognition options at 12",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "a 2-object question includes every target once and caps recognition options at 12",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "a 3-object question includes every target once and caps recognition options at 12",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "a 4-object question includes every target once and caps recognition options at 12",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "a 5-object question includes every target once and caps recognition options at 12",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "a 6-object question includes every target once and caps recognition options at 12",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "a 7-object question includes every target once and caps recognition options at 12",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "formal and training questions keep their category pools separate with shared unclassified objects",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "test rejects forbidden categories [ 'food' ]",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "test rejects forbidden categories [ 'ball' ]",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "practice rejects forbidden categories [ 'food' ]",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "training rejects forbidden categories [ 'car' ]",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "training rejects forbidden categories [ 'clothes' ]",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "training rejects forbidden categories [ 'furniture' ]",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "test pool [ 'car', 'clothes' ] has exactly the permitted assets",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "test pool [ 'car', 'furniture' ] has exactly the permitted assets",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "training pool [ 'food' ] has exactly the permitted assets",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "training pool [ 'ball' ] has exactly the permitted assets",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "uncategorized objects are not classified as semantically similar just because they share a folder",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "wrong selections distinguish a defined visual match, a category association, and an unrelated item",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "similarity is checked against missed targets, not targets already recalled correctly",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "one wrong selected object is counted once even when it resembles multiple missed targets",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "chopsticks share a kitchen category without inheriting the spoon and fork visual group",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmItems.test.js",
+    "name": "correct recall has no confusion errors and unknown ids do not acquire a category",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmScoring.test.js",
+    "name": "speed and RT variation stay observations and do not change the primary score",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmScoring.test.js",
+    "name": "actual hints, unfinished clicks and supported correct responses remain distinguishable",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmScoring.test.js",
+    "name": "final lookalike confusion uses missed targets and survives clinical and per-trial summaries",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmScoring.test.js",
+    "name": "timeout upper limits do not invent an observed RT or standard deviation",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmStimulusUsage.test.js",
+    "name": "read-only selection is stable; actual category exposures determine the next version",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmStimulusUsage.test.js",
+    "name": "lower category exposure takes priority; equal totals alternate away from the last version",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmStimulusUsage.test.js",
+    "name": "food/ball training usage is separate from assessment and rejects cross-mode stimuli",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmStimulusUsage.test.js",
+    "name": "QA exposures stay in memory and never alter a real child's usage history",
+    "status": "passed"
+  },
+  {
+    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
+    "name": "RT and variability are retained without changing the principal score or memory recommendation",
+    "status": "passed"
+  },
+  {
+    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
+    "name": "recommendation uses five levels and their 2/4/5/6/7 memory ceilings",
+    "status": "passed"
+  },
+  {
+    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
+    "name": "speed does not affect recommendations from complete recorded trials",
+    "status": "passed"
+  },
+  {
+    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
+    "name": "actual prompts and click histories from unfinished trials survive without lowering completed-answer accuracy",
+    "status": "passed"
+  },
+  {
+    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
+    "name": "assisted completion remains distinct and blocks automatic promotion",
+    "status": "passed"
+  },
+  {
+    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
+    "name": "wrong selections are reported as possible visual/category confusion without making a causal impulsivity claim",
+    "status": "passed"
+  },
+  {
+    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
+    "name": "timeouts are censored limits and never enter reaction-time averages or variability",
+    "status": "passed"
+  },
+  {
+    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
+    "name": "interrupted sessions with no completed answers retain events and preserve the current level",
+    "status": "passed"
+  },
+  {
+    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
+    "name": "two failures reduce memory load without changing the viewing rule or answer limit",
+    "status": "passed"
+  },
+  {
+    "file": "src\\ai\\pmTrainingAnalyzer.test.js",
+    "name": "legacy numeric difficulty and excessive memory counts clamp to five levels and seven objects",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\cbtProtocol.test.js",
+    "name": "expert trials change visible positions even with the same random values",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\cbtProtocol.test.js",
+    "name": "variable training targets stay inside the board without overlapping at extreme offsets",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\clinicianExcelExport.test.js",
+    "name": "JSON flattening preserves nested arrays, empty values and long strings",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\clinicianExcelExport.test.js",
+    "name": "single and combined records survive an actual XLSX round trip",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\clinicianExcelExport.test.js",
+    "name": "DCCS exports actual mouse counts, time limits and reverse-rule trials",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\clinicianExcelExport.test.js",
+    "name": "professional export includes definitions and refuses to calculate changes across versions",
+    "status": "passed"
+  },
+  {
+    "file": "src\\config\\dccsAssessmentVersions.test.js",
+    "name": "copy 01 uses its own normal/plastic stimuli and the identities printed on its boxes",
+    "status": "passed"
+  },
+  {
+    "file": "src\\config\\dccsAssessmentVersions.test.js",
+    "name": "copy 02 uses its own normal/plastic stimuli and the identities printed on its boxes",
+    "status": "passed"
+  },
+  {
+    "file": "src\\config\\dccsAssessmentVersions.test.js",
+    "name": "test supports only 01/02; training keeps its own hat/shirt catalog",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultAccessRoute.test.jsx",
+    "name": "authorized guardian can render only after real-user and patient checks",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultAccessRoute.test.jsx",
+    "name": "foreign or revoked patient cannot fall back to a local private result",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultAccessRoute.test.jsx",
+    "name": "a claimed local clinical role does not grant clinical result access",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultAccessRoute.test.jsx",
+    "name": "failed storage isolation refuses to render retained original-owner mirrors",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultAccessRoute.test.jsx",
+    "name": "an old pending authorization cannot reveal results after account replacement",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultAccessRoute.test.jsx",
+    "name": "routine outbox notifications preserve an authorized result page selection",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultAccessRoute.test.jsx",
+    "name": "sync, focus and initial-session events do not restart a pending check",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultAccessRoute.test.jsx",
+    "name": "a hanging auth check times out and can be retried without reloading",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultAccessRoute.test.jsx",
+    "name": "a hanging profiles request is aborted at the deadline",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultAccessRoute.test.jsx",
+    "name": "a hanging patients request is aborted at the deadline",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultAccessRoute.test.jsx",
+    "name": "sign-out immediately blocks an authorized page and ignores a late request",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultAccessRoute.test.jsx",
+    "name": "focus rechecks an older grant and respects revoked patient access",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultAccessRoute.test.jsx",
+    "name": "only recovered isolation restarts a storage-blocked check",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultAccessRoute.test.jsx",
+    "name": "navigating to another patient cannot reuse the previous route grant",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\lbClinicalMetrics.test.js",
+    "name": "LB actual reminder counts survive normalization and both local and uploaded clinical records",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\lbClinicalMetrics.test.js",
+    "name": "LB does not invent reminder counts from legacy hintShown click rows",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\AssistantEmailControls.test.jsx",
+    "name": "each question independently defaults to opt-out; choosing once sends only that question and answer",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\AssistantEmailControls.test.jsx",
+    "name": "failed delivery keeps the answer available and retries the identical record",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\AssistantEmailControls.test.jsx",
+    "name": "expired or switched account cannot send a previous account's record",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\AssistantEmailControls.test.jsx",
+    "name": "changing the patient clears opt-in and failed-delivery retry records",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\AssistantEmailControls.test.jsx",
+    "name": "sign-out clears a chosen option and disables email until login",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\AssistantEmailControls.test.jsx",
+    "name": "anonymous sessions cannot select automatic delivery",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\research\\ResearchDataExports.test.jsx",
+    "name": "preview and Excel exports follow the current scope and preserve acquisition values",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\research\\ResearchDataExports.test.jsx",
+    "name": "missing raw data disables trial export while keeping field documentation available",
     "status": "passed"
   },
   {
     "file": "src\\temporaryGameTesting\\HatTesting.test.jsx",
     "name": "directly plays hat round five, previews a reward and never changes real collections",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\research\\ResearchDataIntegrity.test.js",
-    "name": "UI redesign preserves statistics, longitudinal results and exact export bytes for P1 / ALL",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\research\\ResearchDataIntegrity.test.js",
-    "name": "UI redesign preserves statistics, longitudinal results and exact export bytes for P2 / ARI",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\research\\ResearchDataIntegrity.test.js",
-    "name": "UI redesign preserves statistics, longitudinal results and exact export bytes for ALL / PM",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\research\\ResearchDataIntegrity.test.js",
-    "name": "P0 PM timeout provenance is exported additively without mutating source inputs",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\research\\ResearchDataIntegrity.test.js",
-    "name": "UI redesign preserves seeded model and every strategy simulation result",
     "status": "passed"
   },
   {
@@ -2810,13 +2745,133 @@
     "status": "passed"
   },
   {
-    "file": "src\\components\\CBTReadyCountdown.test.jsx",
-    "name": "shows every number for a full second and completes once in StrictMode",
+    "file": "src\\config\\lbAssessmentConfig.test.js",
+    "name": "test 01 keeps practice and assessment in the same stimulus family",
     "status": "passed"
   },
   {
-    "file": "src\\components\\CBTReadyCountdown.test.jsx",
-    "name": "uses the latest callback without restarting and cancels on unmount",
+    "file": "src\\config\\lbAssessmentConfig.test.js",
+    "name": "test 02 keeps practice and assessment in the same stimulus family",
+    "status": "passed"
+  },
+  {
+    "file": "src\\config\\lbAssessmentConfig.test.js",
+    "name": "the assessment catalog excludes training and landmark",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\research\\ResearchStudioUI.test.jsx",
+    "name": "table sorting and searching operate on display copies and retain missing observations",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\research\\ResearchStudioUI.test.jsx",
+    "name": "drawer traps keyboard focus, closes with Escape and restores the invoking control",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\research\\ResearchStudioUI.test.jsx",
+    "name": "model progress reports observed participant readiness and never presents it as accuracy",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\research\\ResearchStudioUI.test.jsx",
+    "name": "record details expose the existing trial-level fields without adding values",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\GameMenuPage.test.jsx",
+    "name": "getTrainingRoute routes srt stages to their own training page",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\GameMenuPage.test.jsx",
+    "name": "getTrainingRoute routes ari stages to their own training page",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\GameMenuPage.test.jsx",
+    "name": "getTrainingRoute routes pm stages to their own training page",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\GameMenuPage.test.jsx",
+    "name": "getTrainingRoute routes cbt stages to their own training page",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\GameMenuPage.test.jsx",
+    "name": "getTrainingRoute routes dccs stages to their own training page",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\GameMenuPage.test.jsx",
+    "name": "getTrainingRoute routes lb stages to their own training page",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\GameMenuPage.test.jsx",
+    "name": "getTrainingRoute supports legacy stages that only contain a short task name",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ClinicianLoginPage.test.jsx",
+    "name": "expired login replaces only the local session, preserves pending results and resumes research after sign-in",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ClinicianLoginPage.test.jsx",
+    "name": "sign-in waits for old local-session cleanup to finish",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ClinicianLoginPage.test.jsx",
+    "name": "a rejected stored refresh token leaves a usable sign-in form with an explanation",
+    "status": "passed"
+  },
+  {
+    "file": "src\\pages\\ClinicianAiConnectionFlow.test.jsx",
+    "name": "a Pages share link keeps its destination through login and requires confirmation before sending",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultSyncStatus.test.jsx",
+    "name": "the quota alert remains until retry succeeds",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ResultSyncStatus.test.jsx",
+    "name": "a display cache failure explains that the original result is retained",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\professional\\ProfessionalWorkspaceContext.test.jsx",
+    "name": "shared selection and drafts survive child remounts but clear on identity change",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\research\\ResearchDataIntegrity.test.js",
+    "name": "UI redesign preserves statistics, longitudinal results and exact export bytes for P1 / ALL",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\research\\ResearchDataIntegrity.test.js",
+    "name": "UI redesign preserves statistics, longitudinal results and exact export bytes for P2 / ARI",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\research\\ResearchDataIntegrity.test.js",
+    "name": "UI redesign preserves statistics, longitudinal results and exact export bytes for ALL / PM",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\research\\ResearchDataIntegrity.test.js",
+    "name": "P0 PM timeout provenance is exported additively without mutating source inputs",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\research\\ResearchDataIntegrity.test.js",
+    "name": "UI redesign preserves seeded model and every strategy simulation result",
     "status": "passed"
   },
   {
@@ -2845,63 +2900,28 @@
     "status": "passed"
   },
   {
-    "file": "src\\components\\AssistantConnectionSettings.test.jsx",
-    "name": "shows a suggested destination for confirmation and preserves the current route",
+    "file": "src\\components\\CBTReadyCountdown.test.jsx",
+    "name": "shows every number for a full second and completes once in StrictMode",
     "status": "passed"
   },
   {
-    "file": "src\\components\\AssistantConnectionSettings.test.jsx",
-    "name": "invalid destinations are rejected without changing API routing",
+    "file": "src\\components\\CBTReadyCountdown.test.jsx",
+    "name": "uses the latest callback without restarting and cancels on unmount",
     "status": "passed"
   },
   {
-    "file": "src\\components\\AssistantConnectionSettings.test.jsx",
-    "name": "an unconfigured Pages website opens the settings and explains how to connect",
+    "file": "src\\components\\clinician\\ClinicianDashboardShell.test.jsx",
+    "name": "dashboard header delegates actions to its controller",
     "status": "passed"
   },
   {
-    "file": "src\\pages\\ClinicianLoginPage.test.jsx",
-    "name": "expired login replaces only the local session, preserves pending results and resumes research after sign-in",
+    "file": "src\\components\\clinician\\ClinicianDashboardShell.test.jsx",
+    "name": "add-patient modal preserves form and submit contracts",
     "status": "passed"
   },
   {
-    "file": "src\\pages\\ClinicianLoginPage.test.jsx",
-    "name": "sign-in waits for old local-session cleanup to finish",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ClinicianLoginPage.test.jsx",
-    "name": "a rejected stored refresh token leaves a usable sign-in form with an explanation",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\professional\\ProfessionalWorkspaceContext.test.jsx",
-    "name": "shared selection and drafts survive child remounts but clear on identity change",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\research\\ResearchPresentation.test.jsx",
-    "name": "critical rules require explicit acknowledgement and a changed observation needs acknowledgement again",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\research\\ResearchPresentation.test.jsx",
-    "name": "unvalidated rules cannot create a critical alert or acknowledgement control",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\research\\ResearchPresentation.test.jsx",
-    "name": "dark mode persists when another research page mounts",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\research\\ResearchPresentation.test.jsx",
-    "name": "accuracy charts use a complete percentage scale and preserve invalid observations as gaps",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\research\\ResearchPresentation.test.jsx",
-    "name": "generated summaries express rate differences as percentage points and disclose missing current values",
+    "file": "src\\components\\clinician\\ClinicianDashboardShell.test.jsx",
+    "name": "overview components render cached-data notice and all metrics",
     "status": "passed"
   },
   {
@@ -2937,6 +2957,21 @@
   {
     "file": "src\\components\\research\\ResearchWorkspaceContext.test.jsx",
     "name": "signing out invalidates an in-flight load before it can expose results",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\AssistantConnectionSettings.test.jsx",
+    "name": "shows a suggested destination for confirmation and preserves the current route",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\AssistantConnectionSettings.test.jsx",
+    "name": "invalid destinations are rejected without changing API routing",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\AssistantConnectionSettings.test.jsx",
+    "name": "an unconfigured Pages website opens the settings and explains how to connect",
     "status": "passed"
   },
   {
@@ -3210,31 +3245,6 @@
     "status": "passed"
   },
   {
-    "file": "src\\components\\clinician\\ClinicianDashboardShell.test.jsx",
-    "name": "dashboard header delegates actions to its controller",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\clinician\\ClinicianDashboardShell.test.jsx",
-    "name": "add-patient modal preserves form and submit contracts",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\clinician\\ClinicianDashboardShell.test.jsx",
-    "name": "overview components render cached-data notice and all metrics",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultSyncStatus.test.jsx",
-    "name": "the quota alert remains until retry succeeds",
-    "status": "passed"
-  },
-  {
-    "file": "src\\components\\ResultSyncStatus.test.jsx",
-    "name": "a display cache failure explains that the original result is retained",
-    "status": "passed"
-  },
-  {
     "file": "src\\analytics\\explainability\\__tests__\\explainability.test.js",
     "name": "global and individual explanations are derived from the selected model",
     "status": "passed"
@@ -3255,58 +3265,68 @@
     "status": "passed"
   },
   {
-    "file": "src\\components\\ProtectedRoute.test.jsx",
-    "name": "isAllowedRole accepts configured roles without depending on casing or whitespace",
+    "file": "src\\components\\research\\ResearchPresentation.test.jsx",
+    "name": "critical rules require explicit acknowledgement and a changed observation needs acknowledgement again",
     "status": "passed"
   },
   {
-    "file": "src\\components\\ProtectedRoute.test.jsx",
-    "name": "isAllowedRole rejects missing and non-clinical roles",
+    "file": "src\\components\\research\\ResearchPresentation.test.jsx",
+    "name": "unvalidated rules cannot create a critical alert or acknowledgement control",
     "status": "passed"
   },
   {
-    "file": "src\\components\\ProtectedRoute.test.jsx",
-    "name": "isAllowedRole allows any authenticated role when no role restriction is configured",
+    "file": "src\\components\\research\\ResearchPresentation.test.jsx",
+    "name": "dark mode persists when another research page mounts",
     "status": "passed"
   },
   {
-    "file": "src\\components\\ProtectedRouteRecovery.test.jsx",
-    "name": "an expired initial session opens reauthentication",
+    "file": "src\\components\\research\\ResearchPresentation.test.jsx",
+    "name": "accuracy charts use a complete percentage scale and preserve invalid observations as gaps",
     "status": "passed"
   },
   {
-    "file": "src\\components\\ProtectedRouteRecovery.test.jsx",
-    "name": "an earlier profile response cannot reopen a page after sign-out",
+    "file": "src\\components\\research\\ResearchPresentation.test.jsx",
+    "name": "generated summaries express rate differences as percentage points and disclose missing current values",
     "status": "passed"
   },
   {
-    "file": "src\\components\\ProtectedRouteRecovery.test.jsx",
-    "name": "auth event queries run after the callback returns and a stale account response is ignored",
+    "file": "src\\utils\\dccsTrainingProtocol.test.js",
+    "name": "wind starts after calm time and stays active until the trial resets it",
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\recommendation\\__tests__\\safetyRewardSimulation.test.js",
-    "name": "allowed boundary prevents lowest-to-highest jumps",
+    "file": "src\\utils\\dccsTrainingProtocol.test.js",
+    "name": "legacy IDs and out-of-range routes resolve to the five supported levels",
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\recommendation\\__tests__\\safetyRewardSimulation.test.js",
-    "name": "decision log contains policy, context, action and reward version",
+    "file": "src\\utils\\dccsTrainingProtocol.test.js",
+    "name": "analysis recommendations for beginner stay within the five levels",
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\recommendation\\__tests__\\safetyRewardSimulation.test.js",
-    "name": "reward versions produce auditable bounded rewards",
+    "file": "src\\utils\\dccsTrainingProtocol.test.js",
+    "name": "analysis recommendations for easy stay within the five levels",
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\recommendation\\__tests__\\safetyRewardSimulation.test.js",
-    "name": "simulation compares six policies and is explicitly labeled",
+    "file": "src\\utils\\dccsTrainingProtocol.test.js",
+    "name": "analysis recommendations for medium stay within the five levels",
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\recommendation\\__tests__\\safetyRewardSimulation.test.js",
-    "name": "simulation decision cannot be persisted as observed history",
+    "file": "src\\utils\\dccsTrainingProtocol.test.js",
+    "name": "analysis recommendations for hard stay within the five levels",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\dccsTrainingProtocol.test.js",
+    "name": "analysis recommendations for expert stay within the five levels",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\dccsTrainingProtocol.test.js",
+    "name": "actual hints, including zero, survive unified payloads and clinical fallbacks",
     "status": "passed"
   },
   {
@@ -3430,6 +3450,21 @@
     "status": "passed"
   },
   {
+    "file": "src\\components\\ProtectedRouteRecovery.test.jsx",
+    "name": "an expired initial session opens reauthentication",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ProtectedRouteRecovery.test.jsx",
+    "name": "an earlier profile response cannot reopen a page after sign-out",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ProtectedRouteRecovery.test.jsx",
+    "name": "auth event queries run after the callback returns and a stale account response is ignored",
+    "status": "passed"
+  },
+  {
     "file": "src\\utils\\rewardPresentation.test.js",
     "name": "all six strategies map by version and actual round with correct raw summary values",
     "status": "passed"
@@ -3482,6 +3517,211 @@
   {
     "file": "src\\utils\\rewardPresentation.test.js",
     "name": "summary sample SD and cumulative Reward match a known sequence without rounding source values",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultManager.test.js",
+    "name": "failed durable queue cannot award coins or advance a stage",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultManager.test.js",
+    "name": "LB keeps its official finalScore and averageReactionTime in the saved summary",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultManager.test.js",
+    "name": "explicit CBT accuracyPercent supplies percent without guessing legacy ratio units",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultManager.test.js",
+    "name": "SRT variability, actual hints and interval protocol reach the unified clinical payload",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultManager.test.js",
+    "name": "CBT reminder and playback-click events reach the clinical payload independently",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultManager.test.js",
+    "name": "PM actual prompts, confusion associations and click history reach the unified payload",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultManager.test.js",
+    "name": "retrying a completed attempt reuses result and behavioral IDs for cloud upsert",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultManager.test.js",
+    "name": "new attempts, children and modes each keep their own result",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultManager.test.js",
+    "name": "same raw object without timestamps can be retried without duplicating",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultManager.test.js",
+    "name": "retrying a failed display cache restores history without repeating rewards or queuing",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultManager.test.js",
+    "name": "display quota failure reports storage risk after durable queuing instead of hiding it",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resetTestRecords.test.js",
+    "name": "resetTestRecords removes every CBT key used by the test page and test map",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resetTestRecords.test.js",
+    "name": "resetTestRecords removes only the selected child's unified test history",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\reproducibility\\__tests__\\experimentRegistry.test.js",
+    "name": "registry requires complete reproducibility metadata",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\reproducibility\\__tests__\\experimentRegistry.test.js",
+    "name": "registry exports both CSV and structured JSON",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "SRT uses the same 80-percent rule and allows original hints",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "PM uses the same 80-percent rule and allows original hints",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "CBT uses the same 80-percent rule and allows original hints",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ARI uses the same 80-percent rule and allows original hints",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "DCCS uses the same 80-percent rule and allows original hints",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "LB uses the same 80-percent rule and allows original hints",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ineligible result {\"accuracy\":79.99} does not change permanent progress",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ineligible result {\"accuracy\":null} does not change permanent progress",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ineligible result {\"accuracy\":101} does not change permanent progress",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ineligible result {\"mode\":\"test\"} does not change permanent progress",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ineligible result {\"completed\":false,\"accuracy\":100} does not change permanent progress",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ineligible result {} does not change permanent progress",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ineligible result {\"status\":\"interrupted\"} does not change permanent progress",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ineligible result {\"totalTrials\":0} does not change permanent progress",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ineligible result {\"difficulty\":\"hard\"} does not change permanent progress",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ineligible result {} does not change permanent progress",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ineligible result {} does not change permanent progress",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ineligible result {} does not change permanent progress",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ineligible result {\"achievementAssignment\":null} does not change permanent progress",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ineligible result {\"finishedAt\":\"bad-date\"} does not change permanent progress",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "ratio accuracy, literal one percent and clinician assignment keep their intended meanings",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "one credit per game per Taipei day, isolated by child, with retry deduplication",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "all five tiers unlock at 1/3/6/10/15 and remain after later failure, difficulty reduction, or old-history eviction",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "legacy owned levels freeze once and remain in their child's collection",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "QA records never grant achievements or persist state",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\achievementProtocol.test.js",
+    "name": "assignment evidence distinguishes the training plan, clinical assignment, recommendation, default and manual practice",
     "status": "passed"
   },
   {
@@ -3635,53 +3875,138 @@
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\reproducibility\\__tests__\\exportBundle.test.js",
-    "name": "manifest records versions, hierarchy counts, and retained exclusions",
+    "file": "src\\analytics\\ml\\__tests__\\pipeline.test.js",
+    "name": "regression baselines produce grouped CV metrics",
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\reproducibility\\__tests__\\exportBundle.test.js",
-    "name": "cleaned trial export retains validity and processing lineage",
+    "file": "src\\analytics\\ml\\__tests__\\pipeline.test.js",
+    "name": "classification reports distribution and required metrics",
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\reproducibility\\__tests__\\exportBundle.test.js",
-    "name": "unified bundle contains every required research artifact and JSON metadata",
+    "file": "src\\analytics\\ml\\__tests__\\pipeline.test.js",
+    "name": "synthetic experiments are rejected by persistent research tracking",
     "status": "passed"
   },
   {
-    "file": "src\\utils\\lbPracticeAudio.test.js",
-    "name": "a 13.49-second copy guide plays past the old 12-second cutoff and finishes on ended",
+    "file": "src\\analytics\\ml\\__tests__\\pipeline.test.js",
+    "name": "classification refuses a one-class target",
     "status": "passed"
   },
   {
-    "file": "src\\utils\\lbPracticeAudio.test.js",
-    "name": "duration-based fallback still releases controls and abort removes metadata listeners",
+    "file": "src\\pages\\ModeSelectPage.test.jsx",
+    "name": "getRecommendedGameIdFromDecision maps the adaptive recommendation task to a selectable game id",
     "status": "passed"
   },
   {
-    "file": "src\\components\\TrainingAccessRoute.test.jsx",
-    "name": "a query cannot bypass the previous-stage completion requirement",
+    "file": "src\\pages\\ModeSelectPage.test.jsx",
+    "name": "getRecommendedGameIdFromDecision rejects missing or unsupported recommendation tasks",
     "status": "passed"
   },
   {
-    "file": "src\\components\\TrainingAccessRoute.test.jsx",
-    "name": "rejects manipulated stage or difficulty ?stage=unknown&level=1",
+    "file": "src\\pages\\ModeSelectPage.test.jsx",
+    "name": "saveTrainingSettings stores one compact canonical copy in each storage",
     "status": "passed"
   },
   {
-    "file": "src\\components\\TrainingAccessRoute.test.jsx",
-    "name": "rejects manipulated stage or difficulty ?stage=first&level=5",
+    "file": "src\\pages\\ModeSelectPage.test.jsx",
+    "name": "saveTrainingSettings does not throw when both storage quotas are exceeded",
     "status": "passed"
   },
   {
-    "file": "src\\components\\TrainingAccessRoute.test.jsx",
-    "name": "rejects manipulated stage or difficulty ?stage=first&level=1&difficulty=expert",
+    "file": "src\\components\\ProtectedRoute.test.jsx",
+    "name": "isAllowedRole accepts configured roles without depending on casing or whitespace",
     "status": "passed"
   },
   {
-    "file": "src\\components\\TrainingAccessRoute.test.jsx",
-    "name": "rejects another task and another child's plan",
+    "file": "src\\components\\ProtectedRoute.test.jsx",
+    "name": "isAllowedRole rejects missing and non-clinical roles",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\ProtectedRoute.test.jsx",
+    "name": "isAllowedRole allows any authenticated role when no role restriction is configured",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\dccsCardUtils.test.js",
+    "name": "normalizes DCCS asset identifiers",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\dccsCardUtils.test.js",
+    "name": "arranges targets and resolves their side",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\dccsCardUtils.test.js",
+    "name": "selects unique card identities and color-type pairs",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\lbAssessmentVersion.test.js",
+    "name": "formal use alternates 01/02 independently for each child; reading never consumes a copy",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\lbAssessmentVersion.test.js",
+    "name": "QA alternation never advances the saved version of a real child",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtPracticeAudio.test.js",
+    "name": "audio ended always releases the practice flow and cleans up",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtPracticeAudio.test.js",
+    "name": "audio error always releases the practice flow and cleans up",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtPracticeAudio.test.js",
+    "name": "audio timeout always releases the practice flow and cleans up",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtPracticeAudio.test.js",
+    "name": "audio rejection always releases the practice flow and cleans up",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtPracticeAudio.test.js",
+    "name": "audio abort always releases the practice flow and cleans up",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\cbtScoring.test.js",
+    "name": "scoring and recommendations use five levels with the requested sequence ceilings",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\cbtScoring.test.js",
+    "name": "early clicks remain timing events and do not change correct-answer scoring or imply impulsivity",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\cbtScoring.test.js",
+    "name": "actual prompt totals include unfinished trials without counting them as failed answers",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\cbtScoring.test.js",
+    "name": "an interrupted session with only event records preserves medical evidence",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\cbtScoring.test.js",
+    "name": "wrong-answer hints mark assisted completion even if older booleans say no hint",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\cbtScoring.test.js",
+    "name": "missing response times are not converted to zero-speed measurements",
     "status": "passed"
   },
   {
@@ -3725,23 +4050,48 @@
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\ml\\__tests__\\pipeline.test.js",
-    "name": "regression baselines produce grouped CV metrics",
+    "file": "src\\utils\\lbPracticeAudio.test.js",
+    "name": "a 13.49-second copy guide plays past the old 12-second cutoff and finishes on ended",
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\ml\\__tests__\\pipeline.test.js",
-    "name": "classification reports distribution and required metrics",
+    "file": "src\\utils\\lbPracticeAudio.test.js",
+    "name": "duration-based fallback still releases controls and abort removes metadata listeners",
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\ml\\__tests__\\pipeline.test.js",
-    "name": "synthetic experiments are rejected by persistent research tracking",
+    "file": "src\\ai\\lbTrainingAnalyzer.test.js",
+    "name": "LB recommendation 1 selects one fixed protocol rather than adding a second assistance scale",
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\ml\\__tests__\\pipeline.test.js",
-    "name": "classification refuses a one-class target",
+    "file": "src\\ai\\lbTrainingAnalyzer.test.js",
+    "name": "LB recommendation 2 selects one fixed protocol rather than adding a second assistance scale",
+    "status": "passed"
+  },
+  {
+    "file": "src\\ai\\lbTrainingAnalyzer.test.js",
+    "name": "LB recommendation 3 selects one fixed protocol rather than adding a second assistance scale",
+    "status": "passed"
+  },
+  {
+    "file": "src\\ai\\lbTrainingAnalyzer.test.js",
+    "name": "LB recommendation 4 selects one fixed protocol rather than adding a second assistance scale",
+    "status": "passed"
+  },
+  {
+    "file": "src\\ai\\lbTrainingAnalyzer.test.js",
+    "name": "LB recommendation 5 selects one fixed protocol rather than adding a second assistance scale",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\onlineRecommendation.test.js",
+    "name": "online recommendation adapters normalizes percentage accuracy and builds per-task history",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\onlineRecommendation.test.js",
+    "name": "online recommendation adapters converts a unified result into a bounded reward outcome",
     "status": "passed"
   },
   {
@@ -3770,108 +4120,13 @@
     "status": "passed"
   },
   {
-    "file": "src\\utils\\cbtClinicalMetrics.test.js",
-    "name": "medical CBT event counts survive unified payloads and preserve zero values",
+    "file": "src\\utils\\dccsAssessmentVersion.test.js",
+    "name": "copy selection is stable before formal use and alternates independently for each child",
     "status": "passed"
   },
   {
-    "file": "src\\utils\\cbtClinicalMetrics.test.js",
-    "name": "trial-only medical results retain hint totals without conflating early clicks with answer errors",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\clinicalApi.test.js",
-    "name": "default API stays same-origin; only HTTPS or local HTTP origins are accepted",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\clinicalApi.test.js",
-    "name": "a shared endpoint never redirects a login token until explicitly confirmed",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\clinicalApi.test.js",
-    "name": "reset restores a deployment's configured default endpoint",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\clinicalApi.test.js",
-    "name": "GitHub Pages never receives clinical requests when the local API is not configured",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\clinicalApi.test.js",
-    "name": "a suggested service survives family login and game navigation but still requires confirmation",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsTrainingProtocol.test.js",
-    "name": "wind starts after calm time and stays active until the trial resets it",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsTrainingProtocol.test.js",
-    "name": "legacy IDs and out-of-range routes resolve to the five supported levels",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsTrainingProtocol.test.js",
-    "name": "analysis recommendations for beginner stay within the five levels",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsTrainingProtocol.test.js",
-    "name": "analysis recommendations for easy stay within the five levels",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsTrainingProtocol.test.js",
-    "name": "analysis recommendations for medium stay within the five levels",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsTrainingProtocol.test.js",
-    "name": "analysis recommendations for hard stay within the five levels",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsTrainingProtocol.test.js",
-    "name": "analysis recommendations for expert stay within the five levels",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsTrainingProtocol.test.js",
-    "name": "actual hints, including zero, survive unified payloads and clinical fallbacks",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ModeSelectPage.test.jsx",
-    "name": "getRecommendedGameIdFromDecision maps the adaptive recommendation task to a selectable game id",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ModeSelectPage.test.jsx",
-    "name": "getRecommendedGameIdFromDecision rejects missing or unsupported recommendation tasks",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ModeSelectPage.test.jsx",
-    "name": "saveTrainingSettings stores one compact canonical copy in each storage",
-    "status": "passed"
-  },
-  {
-    "file": "src\\pages\\ModeSelectPage.test.jsx",
-    "name": "saveTrainingSettings does not throw when both storage quotas are exceeded",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\onlineRecommendation.test.js",
-    "name": "online recommendation adapters normalizes percentage accuracy and builds per-task history",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\onlineRecommendation.test.js",
-    "name": "online recommendation adapters converts a unified result into a bounded reward outcome",
+    "file": "src\\utils\\dccsAssessmentVersion.test.js",
+    "name": "QA copy history stays in memory and cannot change a real child's saved version",
     "status": "passed"
   },
   {
@@ -3915,28 +4170,523 @@
     "status": "passed"
   },
   {
-    "file": "src\\utils\\srtPracticeAudio.test.js",
-    "name": "audio ended always releases the practice flow and cleans up",
+    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
+    "name": "Random recommends only an allowed action and accepts feedback",
     "status": "passed"
   },
   {
-    "file": "src\\utils\\srtPracticeAudio.test.js",
-    "name": "audio error always releases the practice flow and cleans up",
+    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
+    "name": "Rule-based recommends only an allowed action and accepts feedback",
     "status": "passed"
   },
   {
-    "file": "src\\utils\\srtPracticeAudio.test.js",
-    "name": "audio timeout always releases the practice flow and cleans up",
+    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
+    "name": "Epsilon-Greedy recommends only an allowed action and accepts feedback",
     "status": "passed"
   },
   {
-    "file": "src\\utils\\srtPracticeAudio.test.js",
-    "name": "audio rejection always releases the practice flow and cleans up",
+    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
+    "name": "UCB1 recommends only an allowed action and accepts feedback",
     "status": "passed"
   },
   {
-    "file": "src\\utils\\srtPracticeAudio.test.js",
-    "name": "audio abort always releases the practice flow and cleans up",
+    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
+    "name": "Thompson Sampling recommends only an allowed action and accepts feedback",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
+    "name": "Contextual Bandit recommends only an allowed action and accepts feedback",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
+    "name": "rule baseline prioritizes lower-performing task and adjusts one level",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
+    "name": "UCB explores every task arm before exploitation",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\researchStudioPresentation.test.js",
+    "name": "display aliases are independent of load order and never renumber existing participants",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\researchStudioPresentation.test.js",
+    "name": "quality counts keep sample units distinct and unknown source counts unavailable",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
+    "name": "general feature edge cases empty trials",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
+    "name": "general feature edge cases single trial",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
+    "name": "general feature edge cases all correct",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
+    "name": "general feature edge cases all incorrect",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
+    "name": "general feature edge cases extreme RT remains if quality layer marks it valid",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
+    "name": "general feature edge cases missing RT does not become zero",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
+    "name": "general feature edge cases interrupted session produces no analytical trials",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
+    "name": "general feature edge cases duplicated and invalid trials are excluded, not removed from quality counts",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
+    "name": "temporal and speed-accuracy features preserve their base variables",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
+    "name": "participant cross-task dataset prefixes features and excludes identity bridge",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\cbtClinicalMetrics.test.js",
+    "name": "medical CBT event counts survive unified payloads and preserve zero values",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\cbtClinicalMetrics.test.js",
+    "name": "trial-only medical results retain hint totals without conflating early clicks with answer errors",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\TrainingAccessRoute.test.jsx",
+    "name": "a query cannot bypass the previous-stage completion requirement",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\TrainingAccessRoute.test.jsx",
+    "name": "rejects manipulated stage or difficulty ?stage=unknown&level=1",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\TrainingAccessRoute.test.jsx",
+    "name": "rejects manipulated stage or difficulty ?stage=first&level=5",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\TrainingAccessRoute.test.jsx",
+    "name": "rejects manipulated stage or difficulty ?stage=first&level=1&difficulty=expert",
+    "status": "passed"
+  },
+  {
+    "file": "src\\components\\TrainingAccessRoute.test.jsx",
+    "name": "rejects another task and another child's plan",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\dccsAssessmentAudio.test.js",
+    "name": "replacing a clip removes old handlers and callbacks, and completion fires only once",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\dccsAssessmentAudio.test.js",
+    "name": "a rejected play is reported once and cannot advance into a question",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\dccsAssessmentAudio.test.js",
+    "name": "stalled clips have a bounded watchdog and explicit stop cancels it",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\safetyRewardSimulation.test.js",
+    "name": "allowed boundary prevents lowest-to-highest jumps",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\safetyRewardSimulation.test.js",
+    "name": "decision log contains policy, context, action and reward version",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\safetyRewardSimulation.test.js",
+    "name": "reward versions produce auditable bounded rewards",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\safetyRewardSimulation.test.js",
+    "name": "simulation compares six policies and is explicitly labeled",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\safetyRewardSimulation.test.js",
+    "name": "simulation decision cannot be persisted as observed history",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\clinicalApi.test.js",
+    "name": "default API stays same-origin; only HTTPS or local HTTP origins are accepted",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\clinicalApi.test.js",
+    "name": "a shared endpoint never redirects a login token until explicitly confirmed",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\clinicalApi.test.js",
+    "name": "reset restores a deployment's configured default endpoint",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\clinicalApi.test.js",
+    "name": "GitHub Pages never receives clinical requests when the local API is not configured",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\clinicalApi.test.js",
+    "name": "a suggested service survives family login and game navigation but still requires confirmation",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\researchDashboard\\__tests__\\exports.test.js",
+    "name": "raw export uses immutable acquisition payload and anonymous participant id",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\researchDashboard\\__tests__\\exports.test.js",
+    "name": "CSV safely serializes nested values and quotes delimiters",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\researchDashboard\\__tests__\\exports.test.js",
+    "name": "research bundle exposes the six required export files without identifiers",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
+    "name": "36 adapter decisions explore selected tasks and persist one outcome each",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
+    "name": "20 simultaneous requests return the same persisted decision",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
+    "name": "cache cannot return an excluded task or another session",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
+    "name": "cache still requires an authenticated patient",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
+    "name": "lost-response retry is idempotent and rejects a different attempt",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
+    "name": "interrupted result cannot change reward or clear an active decision",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
+    "name": "pulls include history after the first 1000 decisions",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
+    "name": "replaying a different stage cannot consume the next stage's recommendation",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\professionalMetrics.test.js",
+    "name": "missing values never become zero and an unknown completion status is not a valid formal assessment",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\professionalMetrics.test.js",
+    "name": "SRT keeps Go omissions and No-Go withholds in separate denominators; RT uses correct valid responses only",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\professionalMetrics.test.js",
+    "name": "marked invalid, unadministered and unfinished trials are excluded; source arrays remain exact",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\professionalMetrics.test.js",
+    "name": "duplicate source keys quarantine derived metrics without deleting raw operations",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\professionalMetrics.test.js",
+    "name": "task metrics honor actual load/condition fields and do not invent stable spans or perseveration",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\professionalMetrics.test.js",
+    "name": "comparison requires task, mode, difficulty, protocol and condition composition; gaps are never matches",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\professionalMetrics.test.js",
+    "name": "low accuracy never creates a clinical risk status; normative scoring stays disabled",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\professionalMetrics.test.js",
+    "name": "ARI uses recorded animals and stimulus versions rather than interpreting legacy role names as stimuli",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\professionalMetrics.test.js",
+    "name": "research summary counts only completed records with known valid outcomes, retaining the raw denominator",
+    "status": "passed"
+  },
+  {
+    "file": "src\\config\\researchTasks.test.js",
+    "name": "research accepts only the six current tasks and never relabels retired protocols",
+    "status": "passed"
+  },
+  {
+    "file": "src\\config\\researchTasks.test.js",
+    "name": "established aliases normalize before analysis, without admitting removed task codes",
+    "status": "passed"
+  },
+  {
+    "file": "src\\config\\researchTasks.test.js",
+    "name": "recommendations exclude retired decisions and their task history and available actions",
+    "status": "passed"
+  },
+  {
+    "file": "src\\config\\researchTasks.test.js",
+    "name": "shared scope filters participant exports while cohort model training retains all participants",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\useTestAttempt.test.js",
+    "name": "begin and every answer persist an incomplete attempt with stable behavioral IDs",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\useTestAttempt.test.js",
+    "name": "failed performance can finish; completion retains the attempt and original account",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\useTestAttempt.test.js",
+    "name": "unmount and closing the page preserve incomplete answers without legacy completion keys",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\useTestAttempt.test.js",
+    "name": "pagehide marks interruption; starting again creates a separate attempt",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmProtocol.test.js",
+    "name": "the five training stages increase memory load with ceilings 2, 4, 5, 6, and 7",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmProtocol.test.js",
+    "name": "every stage retains a 15-second answer limit while training viewing time follows memory load",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmProtocol.test.js",
+    "name": "only the entry stage requests a mouse prompt after 3 seconds",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmProtocol.test.js",
+    "name": "canonical keys, Chinese labels, and existing saved difficulty values resolve to five levels",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmProtocol.test.js",
+    "name": "recommendations follow demonstrated memory capacity and accuracy",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
+    "name": "six-task raw field mapping maps CBT without discarding raw data",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
+    "name": "six-task raw field mapping maps PM without discarding raw data",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
+    "name": "six-task raw field mapping maps SRT without discarding raw data",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
+    "name": "six-task raw field mapping maps ARI without discarding raw data",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
+    "name": "six-task raw field mapping maps LB without discarding raw data",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
+    "name": "six-task raw field mapping maps DCCS without discarding raw data",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
+    "name": "trial validation retains multiple exclusion reasons",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
+    "name": "trial validation marks duplicate source keys instead of deleting them",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
+    "name": "builds Participant to Session to Task to Trial hierarchy without names",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmClinicalMetrics.test.js",
+    "name": "local, cloud and normalized metrics preserve explicit zero and confusion distinctions",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\pmClinicalMetrics.test.js",
+    "name": "trial fallback sums aliases once and leaves unrecorded historical values unknown",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\longitudinal\\__tests__\\rollingReadiness.test.js",
+    "name": "rolling values are withheld until enough ordered sessions exist",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\longitudinal\\__tests__\\rollingReadiness.test.js",
+    "name": "all six task series exist even when some tasks have no observations",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\longitudinal\\__tests__\\rollingReadiness.test.js",
+    "name": "mixed-effects architecture never claims a fitted result",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\ariAssessmentVersion.test.js",
+    "name": "formal starts rotate 01 → 02 → 01 independently for each child",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\ariAssessmentVersion.test.js",
+    "name": "the selected child can be resolved from legacy and session profiles",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\ariAssessmentVersion.test.js",
+    "name": "QA rotation and child selection use isolated memory",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultIdentity.test.js",
+    "name": "cloud, unified history and legacy caches count as one attempt",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultIdentity.test.js",
+    "name": "two cloud IDs from resaving an identical original attempt collapse",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultIdentity.test.js",
+    "name": "separate attempts in the same second, children, modes and games stay separate",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultIdentity.test.js",
+    "name": "unknown dates and incomplete records are not accidentally merged",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultIdentity.test.js",
+    "name": "explicit IDs reconcile copies even when display metrics differ",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\activePatientStorage.test.js",
+    "name": "writes canonical and legacy active-patient keys",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\activePatientStorage.test.js",
+    "name": "migrates a legacy profile into canonical versioned storage",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\activePatientStorage.test.js",
+    "name": "recovers and migrates an id-only legacy selection",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\activePatientStorage.test.js",
+    "name": "ignores malformed canonical data and falls back to a valid legacy profile",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\activePatientStorage.test.js",
+    "name": "clears canonical and compatible aliases",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\longitudinal\\__tests__\\timelineFeatures.test.js",
+    "name": "timeline combines assessment, training, task, result, and recommendation chronologically",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\longitudinal\\__tests__\\timelineFeatures.test.js",
+    "name": "feature summary compares latest with personal baseline and includes task-specific change",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\numericUtils.test.js",
+    "name": "numeric utilities averages finite numbers and rounds the result",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\numericUtils.test.js",
+    "name": "numeric utilities ignores non-numeric and non-finite values",
     "status": "passed"
   },
   {
@@ -4047,6 +4797,196 @@
   {
     "file": "src\\utils\\trainingCoreRepair.test.js",
     "name": "stalled recommendation settles at its deadline and can be retried",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\clinicianDashboardFormatters.test.js",
+    "name": "clinician dashboard formatters calculates age in completed years and months",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\clinicianDashboardFormatters.test.js",
+    "name": "clinician dashboard formatters formats stored gender values",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\clinicianDashboardFormatters.test.js",
+    "name": "clinician dashboard formatters returns fallbacks for invalid dates",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\clinicianDashboardFormatters.test.js",
+    "name": "clinician dashboard formatters calculates completed days since a timestamp",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtAssessmentVersion.test.js",
+    "name": "selection is stable until a formal start and each child has an independent sequence",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtAssessmentVersion.test.js",
+    "name": "QA alternation uses memory and never advances a real child's saved version",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\reproducibility\\__tests__\\exportBundle.test.js",
+    "name": "manifest records versions, hierarchy counts, and retained exclusions",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\reproducibility\\__tests__\\exportBundle.test.js",
+    "name": "cleaned trial export retains validity and processing lineage",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\reproducibility\\__tests__\\exportBundle.test.js",
+    "name": "unified bundle contains every required research artifact and JSON metadata",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\taskSpecificFeatures.test.js",
+    "name": "CBT uses recorded sequence length and span",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\taskSpecificFeatures.test.js",
+    "name": "PM stratifies observed memory load",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\taskSpecificFeatures.test.js",
+    "name": "ARI explicitly does not invent attentional bias",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\taskSpecificFeatures.test.js",
+    "name": "DCCS calculates switch cost only from observed switch markers",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\features\\__tests__\\taskSpecificFeatures.test.js",
+    "name": "LB preserves sequence completion and error behavior",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\parentAssistant.test.js",
+    "name": "the current result snapshot omits identity and raw trials and preserves missing values",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\parentAssistant.test.js",
+    "name": "family RAG cannot send tokens or results to an unconfirmed shared destination",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\parentAssistant.test.js",
+    "name": "confirmed parent requests carry the signed-in token and safely expose citations",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\parentAssistant.test.js",
+    "name": "an account switch while waiting discards the returned answer",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
+    "name": "small samples default to Spearman and explain the method",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
+    "name": "missing paired values are excluded rather than converted to zero",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
+    "name": "feature matrix identifies method for every pair",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
+    "name": "Benjamini-Hochberg adjusted values are monotonic and bounded",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
+    "name": "group comparison refuses inadequate samples",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
+    "name": "non-normal independent comparison returns effect size and bootstrap CI",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
+    "name": "normal assumption must be explicit for Welch t-test",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\statistics\\__tests__\\descriptiveDistribution.test.js",
+    "name": "descriptive statistics report N, central tendency, spread and missingness",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\statistics\\__tests__\\descriptiveDistribution.test.js",
+    "name": "histogram retains every numeric observation",
+    "status": "passed"
+  },
+  {
+    "file": "src\\analytics\\statistics\\__tests__\\descriptiveDistribution.test.js",
+    "name": "Tukey outlier summary does not delete observations",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtProtocol.test.js",
+    "name": "medium keeps the requested gold/no-go proportions after shuffling",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtProtocol.test.js",
+    "name": "hard keeps the requested gold/no-go proportions after shuffling",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtProtocol.test.js",
+    "name": "expert keeps the requested gold/no-go proportions after shuffling",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtProtocol.test.js",
+    "name": "legacy links and recommendations stay within five canonical levels",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtProtocol.test.js",
+    "name": "equal average speed still exposes increasing late-session variation",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtProtocol.test.js",
+    "name": "gold earns game rewards without an independent assessment score",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtProtocol.test.js",
+    "name": "insufficient RT samples are not presented as zero variation",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\srtProtocol.test.js",
+    "name": "medical view reads unified results and preserves real zero values and unclicked prompts",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultCompletion.test.js",
+    "name": "interrupted local and cloud payloads do not count as completed results",
+    "status": "passed"
+  },
+  {
+    "file": "src\\utils\\resultCompletion.test.js",
+    "name": "a completed zero score and legacy records remain completed",
     "status": "passed"
   },
   {
@@ -4165,176 +5105,6 @@
     "status": "passed"
   },
   {
-    "file": "src\\utils\\parentAssistant.test.js",
-    "name": "the current result snapshot omits identity and raw trials and preserves missing values",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\parentAssistant.test.js",
-    "name": "family RAG cannot send tokens or results to an unconfirmed shared destination",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\parentAssistant.test.js",
-    "name": "confirmed parent requests carry the signed-in token and safely expose citations",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\parentAssistant.test.js",
-    "name": "an account switch while waiting discards the returned answer",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\professionalMetrics.test.js",
-    "name": "missing values never become zero and an unknown completion status is not a valid formal assessment",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\professionalMetrics.test.js",
-    "name": "SRT keeps Go omissions and No-Go withholds in separate denominators; RT uses correct valid responses only",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\professionalMetrics.test.js",
-    "name": "marked invalid, unadministered and unfinished trials are excluded; source arrays remain exact",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\professionalMetrics.test.js",
-    "name": "duplicate source keys quarantine derived metrics without deleting raw operations",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\professionalMetrics.test.js",
-    "name": "task metrics honor actual load/condition fields and do not invent stable spans or perseveration",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\professionalMetrics.test.js",
-    "name": "comparison requires task, mode, difficulty, protocol and condition composition; gaps are never matches",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\professionalMetrics.test.js",
-    "name": "low accuracy never creates a clinical risk status; normative scoring stays disabled",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\professionalMetrics.test.js",
-    "name": "ARI uses recorded animals and stimulus versions rather than interpreting legacy role names as stimuli",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\professionalMetrics.test.js",
-    "name": "research summary counts only completed records with known valid outcomes, retaining the raw denominator",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
-    "name": "36 adapter decisions explore selected tasks and persist one outcome each",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
-    "name": "20 simultaneous requests return the same persisted decision",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
-    "name": "cache cannot return an excluded task or another session",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
-    "name": "cache still requires an authenticated patient",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
-    "name": "lost-response retry is idempotent and rejects a different attempt",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
-    "name": "interrupted result cannot change reward or clear an active decision",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
-    "name": "pulls include history after the first 1000 decisions",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
-    "name": "replaying a different stage cannot consume the next stage's recommendation",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
-    "name": "six-task raw field mapping maps CBT without discarding raw data",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
-    "name": "six-task raw field mapping maps PM without discarding raw data",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
-    "name": "six-task raw field mapping maps SRT without discarding raw data",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
-    "name": "six-task raw field mapping maps ARI without discarding raw data",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
-    "name": "six-task raw field mapping maps LB without discarding raw data",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
-    "name": "six-task raw field mapping maps DCCS without discarding raw data",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
-    "name": "trial validation retains multiple exclusion reasons",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
-    "name": "trial validation marks duplicate source keys instead of deleting them",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
-    "name": "builds Participant to Session to Task to Trial hierarchy without names",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\useTestAttempt.test.js",
-    "name": "begin and every answer persist an incomplete attempt with stable behavioral IDs",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\useTestAttempt.test.js",
-    "name": "failed performance can finish; completion retains the attempt and original account",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\useTestAttempt.test.js",
-    "name": "unmount and closing the page preserve incomplete answers without legacy completion keys",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\useTestAttempt.test.js",
-    "name": "pagehide marks interruption; starting again creates a separate attempt",
-    "status": "passed"
-  },
-  {
     "file": "src\\analytics\\statistics\\__tests__\\longitudinalReports.test.js",
     "name": "longitudinal comparison orders assessments and ignores training",
     "status": "passed"
@@ -4350,328 +5120,18 @@
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
-    "name": "general feature edge cases empty trials",
+    "file": "src\\utils\\professionalFormatters.test.js",
+    "name": "display precision preserves valid denominators and distinguishes unavailable states",
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
-    "name": "general feature edge cases single trial",
+    "file": "src\\utils\\professionalFormatters.test.js",
+    "name": "null, nonfinite and nonnumeric source types never become zero or receive a unit",
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
-    "name": "general feature edge cases all correct",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
-    "name": "general feature edge cases all incorrect",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
-    "name": "general feature edge cases extreme RT remains if quality layer marks it valid",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
-    "name": "general feature edge cases missing RT does not become zero",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
-    "name": "general feature edge cases interrupted session produces no analytical trials",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
-    "name": "general feature edge cases duplicated and invalid trials are excluded, not removed from quality counts",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
-    "name": "temporal and speed-accuracy features preserve their base variables",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
-    "name": "participant cross-task dataset prefixes features and excludes identity bridge",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultManager.test.js",
-    "name": "failed durable queue cannot award coins or advance a stage",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultManager.test.js",
-    "name": "LB keeps its official finalScore and averageReactionTime in the saved summary",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultManager.test.js",
-    "name": "explicit CBT accuracyPercent supplies percent without guessing legacy ratio units",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultManager.test.js",
-    "name": "SRT variability, actual hints and interval protocol reach the unified clinical payload",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultManager.test.js",
-    "name": "CBT reminder and playback-click events reach the clinical payload independently",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultManager.test.js",
-    "name": "PM actual prompts, confusion associations and click history reach the unified payload",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultManager.test.js",
-    "name": "retrying a completed attempt reuses result and behavioral IDs for cloud upsert",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultManager.test.js",
-    "name": "new attempts, children and modes each keep their own result",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultManager.test.js",
-    "name": "same raw object without timestamps can be retried without duplicating",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultManager.test.js",
-    "name": "retrying a failed display cache restores history without repeating rewards or queuing",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultManager.test.js",
-    "name": "display quota failure reports storage risk after durable queuing instead of hiding it",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsAssessmentAudio.test.js",
-    "name": "replacing a clip removes old handlers and callbacks, and completion fires only once",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsAssessmentAudio.test.js",
-    "name": "a rejected play is reported once and cannot advance into a question",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsAssessmentAudio.test.js",
-    "name": "stalled clips have a bounded watchdog and explicit stop cancels it",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmProtocol.test.js",
-    "name": "the five training stages increase memory load with ceilings 2, 4, 5, 6, and 7",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmProtocol.test.js",
-    "name": "every stage retains a 15-second answer limit while training viewing time follows memory load",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmProtocol.test.js",
-    "name": "only the entry stage requests a mouse prompt after 3 seconds",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmProtocol.test.js",
-    "name": "canonical keys, Chinese labels, and existing saved difficulty values resolve to five levels",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmProtocol.test.js",
-    "name": "recommendations follow demonstrated memory capacity and accuracy",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\reproducibility\\__tests__\\experimentRegistry.test.js",
-    "name": "registry requires complete reproducibility metadata",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\reproducibility\\__tests__\\experimentRegistry.test.js",
-    "name": "registry exports both CSV and structured JSON",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsAssessmentVersion.test.js",
-    "name": "copy selection is stable before formal use and alternates independently for each child",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsAssessmentVersion.test.js",
-    "name": "QA copy history stays in memory and cannot change a real child's saved version",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\cbtScoring.test.js",
-    "name": "scoring and recommendations use five levels with the requested sequence ceilings",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\cbtScoring.test.js",
-    "name": "early clicks remain timing events and do not change correct-answer scoring or imply impulsivity",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\cbtScoring.test.js",
-    "name": "actual prompt totals include unfinished trials without counting them as failed answers",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\cbtScoring.test.js",
-    "name": "an interrupted session with only event records preserves medical evidence",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\cbtScoring.test.js",
-    "name": "wrong-answer hints mark assisted completion even if older booleans say no hint",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\cbtScoring.test.js",
-    "name": "missing response times are not converted to zero-speed measurements",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "SRT uses the same 80-percent rule and allows original hints",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "PM uses the same 80-percent rule and allows original hints",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "CBT uses the same 80-percent rule and allows original hints",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ARI uses the same 80-percent rule and allows original hints",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "DCCS uses the same 80-percent rule and allows original hints",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "LB uses the same 80-percent rule and allows original hints",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ineligible result {\"accuracy\":79.99} does not change permanent progress",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ineligible result {\"accuracy\":null} does not change permanent progress",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ineligible result {\"accuracy\":101} does not change permanent progress",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ineligible result {\"mode\":\"test\"} does not change permanent progress",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ineligible result {\"completed\":false,\"accuracy\":100} does not change permanent progress",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ineligible result {} does not change permanent progress",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ineligible result {\"status\":\"interrupted\"} does not change permanent progress",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ineligible result {\"totalTrials\":0} does not change permanent progress",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ineligible result {\"difficulty\":\"hard\"} does not change permanent progress",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ineligible result {} does not change permanent progress",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ineligible result {} does not change permanent progress",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ineligible result {} does not change permanent progress",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ineligible result {\"achievementAssignment\":null} does not change permanent progress",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ineligible result {\"finishedAt\":\"bad-date\"} does not change permanent progress",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "ratio accuracy, literal one percent and clinician assignment keep their intended meanings",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "one credit per game per Taipei day, isolated by child, with retry deduplication",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "all five tiers unlock at 1/3/6/10/15 and remain after later failure, difficulty reduction, or old-history eviction",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "legacy owned levels freeze once and remain in their child's collection",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "QA records never grant achievements or persist state",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\achievementProtocol.test.js",
-    "name": "assignment evidence distinguishes the training plan, clinical assignment, recommendation, default and manual practice",
+    "file": "src\\utils\\professionalFormatters.test.js",
+    "name": "list and detail timestamps use explicit Taipei time and fixed 24-hour notation",
     "status": "passed"
   },
   {
@@ -4700,183 +5160,18 @@
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\ml\\__tests__\\targets.test.js",
-    "name": "future target uses only the late trial segment",
+    "file": "src\\utils\\trainingDataUtils.test.js",
+    "name": "training data utilities parses JSON and preserves the requested fallback",
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\ml\\__tests__\\targets.test.js",
-    "name": "next-session target uses assessment sessions only",
+    "file": "src\\utils\\trainingDataUtils.test.js",
+    "name": "training data utilities clamps numeric values",
     "status": "passed"
   },
   {
-    "file": "src\\analytics\\ml\\__tests__\\targets.test.js",
-    "name": "invalid trials cannot enter future-performance features or target",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmClinicalMetrics.test.js",
-    "name": "local, cloud and normalized metrics preserve explicit zero and confusion distinctions",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\pmClinicalMetrics.test.js",
-    "name": "trial fallback sums aliases once and leaves unrecorded historical values unknown",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\statistics\\__tests__\\descriptiveDistribution.test.js",
-    "name": "descriptive statistics report N, central tendency, spread and missingness",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\statistics\\__tests__\\descriptiveDistribution.test.js",
-    "name": "histogram retains every numeric observation",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\statistics\\__tests__\\descriptiveDistribution.test.js",
-    "name": "Tukey outlier summary does not delete observations",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\longitudinal\\__tests__\\rollingReadiness.test.js",
-    "name": "rolling values are withheld until enough ordered sessions exist",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\longitudinal\\__tests__\\rollingReadiness.test.js",
-    "name": "all six task series exist even when some tasks have no observations",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\longitudinal\\__tests__\\rollingReadiness.test.js",
-    "name": "mixed-effects architecture never claims a fitted result",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\srtProtocol.test.js",
-    "name": "medium keeps the requested gold/no-go proportions after shuffling",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\srtProtocol.test.js",
-    "name": "hard keeps the requested gold/no-go proportions after shuffling",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\srtProtocol.test.js",
-    "name": "expert keeps the requested gold/no-go proportions after shuffling",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\srtProtocol.test.js",
-    "name": "legacy links and recommendations stay within five canonical levels",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\srtProtocol.test.js",
-    "name": "equal average speed still exposes increasing late-session variation",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\srtProtocol.test.js",
-    "name": "gold earns game rewards without an independent assessment score",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\srtProtocol.test.js",
-    "name": "insufficient RT samples are not presented as zero variation",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\srtProtocol.test.js",
-    "name": "medical view reads unified results and preserves real zero values and unclicked prompts",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\ariAssessmentVersion.test.js",
-    "name": "formal starts rotate 01 → 02 → 01 independently for each child",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\ariAssessmentVersion.test.js",
-    "name": "the selected child can be resolved from legacy and session profiles",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\ariAssessmentVersion.test.js",
-    "name": "QA rotation and child selection use isolated memory",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resetTestRecords.test.js",
-    "name": "resetTestRecords removes every CBT key used by the test page and test map",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resetTestRecords.test.js",
-    "name": "resetTestRecords removes only the selected child's unified test history",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\researchStudioPresentation.test.js",
-    "name": "display aliases are independent of load order and never renumber existing participants",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\researchStudioPresentation.test.js",
-    "name": "quality counts keep sample units distinct and unknown source counts unavailable",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\researchDashboard\\__tests__\\exports.test.js",
-    "name": "raw export uses immutable acquisition payload and anonymous participant id",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\researchDashboard\\__tests__\\exports.test.js",
-    "name": "CSV safely serializes nested values and quotes delimiters",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\researchDashboard\\__tests__\\exports.test.js",
-    "name": "research bundle exposes the six required export files without identifiers",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
-    "name": "small samples default to Spearman and explain the method",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
-    "name": "missing paired values are excluded rather than converted to zero",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
-    "name": "feature matrix identifies method for every pair",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
-    "name": "Benjamini-Hochberg adjusted values are monotonic and bounded",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
-    "name": "group comparison refuses inadequate samples",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
-    "name": "non-normal independent comparison returns effect size and bootstrap CI",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
-    "name": "normal assumption must be explicit for Welch t-test",
+    "file": "src\\utils\\trainingDataUtils.test.js",
+    "name": "training data utilities creates a local calendar date key",
     "status": "passed"
   },
   {
@@ -4900,278 +5195,18 @@
     "status": "passed"
   },
   {
-    "file": "src\\utils\\activePatientStorage.test.js",
-    "name": "writes canonical and legacy active-patient keys",
+    "file": "src\\analytics\\ml\\__tests__\\targets.test.js",
+    "name": "future target uses only the late trial segment",
     "status": "passed"
   },
   {
-    "file": "src\\utils\\activePatientStorage.test.js",
-    "name": "migrates a legacy profile into canonical versioned storage",
+    "file": "src\\analytics\\ml\\__tests__\\targets.test.js",
+    "name": "next-session target uses assessment sessions only",
     "status": "passed"
   },
   {
-    "file": "src\\utils\\activePatientStorage.test.js",
-    "name": "recovers and migrates an id-only legacy selection",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\activePatientStorage.test.js",
-    "name": "ignores malformed canonical data and falls back to a valid legacy profile",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\activePatientStorage.test.js",
-    "name": "clears canonical and compatible aliases",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultCompletion.test.js",
-    "name": "interrupted local and cloud payloads do not count as completed results",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultCompletion.test.js",
-    "name": "a completed zero score and legacy records remain completed",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultIdentity.test.js",
-    "name": "cloud, unified history and legacy caches count as one attempt",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultIdentity.test.js",
-    "name": "two cloud IDs from resaving an identical original attempt collapse",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultIdentity.test.js",
-    "name": "separate attempts in the same second, children, modes and games stay separate",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultIdentity.test.js",
-    "name": "unknown dates and incomplete records are not accidentally merged",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\resultIdentity.test.js",
-    "name": "explicit IDs reconcile copies even when display metrics differ",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\lbTrainingAnalyzer.test.js",
-    "name": "LB recommendation 1 selects one fixed protocol rather than adding a second assistance scale",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\lbTrainingAnalyzer.test.js",
-    "name": "LB recommendation 2 selects one fixed protocol rather than adding a second assistance scale",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\lbTrainingAnalyzer.test.js",
-    "name": "LB recommendation 3 selects one fixed protocol rather than adding a second assistance scale",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\lbTrainingAnalyzer.test.js",
-    "name": "LB recommendation 4 selects one fixed protocol rather than adding a second assistance scale",
-    "status": "passed"
-  },
-  {
-    "file": "src\\ai\\lbTrainingAnalyzer.test.js",
-    "name": "LB recommendation 5 selects one fixed protocol rather than adding a second assistance scale",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
-    "name": "Random recommends only an allowed action and accepts feedback",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
-    "name": "Rule-based recommends only an allowed action and accepts feedback",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
-    "name": "Epsilon-Greedy recommends only an allowed action and accepts feedback",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
-    "name": "UCB1 recommends only an allowed action and accepts feedback",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
-    "name": "Thompson Sampling recommends only an allowed action and accepts feedback",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
-    "name": "Contextual Bandit recommends only an allowed action and accepts feedback",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
-    "name": "rule baseline prioritizes lower-performing task and adjusts one level",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
-    "name": "UCB explores every task arm before exploitation",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\longitudinal\\__tests__\\timelineFeatures.test.js",
-    "name": "timeline combines assessment, training, task, result, and recommendation chronologically",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\longitudinal\\__tests__\\timelineFeatures.test.js",
-    "name": "feature summary compares latest with personal baseline and includes task-specific change",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsCardUtils.test.js",
-    "name": "normalizes DCCS asset identifiers",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsCardUtils.test.js",
-    "name": "arranges targets and resolves their side",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\dccsCardUtils.test.js",
-    "name": "selects unique card identities and color-type pairs",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\trainingDataUtils.test.js",
-    "name": "training data utilities parses JSON and preserves the requested fallback",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\trainingDataUtils.test.js",
-    "name": "training data utilities clamps numeric values",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\trainingDataUtils.test.js",
-    "name": "training data utilities creates a local calendar date key",
-    "status": "passed"
-  },
-  {
-    "file": "src\\config\\researchTasks.test.js",
-    "name": "research accepts only the six current tasks and never relabels retired protocols",
-    "status": "passed"
-  },
-  {
-    "file": "src\\config\\researchTasks.test.js",
-    "name": "established aliases normalize before analysis, without admitting removed task codes",
-    "status": "passed"
-  },
-  {
-    "file": "src\\config\\researchTasks.test.js",
-    "name": "recommendations exclude retired decisions and their task history and available actions",
-    "status": "passed"
-  },
-  {
-    "file": "src\\config\\researchTasks.test.js",
-    "name": "shared scope filters participant exports while cohort model training retains all participants",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\features\\__tests__\\taskSpecificFeatures.test.js",
-    "name": "CBT uses recorded sequence length and span",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\features\\__tests__\\taskSpecificFeatures.test.js",
-    "name": "PM stratifies observed memory load",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\features\\__tests__\\taskSpecificFeatures.test.js",
-    "name": "ARI explicitly does not invent attentional bias",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\features\\__tests__\\taskSpecificFeatures.test.js",
-    "name": "DCCS calculates switch cost only from observed switch markers",
-    "status": "passed"
-  },
-  {
-    "file": "src\\analytics\\features\\__tests__\\taskSpecificFeatures.test.js",
-    "name": "LB preserves sequence completion and error behavior",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\numericUtils.test.js",
-    "name": "numeric utilities averages finite numbers and rounds the result",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\numericUtils.test.js",
-    "name": "numeric utilities ignores non-numeric and non-finite values",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\professionalFormatters.test.js",
-    "name": "display precision preserves valid denominators and distinguishes unavailable states",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\professionalFormatters.test.js",
-    "name": "null, nonfinite and nonnumeric source types never become zero or receive a unit",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\professionalFormatters.test.js",
-    "name": "list and detail timestamps use explicit Taipei time and fixed 24-hour notation",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\clinicianDashboardFormatters.test.js",
-    "name": "clinician dashboard formatters calculates age in completed years and months",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\clinicianDashboardFormatters.test.js",
-    "name": "clinician dashboard formatters formats stored gender values",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\clinicianDashboardFormatters.test.js",
-    "name": "clinician dashboard formatters returns fallbacks for invalid dates",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\clinicianDashboardFormatters.test.js",
-    "name": "clinician dashboard formatters calculates completed days since a timestamp",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\srtAssessmentVersion.test.js",
-    "name": "selection is stable until a formal start and each child has an independent sequence",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\srtAssessmentVersion.test.js",
-    "name": "QA alternation uses memory and never advances a real child's saved version",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\lbAssessmentVersion.test.js",
-    "name": "formal use alternates 01/02 independently for each child; reading never consumes a copy",
-    "status": "passed"
-  },
-  {
-    "file": "src\\utils\\lbAssessmentVersion.test.js",
-    "name": "QA alternation never advances the saved version of a real child",
+    "file": "src\\analytics\\ml\\__tests__\\targets.test.js",
+    "name": "invalid trials cannot enter future-performance features or target",
     "status": "passed"
   }
 ]

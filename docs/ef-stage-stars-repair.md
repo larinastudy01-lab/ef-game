@@ -1,6 +1,6 @@
 # 關卡、星星與地圖
 
-日期：2026-12-02（Asia/Taipei）。驗證基準：`70a233b91283d412a00ba627e9b94e68e34ef067`。本輪為修復審查版，未發布正式網站。
+更新日期：2026-12-03（Asia/Taipei）。驗證基準：`70a233b91283d412a00ba627e9b94e68e34ef067`。使用者最新指示先更新正式網址；目前為發布候選，資料庫驗收仍未全數通過。
 
 進度來源改由已安全 queue 的統一結果投影；child + stage 唯一鍵，stage 已帶日／地圖 session。投影帶 resultId、task、difficulty、level、stars、completed、時間；attempt 由 resultId 關聯完整原始紀錄。各任務原 scorer 的 0～3 星不變，最近一次重玩覆寫原關星等，沒有累加。未完成結果不開放下一關。
 

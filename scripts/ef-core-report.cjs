@@ -9,6 +9,10 @@ const recovery = read('browser-recovery.json');
 const games = read('browser-games.json'), pagesGames = read('browser-pages-games.json');
 const reviewPath = path.join(root, '.tmp/ef-core-review-state.json');
 const review = fs.existsSync(reviewPath) ? JSON.parse(fs.readFileSync(reviewPath, 'utf8')) : {};
+const database = read('database-integration.json');
+const latestDatabase = database.runs.at(-1);
+if (latestDatabase.tally.total !== 28 || latestDatabase.cases.length !== 28) throw Error('Real database test evidence is incomplete.');
+const releaseAuthorization = review.deploymentAuthorization?.supersedesOriginalReleaseHold === true;
 for (const report of [games, pagesGames]) {
   if (report.scenes.length !== 6 || new Set(report.scenes.map((row) => row.task)).size !== 6 || report.pageErrors.length
     || report.scenes.some((row) => !row.actualUICompletionAndReplay || !row.completedReloadRestored
@@ -35,7 +39,7 @@ const perf = read('display-cache-performance.json'), protection = read('assessme
 const ucb = read('ucb-decisions.json');
 const md = (name, text) => fs.writeFileSync(path.join(root, 'docs', name), text.trim() + '\n');
 const fmt = (value) => Number(value).toFixed(2);
-const header = '日期：2026-12-02（Asia/Taipei）。驗證基準：`70a233b91283d412a00ba627e9b94e68e34ef067`。本輪為修復審查版，未發布正式網站。';
+const header = `更新日期：2026-12-03（Asia/Taipei）。驗證基準：\`70a233b91283d412a00ba627e9b94e68e34ef067\`。${review.deployed ? '已依使用者最新指示發布網站；資料庫驗收仍未全數通過。' : '使用者最新指示先更新正式網址；目前為發布候選，資料庫驗收仍未全數通過。'}`;
 const evidence = (name) => `ef-core-evidence/${name}`;
 const matrix = [];
 const add = (id, category, name, status, scope, proof) => matrix.push({ id, category, name, status, scope, proof });
@@ -75,8 +79,8 @@ const common = [
   ['ST-06','刷新／真實關閉再開瀏覽器','PASS','獨立 QA persistent profile；資料庫請求攔截','browser-after.json'],
   ['ST-07','原待傳內容在配額錯誤下保持不變','PASS','瀏覽器內容逐字比較','browser-after.json'],
   ['ST-08','使用者原裝置實際容量根因與修復','BLOCKED','無原裝置儲存盤點；不得清除研究資料','ef-storage-repair.md'],
-  ['DB-01','實際 guardian／clinician／匿名 RLS','BLOCKED','無隔離專案、測試憑證與資源聲明','isolated-integration.log'],
-  ['DB-02','實際 Session／Trial／Game Result 冪等讀回','BLOCKED','同上；測試在任何 HTTP 前被防護拒絕','isolated-integration.log'],
+  ['DB-01','實際 guardian／clinician／匿名 RLS','FAIL','真實 native DB：一般角色正負向存取通過，但 I26／I28 跨個案關聯仍可插入；未套用 RLS 草稿','database-integration.json'],
+  ['DB-02','實際 Session／Trial／Game Result 冪等讀回','FAIL','真實整合 25／28 PASS；六任務、穩定 ID、重試與 raw 讀回通過，I21 舊 SSG 仍被 CHECK 拒絕','database-integration.json'],
   ['DB-03','跨裝置重新登入恢復','BLOCKED','需真實隔離登入與結果查詢；本機 scope 不能代替','isolated-integration.log'],
   ['DB-04','1／3／5／10／20 人完整資料庫負載','BLOCKED','目前僅執行攔截服務的瀏覽器啟動與離線恢復','browser-concurrency.json'],
   ['REC-01','候選 1／2／3／6 項、冷啟動、大小 reward','PASS','144 次確定性離線決策；六任務連續 36 次','ucb-decisions.json'],
@@ -179,7 +183,7 @@ Outcome 同時保存於 outbox 的 decision 快照並可重試；重複成功回
 
 任務內難度使用 task-specific 既有 analyzer 的結果，動作邊界只准該 task 的指定等級。這修正舊版以另一 task 的 global difficulty 約束推薦的錯誤；公式與 reward 不變。RAG／OpenAI 不在依賴鏈中。
 
-測試：離線 ${ucb.decisions.length} 次決策（候選 1／2／3／6，各 36 次）；[逐次分數 JSON](${evidence('ucb-decisions.json')})。adapter 另完成六任務 36 次 outcome、20 個同時請求、超過 1000 筆歷史、失去回覆重試、候選／session／登入失效及重玩綁定驗證。這是模擬 transport，實際資料庫寫入及 RLS 仍為 BLOCKED。
+測試：離線 ${ucb.decisions.length} 次決策（候選 1／2／3／6，各 36 次）；[逐次分數 JSON](${evidence('ucb-decisions.json')})。adapter 另完成六任務 36 次 outcome、20 個同時請求、超過 1000 筆歷史、失去回覆重試、候選／session／登入失效及重玩綁定驗證。這是推薦 adapter 的模擬 transport。另已執行真實 native DB 整合 28 項，25 PASS／3 FAIL；RLS 跨個案關聯缺口見 database-integration.json。
 
 開發模式 sessionStorage 設定 ef_recommendation_diagnostics=1 才會發送 ef-recommendation-diagnostics 事件，含 session、候選、pulls、平均 reward、bonus、score、選取、資料時間、耗時與 cache=false；不輸出姓名／原始 participant ID，不呈現在幼兒介面。未探索 score 以 null 表示，離線 JSON 則標 untried。快取命中目前不另產生診斷事件；完整 cache telemetry 尚待補足，不能把沒有事件解讀成沒有推薦。
 `);
@@ -233,7 +237,7 @@ ${concurrency.scenes.map((row) => `| ${row.mockedBrowserUsers} | ${fmt(row.media
 
 ## 尚未量測／不可推論
 
-真實 Trial／Game Result 保存、PostgREST／Supabase、reward/pull 更新、下一關媒體載入及完整切換的 production Median／P95／Maximum 均尚無有效前後比較。未取得隔離 DB 與原裝置，這些列為 BLOCKED；沒有證據認定「多人上線」是原問題主因。origin estimate 與 LocalStorage quota 不能互換。正式庫壓測、真實 RLS 與跨裝置恢復尚未執行。
+真實 Trial／Game Result 保存、PostgREST／Supabase、reward/pull 更新、下一關媒體載入及完整切換的 production Median／P95／Maximum 均尚無有效前後比較。已建立獨立 native DB 並執行 28 項整合，但尚無完整負載前後比較及原裝置資料；這些效能項目仍為 BLOCKED；沒有證據認定「多人上線」是原問題主因。origin estimate 與 LocalStorage quota 不能互換。正式庫壓測與跨裝置恢復未執行；真實 native DB 的 RLS 已測出兩項跨個案關聯缺口，並未宣稱與標準 Docker Supabase 完全等價。
 `);
 
 md('ef-regression-test-report.md', `# 回歸測試報告
@@ -249,6 +253,7 @@ ${header}
 | API | 33 | 33 | 33 | 0 | 0 | 0 |
 | RAG | 79 | 79 | 79 | 0 | 0 | 0 |
 | 隔離防護工具 | 40 | 40 | 40 | 0 | 0 | 0 |
+| 真實 native DB 整合 | 28 | 28 | 25 | 3 | 0 | 0 |
 | 本次需求驗收矩陣（與上方不可相加） | ${tally.Total} | ${tally.Executed} | ${tally.PASS} | ${tally.FAIL} | ${tally.BLOCKED} | ${tally['NOT RUN']} |
 
 PASS 的範圍以矩陣 scope 為準。元件／mock 不能視為真實 PostgreSQL 或完整端到端通過。每項遊戲的 14 個要求均列在 [完整 CSV](${evidence('acceptance-matrix.csv')})、[JSON](${evidence('acceptance-matrix.json')})；所有 Jest 個案另見 jest-cases.json。未做的情境保持 NOT RUN，沒有沿用歷史 PASS。
@@ -268,14 +273,18 @@ PASS 的範圍以矩陣 scope 為準。元件／mock 不能視為真實 PostgreS
 - 六款遊戲另補全對／部分錯／全錯與保存失敗元件案例；LB 未走完的錯誤路線維持 interrupted。SRT 執行原 hard 全時長；CBT 首次錯誤依既有規則立即結束該題，未更動規則以配合測試。
 - 六款單任務 Edge profile 逐一執行推薦服務 503、錯誤提示、重試成功、路由進入與尚未作答頁面的 reload；[瀏覽器證據](${evidence('browser-recovery.json')})。未作答頁 reload 不代表途中 Trial checkpoint 恢復。
 - 補足六款完整遊戲閉環：在原根路徑及 GitHub Pages 的 /ef-game 路徑，各執行實際 UI 作答→結束→回圖→重新整理→重玩已完成關→再次保存→重新整理。每項兩個不同 resultId、兩筆完整待傳結果、只有一關完成投影；原關星等由最新 attempt 更新，下一關未被冒領。證據：[根路徑](${evidence('browser-games.json')})、[Pages 路徑](${evidence('browser-pages-games.json')})。使用 Playwright 加速時鐘及模擬 audio playing/ended 事件；不直接寫入完成結果。SRT 入門依原 180 秒結束，三題作答後剩餘刺激保留原 pendingTrial；沒有改為三題停止。
-- 發布候選另以 CI=true、PUBLIC_URL=/ef-game、停用 source map 建置，與既有 Pages workflow 的嚴格檢查一致。這是本機候選建置，未執行 deploy job。
-- 正式評測：${protection.evidence.length} 個受保護來源檔等價；Trial／Game Result 正規化結構未改，僅 outbox entry 增加 recommendation 本機快照。
+- 發布候選另以 CI=true、PUBLIC_URL=/ef-game、停用 source map 建置，與既有 Pages workflow 的嚴格檢查一致。候選建置通過後，依使用者最新指示由既有 GitHub Pages workflow 發布；發布狀態以 workflow 與線上版本核對為準。
+- 正式評測：${protection.evidence.length} 個受保護來源檔等價；Trial／Game Result 正規化結構未改；behavioralSync 僅把 Participant 取得方式改為既有、檢查家長所有權的 RPC，另有來源範圍比較；outbox entry 增加 recommendation 本機快照。
 
 ## 阻擋與放行
 
-實際執行隔離整合測試，防護於任何 HTTP 前拒絕：缺少 DISPOSABLE_TEST_PROJECT 聲明、隔離 URL、guardian／clinician 憑證；PATH 無 Docker 與 Supabase CLI。見 isolated-integration.log。最終 Jest 使用 loopback 合成 Supabase 設定，並以 preload 阻擋 HTTP(S)／fetch，請求統計見 jest-network-guard.jsonl；瀏覽器外部請求全部攔截。未取得正式 DB audit log，不能聲稱已對全庫作零污染 SQL 查核。
+2026-12-03 已用保留的本機執行檔建立全新獨立 PostgreSQL 17.11／Auth v2.197.0／PostgREST 16.5；四個服務僅綁定 127.0.0.1。資源 gate、空白資料庫、18 表 RLS、無外部副作用與五個合成帳號的普通密碼登入均已核實。這是 native Windows stack，並非標準 Docker Supabase 的完全等價驗收。
 
-P0 仍有 BLOCKED，正式部署不放行。矩陣目前的 NOT RUN 數以表格為準；已完成的遊戲閉環不能替代真實資料庫、跨裝置登入、途中 checkpoint 或原裝置盤點驗收。
+第一次 28 項皆失敗，根因是 Participant INSERT RETURNING 的 RLS 自我查詢。同步流程改用專案既有 ensure_research_participant RPC，並在獨立 DB 載入儲存庫原有 RPC migration 後，最新結果為 25 PASS／3 FAIL。失敗是 I21 舊 SSG 被 CHECK 拒絕，以及 I26／I28 兩條跨個案關聯仍可插入。完整結果見 [真實資料庫證據](${evidence('database-integration.json')})。既有 01／02／03 SQL 草稿尚未套用，正式資料庫沒有 migration 或測試寫入。不能由本機 rebuild 的缺口推論正式庫一定有相同政策，正式 schema 相符性仍待查證。
+
+最終 Jest 使用 loopback 合成設定及 preload 網路阻擋；瀏覽器回歸請求全部攔截。真實 DB 測試另由隔離 gate 保護，使用普通 authenticated JWT。未取得正式 DB audit log，不能聲稱已對全庫作零污染 SQL 查核。
+
+原需求的全數 P0 放行條件尚未達成；使用者於 2026-12-03 最新明確指示「你就先更新到 https://larinastudy01-lab.github.io/ef-game/ 就好」，本次依此先發布網站。這項發布決定不將 FAIL／BLOCKED 改成 PASS。跨裝置登入、完整多人資料庫負載、途中 checkpoint 與原裝置盤點限制仍保留。
 
 ## 重跑指令
 
@@ -318,7 +327,7 @@ md('ef-release-notes.md', `# 修復版本與放行狀態
 
 ${header}
 
-審查識別：${review.version || '0.1.0 + ef-core-audit.20261202'}（未改 package.json，未建立正式 release）。本機工作分支 main，基準 commit 如上；修復審查分支為 ${review.branch || '尚未指定'}，實際修復 commit 以該分支 HEAD 為準，基準 SHA 不是修復版 SHA。正式 main 尚未更新，沒有 deploy、正式 migration、RLS 或正式資料清理。既有 .gitignore、展示 HTML／demo／影片腳本未納入本輪修改。
+審查識別：${review.version || '0.1.0 + ef-core-audit.20261202'}（未改 package.json，未建立正式 release）。本機工作分支 main，基準 commit 如上；修復審查分支為 ${review.branch || '尚未指定'}，實際修復 commit 以該分支 HEAD 為準，基準 SHA 不是修復版 SHA。網站依使用者 2026-12-03 最新指示先發布；正式部署 SHA 與完成狀態以 Pages workflow 及線上核對為準。正式資料庫沒有 migration、RLS 修改或資料清理。既有 .gitignore、展示 HTML／demo／影片腳本未納入本輪修改。
 
 ## 變更
 
@@ -329,14 +338,15 @@ ${header}
 - UCB 套用下一未完成 stage，修正快取、outcome 重試、歷史 1000 筆截斷及重玩冒領。
 - 保留原森林／角色／三色熊掌／三顆星／手指，移除鎖頭，修復手機溢出。
 - 顯示快取減少序列化與重複深拷貝；不藉刪研究資料換容量。
+- 真實 DB 驗收後，結果同步改用既有 ensure_research_participant RPC；權限、網路與登入錯誤保留待傳，只有 RPC 缺少時使用舊 RLS 路徑。
 
 修改清單見 [changed-files.json](${evidence('changed-files.json')})；重要既有檔差異見 [tracked-source.diff](${evidence('tracked-source.diff')})。新增檔完整內容位於工作區，diff 不包含未追蹤檔。
 
 ## 已知限制與部署計畫
 
-原裝置容量根因、真實 RLS、正式 schema 相符性、跨裝置恢復與完整多人資料庫負載尚待隔離驗收。六款完成／refresh／重玩閉環已在根路徑及 Pages 路徑執行，範圍見回歸報告；途中 Trial checkpoint 仍未全面保證。LocalStorage 無法保存的記憶體重試快照不得關閉頁面；小型容量探測不保證任意大結果可寫入。未做 IndexedDB 全面遷移或模糊舊資料自動歸戶。
+原裝置容量根因、正式 schema 相符性、跨裝置恢復與完整多人資料庫負載仍待驗。新建 native DB 真實整合為 25／28 PASS；舊 SSG CHECK 與兩條跨個案關聯 RLS 測試失敗，詳見回歸報告。六款完成／refresh／重玩閉環已在根路徑及 Pages 路徑執行，範圍見回歸報告；途中 Trial checkpoint 仍未全面保證。LocalStorage 無法保存的記憶體重試快照不得關閉頁面；小型容量探測不保證任意大結果可寫入。未做 IndexedDB 全面遷移或模糊舊資料自動歸戶。
 
-P0 BLOCKED 不得部署。解除方式：提供可丟棄測試專案／本機 Supabase、必要 guardian 和 clinician 憑證與資源聲明，以既有 P0 工具驗證讀寫、唯一約束及 RLS，再完成原裝置與跨裝置驗收。不得拿正式憑證代替。使用者已授權修復與更新；修復先保存於審查分支／草稿 PR，該分支不觸發僅監聽 main 的 Pages 部署。全部必要驗收通過後，再依已授權的更新範圍發布。
+原全數 P0 放行條件尚未通過。使用者 2026-12-03 最新明確指示先更新指定正式網址，因此本次先發布網站修復；此授權及未通過項目均留存，不表示資料庫驗收完成。資料庫候選草稿仍須在確認正式 schema 與影響範圍後獨立處理。
 
 ## 回復
 
@@ -345,7 +355,7 @@ P0 BLOCKED 不得部署。解除方式：提供可丟棄測試專案／本機 Su
 
 const auditPath = path.join(root,'docs/ef-core-audit.md');
 let audit = fs.readFileSync(auditPath,'utf8').split('\n## 本輪結案狀態')[0];
-audit += `\n## 本輪結案狀態\n\n最終 Jest ${final.numPassedTests}/${final.numTotalTests}；來源保護 ${protection.evidence.length} 檔一致。需求矩陣 PASS ${tally.PASS}、FAIL ${tally.FAIL}、BLOCKED ${tally.BLOCKED}、NOT RUN ${tally['NOT RUN']}。可安全執行之主要修復已落地，但整體驗收未通過，未部署。\n\n詳細根因、步驟、Console／Network 範圍及限制見本目錄七份 ef-* 報告，與 artifacts/ef-core-audit 中本輪重新產生的 JSON、log、截圖。原兒童裝置的容量根因仍 BLOCKED；第一關 2..5 跨度的原實例 NOT REPRODUCED。\n`;
+audit += `\n## 本輪結案狀態\n\n最終 Jest ${final.numPassedTests}/${final.numTotalTests}；來源保護 ${protection.evidence.length} 檔一致。需求矩陣 PASS ${tally.PASS}、FAIL ${tally.FAIL}、BLOCKED ${tally.BLOCKED}、NOT RUN ${tally['NOT RUN']}。主要修復已落地，整體驗收未全數通過；依使用者最新指示先發布網站，發布狀態以 Pages workflow 與線上核對為準。\n\n詳細根因、步驟、Console／Network 範圍及限制見本目錄七份 ef-* 報告，與 artifacts/ef-core-audit 中本輪重新產生的 JSON、log、截圖。原兒童裝置的容量根因仍 BLOCKED；第一關 2..5 跨度的原實例 NOT REPRODUCED。\n`;
 audit += "\n補充視覺根因：灰色 WebP 本身含鎖頭，且原容器高度小於實際圖片；已用原素材局部 CSS 合成移除內建圖示，並依實際圖片下緣確認星星位置。\n\n## 交付文件\n\n";
 audit += docs.filter((file) => !file.endsWith('ef-core-audit.md')).map((file) => `- [${path.basename(file)}](${path.basename(file)})`).join('\n') + '\n';
 fs.writeFileSync(auditPath,audit);
@@ -357,7 +367,7 @@ const portableNames = ['acceptance-matrix.json','acceptance-matrix.csv','assessm
   'jest-final.json','jest-baseline.json','jest-network-guard.jsonl','api.log','rag.log','isolation-guards.log',
   'isolated-integration.log','persistence-red.log','reward-red.log','pages-build.log','assets.log','deploy-check.log',
   'tracked-source.diff','changed-files.json','before-map-1180x820.png','after-map-1180x820.png',
-  'after-map-390x844.png','after-pm-completed-ipad.png','update-environment-preflight.json'];
+  'after-map-390x844.png','after-pm-completed-ipad.png','update-environment-preflight.json','database-integration.json'];
 const portableDir = path.join(root,'docs/ef-core-evidence');
 fs.mkdirSync(portableDir,{recursive:true});
 manifest.push(...portableNames.map((name) => 'docs/ef-core-evidence/'+name));
@@ -389,7 +399,9 @@ fs.writeFileSync(path.join(dir,'complete-repair.patch'),fullDiff);
 const guard = fs.readFileSync(path.join(dir,'jest-network-guard.jsonl'),'utf8').trim().split(/\r?\n/).filter(Boolean).map(JSON.parse);
 fs.writeFileSync(path.join(dir,'delivery-summary.json'),JSON.stringify({
   baseCommit: protection.baseline, newCommit: review.commit || null, reviewBranch: review.branch || null,
-  pullRequestUrl: review.pullRequestUrl || null, deployed: false,
+  pullRequestUrl: review.pullRequestUrl || null, deployed: review.deployed === true,
+  deploymentAuthorization: review.deploymentAuthorization || null,
+  nativeDatabaseTests: latestDatabase.tally,
   jest: { total: final.numTotalTests, pass: final.numPassedTests, fail: final.numFailedTests },
   otherTests: { api: 33, rag: 79, isolationGuards: 40 },
   automatedTotal: final.numTotalTests + 33 + 79 + 40,
