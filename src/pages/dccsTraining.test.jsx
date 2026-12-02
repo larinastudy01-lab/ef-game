@@ -85,6 +85,31 @@ function complete(difficulty) {
   expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
 }
 
+test.each(["mixed", "all-wrong"])("training completes all selected-level trials with %s answers", (pattern) => {
+  start("medium");
+  let index = 0;
+  while (screen.queryByTestId("dccs-training") && index < 20) {
+    const correct = getDccsTrainingCorrectPosition(currentTrial("medium"));
+    fireEvent.click(sideButton(pattern === "mixed" && index % 2 === 0 ? correct : correct === "top" ? "bottom" : "top"));
+    settle(); index++;
+  }
+  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
+  expect(result().trialLogs).toHaveLength(DCCS_TRAINING_LEVELS.medium.totalTrials);
+  expect(result().completed).toBe(true);
+  expect(result().trialLogs.filter((trial) => trial.isCorrect)).toHaveLength(pattern === "mixed" ? Math.ceil(index / 2) : 0);
+});
+
+test("training queue failure cannot enter the ending or write a completion flag", () => {
+  saveUnifiedResult.mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
+  jest.spyOn(console, "warn").mockImplementation(() => {});
+  start("beginner", false, { trainingStageId: "unsafe-dccs-stage" });
+  complete("beginner");
+  expect(localStorage.getItem("ef_game_unsafe-dccs-stage_completed")).toBeNull();
+  expect(localStorage.getItem("dccsTrainingResult")).toBeNull();
+  expect(sideButton("top")).toBeDisabled(); expect(sideButton("bottom")).toBeDisabled();
+  expect(saveUnifiedResult.mock.calls[0][0].rawResult.trialLogs).toHaveLength(DCCS_TRAINING_LEVELS.beginner.totalTrials);
+});
+
 test.each(DCCS_DIFFICULTY_ORDER)("%s uses the selected level, rule order and time limit", (difficulty) => {
   const config = DCCS_TRAINING_LEVELS[difficulty];
   expect(Object.keys(DCCS_TRAINING_LEVELS)).toHaveLength(5);

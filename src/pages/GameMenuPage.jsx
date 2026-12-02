@@ -4,7 +4,9 @@ import { supabase } from "../lib/supabaseClient";
 import "../styles/GameMenuPage.css";
 import useTemporaryTestUnlock from "../utils/useTemporaryTestUnlock";
 import { getResultsByChild } from "../utils/resultManager";
-import { createOnlineRecommendation } from "../analytics/recommendation/onlineRecommendation";
+import { readTrainingStageProgress, TRAINING_PROGRESS_EVENT } from "../utils/trainingStageProgress";
+import { assertResultStorageCapacity, getResultSyncState, readResultOutbox, reportResultStorageFailure, reportResultStorageRecovered } from "../utils/resultSync";
+import { completeActiveRecommendation, createOnlineRecommendation } from "../analytics/recommendation/onlineRecommendation";
 import { SHOW_AVATAR_ROOM } from "../config/featureFlags";
 import { getLBTrainingConfig } from "../utils/lbProtocol";
 import { getAriTrainingConfig } from "../utils/ariProtocol";
@@ -32,7 +34,6 @@ import goalIcon from "../asset/home/goal.webp";
 import avatarHomeImg from "../asset/home/avatar_home.webp";
 import returnIcon from "../asset/return.webp";
 
-const COMPLETED_LEVELS_STORAGE_KEY = "ef_game_completed_training_levels";
 const COMPLETION_VIDEO_SEEN_KEY = "ef_game_today_training_completion_video_seen";
 const TRAINING_MENU_SESSION_STORAGE_KEY = "ef_game_training_menu_session";
 const GAME_MENU_START_VIDEO_SEEN_KEY = "ef_game_menu_start_video_seen";
@@ -83,9 +84,10 @@ const safeParse = (value, fallback = null) => {
   }
 };
 
-const readJsonArray = (key) => {
-  const value = safeParse(localStorage.getItem(key), []);
-  return Array.isArray(value) ? value : [];
+const writeMapCache = (key, value) => {
+  const source = `cache:map:${key}`;
+  try { localStorage.setItem(key, value); reportResultStorageRecovered(source); return true; }
+  catch (error) { reportResultStorageFailure(error, { source, retry: () => localStorage.setItem(key, value) }); return false; }
 };
 
 const getRecommendationErrorNotice = (error, selectedChild) => {
@@ -131,22 +133,31 @@ export const getTrainingRoute = (stage) => {
   return gameId ? TRAINING_ROUTE_BY_GAME_ID[gameId] || null : null;
 };
 
-const readTrainingMenuSessionId = (locationState = {}) => {
+const readTrainingMenuSessionId = (locationState = {}, childId = "unassigned") => {
+  const scopedKey = `${TRAINING_MENU_SESSION_STORAGE_KEY}:${childId}`;
+  const freshKey = `${scopedKey}:request`;
+  const requestId = locationState.trainingMenuRequestId || locationState.sessionId || null;
   const shouldStartFreshSession =
     (locationState?.mode === "training" && locationState?.fromResult !== true) ||
     locationState?.resetTrainingMenuSession === true;
 
-  if (shouldStartFreshSession) {
+  if (shouldStartFreshSession && requestId && localStorage.getItem(freshKey) !== requestId) {
     const sessionId = createTrainingMenuSessionId();
-    sessionStorage.setItem(TRAINING_MENU_SESSION_STORAGE_KEY, sessionId);
+    localStorage.setItem(scopedKey, sessionId);
+    localStorage.setItem(freshKey, requestId);
     return sessionId;
   }
 
-  const existingSessionId = sessionStorage.getItem(TRAINING_MENU_SESSION_STORAGE_KEY);
+  const existingSessionId = localStorage.getItem(scopedKey);
   if (existingSessionId) return existingSessionId;
 
-  const sessionId = createTrainingMenuSessionId();
-  sessionStorage.setItem(TRAINING_MENU_SESSION_STORAGE_KEY, sessionId);
+  const legacySession = sessionStorage.getItem(TRAINING_MENU_SESSION_STORAGE_KEY);
+  const ownResults = [...getResultsByChild(childId), ...readResultOutbox()
+    .filter((entry) => entry.result.child?.childId === childId).map((entry) => entry.result)];
+  const legacyVerified = legacySession && ownResults.some((result) => String(result.rawResult?.trainingStageId
+    || result.rawResult?.stageId || result.rawResult?.achievementAssignment?.stageId || "").includes(legacySession));
+  const sessionId = legacyVerified ? legacySession : createTrainingMenuSessionId();
+  localStorage.setItem(scopedKey, sessionId);
   return sessionId;
 };
 
@@ -181,8 +192,8 @@ const readTodayTrainingSeconds = (todayKey) => {
 
 const writeTodayTrainingSeconds = (todayKey, seconds) => {
   const safeSeconds = Math.max(0, Math.floor(Number(seconds) || 0));
-  localStorage.setItem(getDailyTrainingSecondsKey(todayKey), String(safeSeconds));
-  localStorage.setItem(DAILY_TRAINING_SECONDS_STORAGE_KEY, String(safeSeconds));
+  writeMapCache(getDailyTrainingSecondsKey(todayKey), String(safeSeconds));
+  writeMapCache(DAILY_TRAINING_SECONDS_STORAGE_KEY, String(safeSeconds));
 };
 
 const formatTrainingDuration = (seconds) => {
@@ -244,7 +255,8 @@ const readHoneyMissionProgress = (childId) => {
   if (!childId) return normalizeHoneyMissionProgress(legacy);
   const migrationOwnerKey = `${HONEY_MISSION_STORAGE_KEY}:migration-owner`;
   const migrationOwner = localStorage.getItem(migrationOwnerKey);
-  if (legacy && (!migrationOwner || migrationOwner === String(childId))) {
+  if (legacy && (migrationOwner === String(childId)
+    || String(legacy.childId || legacy.patientId || "") === String(childId))) {
     localStorage.setItem(migrationOwnerKey, String(childId));
     return normalizeHoneyMissionProgress(legacy);
   }
@@ -252,7 +264,7 @@ const readHoneyMissionProgress = (childId) => {
 };
 
 const saveHoneyMissionProgress = (progress, childId) => {
-  localStorage.setItem(getHoneyMissionStorageKey(childId), JSON.stringify(progress));
+  writeMapCache(getHoneyMissionStorageKey(childId), JSON.stringify(progress));
 };
 
 const mergeHoneyMissionProgress = (localProgress, cloudProgress) => {
@@ -629,67 +641,10 @@ const createCurvedRoutePath = (points) => {
   }, "");
 };
 
-const isTrainingStageCompletedFromStorage = (stage) => {
-  const completedLevels = readJsonArray(COMPLETED_LEVELS_STORAGE_KEY);
-
-  return (
-    completedLevels.includes(stage.stageId) ||
-    localStorage.getItem(`ef_game_${stage.stageId}_completed`) === "true"
-  );
-};
-
 const clampStarCount = (value) => {
   const stars = Number(value);
   if (!Number.isFinite(stars)) return 0;
   return Math.min(3, Math.max(0, Math.round(stars)));
-};
-
-const readStarFromObject = (source, stage) => {
-  if (!source || typeof source !== "object" || Array.isArray(source)) return 0;
-
-  const starKeys = [
-    stage.stageId,
-  ];
-
-  for (const key of starKeys) {
-    const value = source[key];
-    if (typeof value === "object" && value !== null) {
-      const nestedStar = clampStarCount(value.stars ?? value.star ?? value.rating ?? value.scoreStars);
-      if (nestedStar > 0) return nestedStar;
-    }
-
-    const directStar = clampStarCount(value);
-    if (directStar > 0) return directStar;
-  }
-
-  return 0;
-};
-
-const getTrainingStageStarsFromStorage = (stage, completed) => {
-  const directKeys = [
-    `ef_game_${stage.stageId}_stars`,
-  ];
-
-  for (const key of directKeys) {
-    const stars = clampStarCount(localStorage.getItem(key));
-    if (stars > 0) return stars;
-  }
-
-  const objectKeys = [
-    "ef_game_training_stage_stars",
-    "ef_game_stage_stars",
-    "ef_game_level_stars",
-    "trainingStageStars",
-    "trainingLevelStars",
-    "gameStars",
-  ];
-
-  for (const key of objectKeys) {
-    const stars = readStarFromObject(safeParse(localStorage.getItem(key), {}), stage);
-    if (stars > 0) return stars;
-  }
-
-  return completed ? 1 : 0;
 };
 
 function GameMenuPage() {
@@ -715,8 +670,8 @@ function GameMenuPage() {
     childId: selectedChildId,
   }));
   const [honeyCloudReady, setHoneyCloudReady] = useState(false);
-  const [adaptiveRecommendation, setAdaptiveRecommendation] = useState(null);
   const [adaptiveRecommendationNotice, setAdaptiveRecommendationNotice] = useState("");
+  const [recommendationPending, setRecommendationPending] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -856,7 +811,7 @@ function GameMenuPage() {
   ], []);
 
   const todayKey = useMemo(() => getTodayKey(), []);
-  const [trainingMenuSessionId] = useState(() => readTrainingMenuSessionId(location.state));
+  const [trainingMenuSessionId] = useState(() => readTrainingMenuSessionId({ ...location.state, trainingMenuRequestId: location.key }, selectedChildId));
 
   useEffect(() => {
     const seenKey = `${GAME_MENU_START_VIDEO_SEEN_KEY}_${trainingMenuSessionId}`;
@@ -883,27 +838,6 @@ function GameMenuPage() {
     [trainingGames, trainingSettings]
   );
 
-  useEffect(() => {
-    let active = true;
-    setAdaptiveRecommendation(null);
-    setAdaptiveRecommendationNotice("");
-    const patientId = selectedChild?.childId || selectedChild?.id || null;
-    const allowedTasks = selectedTrainingGames.map((game) => game.shortName);
-    if (!patientId || allowedTasks.length === 0) return undefined;
-    createOnlineRecommendation({
-      patientId,
-      allowedTasks,
-      currentDifficulty: recommendedTrainingPlan[0]?.level || 1,
-      results: getResultsByChild(patientId),
-    }).then((decision) => {
-      if (active) { setAdaptiveRecommendation(decision); setAdaptiveRecommendationNotice(""); }
-    }).catch((error) => {
-      console.warn("Online recommendation unavailable; using the configured training plan:", error);
-      if (!active) return;
-      setAdaptiveRecommendationNotice(getRecommendationErrorNotice(error, selectedChild));
-    });
-    return () => { active = false; };
-  }, [recommendedTrainingPlan, selectedChild, selectedTrainingGames]);
   const selectedTrainingLabel = useMemo(() => {
     return selectedTrainingGames.map((game) => game.shortName).join("、") || "自動安排";
   }, [selectedTrainingGames]);
@@ -971,18 +905,49 @@ function GameMenuPage() {
     return stages;
   }, [recommendedTrainingPlan, selectedTrainingGames, todayKey, trainingGames, trainingMenuSessionId, trainingMinutes]);
 
-  const dailyTrainingStages = useMemo(() => {
-    const selected = adaptiveRecommendation?.selected_action;
-    if (!selected || baseDailyTrainingStages.length === 0) return baseDailyTrainingStages;
-    const game = selectedTrainingGames.find((item) => item.shortName === selected.task_code);
-    if (!game) return baseDailyTrainingStages;
-    const first = baseDailyTrainingStages[0];
-    return [{ ...first, ...game, gameId: game.id, level: selected.difficulty_level,
-      stageId: `${todayKey}-${trainingMenuSessionId}-1-${game.id}-L${selected.difficulty_level}`,
-      difficultyLabel: game.id === "ari" ? getAriTrainingConfig(selected.difficulty_level).label : game.id === "lb" ? getLBTrainingConfig(selected.difficulty_level).difficultyLabel : LEVEL_COPY[selected.difficulty_level], source: "adaptive-ucb-v1",
-      recommendationId: adaptiveRecommendation.recommendation_id,
-      recommendationScore: adaptiveRecommendation.predicted_reward }, ...baseDailyTrainingStages.slice(1)];
-  }, [adaptiveRecommendation, baseDailyTrainingStages, selectedTrainingGames, todayKey, trainingMenuSessionId]);
+  const assignmentKey = `ef_training_plan_v1:${selectedChildId}:${trainingMenuSessionId}`;
+  const [assignments, setAssignments] = useState(() => safeParse(localStorage.getItem(assignmentKey), {}));
+  const dailyTrainingStages = useMemo(() => baseDailyTrainingStages.map((stage, index) => {
+    const assignment = assignments[index];
+    if (!assignment) return stage;
+    const game = trainingGames.find((item) => item.id === assignment.id);
+    if (!game) return stage;
+    return { ...stage, ...game, ...assignment, gameId: game.id,
+      difficultyLabel: game.id === "ari" ? getAriTrainingConfig(assignment.level).label
+        : game.id === "lb" ? getLBTrainingConfig(assignment.level).difficultyLabel : LEVEL_COPY[assignment.level] };
+  }), [baseDailyTrainingStages, assignments, trainingGames]);
+
+  useEffect(() => {
+    let active = true;
+    const results = [...getResultsByChild(selectedChildId), ...readResultOutbox()
+      .filter((entry) => entry.result.child?.childId === selectedChildId).map((entry) => entry.result)];
+    const index = dailyTrainingStages.findIndex((stage) => !readTrainingStageProgress(selectedChildId, stage.stageId, results));
+    if (!selectedChildId || index < 0 || dailyTrainingStages[index].recommendationId) { setRecommendationPending(false); return undefined; }
+    const allowedTasks = selectedTrainingGames.map((game) => game.shortName);
+    if (!allowedTasks.length) { setRecommendationPending(false); return undefined; }
+    setAdaptiveRecommendationNotice("");
+    setRecommendationPending(true);
+    // Settle the previous durable outcome before hydrating UCB counts.
+    const outcomes = readResultOutbox().filter((entry) => entry.result.child?.childId === selectedChildId && entry.recommendation);
+    Promise.all(outcomes.map((entry) => completeActiveRecommendation(entry.result, entry.recommendation)))
+      .then(() => createOnlineRecommendation({ patientId: selectedChildId, allowedTasks,
+      currentDifficulty: dailyTrainingStages[index].level, results, sessionId: trainingMenuSessionId, stageId: dailyTrainingStages[index].stageId,
+    })).then((decision) => {
+      if (!active) return;
+      const game = trainingGames.find((item) => item.shortName === decision.selected_action?.task_code);
+      if (!game || !allowedTasks.includes(game.shortName)) return;
+      const assignment = { id: game.id, level: decision.selected_action.difficulty_level,
+        stageId: dailyTrainingStages[index].stageId, recommendationId: decision.recommendation_id,
+        recommendationScore: decision.predicted_reward, memorySpan: decision.selected_action.memory_span, source: "adaptive-ucb-v1" };
+      const next = { ...assignments, [index]: assignment };
+      localStorage.setItem(assignmentKey, JSON.stringify(next));
+      setAssignments(next);
+    }).catch((error) => {
+      if (active) setAdaptiveRecommendationNotice(getRecommendationErrorNotice(error, selectedChild));
+    }).finally(() => { if (active) setRecommendationPending(false); });
+    return () => { active = false; };
+  }, [assignmentKey, assignments, dailyTrainingStages, selectedChild, selectedChildId, selectedTrainingGames,
+    storageRefreshToken, trainingGames, trainingMenuSessionId]);
 
   useEffect(() => {
     const refreshLocalStorageBackedState = () => {
@@ -994,11 +959,13 @@ function GameMenuPage() {
       if (document.visibilityState === "visible") refreshLocalStorageBackedState();
     };
 
+    window.addEventListener(TRAINING_PROGRESS_EVENT, refreshLocalStorageBackedState);
     window.addEventListener("focus", refreshLocalStorageBackedState);
     window.addEventListener("pageshow", refreshLocalStorageBackedState);
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
+      window.removeEventListener(TRAINING_PROGRESS_EVENT, refreshLocalStorageBackedState);
       window.removeEventListener("focus", refreshLocalStorageBackedState);
       window.removeEventListener("pageshow", refreshLocalStorageBackedState);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
@@ -1030,9 +997,12 @@ function GameMenuPage() {
       const completedIds = [];
       const nextStageStarMap = {};
 
+      const durableResults = [...getResultsByChild(selectedChildId), ...readResultOutbox()
+        .filter((entry) => entry.result.child?.childId === selectedChildId).map((entry) => entry.result)];
       dailyTrainingStages.forEach((stage) => {
-        const completed = isTrainingStageCompletedFromStorage(stage);
-        const stars = getTrainingStageStarsFromStorage(stage, completed);
+        const progress = readTrainingStageProgress(selectedChildId, stage.stageId, durableResults);
+        const completed = Boolean(progress?.completed);
+        const stars = progress?.stars || 0;
 
         if (completed) completedIds.push(stage.stageId);
         nextStageStarMap[stage.stageId] = stars;
@@ -1062,12 +1032,14 @@ function GameMenuPage() {
     };
 
     refreshCompletedStages();
+    window.addEventListener(TRAINING_PROGRESS_EVENT, refreshCompletedStages);
     window.addEventListener("storage", refreshCompletedStages);
     window.addEventListener("focus", refreshCompletedStages);
     window.addEventListener("pageshow", refreshCompletedStages);
     document.addEventListener("visibilitychange", refreshWhenVisible);
 
     return () => {
+      window.removeEventListener(TRAINING_PROGRESS_EVENT, refreshCompletedStages);
       window.removeEventListener("storage", refreshCompletedStages);
       window.removeEventListener("focus", refreshCompletedStages);
       window.removeEventListener("pageshow", refreshCompletedStages);
@@ -1159,6 +1131,13 @@ function GameMenuPage() {
   }, []);
 
   const handleTrainingStageClick = (stage) => {
+    if (recommendationPending) return;
+    try { assertResultStorageCapacity(); }
+    catch { setAdaptiveRecommendationNotice("請家長先協助儲存紀錄，再繼續遊戲。請勿清除瀏覽器資料。"); return; }
+    if (getResultSyncState().unsafeToContinue) {
+      setAdaptiveRecommendationNotice("請家長先協助重試儲存，再繼續下一關。請勿清除瀏覽器資料。");
+      return;
+    }
     const stageIndex = dailyTrainingStages.findIndex((item) => item.stageId === stage.stageId);
     const previousStagePassed =
       stageIndex <= 0 ||
@@ -1187,22 +1166,29 @@ function GameMenuPage() {
       return;
     }
 
-    navigate(`${trainingRoute}?level=${stage.level}&stage=${stage.stageId}`, {
+    const persistedPlan = Object.fromEntries(dailyTrainingStages.map((item, index) => [index, {
+      id: item.id, level: item.level, stageId: item.stageId, recommendationId: item.recommendationId,
+      recommendationScore: item.recommendationScore, memorySpan: item.memorySpan, source: item.source,
+    }]));
+    try { localStorage.setItem(assignmentKey, JSON.stringify(persistedPlan)); }
+    catch { setAdaptiveRecommendationNotice("訓練安排尚未保存，請家長協助確認儲存空間後重試。"); return; }
+    navigate(`${trainingRoute}?level=${stage.level}&stage=${stage.stageId}&difficulty=${["beginner", "easy", "medium", "hard", "expert"][stage.level - 1]}`, {
       state: {
         child: selectedChild,
         currentChild: selectedChild,
         childId: selectedChild?.childId || selectedChild?.id || null,
         trainingLevel: stage.level,
         trainingStageId: stage.stageId,
+        memorySpan: stage.memorySpan,
         trainingOrder: stage.globalOrder,
         trainingTotal: dailyTrainingStages.length,
         trainingGameId: stage.id,
-        difficulty: stage.id === "ari" ? getAriTrainingConfig(stage.level).difficulty : undefined,
+        difficulty: ["beginner", "easy", "medium", "hard", "expert"][stage.level - 1],
         trainingAssignment: {
           source: stage.source === "clinician" ? "clinician" : "system_plan",
           gameId: String(stage.shortName || stage.id).toUpperCase(),
           childId: selectedChild?.childId || selectedChild?.id,
-          trainingLevel: stage.level, stageId: stage.stageId,
+          trainingLevel: stage.level, stageId: stage.stageId, recommendationId: stage.recommendationId,
         },
         trainingAbility: stage.ability,
         abilityLabel: stage.abilityLabel,
@@ -1243,6 +1229,9 @@ function GameMenuPage() {
         }
 
         .training-map-page-v2 {
+          min-width: 0;
+          padding: 0;
+          box-sizing: border-box;
           width: 100vw;
           height: 100vh;
           min-height: 100vh;
@@ -1253,6 +1242,8 @@ function GameMenuPage() {
         }
 
         .training-stage-bg {
+          min-width: 0;
+          min-height: 0;
           position: fixed;
           inset: 0;
           width: 100vw;
@@ -1868,6 +1859,23 @@ function GameMenuPage() {
           pointer-events: none;
         }
 
+        .training-stage-node .training-stage-paw-wrap {
+          height: auto;
+          aspect-ratio: 1;
+        }
+
+        .training-stage-paw-pad {
+          position: absolute;
+          z-index: 1;
+          inset: 0;
+          background-position: center;
+          background-size: contain;
+          background-repeat: no-repeat;
+          clip-path: polygon(50% 30%, 62% 34%, 73% 48%, 78% 65%, 77% 78%, 71% 86%, 58% 89%, 50% 87%, 42% 89%, 29% 86%, 23% 78%, 22% 65%, 27% 48%, 38% 34%);
+          filter: grayscale(1);
+          pointer-events: none;
+        }
+
         .training-stage-number {
           position: absolute;
           left: 50%;
@@ -1916,20 +1924,10 @@ function GameMenuPage() {
           z-index: 14;
           width: clamp(58px, 4.2vw, 82px);
           height: auto;
-          transform: translate(24px, -108px) rotate(-12deg);
+          transform: translate(10px, -55px) rotate(-12deg);
           filter: drop-shadow(0 9px 8px rgba(50, 43, 28, 0.28));
           pointer-events: none;
           animation: mouseGuideTap 1.15s ease-in-out infinite;
-        }
-
-        .training-stage-lock {
-          position: absolute;
-          left: 50%;
-          bottom: -6px;
-          z-index: 4;
-          transform: translateX(-50%);
-          font-size: clamp(1.3rem, 2vw, 2rem);
-          filter: drop-shadow(0 4px 3px rgba(58, 53, 39, 0.25));
         }
 
         .current-stage-companion,
@@ -2110,8 +2108,8 @@ function GameMenuPage() {
         }
 
         @keyframes mouseGuideTap {
-          0%, 100% { transform: translate(24px, -108px) rotate(-12deg) scale(1); }
-          50% { transform: translate(8px, -88px) rotate(-12deg) scale(0.94); }
+          0%, 100% { transform: translate(10px, -55px) rotate(-12deg) scale(1); }
+          50% { transform: translate(2px, -45px) rotate(-12deg) scale(0.94); }
         }
 
         @media (max-width: 1180px), (max-height: 760px) {
@@ -2138,14 +2136,20 @@ function GameMenuPage() {
         }
 
         @media (max-width: 640px) {
+          .map-mouse-guide { width: 38px; animation: none; transform: translate(8px, -35px) rotate(-12deg); }
+          .training-stage-node { width: 13vw; min-height: 76px; }
+          .training-stage-paw-wrap { width: 12vw; height: 10.5vw; }
+          .training-stage-number { font-size: 1.2rem; }
+          .training-stage-stars { gap: 2px; margin-top: 0; min-height: 18px; }
+          .training-stage-stars img { width: 3.5vw; height: 3.5vw; }
           .map-home-button { width: 58px; height: 58px; border-width: 4px; font-size: 1.8rem; }
-          .map-top-progress { top: 12px; left: 58%; width: 54vw; height: 58px; padding: 7px 12px; grid-template-columns: 38px 1fr 38px; gap: 8px; border-radius: 22px; }
+          .map-top-progress { top: 12px; left: 52%; width: 60vw; height: 58px; padding: 7px 12px; grid-template-columns: 38px 1fr 38px; gap: 8px; border-radius: 22px; }
           .map-progress-track { height: 28px; }
           .map-title-board { top: 82px; width: 62vw; }
           .map-title-wood { min-height: 46px; border-radius: 14px; }
           .map-title-wood h1 { font-size: 1.25rem; }
           .map-title-subtitle { width: 92%; font-size: 0.76rem; padding: 7px 8px 9px; }
-          .map-player-button { right: 72px; top: 12px; min-width: 92px; height: 54px; padding: 6px; border-width: 4px; }
+          .map-player-button { right: 12px; top: 92px; min-width: 58px; height: 54px; padding: 6px; border-width: 4px; }
           .map-player-avatar { width: 38px; height: 38px; }
           .map-player-name { display: none; }
           .map-story-button { right: 10px; top: 136px; width: 58px; min-height: 58px; border-radius: 18px; }
@@ -2215,10 +2219,11 @@ function GameMenuPage() {
         }
 
       `}</style>
-      {adaptiveRecommendationNotice && (
+      {(adaptiveRecommendationNotice || recommendationPending) && (
         <div role="status" style={{ position: "fixed", zIndex: 30, top: 12, left: "50%", transform: "translateX(-50%)",
           padding: "8px 14px", borderRadius: 12, background: "rgba(255,255,255,.94)", color: "#70451f" }}>
-          {adaptiveRecommendationNotice}
+          {adaptiveRecommendationNotice || "正在安排下一關…"}
+          <button type="button" disabled={recommendationPending} onClick={() => setStorageRefreshToken((value) => value + 1)}>重試推薦</button>
         </div>
       )}
 
@@ -2282,13 +2287,15 @@ function GameMenuPage() {
                 type="button"
                 className={`training-stage-node ${stateClass} ${lockedHintStageId === stage.stageId ? "is-shaking" : ""}`}
                 onClick={() => handleTrainingStageClick(stage)}
+                aria-busy={stageState.active && recommendationPending}
                 aria-label={`${stage.title} 第 ${stage.level} 關，${stageState.unlocked ? "進入訓練" : "尚未解鎖"}${starCount > 0 ? `，已得到 ${starCount} 顆星` : ""}`}
                 style={{ "--node-x": `${stage.mapX}%`, "--node-y": `${stage.mapY}%` }}
               >
                 <span className="training-stage-paw-wrap">
                   <img loading="lazy" className="training-stage-paw" src={pawAsset} alt="" />
+                  {!stageState.completed && !stageState.active && <span className="training-stage-paw-pad"
+                    aria-hidden="true" style={{ backgroundImage: `url("${pawActiveAsset}")` }} />}
                   <span className="training-stage-number" aria-hidden="true">{stage.globalOrder}</span>
-                  {!stageState.unlocked && <span className="training-stage-lock" aria-hidden="true">🔒</span>}
                 </span>
                 <span className="training-stage-stars" aria-hidden="true">
                   {[0, 1, 2].map((index) => (

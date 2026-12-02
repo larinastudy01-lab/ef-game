@@ -1,0 +1,54 @@
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✔ history audit includes already synced records and leaves the input unchanged (10.6176ms)
+✔ history audit distinguishes PM unknown denominator, timeout and legal cancellation (1.9008ms)
+✔ history audit flags unresolved legacy training collisions for manual review (0.6437ms)
+✔ history audit verifies raw content and current derivation identities, not just counts (1.4599ms)
+✔ read-only transport refuses every write method before network access (0.8405ms)
+✔ matching counts/IDs cannot hide changed derived answers in the current processing version (2.5351ms)
+✔ integration guard permits an explicitly isolated project or loopback stack (2.7533ms)
+✔ production URL is blocked: https://krgvfzjwqijjdwphsyto.supabase.co (1.2307ms)
+✔ production URL is blocked: https://KRgVfZjWqIjJdWpHsYtO.supabase.co/ (0.3226ms)
+✔ integration guard also blocks the repository configured production host (0.3779ms)
+✔ invalid integration configuration is blocked: P0_TEST_ISOLATION_ACK= (1.7447ms)
+✔ invalid integration configuration is blocked: P0_TEST_PROJECT_REF=wrong (0.3474ms)
+✔ invalid integration configuration is blocked: P0_TEST_GUARDIAN_TOKEN= (0.268ms)
+✔ invalid integration configuration is blocked: P0_TEST_OTHER_PATIENT_ID=patient-a (0.3202ms)
+✔ invalid integration configuration is blocked: P0_TEST_OTHER_GUARDIAN_TOKEN=guardian-a (0.4515ms)
+✔ invalid integration configuration is blocked: P0_TEST_URL=http://isolatedref.supabase.co (0.4381ms)
+✔ invalid integration configuration is blocked: P0_TEST_URL=https://isolatedref.supabase.co/rest/v1 (0.2845ms)
+✔ invalid integration configuration is blocked: P0_TEST_URL=https://custom.example (0.2133ms)
+✔ offline gate never claims signature validation or real RLS execution (9.3689ms)
+✔ test-like URL and flags without independent resource evidence are blocked (1.366ms)
+✔ evidence checksum failure blocks all writes (0.8951ms)
+✔ unverified resource independence is blocked: separateAuth (0.7325ms)
+✔ unverified resource independence is blocked: separateStorage (0.5562ms)
+✔ unverified resource independence is blocked: noProductionWebhooks (0.4267ms)
+✔ unverified resource independence is blocked: externalSideEffectsDisabled (0.4864ms)
+✔ reused production credentials are rejected without exposing their value (0.7272ms)
+✔ service-role JWT cannot stand in for ordinary user API key (0.882ms)
+✔ opaque secret keys are rejected before any client exists (2.369ms)
+✔ cross-project API key and production-issued user token are both rejected (0.8736ms)
+✔ expired user token and stale review are blocked (0.6675ms)
+✔ key fingerprint and runtime version must come from the reviewed stack (1.1151ms)
+✔ same-account tokens cannot disguise two independent guardians (0.5738ms)
+✔ malformed or parameterized issuer fails without echoing supplied content (1.0977ms)
+✔ repair apply uses exactly the reviewed target key and ordinary guardian (0.7989ms)
+Browserslist: browsers data (caniuse-lite) is 9 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✔ A classification retains global safety gates and never authorizes application (10.9895ms)
+✔ ARI requires BOTH real CHECK definitions to be compatible (0.5147ms)
+✔ all reasons survive precedence D > C > B; missing raw data is never invented (2.2924ms)
+✔ counts alone cannot qualify as a complete E hierarchy (1.6374ms)
+✔ PM all-unadministered input preserves null rather than fabricating zero (1.1219ms)
+✔ conflicting original identities require manual review (1.3228ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1315.0394

@@ -1,0 +1,853 @@
+{
+  "scope": "requirement matrix; scope column limits each PASS",
+  "tally": {
+    "Total": 105,
+    "Executed": 102,
+    "PASS": 100,
+    "FAIL": 2,
+    "BLOCKED": 3,
+    "NOT RUN": 0
+  },
+  "cases": [
+    {
+      "id": "SRT-01",
+      "category": "SRT",
+      "name": "正常完成",
+      "status": "PASS",
+      "scope": "元件／protocol／analyzer 測試；不等於真實資料庫整合",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "SRT-02",
+      "category": "SRT",
+      "name": "全部答對",
+      "status": "PASS",
+      "scope": "元件，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "SRT-03",
+      "category": "SRT",
+      "name": "部分答錯",
+      "status": "PASS",
+      "scope": "實際遊戲元件；完整固定級別作答，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "SRT-04",
+      "category": "SRT",
+      "name": "全部答錯",
+      "status": "PASS",
+      "scope": "實際遊戲元件；完整固定級別作答，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "SRT-05",
+      "category": "SRT",
+      "name": "中途離開",
+      "status": "PASS",
+      "scope": "既有元件離頁／計時取消測試；非所有中途 Trial 的持久化驗證",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "SRT-06",
+      "category": "SRT",
+      "name": "重新進入",
+      "status": "PASS",
+      "scope": "實際 Edge 遊戲作答→保存→回圖→refresh→重玩同一關→保存→refresh；加速時鐘／模擬音訊事件，外部服務攔截；未完成 Trial 恢復另未驗",
+      "proof": "browser-games.json；browser-pages-games.json"
+    },
+    {
+      "id": "SRT-07",
+      "category": "SRT",
+      "name": "重複遊玩",
+      "status": "PASS",
+      "scope": "實際 Edge 遊戲作答→保存→回圖→refresh→重玩同一關→保存→refresh；加速時鐘／模擬音訊事件，外部服務攔截；未完成 Trial 恢復另未驗",
+      "proof": "browser-games.json；browser-pages-games.json"
+    },
+    {
+      "id": "SRT-08",
+      "category": "SRT",
+      "name": "網路中斷",
+      "status": "PASS",
+      "scope": "六任務實際 resultManager→resultSync→progress→economy 串接；合成完成結果、遠端 transport mock，非逐遊戲瀏覽器斷線",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "SRT-09",
+      "category": "SRT",
+      "name": "網路恢復",
+      "status": "PASS",
+      "scope": "六任務實際 resultManager→resultSync→progress→economy 串接；合成完成結果、遠端 transport mock，非逐遊戲瀏覽器斷線",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "SRT-10",
+      "category": "SRT",
+      "name": "儲存失敗",
+      "status": "PASS",
+      "scope": "遊戲元件保存失敗不寫完成；實際共用保存管線 quota 與獎勵寫入故障重試",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "SRT-11",
+      "category": "SRT",
+      "name": "推薦失敗",
+      "status": "PASS",
+      "scope": "全新 Edge 六個單任務 profile；服務 503→明確提示→按重試→原任務入口；外部請求全攔截",
+      "proof": "browser-recovery.json"
+    },
+    {
+      "id": "SRT-12",
+      "category": "SRT",
+      "name": "難度調整",
+      "status": "PASS",
+      "scope": "元件／protocol／analyzer 測試；不等於真實資料庫整合",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "SRT-13",
+      "category": "SRT",
+      "name": "星星更新",
+      "status": "PASS",
+      "scope": "六任務共用進度投影單元測試；非逐遊戲 E2E",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "SRT-14",
+      "category": "SRT",
+      "name": "地圖進度更新",
+      "status": "PASS",
+      "scope": "六任務共用進度投影單元測試；非逐遊戲 E2E",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "PM-01",
+      "category": "PM",
+      "name": "正常完成",
+      "status": "PASS",
+      "scope": "元件／protocol／analyzer 測試；不等於真實資料庫整合",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "PM-02",
+      "category": "PM",
+      "name": "全部答對",
+      "status": "PASS",
+      "scope": "實際瀏覽器，遠端服務攔截",
+      "proof": "browser-after.json"
+    },
+    {
+      "id": "PM-03",
+      "category": "PM",
+      "name": "部分答錯",
+      "status": "PASS",
+      "scope": "實際遊戲元件；完整固定級別作答，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "PM-04",
+      "category": "PM",
+      "name": "全部答錯",
+      "status": "PASS",
+      "scope": "實際遊戲元件；完整固定級別作答，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "PM-05",
+      "category": "PM",
+      "name": "中途離開",
+      "status": "PASS",
+      "scope": "既有元件離頁／計時取消測試；非所有中途 Trial 的持久化驗證",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "PM-06",
+      "category": "PM",
+      "name": "重新進入",
+      "status": "PASS",
+      "scope": "實際 Edge 遊戲作答→保存→回圖→refresh→重玩同一關→保存→refresh；加速時鐘／模擬音訊事件，外部服務攔截；未完成 Trial 恢復另未驗",
+      "proof": "browser-games.json；browser-pages-games.json"
+    },
+    {
+      "id": "PM-07",
+      "category": "PM",
+      "name": "重複遊玩",
+      "status": "PASS",
+      "scope": "實際 Edge 遊戲作答→保存→回圖→refresh→重玩同一關→保存→refresh；加速時鐘／模擬音訊事件，外部服務攔截；未完成 Trial 恢復另未驗",
+      "proof": "browser-games.json；browser-pages-games.json"
+    },
+    {
+      "id": "PM-08",
+      "category": "PM",
+      "name": "網路中斷",
+      "status": "PASS",
+      "scope": "六任務實際 resultManager→resultSync→progress→economy 串接；合成完成結果、遠端 transport mock，非逐遊戲瀏覽器斷線",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "PM-09",
+      "category": "PM",
+      "name": "網路恢復",
+      "status": "PASS",
+      "scope": "六任務實際 resultManager→resultSync→progress→economy 串接；合成完成結果、遠端 transport mock，非逐遊戲瀏覽器斷線",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "PM-10",
+      "category": "PM",
+      "name": "儲存失敗",
+      "status": "PASS",
+      "scope": "元件 Quota 故障注入",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "PM-11",
+      "category": "PM",
+      "name": "推薦失敗",
+      "status": "PASS",
+      "scope": "全新 Edge 六個單任務 profile；服務 503→明確提示→按重試→原任務入口；外部請求全攔截",
+      "proof": "browser-recovery.json"
+    },
+    {
+      "id": "PM-12",
+      "category": "PM",
+      "name": "難度調整",
+      "status": "PASS",
+      "scope": "元件／protocol／analyzer 測試；不等於真實資料庫整合",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "PM-13",
+      "category": "PM",
+      "name": "星星更新",
+      "status": "PASS",
+      "scope": "瀏覽器，遠端服務攔截",
+      "proof": "browser-after.json"
+    },
+    {
+      "id": "PM-14",
+      "category": "PM",
+      "name": "地圖進度更新",
+      "status": "PASS",
+      "scope": "瀏覽器，遠端服務攔截",
+      "proof": "browser-after.json"
+    },
+    {
+      "id": "CBT-01",
+      "category": "CBT",
+      "name": "正常完成",
+      "status": "PASS",
+      "scope": "元件／protocol／analyzer 測試；不等於真實資料庫整合",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "CBT-02",
+      "category": "CBT",
+      "name": "全部答對",
+      "status": "PASS",
+      "scope": "元件，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "CBT-03",
+      "category": "CBT",
+      "name": "部分答錯",
+      "status": "PASS",
+      "scope": "實際遊戲元件；完整固定級別作答，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "CBT-04",
+      "category": "CBT",
+      "name": "全部答錯",
+      "status": "PASS",
+      "scope": "實際遊戲元件；完整固定級別作答，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "CBT-05",
+      "category": "CBT",
+      "name": "中途離開",
+      "status": "PASS",
+      "scope": "既有元件離頁／計時取消測試；非所有中途 Trial 的持久化驗證",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "CBT-06",
+      "category": "CBT",
+      "name": "重新進入",
+      "status": "PASS",
+      "scope": "實際 Edge 遊戲作答→保存→回圖→refresh→重玩同一關→保存→refresh；加速時鐘／模擬音訊事件，外部服務攔截；未完成 Trial 恢復另未驗",
+      "proof": "browser-games.json；browser-pages-games.json"
+    },
+    {
+      "id": "CBT-07",
+      "category": "CBT",
+      "name": "重複遊玩",
+      "status": "PASS",
+      "scope": "實際 Edge 遊戲作答→保存→回圖→refresh→重玩同一關→保存→refresh；加速時鐘／模擬音訊事件，外部服務攔截；未完成 Trial 恢復另未驗",
+      "proof": "browser-games.json；browser-pages-games.json"
+    },
+    {
+      "id": "CBT-08",
+      "category": "CBT",
+      "name": "網路中斷",
+      "status": "PASS",
+      "scope": "六任務實際 resultManager→resultSync→progress→economy 串接；合成完成結果、遠端 transport mock，非逐遊戲瀏覽器斷線",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "CBT-09",
+      "category": "CBT",
+      "name": "網路恢復",
+      "status": "PASS",
+      "scope": "六任務實際 resultManager→resultSync→progress→economy 串接；合成完成結果、遠端 transport mock，非逐遊戲瀏覽器斷線",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "CBT-10",
+      "category": "CBT",
+      "name": "儲存失敗",
+      "status": "PASS",
+      "scope": "遊戲元件保存失敗不寫完成；實際共用保存管線 quota 與獎勵寫入故障重試",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "CBT-11",
+      "category": "CBT",
+      "name": "推薦失敗",
+      "status": "PASS",
+      "scope": "全新 Edge 六個單任務 profile；服務 503→明確提示→按重試→原任務入口；外部請求全攔截",
+      "proof": "browser-recovery.json"
+    },
+    {
+      "id": "CBT-12",
+      "category": "CBT",
+      "name": "難度調整",
+      "status": "PASS",
+      "scope": "元件／protocol／analyzer 測試；不等於真實資料庫整合",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "CBT-13",
+      "category": "CBT",
+      "name": "星星更新",
+      "status": "PASS",
+      "scope": "六任務共用進度投影單元測試；非逐遊戲 E2E",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "CBT-14",
+      "category": "CBT",
+      "name": "地圖進度更新",
+      "status": "PASS",
+      "scope": "六任務共用進度投影單元測試；非逐遊戲 E2E",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "DCCS-01",
+      "category": "DCCS",
+      "name": "正常完成",
+      "status": "PASS",
+      "scope": "元件／protocol／analyzer 測試；不等於真實資料庫整合",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "DCCS-02",
+      "category": "DCCS",
+      "name": "全部答對",
+      "status": "PASS",
+      "scope": "元件，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "DCCS-03",
+      "category": "DCCS",
+      "name": "部分答錯",
+      "status": "PASS",
+      "scope": "實際遊戲元件；完整固定級別作答，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "DCCS-04",
+      "category": "DCCS",
+      "name": "全部答錯",
+      "status": "PASS",
+      "scope": "實際遊戲元件；完整固定級別作答，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "DCCS-05",
+      "category": "DCCS",
+      "name": "中途離開",
+      "status": "PASS",
+      "scope": "既有元件離頁／計時取消測試；非所有中途 Trial 的持久化驗證",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "DCCS-06",
+      "category": "DCCS",
+      "name": "重新進入",
+      "status": "PASS",
+      "scope": "實際 Edge 遊戲作答→保存→回圖→refresh→重玩同一關→保存→refresh；加速時鐘／模擬音訊事件，外部服務攔截；未完成 Trial 恢復另未驗",
+      "proof": "browser-games.json；browser-pages-games.json"
+    },
+    {
+      "id": "DCCS-07",
+      "category": "DCCS",
+      "name": "重複遊玩",
+      "status": "PASS",
+      "scope": "實際 Edge 遊戲作答→保存→回圖→refresh→重玩同一關→保存→refresh；加速時鐘／模擬音訊事件，外部服務攔截；未完成 Trial 恢復另未驗",
+      "proof": "browser-games.json；browser-pages-games.json"
+    },
+    {
+      "id": "DCCS-08",
+      "category": "DCCS",
+      "name": "網路中斷",
+      "status": "PASS",
+      "scope": "六任務實際 resultManager→resultSync→progress→economy 串接；合成完成結果、遠端 transport mock，非逐遊戲瀏覽器斷線",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "DCCS-09",
+      "category": "DCCS",
+      "name": "網路恢復",
+      "status": "PASS",
+      "scope": "六任務實際 resultManager→resultSync→progress→economy 串接；合成完成結果、遠端 transport mock，非逐遊戲瀏覽器斷線",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "DCCS-10",
+      "category": "DCCS",
+      "name": "儲存失敗",
+      "status": "PASS",
+      "scope": "遊戲元件保存失敗不寫完成；實際共用保存管線 quota 與獎勵寫入故障重試",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "DCCS-11",
+      "category": "DCCS",
+      "name": "推薦失敗",
+      "status": "PASS",
+      "scope": "全新 Edge 六個單任務 profile；服務 503→明確提示→按重試→原任務入口；外部請求全攔截",
+      "proof": "browser-recovery.json"
+    },
+    {
+      "id": "DCCS-12",
+      "category": "DCCS",
+      "name": "難度調整",
+      "status": "PASS",
+      "scope": "元件／protocol／analyzer 測試；不等於真實資料庫整合",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "DCCS-13",
+      "category": "DCCS",
+      "name": "星星更新",
+      "status": "PASS",
+      "scope": "六任務共用進度投影單元測試；非逐遊戲 E2E",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "DCCS-14",
+      "category": "DCCS",
+      "name": "地圖進度更新",
+      "status": "PASS",
+      "scope": "六任務共用進度投影單元測試；非逐遊戲 E2E",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ARI-01",
+      "category": "ARI",
+      "name": "正常完成",
+      "status": "PASS",
+      "scope": "元件／protocol／analyzer 測試；不等於真實資料庫整合",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ARI-02",
+      "category": "ARI",
+      "name": "全部答對",
+      "status": "PASS",
+      "scope": "元件，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ARI-03",
+      "category": "ARI",
+      "name": "部分答錯",
+      "status": "PASS",
+      "scope": "實際遊戲元件；完整固定級別作答，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ARI-04",
+      "category": "ARI",
+      "name": "全部答錯",
+      "status": "PASS",
+      "scope": "實際遊戲元件；完整固定級別作答，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ARI-05",
+      "category": "ARI",
+      "name": "中途離開",
+      "status": "PASS",
+      "scope": "既有元件離頁／計時取消測試；非所有中途 Trial 的持久化驗證",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ARI-06",
+      "category": "ARI",
+      "name": "重新進入",
+      "status": "PASS",
+      "scope": "實際 Edge 遊戲作答→保存→回圖→refresh→重玩同一關→保存→refresh；加速時鐘／模擬音訊事件，外部服務攔截；未完成 Trial 恢復另未驗",
+      "proof": "browser-games.json；browser-pages-games.json"
+    },
+    {
+      "id": "ARI-07",
+      "category": "ARI",
+      "name": "重複遊玩",
+      "status": "PASS",
+      "scope": "實際 Edge 遊戲作答→保存→回圖→refresh→重玩同一關→保存→refresh；加速時鐘／模擬音訊事件，外部服務攔截；未完成 Trial 恢復另未驗",
+      "proof": "browser-games.json；browser-pages-games.json"
+    },
+    {
+      "id": "ARI-08",
+      "category": "ARI",
+      "name": "網路中斷",
+      "status": "PASS",
+      "scope": "六任務實際 resultManager→resultSync→progress→economy 串接；合成完成結果、遠端 transport mock，非逐遊戲瀏覽器斷線",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ARI-09",
+      "category": "ARI",
+      "name": "網路恢復",
+      "status": "PASS",
+      "scope": "六任務實際 resultManager→resultSync→progress→economy 串接；合成完成結果、遠端 transport mock，非逐遊戲瀏覽器斷線",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ARI-10",
+      "category": "ARI",
+      "name": "儲存失敗",
+      "status": "PASS",
+      "scope": "遊戲元件保存失敗不寫完成；實際共用保存管線 quota 與獎勵寫入故障重試",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ARI-11",
+      "category": "ARI",
+      "name": "推薦失敗",
+      "status": "PASS",
+      "scope": "全新 Edge 六個單任務 profile；服務 503→明確提示→按重試→原任務入口；外部請求全攔截",
+      "proof": "browser-recovery.json"
+    },
+    {
+      "id": "ARI-12",
+      "category": "ARI",
+      "name": "難度調整",
+      "status": "PASS",
+      "scope": "元件／protocol／analyzer 測試；不等於真實資料庫整合",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ARI-13",
+      "category": "ARI",
+      "name": "星星更新",
+      "status": "PASS",
+      "scope": "六任務共用進度投影單元測試；非逐遊戲 E2E",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ARI-14",
+      "category": "ARI",
+      "name": "地圖進度更新",
+      "status": "PASS",
+      "scope": "六任務共用進度投影單元測試；非逐遊戲 E2E",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "LB-01",
+      "category": "LB",
+      "name": "正常完成",
+      "status": "PASS",
+      "scope": "元件／protocol／analyzer 測試；不等於真實資料庫整合",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "LB-02",
+      "category": "LB",
+      "name": "全部答對",
+      "status": "PASS",
+      "scope": "元件，儲存依賴 mock",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "LB-03",
+      "category": "LB",
+      "name": "部分答錯",
+      "status": "PASS",
+      "scope": "實際遊戲元件；錯誤後未走完路線按原規則中斷，不冒充完成",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "LB-04",
+      "category": "LB",
+      "name": "全部答錯",
+      "status": "PASS",
+      "scope": "實際遊戲元件；錯誤後未走完路線按原規則中斷，不冒充完成",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "LB-05",
+      "category": "LB",
+      "name": "中途離開",
+      "status": "PASS",
+      "scope": "既有元件離頁／計時取消測試；非所有中途 Trial 的持久化驗證",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "LB-06",
+      "category": "LB",
+      "name": "重新進入",
+      "status": "PASS",
+      "scope": "實際 Edge 遊戲作答→保存→回圖→refresh→重玩同一關→保存→refresh；加速時鐘／模擬音訊事件，外部服務攔截；未完成 Trial 恢復另未驗",
+      "proof": "browser-games.json；browser-pages-games.json"
+    },
+    {
+      "id": "LB-07",
+      "category": "LB",
+      "name": "重複遊玩",
+      "status": "PASS",
+      "scope": "實際 Edge 遊戲作答→保存→回圖→refresh→重玩同一關→保存→refresh；加速時鐘／模擬音訊事件，外部服務攔截；未完成 Trial 恢復另未驗",
+      "proof": "browser-games.json；browser-pages-games.json"
+    },
+    {
+      "id": "LB-08",
+      "category": "LB",
+      "name": "網路中斷",
+      "status": "PASS",
+      "scope": "六任務實際 resultManager→resultSync→progress→economy 串接；合成完成結果、遠端 transport mock，非逐遊戲瀏覽器斷線",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "LB-09",
+      "category": "LB",
+      "name": "網路恢復",
+      "status": "PASS",
+      "scope": "六任務實際 resultManager→resultSync→progress→economy 串接；合成完成結果、遠端 transport mock，非逐遊戲瀏覽器斷線",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "LB-10",
+      "category": "LB",
+      "name": "儲存失敗",
+      "status": "PASS",
+      "scope": "遊戲元件保存失敗不寫完成；實際共用保存管線 quota 與獎勵寫入故障重試",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "LB-11",
+      "category": "LB",
+      "name": "推薦失敗",
+      "status": "PASS",
+      "scope": "全新 Edge 六個單任務 profile；服務 503→明確提示→按重試→原任務入口；外部請求全攔截",
+      "proof": "browser-recovery.json"
+    },
+    {
+      "id": "LB-12",
+      "category": "LB",
+      "name": "難度調整",
+      "status": "PASS",
+      "scope": "元件／protocol／analyzer 測試；不等於真實資料庫整合",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "LB-13",
+      "category": "LB",
+      "name": "星星更新",
+      "status": "PASS",
+      "scope": "六任務共用進度投影單元測試；非逐遊戲 E2E",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "LB-14",
+      "category": "LB",
+      "name": "地圖進度更新",
+      "status": "PASS",
+      "scope": "六任務共用進度投影單元測試；非逐遊戲 E2E",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ST-01",
+      "category": "共通驗收",
+      "name": "儲存接近／達到上限",
+      "status": "PASS",
+      "scope": "全新 Edge 真實 LocalStorage 填滿；非使用者裝置",
+      "proof": "browser-after.json"
+    },
+    {
+      "id": "ST-02",
+      "category": "共通驗收",
+      "name": "本機失敗不得假完成或發幣",
+      "status": "PASS",
+      "scope": "queue 故障注入及 PM 元件",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ST-03",
+      "category": "共通驗收",
+      "name": "遠端失敗保留／恢復補傳",
+      "status": "PASS",
+      "scope": "resultSync 單元；非真實 PostgREST",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ST-04",
+      "category": "共通驗收",
+      "name": "驗證後清理、revision 防舊回覆",
+      "status": "PASS",
+      "scope": "resultSync 單元",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ST-05",
+      "category": "共通驗收",
+      "name": "重複補傳與多分頁互斥",
+      "status": "PASS",
+      "scope": "穩定 ID／Web Locks 單元；資料庫唯一約束另待驗",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "ST-06",
+      "category": "共通驗收",
+      "name": "刷新／真實關閉再開瀏覽器",
+      "status": "PASS",
+      "scope": "獨立 QA persistent profile；資料庫請求攔截",
+      "proof": "browser-after.json"
+    },
+    {
+      "id": "ST-07",
+      "category": "共通驗收",
+      "name": "原待傳內容在配額錯誤下保持不變",
+      "status": "PASS",
+      "scope": "瀏覽器內容逐字比較",
+      "proof": "browser-after.json"
+    },
+    {
+      "id": "ST-08",
+      "category": "共通驗收",
+      "name": "使用者原裝置實際容量根因與修復",
+      "status": "BLOCKED",
+      "scope": "無原裝置儲存盤點；不得清除研究資料",
+      "proof": "ef-storage-repair.md"
+    },
+    {
+      "id": "DB-01",
+      "category": "共通驗收",
+      "name": "實際 guardian／clinician／匿名 RLS",
+      "status": "FAIL",
+      "scope": "真實 native DB：一般角色正負向存取通過，但 I26／I28 跨個案關聯仍可插入；未套用 RLS 草稿",
+      "proof": "database-integration.json"
+    },
+    {
+      "id": "DB-02",
+      "category": "共通驗收",
+      "name": "實際 Session／Trial／Game Result 冪等讀回",
+      "status": "FAIL",
+      "scope": "真實整合 25／28 PASS；六任務、穩定 ID、重試與 raw 讀回通過，I21 舊 SSG 仍被 CHECK 拒絕",
+      "proof": "database-integration.json"
+    },
+    {
+      "id": "DB-03",
+      "category": "共通驗收",
+      "name": "跨裝置重新登入恢復",
+      "status": "BLOCKED",
+      "scope": "需真實隔離登入與結果查詢；本機 scope 不能代替",
+      "proof": "isolated-integration.log"
+    },
+    {
+      "id": "DB-04",
+      "category": "共通驗收",
+      "name": "1／3／5／10／20 人完整資料庫負載",
+      "status": "BLOCKED",
+      "scope": "目前僅執行攔截服務的瀏覽器啟動與離線恢復",
+      "proof": "browser-concurrency.json"
+    },
+    {
+      "id": "REC-01",
+      "category": "共通驗收",
+      "name": "候選 1／2／3／6 項、冷啟動、大小 reward",
+      "status": "PASS",
+      "scope": "144 次確定性離線決策；六任務連續 36 次",
+      "proof": "ucb-decisions.json"
+    },
+    {
+      "id": "REC-02",
+      "category": "共通驗收",
+      "name": "adapter 36 次更新及 20 次同時請求",
+      "status": "PASS",
+      "scope": "實際 adapter + 可控假資料庫 transport",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "REC-03",
+      "category": "共通驗收",
+      "name": "過期候選／session、登出、逾時、重試",
+      "status": "PASS",
+      "scope": "單元／adapter，不宣稱真實服務 SLA",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "REC-04",
+      "category": "共通驗收",
+      "name": "超過 1000 筆 pulls 與重玩不得冒領下一關",
+      "status": "PASS",
+      "scope": "分頁與 stage 綁定測試",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "UI-01",
+      "category": "共通驗收",
+      "name": "桌面／平板橫向／手機星星與熊掌",
+      "status": "PASS",
+      "scope": "1440×900、1180×820、390×844",
+      "proof": "browser-after.json"
+    },
+    {
+      "id": "UI-02",
+      "category": "共通驗收",
+      "name": "無鎖頭、每關三顆星、星星位於熊掌下",
+      "status": "PASS",
+      "scope": "DOM 量測與截圖",
+      "proof": "browser-after.json"
+    },
+    {
+      "id": "UI-03",
+      "category": "共通驗收",
+      "name": "直接路由不能越關、換任務或改難度",
+      "status": "PASS",
+      "scope": "route guard 單元",
+      "proof": "jest-final.json"
+    },
+    {
+      "id": "PROTECT-01",
+      "category": "共通驗收",
+      "name": "正式頁面／protocol／scoring／SQL 不變",
+      "status": "PASS",
+      "scope": "60 個來源檔 SHA-256 一致；完整 Jest 比較",
+      "proof": "assessment-protection.json"
+    },
+    {
+      "id": "PROTECT-02",
+      "category": "共通驗收",
+      "name": "RAG 故障不依賴核心訓練",
+      "status": "PASS",
+      "scope": "模組依賴隔離、RAG 測試及瀏覽器封鎖外部 API",
+      "proof": "rag.log"
+    }
+  ]
+}

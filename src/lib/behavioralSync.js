@@ -123,10 +123,20 @@ export async function readBehavioralDerivations(client, trialIds) {
 
 export async function persistVerifiedBehavioralHierarchy(client, prepared, patientId) {
   let { hierarchy } = prepared;
-  const participant = await checked(client.from("research_participants")
-    .upsert({ patient_id: patientId }, { onConflict: "patient_id" }).select("id").single());
-  if (!participant?.id) fail("participant not acknowledged");
-  const participantId = participant.id;
+  // Use the existing ownership-checked transaction. INSERT ... RETURNING can
+  // fail the participant SELECT policy before its self-lookup sees the new row.
+  const { data: acknowledgedId, error: participantError } = await client.rpc(
+    "ensure_research_participant", { target_patient_id: patientId });
+  if (participantError && !["PGRST202", "42883"].includes(participantError.code)) throw participantError;
+  let participantId = acknowledgedId;
+  if (participantError) {
+    // Older deployments may lack the RPC. Keep their existing RLS-enforced
+    // path; an authorization or transport error must never trigger fallback.
+    const participant = await checked(client.from("research_participants")
+      .upsert({ patient_id: patientId }, { onConflict: "patient_id" }).select("id").single());
+    participantId = participant?.id;
+  }
+  if (typeof participantId !== "string" || !participantId) fail("participant not acknowledged");
   if (prepared.storedSession && prepared.storedSession.participant_id !== participantId) fail("participant association differs");
   const session = hierarchy.session;
   const task = hierarchy.taskSession;

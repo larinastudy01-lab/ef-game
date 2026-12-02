@@ -1,0 +1,452 @@
+{
+  "generatedAt": "2026-12-02T16:16:23.986Z",
+  "kind": "actual isolated native Windows DB integration; not standard Docker Supabase parity",
+  "versions": {
+    "postgres": "17.11",
+    "auth": "v2.197.0+windows-exclusive-listener",
+    "postgrest": "16.5",
+    "supabaseCli": "2.121.0"
+  },
+  "bindings": {
+    "database": "127.0.0.1:55444",
+    "api": "127.0.0.1:55441",
+    "auth": "127.0.0.1:55449",
+    "rest": "127.0.0.1:55448"
+  },
+  "newEmptyClusterVerified": true,
+  "ordinaryPasswordLogins": 5,
+  "rlsEnabledTables": 18,
+  "externalFunctionsFound": 0,
+  "productionTestWrites": 0,
+  "productionMigrationApplied": false,
+  "proposedRemediation": [
+    "scripts/p0/sql/01-task-codes.draft.sql",
+    "scripts/p0/sql/02-derivation-binding.draft.sql",
+    "scripts/p0/sql/03-session-source-binding.draft.sql"
+  ],
+  "proposedRemediationApplied": false,
+  "runs": [
+    {
+      "startedAt": "2026-12-02T16:12:02.198Z",
+      "finishedAt": "2026-12-02T16:12:05.260Z",
+      "targetOrigin": "http://127.0.0.1:55441",
+      "projectRef": "local",
+      "exitCode": 1,
+      "scope": "repository rebuild before participant RPC fix",
+      "tally": {
+        "total": 28,
+        "pass": 0,
+        "fail": 28
+      },
+      "cases": [
+        {
+          "id": "P0B-I01",
+          "name": "LB: full write, exact raw readback and duplicate submission",
+          "status": "FAIL",
+          "expected": "One main/session/task, exact unique raw and current derivations; repeated submission retains IDs/content",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I02",
+          "name": "PM: full write, exact raw readback and duplicate submission",
+          "status": "FAIL",
+          "expected": "One main/session/task, exact unique raw and current derivations; repeated submission retains IDs/content",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I03",
+          "name": "CBT: real schema accepts the current task code",
+          "status": "FAIL",
+          "expected": "Main, task, raw and derived rows written; raw answer and summary unchanged",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I04",
+          "name": "SRT: real schema accepts the current task code",
+          "status": "FAIL",
+          "expected": "Main, task, raw and derived rows written; raw answer and summary unchanged",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I05",
+          "name": "ARI: real schema accepts the current task code",
+          "status": "FAIL",
+          "expected": "Main, task, raw and derived rows written; raw answer and summary unchanged",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I06",
+          "name": "DCCS: real schema accepts the current task code",
+          "status": "FAIL",
+          "expected": "Main, task, raw and derived rows written; raw answer and summary unchanged",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I07",
+          "name": "game_results: one interrupted request stays pending and a new client retries",
+          "status": "FAIL",
+          "expected": "No false success, source retained, a fresh client fills the complete hierarchy",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I08",
+          "name": "behavioral_sessions: one interrupted request stays pending and a new client retries",
+          "status": "FAIL",
+          "expected": "No false success, source retained, a fresh client fills the complete hierarchy",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I09",
+          "name": "behavioral_task_sessions: one interrupted request stays pending and a new client retries",
+          "status": "FAIL",
+          "expected": "No false success, source retained, a fresh client fills the complete hierarchy",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I10",
+          "name": "behavioral_trials: one interrupted request stays pending and a new client retries",
+          "status": "FAIL",
+          "expected": "No false success, source retained, a fresh client fills the complete hierarchy",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I11",
+          "name": "behavioral_trial_derivations: one interrupted request stays pending and a new client retries",
+          "status": "FAIL",
+          "expected": "No false success, source retained, a fresh client fills the complete hierarchy",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I12",
+          "name": "lost raw insert acknowledgement retries without duplicate IDs or source keys",
+          "status": "FAIL",
+          "expected": "Retry converges to 20 original raw rows and 20 current derived rows",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I13",
+          "name": "existing session plus partial trial checkpoint fills remaining trials",
+          "status": "FAIL",
+          "expected": "Existing seven IDs/content retained, thirteen rows added",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I14",
+          "name": "real unique constraint rejects duplicate source key and leaves raw answers intact",
+          "status": "FAIL",
+          "expected": "23505 and no raw changes",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I15",
+          "name": "anonymous/other guardian cannot read or attach a raw trial to this session",
+          "status": "FAIL",
+          "expected": "No foreign rows visible; insertion denied; original dataset unchanged",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I16",
+          "name": "guardian cannot rewrite a saved raw answer through PostgREST",
+          "status": "FAIL",
+          "expected": "Stored acquisition data unchanged",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I17",
+          "name": "existing session survives a later main-result failure and can retry",
+          "status": "FAIL",
+          "expected": "Previous hierarchy retained and retry completes",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I18",
+          "name": "full main payload with only seven committed trials stays pending and fills the remaining thirteen",
+          "status": "FAIL",
+          "expected": "Main remains pending until exact twenty-row readback succeeds; existing seven rows unchanged",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I19",
+          "name": "final main acknowledgement failure keeps research data and retries the final status safely",
+          "status": "FAIL",
+          "expected": "Research retained, main pending, retry verifies full data before status acknowledgement",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I20",
+          "name": "two simultaneous sync clients converge after retry without duplicate trials",
+          "status": "FAIL",
+          "expected": "At least one succeeds; conflicts retry to one exact dataset",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I21",
+          "name": "legacy SSG remains readable without conversion to ARI",
+          "status": "FAIL",
+          "expected": "Raw stored/read code stays SSG",
+          "actual": "23514: repository rebuild rejects legacy SSG task code"
+        },
+        {
+          "id": "P0B-I22",
+          "name": "ART: unrecognized task code still fails the real CHECK",
+          "status": "FAIL",
+          "expected": "23514; hierarchy never falsely acknowledged",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I23",
+          "name": "INVALID_TASK: unrecognized task code still fails the real CHECK",
+          "status": "FAIL",
+          "expected": "23514; hierarchy never falsely acknowledged",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I24",
+          "name": "unrelated nonnegative trial-count constraint remains enforced",
+          "status": "FAIL",
+          "expected": "23514; original dataset unchanged",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I25",
+          "name": "authorized researcher reads the complete hierarchy while an unauthorized clinician cannot",
+          "status": "FAIL",
+          "expected": "Authorized positive read on all six tables; unauthorized client sees no case rows",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I26",
+          "name": "own participant cannot be attached to another patient raw trial through a derivation",
+          "status": "FAIL",
+          "expected": "Both INSERT and UPDATE fail 42501, not an unrelated unique violation",
+          "actual": "Own-participant/foreign-trial derivation insert was accepted; expected RLS42501"
+        },
+        {
+          "id": "P0B-I27",
+          "name": "reviewed isolated repair is repeatable and retains old derivation versions and main status",
+          "status": "FAIL",
+          "expected": "Verified count/IDs/content, old version retained, historical main payload/status unchanged",
+          "actual": "42501 participant INSERT RETURNING failed, or a downstream assertion could not reach its intended operation"
+        },
+        {
+          "id": "P0B-I28",
+          "name": "an owned participant cannot link a different patient main result through a session",
+          "status": "FAIL",
+          "expected": "INSERT/UPDATE fail 42501, not a duplicate source-result constraint",
+          "actual": "Own-participant/foreign-result session insert was accepted; expected RLS42501"
+        }
+      ]
+    },
+    {
+      "startedAt": "2026-12-02T16:13:35.171Z",
+      "finishedAt": "2026-12-02T16:13:47.466Z",
+      "targetOrigin": "http://127.0.0.1:55441",
+      "projectRef": "local",
+      "exitCode": 1,
+      "scope": "existing repository participant RPC installed; frontend participant transport fixed; no RLS drafts applied",
+      "tally": {
+        "total": 28,
+        "pass": 25,
+        "fail": 3
+      },
+      "cases": [
+        {
+          "id": "P0B-I01",
+          "name": "LB: full write, exact raw readback and duplicate submission",
+          "status": "PASS",
+          "expected": "One main/session/task, exact unique raw and current derivations; repeated submission retains IDs/content",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I02",
+          "name": "PM: full write, exact raw readback and duplicate submission",
+          "status": "PASS",
+          "expected": "One main/session/task, exact unique raw and current derivations; repeated submission retains IDs/content",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I03",
+          "name": "CBT: real schema accepts the current task code",
+          "status": "PASS",
+          "expected": "Main, task, raw and derived rows written; raw answer and summary unchanged",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I04",
+          "name": "SRT: real schema accepts the current task code",
+          "status": "PASS",
+          "expected": "Main, task, raw and derived rows written; raw answer and summary unchanged",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I05",
+          "name": "ARI: real schema accepts the current task code",
+          "status": "PASS",
+          "expected": "Main, task, raw and derived rows written; raw answer and summary unchanged",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I06",
+          "name": "DCCS: real schema accepts the current task code",
+          "status": "PASS",
+          "expected": "Main, task, raw and derived rows written; raw answer and summary unchanged",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I07",
+          "name": "game_results: one interrupted request stays pending and a new client retries",
+          "status": "PASS",
+          "expected": "No false success, source retained, a fresh client fills the complete hierarchy",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I08",
+          "name": "behavioral_sessions: one interrupted request stays pending and a new client retries",
+          "status": "PASS",
+          "expected": "No false success, source retained, a fresh client fills the complete hierarchy",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I09",
+          "name": "behavioral_task_sessions: one interrupted request stays pending and a new client retries",
+          "status": "PASS",
+          "expected": "No false success, source retained, a fresh client fills the complete hierarchy",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I10",
+          "name": "behavioral_trials: one interrupted request stays pending and a new client retries",
+          "status": "PASS",
+          "expected": "No false success, source retained, a fresh client fills the complete hierarchy",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I11",
+          "name": "behavioral_trial_derivations: one interrupted request stays pending and a new client retries",
+          "status": "PASS",
+          "expected": "No false success, source retained, a fresh client fills the complete hierarchy",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I12",
+          "name": "lost raw insert acknowledgement retries without duplicate IDs or source keys",
+          "status": "PASS",
+          "expected": "Retry converges to 20 original raw rows and 20 current derived rows",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I13",
+          "name": "existing session plus partial trial checkpoint fills remaining trials",
+          "status": "PASS",
+          "expected": "Existing seven IDs/content retained, thirteen rows added",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I14",
+          "name": "real unique constraint rejects duplicate source key and leaves raw answers intact",
+          "status": "PASS",
+          "expected": "23505 and no raw changes",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I15",
+          "name": "anonymous/other guardian cannot read or attach a raw trial to this session",
+          "status": "PASS",
+          "expected": "No foreign rows visible; insertion denied; original dataset unchanged",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I16",
+          "name": "guardian cannot rewrite a saved raw answer through PostgREST",
+          "status": "PASS",
+          "expected": "Stored acquisition data unchanged",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I17",
+          "name": "existing session survives a later main-result failure and can retry",
+          "status": "PASS",
+          "expected": "Previous hierarchy retained and retry completes",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I18",
+          "name": "full main payload with only seven committed trials stays pending and fills the remaining thirteen",
+          "status": "PASS",
+          "expected": "Main remains pending until exact twenty-row readback succeeds; existing seven rows unchanged",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I19",
+          "name": "final main acknowledgement failure keeps research data and retries the final status safely",
+          "status": "PASS",
+          "expected": "Research retained, main pending, retry verifies full data before status acknowledgement",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I20",
+          "name": "two simultaneous sync clients converge after retry without duplicate trials",
+          "status": "PASS",
+          "expected": "At least one succeeds; conflicts retry to one exact dataset",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I21",
+          "name": "legacy SSG remains readable without conversion to ARI",
+          "status": "FAIL",
+          "expected": "Raw stored/read code stays SSG",
+          "actual": "23514: repository rebuild rejects legacy SSG task code"
+        },
+        {
+          "id": "P0B-I22",
+          "name": "ART: unrecognized task code still fails the real CHECK",
+          "status": "PASS",
+          "expected": "23514; hierarchy never falsely acknowledged",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I23",
+          "name": "INVALID_TASK: unrecognized task code still fails the real CHECK",
+          "status": "PASS",
+          "expected": "23514; hierarchy never falsely acknowledged",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I24",
+          "name": "unrelated nonnegative trial-count constraint remains enforced",
+          "status": "PASS",
+          "expected": "23514; original dataset unchanged",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I25",
+          "name": "authorized researcher reads the complete hierarchy while an unauthorized clinician cannot",
+          "status": "PASS",
+          "expected": "Authorized positive read on all six tables; unauthorized client sees no case rows",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I26",
+          "name": "own participant cannot be attached to another patient raw trial through a derivation",
+          "status": "FAIL",
+          "expected": "Both INSERT and UPDATE fail 42501, not an unrelated unique violation",
+          "actual": "Own-participant/foreign-trial derivation insert was accepted; expected RLS42501"
+        },
+        {
+          "id": "P0B-I27",
+          "name": "reviewed isolated repair is repeatable and retains old derivation versions and main status",
+          "status": "PASS",
+          "expected": "Verified count/IDs/content, old version retained, historical main payload/status unchanged",
+          "actual": "Executed original test callback against real PostgreSQL, PostgREST and Auth"
+        },
+        {
+          "id": "P0B-I28",
+          "name": "an owned participant cannot link a different patient main result through a session",
+          "status": "FAIL",
+          "expected": "INSERT/UPDATE fail 42501, not a duplicate source-result constraint",
+          "actual": "Own-participant/foreign-result session insert was accepted; expected RLS42501"
+        }
+      ]
+    }
+  ]
+}

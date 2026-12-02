@@ -62,6 +62,32 @@ const trainingPositions = () => Object.fromEntries(
   ])
 );
 
+test.each(["mixed", "all-wrong"])("training retains %s clicks and times out without completing an unfinished route", (pattern) => {
+  start("beginner");
+  fireEvent.click(plate(2)); advance(100);
+  if (pattern === "mixed") {
+    fireEvent.click(plate(1)); advance(420); nextTimer(); fireEvent.click(plate(3));
+  }
+  advance(20000);
+  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
+  expect(result()).toMatchObject({ completed: false, status: "interrupted", finishReason: "timeout", completedSteps: pattern === "mixed" ? 1 : 0 });
+  expect(result().logs.some((log) => log.isCorrect === false)).toBe(true);
+  expect(localStorage.getItem("training_lb_level_1_completed")).toBeNull();
+});
+
+test("training queue failure cannot mark the route complete", () => {
+  saveUnifiedResult.mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
+  jest.spyOn(console, "warn").mockImplementation(() => {});
+  start("beginner");
+  for (let number = 1; number <= 10; number++) {
+    fireEvent.click(plate(number)); advance(420); if (number < 10) nextTimer();
+  }
+  for (let number = 1; number <= 10; number++) advance(700);
+  advance(1000);
+  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
+  expect(localStorage.getItem("training_lb_level_1_completed")).toBeNull();
+});
+
 test.each([["beginner", 10], ["easy", 20]])("%s keeps shuffled positions through answers and hints, then reshuffles on replay", (difficulty, count) => {
   const random = jest.spyOn(Math, "random").mockReturnValue(0);
   start(difficulty);

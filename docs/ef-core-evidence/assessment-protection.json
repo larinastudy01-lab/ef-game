@@ -1,0 +1,368 @@
+{
+  "baseline": "70a233b91283d412a00ba627e9b94e68e34ef067",
+  "normalizerUnchanged": true,
+  "participantOnlyTransportChange": true,
+  "reviewedTransportFile": "src/lib/behavioralSync.js",
+  "evidence": [
+    {
+      "file": "src/analytics/recommendation/policies/UCBPolicy.js",
+      "before": "b41857412ecff23c3449701f4d5e9f34b917451ea755a203400dedd0b0022da8",
+      "after": "b41857412ecff23c3449701f4d5e9f34b917451ea755a203400dedd0b0022da8",
+      "equal": true
+    },
+    {
+      "file": "src/analytics/recommendation/rewards.js",
+      "before": "fc12866afcd814409d677c72774557fc70ce55b93af208e62d6c3a714ebe342a",
+      "after": "fc12866afcd814409d677c72774557fc70ce55b93af208e62d6c3a714ebe342a",
+      "equal": true
+    },
+    {
+      "file": "src/analytics/trials/buildBehavioralHierarchy.js",
+      "before": "29bd71d86306bb42e9a94b13f292a41dc2ef9d3f54e47f3cca404cf6d1dabc7f",
+      "after": "29bd71d86306bb42e9a94b13f292a41dc2ef9d3f54e47f3cca404cf6d1dabc7f",
+      "equal": true
+    },
+    {
+      "file": "src/config/ariAssessmentConfig.js",
+      "before": "d1eaa35aa370bd063ecbbad62063a86fcd2164736e11d489cf75b64b3a665a84",
+      "after": "d1eaa35aa370bd063ecbbad62063a86fcd2164736e11d489cf75b64b3a665a84",
+      "equal": true
+    },
+    {
+      "file": "src/config/cbtAssessmentConfig.js",
+      "before": "514c985a4803342da9e707f4822660f85b8bae40754f6b9a24aadf66417ee3ea",
+      "after": "514c985a4803342da9e707f4822660f85b8bae40754f6b9a24aadf66417ee3ea",
+      "equal": true
+    },
+    {
+      "file": "src/config/dccsAssessmentConfig.js",
+      "before": "d2af40e006d22adfb28ab17a4872cf3f6c094700a964fc63b5d83eed77b60d7a",
+      "after": "d2af40e006d22adfb28ab17a4872cf3f6c094700a964fc63b5d83eed77b60d7a",
+      "equal": true
+    },
+    {
+      "file": "src/config/dccsAssessmentVersions.js",
+      "before": "3d5b5e12c12870960c7ca38ad5fce6fa25d32815321bce567b5cf57de70627ea",
+      "after": "3d5b5e12c12870960c7ca38ad5fce6fa25d32815321bce567b5cf57de70627ea",
+      "equal": true
+    },
+    {
+      "file": "src/config/dccsAssessmentVersions.test.js",
+      "before": "5de7d6c03982291faffa2387211d57e8d50dc496ce30a750f3f7d4b6072c97ab",
+      "after": "5de7d6c03982291faffa2387211d57e8d50dc496ce30a750f3f7d4b6072c97ab",
+      "equal": true
+    },
+    {
+      "file": "src/config/lbAssessmentConfig.js",
+      "before": "a1035fbb1476e69937d4d7120e7c486af1377d81be5ad8529de4b6d00d0e8ddd",
+      "after": "a1035fbb1476e69937d4d7120e7c486af1377d81be5ad8529de4b6d00d0e8ddd",
+      "equal": true
+    },
+    {
+      "file": "src/config/lbAssessmentConfig.test.js",
+      "before": "27da01e45bf851e53b62618791ae28c9f9e11471699cd9f2a789877e0b930b36",
+      "after": "27da01e45bf851e53b62618791ae28c9f9e11471699cd9f2a789877e0b930b36",
+      "equal": true
+    },
+    {
+      "file": "src/config/srtAssessmentConfig.js",
+      "before": "9fa30e90ac304c2f7dbb17d0694565f0e3a2a4f3fecdbfbf7a1bc0f04448e232",
+      "after": "9fa30e90ac304c2f7dbb17d0694565f0e3a2a4f3fecdbfbf7a1bc0f04448e232",
+      "equal": true
+    },
+    {
+      "file": "src/lib/database.js",
+      "before": "1265e401b4d376fd630b4556bd183e739d83459dbd59adfae08ab82a0650f4c8",
+      "after": "1265e401b4d376fd630b4556bd183e739d83459dbd59adfae08ab82a0650f4c8",
+      "equal": true
+    },
+    {
+      "file": "src/pages/TestPage_ARI.jsx",
+      "before": "7d64a68805095e1c46a7beaf84176f2f1ae4327d552b4fe46dd50b77ea06eadb",
+      "after": "7d64a68805095e1c46a7beaf84176f2f1ae4327d552b4fe46dd50b77ea06eadb",
+      "equal": true
+    },
+    {
+      "file": "src/pages/TestPage_CBT.jsx",
+      "before": "705dcae91a6c20f41fcec73d574e2233f25bacb4676243df4e65cf6b96486ccf",
+      "after": "705dcae91a6c20f41fcec73d574e2233f25bacb4676243df4e65cf6b96486ccf",
+      "equal": true
+    },
+    {
+      "file": "src/pages/TestPage_DCCS.jsx",
+      "before": "599fe52c79e0607e53af5f10a1e5ac4a9835c9ff8de3be14595e97b4d25769ab",
+      "after": "599fe52c79e0607e53af5f10a1e5ac4a9835c9ff8de3be14595e97b4d25769ab",
+      "equal": true
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "before": "43de14e5552389f9ddf7062744b2f3adb2e2e480a17e83f1ad8ec776dcb1f8ec",
+      "after": "43de14e5552389f9ddf7062744b2f3adb2e2e480a17e83f1ad8ec776dcb1f8ec",
+      "equal": true
+    },
+    {
+      "file": "src/pages/TestPage_PM.jsx",
+      "before": "91b9a10e8d146e590021245217ef79c77ab02d39234264ea1f438b423028429a",
+      "after": "91b9a10e8d146e590021245217ef79c77ab02d39234264ea1f438b423028429a",
+      "equal": true
+    },
+    {
+      "file": "src/pages/TestPage_SRT.jsx",
+      "before": "d4183ccbf134d9e73da0eeb18d1143a79dfda6776db3a2e9a96c89f4882911de",
+      "after": "d4183ccbf134d9e73da0eeb18d1143a79dfda6776db3a2e9a96c89f4882911de",
+      "equal": true
+    },
+    {
+      "file": "src/utils/achievementProtocol.js",
+      "before": "63a16d284d964098ab56b08b19cbb695a6b297eff4fc9ccefcbb5b76fff4c0c0",
+      "after": "63a16d284d964098ab56b08b19cbb695a6b297eff4fc9ccefcbb5b76fff4c0c0",
+      "equal": true
+    },
+    {
+      "file": "src/utils/ariProtocol.js",
+      "before": "aad79fdfb0f78212d5663df5891bca0e24ae3abded9b04834f148882da2d1ecc",
+      "after": "aad79fdfb0f78212d5663df5891bca0e24ae3abded9b04834f148882da2d1ecc",
+      "equal": true
+    },
+    {
+      "file": "src/utils/ariScoring.js",
+      "before": "aa65cf393e2408f775099f2867bc99461889f7ccb18904d1403d941b4d280bcc",
+      "after": "aa65cf393e2408f775099f2867bc99461889f7ccb18904d1403d941b4d280bcc",
+      "equal": true
+    },
+    {
+      "file": "src/utils/cbtProtocol.js",
+      "before": "d43c6951ae8787a1e2863844d13c4496390c63731ae6905bf8883a58e0ea5a6a",
+      "after": "d43c6951ae8787a1e2863844d13c4496390c63731ae6905bf8883a58e0ea5a6a",
+      "equal": true
+    },
+    {
+      "file": "src/utils/cbtScoring.js",
+      "before": "fcafcd1c3100317689839a67ff64e43bc35acbf65a26146a6e21a6c8bd4af684",
+      "after": "fcafcd1c3100317689839a67ff64e43bc35acbf65a26146a6e21a6c8bd4af684",
+      "equal": true
+    },
+    {
+      "file": "src/utils/dccsAssessmentProtocol.js",
+      "before": "95596785f0d4ac6ede2f932445b6238fb3fe977122d5596211f84663527df68e",
+      "after": "95596785f0d4ac6ede2f932445b6238fb3fe977122d5596211f84663527df68e",
+      "equal": true
+    },
+    {
+      "file": "src/utils/dccsScoring.js",
+      "before": "cf1cfadb734f5cebe6f21d8aa6b9f18ef12401bfd84f9e7bfa4e2885b66ec212",
+      "after": "cf1cfadb734f5cebe6f21d8aa6b9f18ef12401bfd84f9e7bfa4e2885b66ec212",
+      "equal": true
+    },
+    {
+      "file": "src/utils/dccsTrainingProtocol.js",
+      "before": "51a26311c050ba4576bd26ad57cb0d1d24cabc2f6f36f43b75fe1fe53b8c831b",
+      "after": "51a26311c050ba4576bd26ad57cb0d1d24cabc2f6f36f43b75fe1fe53b8c831b",
+      "equal": true
+    },
+    {
+      "file": "src/utils/lbPracticeProtocol.js",
+      "before": "d5960683414e699f30b9b912aaf51e3de4d8b5feadc915a63647e1ad6d7c4a9b",
+      "after": "d5960683414e699f30b9b912aaf51e3de4d8b5feadc915a63647e1ad6d7c4a9b",
+      "equal": true
+    },
+    {
+      "file": "src/utils/lbProtocol.js",
+      "before": "dbfc16c7abc16c610059fd6383cec5563fa3054707bcb2e4aa81f1fe73ae08ec",
+      "after": "dbfc16c7abc16c610059fd6383cec5563fa3054707bcb2e4aa81f1fe73ae08ec",
+      "equal": true
+    },
+    {
+      "file": "src/utils/lbScoring.js",
+      "before": "3bedddc0ba9a0936f772b26703ffc632b1ad3a6c88c6fd79f055a6cf7e0d2abf",
+      "after": "3bedddc0ba9a0936f772b26703ffc632b1ad3a6c88c6fd79f055a6cf7e0d2abf",
+      "equal": true
+    },
+    {
+      "file": "src/utils/pmProtocol.js",
+      "before": "539d565e1d1d3732c18b5bf8d4a676a10b5479f32b222e75dbad62b3a05fe046",
+      "after": "539d565e1d1d3732c18b5bf8d4a676a10b5479f32b222e75dbad62b3a05fe046",
+      "equal": true
+    },
+    {
+      "file": "src/utils/pmScoring.js",
+      "before": "b92e9a33244f0d4131c44cac700ebf4c4481ff3e345a63924df764ec8562a100",
+      "after": "b92e9a33244f0d4131c44cac700ebf4c4481ff3e345a63924df764ec8562a100",
+      "equal": true
+    },
+    {
+      "file": "src/utils/srtPracticeProtocol.js",
+      "before": "71f8d6263c6bda2f4d754dfdd33c354012a7d07d05a6ffc7db3170ea2d234f93",
+      "after": "71f8d6263c6bda2f4d754dfdd33c354012a7d07d05a6ffc7db3170ea2d234f93",
+      "equal": true
+    },
+    {
+      "file": "src/utils/srtProtocol.js",
+      "before": "82cbcb5ef810d3b7aa5b45c9748d08868fadf17d3adc8f199ce5d2cc6979abe5",
+      "after": "82cbcb5ef810d3b7aa5b45c9748d08868fadf17d3adc8f199ce5d2cc6979abe5",
+      "equal": true
+    },
+    {
+      "file": "src/utils/srtScoring.js",
+      "before": "12ffcdf5a1a943970479f152ac98de1c5f0eda7992b8c36611ac2c6405f337ee",
+      "after": "12ffcdf5a1a943970479f152ac98de1c5f0eda7992b8c36611ac2c6405f337ee",
+      "equal": true
+    },
+    {
+      "file": "src/utils/useTestAttempt.js",
+      "before": "69b115006da4dc00440708f8b2351b05bd594d69116ea1efe1cc2dcd14473792",
+      "after": "69b115006da4dc00440708f8b2351b05bd594d69116ea1efe1cc2dcd14473792",
+      "equal": true
+    },
+    {
+      "file": "supabase/README.md",
+      "before": "742f83a1f716bcc11ba687484a021dc91db5fd00e2af02e695737f8642c1f65d",
+      "after": "742f83a1f716bcc11ba687484a021dc91db5fd00e2af02e695737f8642c1f65d",
+      "equal": true
+    },
+    {
+      "file": "supabase/VERIFY_SCHEMA.sql",
+      "before": "0cd2637225ea1941fe806a77564648b66c6d48858b5faa70b7360446d8a0cc21",
+      "after": "0cd2637225ea1941fe806a77564648b66c6d48858b5faa70b7360446d8a0cc21",
+      "equal": true
+    },
+    {
+      "file": "supabase/migrations/20260730_clinician_create_patient.sql",
+      "before": "2ad529c1ab0b0d057f826a43cdab5cb571383761bfe441cc3204fab3762c6176",
+      "after": "2ad529c1ab0b0d057f826a43cdab5cb571383761bfe441cc3204fab3762c6176",
+      "equal": true
+    },
+    {
+      "file": "supabase/migrations/20260730_phase1_behavioral_data_architecture.rollback.sql",
+      "before": "e9237dfa5cd52b049ef5de7c9591fab0ed15b6b9311dd7e4e4d5c4f2fec9e00c",
+      "after": "e9237dfa5cd52b049ef5de7c9591fab0ed15b6b9311dd7e4e4d5c4f2fec9e00c",
+      "equal": true
+    },
+    {
+      "file": "supabase/migrations/20260730_phase1_behavioral_data_architecture.sql",
+      "before": "08ba14f0dae9de03ad925199e93970027ad9bb019134b00d0c5a6b7b97d0f302",
+      "after": "08ba14f0dae9de03ad925199e93970027ad9bb019134b00d0c5a6b7b97d0f302",
+      "equal": true
+    },
+    {
+      "file": "supabase/migrations/20260730_phase4_ml_experiment_tracking.sql",
+      "before": "9d6e3cf964ff364a76709e9efd715b52d9f2d51718ec1862a4eb9cd655f21101",
+      "after": "9d6e3cf964ff364a76709e9efd715b52d9f2d51718ec1862a4eb9cd655f21101",
+      "equal": true
+    },
+    {
+      "file": "supabase/migrations/20260730_phase6_recommendation_decisions.sql",
+      "before": "f011a36e7962f74631f71f12d2a525c9370812c4eaa5c1a64a3f7788962c0105",
+      "after": "f011a36e7962f74631f71f12d2a525c9370812c4eaa5c1a64a3f7788962c0105",
+      "equal": true
+    },
+    {
+      "file": "supabase/migrations/20260730_phase9_experiment_registry.sql",
+      "before": "618d4727ff11c0c5da783d08040c6464177e96939de3c2efffb072b0057757e4",
+      "after": "618d4727ff11c0c5da783d08040c6464177e96939de3c2efffb072b0057757e4",
+      "equal": true
+    },
+    {
+      "file": "supabase/migrations/20260807_schema_reconciliation_and_rag.sql",
+      "before": "dfc609afa43ccccfd4a2e6d504d66d1abca3d874ff1855715a1e2765dd112447",
+      "after": "dfc609afa43ccccfd4a2e6d504d66d1abca3d874ff1855715a1e2765dd112447",
+      "equal": true
+    },
+    {
+      "file": "supabase/migrations/20260901_create_patient_access_codes.sql",
+      "before": "ee474969a7c9b870b735f6572fc2aa934b036d67beaa1c364ae07658964af2e3",
+      "after": "ee474969a7c9b870b735f6572fc2aa934b036d67beaa1c364ae07658964af2e3",
+      "equal": true
+    },
+    {
+      "file": "supabase/migrations/20260901_fix_patient_access_code_pgcrypto.sql",
+      "before": "911adafaed1bfb633db450b2004afb5b1205e4914535ae2753c6cb1469717248",
+      "after": "911adafaed1bfb633db450b2004afb5b1205e4914535ae2753c6cb1469717248",
+      "equal": true
+    },
+    {
+      "file": "supabase/migrations/20260901_fix_recommendation_participant_rpc.sql",
+      "before": "8356dfc74c74b42f53793cc4d1c7c990cf2cd46d3852836f283946106b59dc1f",
+      "after": "8356dfc74c74b42f53793cc4d1c7c990cf2cd46d3852836f283946106b59dc1f",
+      "equal": true
+    },
+    {
+      "file": "supabase/migrations/20260902_create_honey_mission_progress.sql",
+      "before": "f13dcbcf51e0258e99a7f5264326842e1c1902796f1f0b3d052b87595f022a37",
+      "after": "f13dcbcf51e0258e99a7f5264326842e1c1902796f1f0b3d052b87595f022a37",
+      "equal": true
+    },
+    {
+      "file": "supabase/rebuild/00_RESET_PUBLIC_APP.sql",
+      "before": "daa7696f3d032d0a80f69e8008e55ea206a8af938ebcb9e7bff46c0fac56d5fa",
+      "after": "daa7696f3d032d0a80f69e8008e55ea206a8af938ebcb9e7bff46c0fac56d5fa",
+      "equal": true
+    },
+    {
+      "file": "supabase/rebuild/01_CREATE_AUTH_PATIENTS_RESULTS.sql",
+      "before": "1786c658bcd6f351dcae27665b01a82d0711547d3016a9c87a948465822b6595",
+      "after": "1786c658bcd6f351dcae27665b01a82d0711547d3016a9c87a948465822b6595",
+      "equal": true
+    },
+    {
+      "file": "supabase/rebuild/02_VERIFY_CORE.sql",
+      "before": "2621b1d64c87201c5394a1ef91ec89b85885449be4c42f84cf691449117aa9c8",
+      "after": "2621b1d64c87201c5394a1ef91ec89b85885449be4c42f84cf691449117aa9c8",
+      "equal": true
+    },
+    {
+      "file": "supabase/rebuild/03_CREATE_NOTES_REMINDERS.sql",
+      "before": "5896cdffe4c10876088123ba574cde5bafff772081d1d3670ee724667fe69694",
+      "after": "5896cdffe4c10876088123ba574cde5bafff772081d1d3670ee724667fe69694",
+      "equal": true
+    },
+    {
+      "file": "supabase/rebuild/04_CREATE_RESEARCH_RECOMMENDATION.sql",
+      "before": "6aee717fad691fe64380f1adae802a166c4c8fef6fc06a3580ef20194a476e68",
+      "after": "6aee717fad691fe64380f1adae802a166c4c8fef6fc06a3580ef20194a476e68",
+      "equal": true
+    },
+    {
+      "file": "supabase/rebuild/05_CREATE_CLINICAL_RAG.sql",
+      "before": "1ed721a082ea343bd3f215580eb4d99083b556d61f0edba4f113fc746c73667c",
+      "after": "1ed721a082ea343bd3f215580eb4d99083b556d61f0edba4f113fc746c73667c",
+      "equal": true
+    },
+    {
+      "file": "supabase/rebuild/06_VERIFY_ADVANCED.sql",
+      "before": "aafe3e1163bf810a8bd53d0ebb457c38868653184eb7e5c8488ef3eac201187c",
+      "after": "aafe3e1163bf810a8bd53d0ebb457c38868653184eb7e5c8488ef3eac201187c",
+      "equal": true
+    },
+    {
+      "file": "supabase/rebuild/07_CREATE_CLINICIAN_APPLICATIONS.sql",
+      "before": "edc9b9055795c69a3ee2459a77c3396ca8d70e225713a921cb4b1cdd45a8df5f",
+      "after": "edc9b9055795c69a3ee2459a77c3396ca8d70e225713a921cb4b1cdd45a8df5f",
+      "equal": true
+    },
+    {
+      "file": "supabase/rebuild/08_CREATE_ACCESS_CONSENT.sql",
+      "before": "7c8a21c04ca931c555ba95e0f92b842451aa500304c53c25a6b8d2e63c91322d",
+      "after": "7c8a21c04ca931c555ba95e0f92b842451aa500304c53c25a6b8d2e63c91322d",
+      "equal": true
+    },
+    {
+      "file": "supabase/rebuild/09_CREATE_SECURITY_AUDIT_AND_ACCOUNT_LIFECYCLE.sql",
+      "before": "54da6fe73776321854629f34bc6d6907f1abcc0098f06a96092e3794dd431f5e",
+      "after": "54da6fe73776321854629f34bc6d6907f1abcc0098f06a96092e3794dd431f5e",
+      "equal": true
+    },
+    {
+      "file": "supabase/rebuild/10_FIX_PATIENT_CREATION_RPC.sql",
+      "before": "0f1c4a994dd0f3b172755c3eed38da5b3423a1596f4472304d881f1756bc50b4",
+      "after": "0f1c4a994dd0f3b172755c3eed38da5b3423a1596f4472304d881f1756bc50b4",
+      "equal": true
+    },
+    {
+      "file": "supabase/rebuild/README.md",
+      "before": "08d6dace44ada67506c22f2c5735f75068d9599a5aa3de634e0aa9e017399dd0",
+      "after": "08d6dace44ada67506c22f2c5735f75068d9599a5aa3de634e0aa9e017399dd0",
+      "equal": true
+    }
+  ]
+}

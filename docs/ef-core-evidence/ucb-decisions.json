@@ -1,0 +1,5045 @@
+{
+  "kind": "offline deterministic simulation; not observed children",
+  "decisions": [
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 1,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 1,
+      "durationMs": 1.200900000000047
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 2,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 1,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0,
+          "ucbScore": 0.9474999999999999
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 2,
+      "durationMs": 0.11560000000008586
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 3,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 2,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.8325546111576977,
+          "ucbScore": 1.7800546111576976
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 3,
+      "durationMs": 0.06340000000000146
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 4,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 3,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.8558085022044396,
+          "ucbScore": 1.8033085022044395
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 4,
+      "durationMs": 0.04820000000017899
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 5,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 4,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.8325546111576977,
+          "ucbScore": 1.7800546111576976
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 5,
+      "durationMs": 0.044100000000071304
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 6,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 5,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.8023560088723958,
+          "ucbScore": 1.7498560088723956
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 6,
+      "durationMs": 0.042200000000093496
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 7,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 6,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.7728215553472558,
+          "ucbScore": 1.7203215553472557
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 7,
+      "durationMs": 0.03910000000018954
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 8,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 7,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.7456368608790194,
+          "ucbScore": 1.6931368608790192
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 8,
+      "durationMs": 0.05529999999998836
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 9,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 8,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.7210134433004415,
+          "ucbScore": 1.6685134433004414
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 9,
+      "durationMs": 0.08999999999991815
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 10,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 9,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6987647159788033,
+          "ucbScore": 1.6462647159788033
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 10,
+      "durationMs": 0.11130000000002838
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 11,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 10,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6786140424415112,
+          "ucbScore": 1.626114042441511
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 11,
+      "durationMs": 0.08169999999995525
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 12,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 11,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6602885419955528,
+          "ucbScore": 1.6077885419955527
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 12,
+      "durationMs": 0.02659999999991669
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 13,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 12,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6435457313182957,
+          "ucbScore": 1.5910457313182955
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 13,
+      "durationMs": 0.01880000000005566
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 14,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 13,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6281779950425047,
+          "ucbScore": 1.5756779950425046
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 14,
+      "durationMs": 0.01890000000003056
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 15,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 14,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6140099265850976,
+          "ucbScore": 1.5615099265850976
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 15,
+      "durationMs": 0.018500000000130967
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 16,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 15,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6008938010555287,
+          "ucbScore": 1.5483938010555285
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 16,
+      "durationMs": 0.011400000000094224
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 17,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 16,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5887050112577373,
+          "ucbScore": 1.5362050112577372
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 17,
+      "durationMs": 0.021700000000009823
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 18,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 17,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5773380439117018,
+          "ucbScore": 1.5248380439117017
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 18,
+      "durationMs": 0.010300000000142973
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 19,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 18,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5667031123472134,
+          "ucbScore": 1.5142031123472133
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 19,
+      "durationMs": 0.010200000000168075
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 20,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 19,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5567234009590533,
+          "ucbScore": 1.5042234009590532
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 20,
+      "durationMs": 0.009900000000016007
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 21,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 20,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5473328305111974,
+          "ucbScore": 1.4948328305111973
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 21,
+      "durationMs": 0.00980000000004111
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 22,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 21,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5384742499678339,
+          "ucbScore": 1.4859742499678337
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 22,
+      "durationMs": 0.009499999999889042
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 23,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 22,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.530097971507353,
+          "ucbScore": 1.477597971507353
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 23,
+      "durationMs": 0.00980000000004111
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 24,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 23,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5221605796595151,
+          "ucbScore": 1.469660579659515
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 24,
+      "durationMs": 0.00980000000004111
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 25,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 24,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5146239590182934,
+          "ucbScore": 1.4621239590182933
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 25,
+      "durationMs": 0.014400000000023283
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 26,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 25,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5074544964718078,
+          "ucbScore": 1.4549544964718077
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 26,
+      "durationMs": 0.009700000000066211
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 27,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 26,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5006224232063892,
+          "ucbScore": 1.4481224232063892
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 27,
+      "durationMs": 0.00959999999986394
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 28,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 27,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.4941012691225037,
+          "ucbScore": 1.4416012691225035
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 28,
+      "durationMs": 0.009899999999788633
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 29,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 28,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.4878674080830338,
+          "ucbScore": 1.4353674080830336
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 29,
+      "durationMs": 0.009900000000016007
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 30,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 29,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.48189967692431257,
+          "ucbScore": 1.4293996769243125
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 30,
+      "durationMs": 0.009600000000091313
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 31,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 30,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.4761790546746154,
+          "ucbScore": 1.4236790546746154
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 31,
+      "durationMs": 0.00980000000004111
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 32,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 31,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.47068839116732725,
+          "ucbScore": 1.4181883911673272
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 32,
+      "durationMs": 0.009700000000066211
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 33,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 32,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.46541217638237925,
+          "ucbScore": 1.412912176382379
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 33,
+      "durationMs": 0.009500000000116415
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 34,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 33,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.460336343535666,
+          "ucbScore": 1.4078363435356658
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 34,
+      "durationMs": 0.013500000000021828
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 35,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 34,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.45544810026636934,
+          "ucbScore": 1.4029481002663693
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 35,
+      "durationMs": 0.009600000000091313
+    },
+    {
+      "candidates": [
+        "CBT"
+      ],
+      "index": 36,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 35,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.4507357833263559,
+          "ucbScore": 1.398235783326356
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 36,
+      "durationMs": 0.009500000000116415
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 1,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "PM",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 1,
+      "durationMs": 0.02769999999986794
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 2,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 1,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0,
+          "ucbScore": 0.9474999999999999
+        },
+        {
+          "task": "PM",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 2,
+      "durationMs": 0.023500000000012733
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 3,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 1,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.1774100225154747,
+          "ucbScore": 2.1249100225154747
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1774100225154747,
+          "ucbScore": 1.6309814510869032
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 3,
+      "durationMs": 0.0705000000000382
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 4,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 2,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.0481470739682048,
+          "ucbScore": 1.9956470739682048
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.482303807367511,
+          "ucbScore": 1.9358752359389397
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 4,
+      "durationMs": 0.015899999999874126
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 5,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 3,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.9613512577339219,
+          "ucbScore": 1.9088512577339218
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.6651092223153954,
+          "ucbScore": 2.118680650886824
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 5,
+      "durationMs": 0.015599999999949432
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 6,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 3,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.0358371533640798,
+          "ucbScore": 1.9833371533640798
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.2686362411795196,
+          "ucbScore": 1.722207669750948
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 6,
+      "durationMs": 0.012100000000145883
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 7,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 4,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.9465092364124227,
+          "ucbScore": 1.8940092364124226
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.3385661990458504,
+          "ucbScore": 1.792137627617279
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 7,
+      "durationMs": 0.019900000000006912
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 8,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 5,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.8822494316360455,
+          "ucbScore": 1.8297494316360454
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.3949588341794583,
+          "ucbScore": 1.848530262750887
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 8,
+      "durationMs": 0.015199999999822467
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 9,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 5,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.9120178817720266,
+          "ucbScore": 1.8595178817720264
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1774100225154747,
+          "ucbScore": 1.6309814510869032
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 9,
+      "durationMs": 0.09969999999998436
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 10,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 6,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.8558085022044397,
+          "ucbScore": 1.8033085022044397
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.2102959906117234,
+          "ucbScore": 1.663867419183152
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 10,
+      "durationMs": 0.02779999999984284
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 11,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 7,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.8110989182221586,
+          "ucbScore": 1.7585989182221584
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.2389740629499462,
+          "ucbScore": 1.6925454915213747
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 11,
+      "durationMs": 0.02359999999998763
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 12,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 8,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.7742569458516938,
+          "ucbScore": 1.7217569458516937
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.264356298094903,
+          "ucbScore": 1.7179277266663315
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 12,
+      "durationMs": 0.02349999999978536
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 13,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 9,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.7431026024249052,
+          "ucbScore": 1.6906026024249052
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.2870914626365915,
+          "ucbScore": 1.7406628912080202
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 13,
+      "durationMs": 0.017699999999877036
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 14,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 9,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.754975990414638,
+          "ucbScore": 1.702475990414638
+        },
+        {
+          "task": "PM",
+          "pulls": 4,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1324639856219572,
+          "ucbScore": 1.5860354141933857
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 14,
+      "durationMs": 0.02109999999993306
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 15,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 10,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.7265063426585151,
+          "ucbScore": 1.674006342658515
+        },
+        {
+          "task": "PM",
+          "pulls": 4,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1487073886798278,
+          "ucbScore": 1.6022788172512565
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 15,
+      "durationMs": 0.011799999999993815
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 16,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 11,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.7016927845124,
+          "ucbScore": 1.6491927845124
+        },
+        {
+          "task": "PM",
+          "pulls": 4,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1636258421636678,
+          "ucbScore": 1.6171972707350966
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 16,
+      "durationMs": 0.011299999999891952
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 17,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 12,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6797779934458726,
+          "ucbScore": 1.6272779934458725
+        },
+        {
+          "task": "PM",
+          "pulls": 4,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1774100225154747,
+          "ucbScore": 1.6309814510869032
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 17,
+      "durationMs": 0.011700000000018917
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 18,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 12,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6871697199450579,
+          "ucbScore": 1.634669719945058
+        },
+        {
+          "task": "PM",
+          "pulls": 5,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.0645587525460896,
+          "ucbScore": 1.518130181117518
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 18,
+      "durationMs": 0.011099999999942156
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 19,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 13,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6668377449858934,
+          "ucbScore": 1.6143377449858933
+        },
+        {
+          "task": "PM",
+          "pulls": 5,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.0752435552740904,
+          "ucbScore": 1.528814983845519
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 19,
+      "durationMs": 0.011199999999917054
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 20,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 14,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6485631348457296,
+          "ucbScore": 1.5960631348457295
+        },
+        {
+          "task": "PM",
+          "pulls": 5,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.0852536992181028,
+          "ucbScore": 1.5388251277895315
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 20,
+      "durationMs": 0.011499999999841748
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 21,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 15,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6320055140639192,
+          "ucbScore": 1.5795055140639191
+        },
+        {
+          "task": "PM",
+          "pulls": 5,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.0946656610223948,
+          "ucbScore": 1.5482370895938233
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 21,
+      "durationMs": 0.011299999999891952
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 22,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 16,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6168997525655427,
+          "ucbScore": 1.5643997525655426
+        },
+        {
+          "task": "PM",
+          "pulls": 5,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1035438256314831,
+          "ucbScore": 1.5571152542029116
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 22,
+      "durationMs": 0.015600000000176806
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 23,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 17,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.603035698227122,
+          "ucbScore": 1.550535698227122
+        },
+        {
+          "task": "PM",
+          "pulls": 5,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1119428858279217,
+          "ucbScore": 1.5655143143993504
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 23,
+      "durationMs": 0.01209999999991851
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 24,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 17,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6073562977875943,
+          "ucbScore": 1.5548562977875942
+        },
+        {
+          "task": "PM",
+          "pulls": 6,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.0223329881418528,
+          "ucbScore": 1.4759044167132815
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 24,
+      "durationMs": 0.011799999999993815
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 25,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 18,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5942365625412853,
+          "ucbScore": 1.5417365625412853
+        },
+        {
+          "task": "PM",
+          "pulls": 6,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.0292479180365868,
+          "ucbScore": 1.4828193466080153
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 25,
+      "durationMs": 0.011099999999942156
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 26,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 19,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5820902285699809,
+          "ucbScore": 1.529590228569981
+        },
+        {
+          "task": "PM",
+          "pulls": 6,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.0358371533640798,
+          "ucbScore": 1.4894085819355083
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 26,
+      "durationMs": 0.011099999999942156
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 27,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 20,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5707973841935055,
+          "ucbScore": 1.5182973841935055
+        },
+        {
+          "task": "PM",
+          "pulls": 6,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.0421286769590856,
+          "ucbScore": 1.4957001055305144
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 27,
+      "durationMs": 0.01110000000016953
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 28,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 21,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5602581773912324,
+          "ucbScore": 1.5077581773912323
+        },
+        {
+          "task": "PM",
+          "pulls": 6,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.048147073968205,
+          "ucbScore": 1.5017185025396338
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 28,
+      "durationMs": 0.011099999999942156
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 29,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 22,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.55038866516599,
+          "ucbScore": 1.49788866516599
+        },
+        {
+          "task": "PM",
+          "pulls": 6,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.053914055663491,
+          "ucbScore": 1.5074854842349197
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 29,
+      "durationMs": 0.015099999999847569
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 30,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 22,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5532791363552787,
+          "ucbScore": 1.5007791363552787
+        },
+        {
+          "task": "PM",
+          "pulls": 7,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 0.9808590739006691,
+          "ucbScore": 1.4344305024720976
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 30,
+      "durationMs": 0.011199999999917054
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 31,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 23,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.543834804014582,
+          "ucbScore": 1.4913348040145817
+        },
+        {
+          "task": "PM",
+          "pulls": 7,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 0.9857842971334558,
+          "ucbScore": 1.4393557257048846
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 31,
+      "durationMs": 0.011300000000119326
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 32,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 24,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5349444834501634,
+          "ucbScore": 1.4824444834501633
+        },
+        {
+          "task": "PM",
+          "pulls": 7,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 0.9905247100812127,
+          "ucbScore": 1.4440961386526414
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 32,
+      "durationMs": 0.011300000000119326
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 33,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 25,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5265537695468319,
+          "ucbScore": 1.4740537695468316
+        },
+        {
+          "task": "PM",
+          "pulls": 7,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 0.995093090088952,
+          "ucbScore": 1.4486645186603806
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 33,
+      "durationMs": 0.01209999999991851
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 34,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 26,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5186155802835142,
+          "ucbScore": 1.466115580283514
+        },
+        {
+          "task": "PM",
+          "pulls": 7,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 0.9995009556868839,
+          "ucbScore": 1.4530723842583124
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 34,
+      "durationMs": 0.011499999999841748
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 35,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 27,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.5110889264230916,
+          "ucbScore": 1.4585889264230913
+        },
+        {
+          "task": "PM",
+          "pulls": 7,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.0037587252232283,
+          "ucbScore": 1.4573301537946568
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 35,
+      "durationMs": 0.011199999999917054
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM"
+      ],
+      "index": 36,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 28,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.503937925704674,
+          "ucbScore": 1.451437925704674
+        },
+        {
+          "task": "PM",
+          "pulls": 7,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.007875851409348,
+          "ucbScore": 1.4614472799807765
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 36,
+      "durationMs": 0.011400000000094224
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 1,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "PM",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "SRT",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 1,
+      "durationMs": 0.020800000000008367
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 2,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 1,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0,
+          "ucbScore": 0.9474999999999999
+        },
+        {
+          "task": "PM",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "SRT",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 2,
+      "durationMs": 0.018499999999903594
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 3,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 1,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.1774100225154747,
+          "ucbScore": 2.1249100225154747
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1774100225154747,
+          "ucbScore": 1.6309814510869032
+        },
+        {
+          "task": "SRT",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 3,
+      "durationMs": 0.031000000000176442
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 4,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 1,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.482303807367511,
+          "ucbScore": 2.429803807367511
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.482303807367511,
+          "ucbScore": 1.9358752359389397
+        },
+        {
+          "task": "SRT",
+          "pulls": 1,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.482303807367511,
+          "ucbScore": 2.2863360654320273
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 4,
+      "durationMs": 0.024200000000064392
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 5,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 2,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.1774100225154747,
+          "ucbScore": 2.1249100225154747
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.6651092223153954,
+          "ucbScore": 2.118680650886824
+        },
+        {
+          "task": "SRT",
+          "pulls": 1,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.6651092223153954,
+          "ucbScore": 2.4691414803799114
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 5,
+      "durationMs": 0.022100000000136788
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 6,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 2,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.2686362411795196,
+          "ucbScore": 2.2161362411795196
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.7941225779941015,
+          "ucbScore": 2.24769400656553
+        },
+        {
+          "task": "SRT",
+          "pulls": 2,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.2686362411795196,
+          "ucbScore": 2.0726684992440356
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 6,
+      "durationMs": 0.02299999999991087
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 7,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 2,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.3385661990458504,
+          "ucbScore": 2.2860661990458504
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.3385661990458504,
+          "ucbScore": 1.792137627617279
+        },
+        {
+          "task": "SRT",
+          "pulls": 2,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.3385661990458504,
+          "ucbScore": 2.1425984571103664
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 7,
+      "durationMs": 0.019699999999829743
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 8,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 3,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.1389791186424545,
+          "ucbScore": 2.0864791186424543
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.3949588341794583,
+          "ucbScore": 1.848530262750887
+        },
+        {
+          "task": "SRT",
+          "pulls": 2,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.3949588341794583,
+          "ucbScore": 2.1989910922439746
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 8,
+      "durationMs": 0.020099999999956708
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 9,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 3,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.1774100225154747,
+          "ucbScore": 2.1249100225154747
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.442026886600883,
+          "ucbScore": 1.8955983151723115
+        },
+        {
+          "task": "SRT",
+          "pulls": 3,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.1774100225154747,
+          "ucbScore": 1.9814422805799907
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 9,
+      "durationMs": 0.014600000000200453
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 10,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 4,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.048147073968205,
+          "ucbScore": 1.9956470739682048
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.4823038073675112,
+          "ucbScore": 1.9358752359389397
+        },
+        {
+          "task": "SRT",
+          "pulls": 3,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.2102959906117234,
+          "ucbScore": 2.0143282486762395
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 10,
+      "durationMs": 0.013799999999946522
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 11,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 4,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.0729830131446736,
+          "ucbScore": 2.0204830131446734
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.5174271293851465,
+          "ucbScore": 1.970998557956575
+        },
+        {
+          "task": "SRT",
+          "pulls": 4,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.0729830131446736,
+          "ucbScore": 1.8770152712091899
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 11,
+      "durationMs": 0.012799999999970169
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 12,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 5,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.9793661772388039,
+          "ucbScore": 1.9268661772388038
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.5485138917033876,
+          "ucbScore": 2.002085320274816
+        },
+        {
+          "task": "SRT",
+          "pulls": 4,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.0949646735850365,
+          "ucbScore": 1.8989969316495525
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 12,
+      "durationMs": 0.013100000000122236
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 13,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 5,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.9969767599674528,
+          "ucbScore": 1.9444767599674528
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.2870914626365915,
+          "ucbScore": 1.7406628912080202
+        },
+        {
+          "task": "SRT",
+          "pulls": 4,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.1146539036373577,
+          "ucbScore": 1.9186861617018738
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 13,
+      "durationMs": 0.013200000000097134
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 14,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 6,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.9246529722841135,
+          "ucbScore": 1.8721529722841135
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.307656773892787,
+          "ucbScore": 1.7612282024642156
+        },
+        {
+          "task": "SRT",
+          "pulls": 4,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.1324639856219572,
+          "ucbScore": 1.9364962436864732
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 14,
+      "durationMs": 0.013500000000021828
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 15,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 6,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.937915655343496,
+          "ucbScore": 1.885415655343496
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.3264130401488214,
+          "ucbScore": 1.77998446872025
+        },
+        {
+          "task": "SRT",
+          "pulls": 5,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.027435122937747,
+          "ucbScore": 1.831467381002263
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 15,
+      "durationMs": 0.017500000000154614
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 16,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 7,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.8796184564266178,
+          "ucbScore": 1.8271184564266179
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.343639386418397,
+          "ucbScore": 1.7972108149898256
+        },
+        {
+          "task": "SRT",
+          "pulls": 5,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.040778593381361,
+          "ucbScore": 1.8448108514458772
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 16,
+      "durationMs": 0.013200000000097134
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 17,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 7,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.8900383173516875,
+          "ucbScore": 1.8375383173516875
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.3595559868917453,
+          "ucbScore": 1.8131274154631738
+        },
+        {
+          "task": "SRT",
+          "pulls": 6,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.9613512577339219,
+          "ucbScore": 1.765383515798438
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 17,
+      "durationMs": 0.012600000000020373
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 18,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 8,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.8416075902783042,
+          "ucbScore": 1.789107590278304
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.3743394398901159,
+          "ucbScore": 1.8279108684615446
+        },
+        {
+          "task": "SRT",
+          "pulls": 6,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.9718047375984225,
+          "ucbScore": 1.7758369956629387
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 18,
+      "durationMs": 0.013100000000122236
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 19,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 8,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.85005466852082,
+          "ucbScore": 1.79755466852082
+        },
+        {
+          "task": "PM",
+          "pulls": 4,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.2021588409807094,
+          "ucbScore": 1.655730269552138
+        },
+        {
+          "task": "SRT",
+          "pulls": 6,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.981558583392787,
+          "ucbScore": 1.7855908414573032
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 19,
+      "durationMs": 0.013599999999996726
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 20,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 9,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.8089003480949294,
+          "ucbScore": 1.7564003480949293
+        },
+        {
+          "task": "PM",
+          "pulls": 4,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.213350522142394,
+          "ucbScore": 1.6669219507138227
+        },
+        {
+          "task": "SRT",
+          "pulls": 6,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.9906965527961359,
+          "ucbScore": 1.794728810860652
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 20,
+      "durationMs": 0.01389999999992142
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 21,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 9,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.8159156102269388,
+          "ucbScore": 1.7634156102269387
+        },
+        {
+          "task": "PM",
+          "pulls": 4,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.2238734153404083,
+          "ucbScore": 1.6774448439118368
+        },
+        {
+          "task": "SRT",
+          "pulls": 7,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.925161340918281,
+          "ucbScore": 1.7291935989827971
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 21,
+      "durationMs": 0.017800000000079308
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 22,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 10,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.7803233224405667,
+          "ucbScore": 1.7278233224405666
+        },
+        {
+          "task": "PM",
+          "pulls": 4,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.2337995051310855,
+          "ucbScore": 1.687370933702514
+        },
+        {
+          "task": "SRT",
+          "pulls": 7,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.9326647595118321,
+          "ucbScore": 1.7366970175763483
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 22,
+      "durationMs": 0.017900000000054206
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 23,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 10,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.7862623548610623,
+          "ucbScore": 1.7337623548610623
+        },
+        {
+          "task": "PM",
+          "pulls": 4,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.24318993990426,
+          "ucbScore": 1.6967613684756886
+        },
+        {
+          "task": "SRT",
+          "pulls": 8,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.8790680368091989,
+          "ucbScore": 1.683100294873715
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 23,
+      "durationMs": 0.0363999999999578
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 24,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 11,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.755042950726423,
+          "ucbScore": 1.702542950726423
+        },
+        {
+          "task": "PM",
+          "pulls": 4,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.2520970840811725,
+          "ucbScore": 1.705668512652601
+        },
+        {
+          "task": "SRT",
+          "pulls": 8,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.8853663388576999,
+          "ucbScore": 1.689398596922216
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 24,
+      "durationMs": 0.035000000000081855
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 25,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 11,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.7601499649109852,
+          "ucbScore": 1.707649964910985
+        },
+        {
+          "task": "PM",
+          "pulls": 5,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1274846039477338,
+          "ucbScore": 1.5810560325191623
+        },
+        {
+          "task": "SRT",
+          "pulls": 8,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.891354843811928,
+          "ucbScore": 1.6953871018764441
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 25,
+      "durationMs": 0.026000000000067303
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 26,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 12,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.7324474753487107,
+          "ucbScore": 1.6799474753487105
+        },
+        {
+          "task": "PM",
+          "pulls": 5,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1347027495988895,
+          "ucbScore": 1.5882741781703182
+        },
+        {
+          "task": "SRT",
+          "pulls": 8,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.8970612889970507,
+          "ucbScore": 1.701093547061567
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 26,
+      "durationMs": 0.023300000000062937
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 27,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 12,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.7368962543467343,
+          "ucbScore": 1.6843962543467343
+        },
+        {
+          "task": "PM",
+          "pulls": 5,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.141594768387011,
+          "ucbScore": 1.5951661969584396
+        },
+        {
+          "task": "SRT",
+          "pulls": 9,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.8508945016238281,
+          "ucbScore": 1.6549267596883444
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 27,
+      "durationMs": 0.02289999999993597
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 28,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 13,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.7120757161560332,
+          "ucbScore": 1.659575716156033
+        },
+        {
+          "task": "PM",
+          "pulls": 5,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1481875919908435,
+          "ucbScore": 1.6017590205622723
+        },
+        {
+          "task": "SRT",
+          "pulls": 9,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.8558085022044397,
+          "ucbScore": 1.6598407602689558
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 28,
+      "durationMs": 2.903200000000197
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 29,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 13,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.715993608713976,
+          "ucbScore": 1.663493608713976
+        },
+        {
+          "task": "PM",
+          "pulls": 5,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1545050039172986,
+          "ucbScore": 1.6080764324887271
+        },
+        {
+          "task": "SRT",
+          "pulls": 10,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.8163583171837234,
+          "ucbScore": 1.6203905752482397
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 29,
+      "durationMs": 0.033599999999978536
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 30,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 14,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6935721025435201,
+          "ucbScore": 1.64107210254352
+        },
+        {
+          "task": "PM",
+          "pulls": 5,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1605681074347123,
+          "ucbScore": 1.614139536006141
+        },
+        {
+          "task": "SRT",
+          "pulls": 10,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.8206455787959226,
+          "ucbScore": 1.6246778368604389
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 30,
+      "durationMs": 0.015499999999974534
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 31,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 15,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6734188772388406,
+          "ucbScore": 1.6209188772388405
+        },
+        {
+          "task": "PM",
+          "pulls": 5,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1663957101536606,
+          "ucbScore": 1.6199671387250891
+        },
+        {
+          "task": "SRT",
+          "pulls": 10,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.8247663161965522,
+          "ucbScore": 1.6287985742610682
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 31,
+      "durationMs": 0.014300000000048385
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 32,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 15,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6766571957779061,
+          "ucbScore": 1.624157195777906
+        },
+        {
+          "task": "PM",
+          "pulls": 5,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1720046423944142,
+          "ucbScore": 1.6255760709658427
+        },
+        {
+          "task": "SRT",
+          "pulls": 11,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.7901653687085952,
+          "ucbScore": 1.5941976267731115
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 32,
+      "durationMs": 0.01340000000004693
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 33,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 15,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6797779934458726,
+          "ucbScore": 1.6272779934458725
+        },
+        {
+          "task": "PM",
+          "pulls": 6,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.0748233812739851,
+          "ucbScore": 1.5283948098454139
+        },
+        {
+          "task": "SRT",
+          "pulls": 11,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.7938096752427758,
+          "ucbScore": 1.597841933307292
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 33,
+      "durationMs": 0.013499999999794454
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 34,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 16,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6611077409797211,
+          "ucbScore": 1.608607740979721
+        },
+        {
+          "task": "PM",
+          "pulls": 6,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.0795844202695901,
+          "ucbScore": 1.5331558488410186
+        },
+        {
+          "task": "SRT",
+          "pulls": 11,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.7973259355742545,
+          "ucbScore": 1.6013581936387706
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 34,
+      "durationMs": 0.01340000000004693
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 35,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 17,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6441008803537608,
+          "ucbScore": 1.5916008803537607
+        },
+        {
+          "task": "PM",
+          "pulls": 6,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.0841833369893614,
+          "ucbScore": 1.53775476556079
+        },
+        {
+          "task": "SRT",
+          "pulls": 11,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.800722460669813,
+          "ucbScore": 1.6047547187343292
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 35,
+      "durationMs": 0.014699999999947977
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT"
+      ],
+      "index": 36,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 17,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.6467427947245847,
+          "ucbScore": 1.5942427947245847
+        },
+        {
+          "task": "PM",
+          "pulls": 6,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.088630341528506,
+          "ucbScore": 1.5422017700999344
+        },
+        {
+          "task": "SRT",
+          "pulls": 12,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 0.7697778967002337,
+          "ucbScore": 1.5738101547647498
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 36,
+      "durationMs": 0.01269999999999527
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 1,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "PM",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "SRT",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "ARI",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "LB",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "DCCS",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 1,
+      "durationMs": 0.026700000000118962
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 2,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 1,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0,
+          "ucbScore": 0.9474999999999999
+        },
+        {
+          "task": "PM",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "SRT",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "ARI",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "LB",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "DCCS",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 2,
+      "durationMs": 0.01630000000000109
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 3,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 1,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.1774100225154747,
+          "ucbScore": 2.1249100225154747
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.1774100225154747,
+          "ucbScore": 1.6309814510869032
+        },
+        {
+          "task": "SRT",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "ARI",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "LB",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "DCCS",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 3,
+      "durationMs": 0.015100000000074942
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 4,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 1,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.482303807367511,
+          "ucbScore": 2.429803807367511
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.482303807367511,
+          "ucbScore": 1.9358752359389397
+        },
+        {
+          "task": "SRT",
+          "pulls": 1,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.482303807367511,
+          "ucbScore": 2.2863360654320273
+        },
+        {
+          "task": "ARI",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "LB",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "DCCS",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        }
+      ],
+      "selected": "ARI",
+      "reward": 0.653235294117647,
+      "totalPullsAfter": 4,
+      "durationMs": 0.028999999999996362
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 5,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 1,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.6651092223153954,
+          "ucbScore": 2.6126092223153954
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.6651092223153954,
+          "ucbScore": 2.118680650886824
+        },
+        {
+          "task": "SRT",
+          "pulls": 1,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.6651092223153954,
+          "ucbScore": 2.4691414803799114
+        },
+        {
+          "task": "ARI",
+          "pulls": 1,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.6651092223153954,
+          "ucbScore": 2.3183445164330423
+        },
+        {
+          "task": "LB",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        },
+        {
+          "task": "DCCS",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        }
+      ],
+      "selected": "LB",
+      "reward": 0.9201351351351351,
+      "totalPullsAfter": 5,
+      "durationMs": 0.022099999999909414
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 6,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 1,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.7941225779941015,
+          "ucbScore": 2.7416225779941015
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.7941225779941015,
+          "ucbScore": 2.24769400656553
+        },
+        {
+          "task": "SRT",
+          "pulls": 1,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.7941225779941015,
+          "ucbScore": 2.5981548360586175
+        },
+        {
+          "task": "ARI",
+          "pulls": 1,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.7941225779941015,
+          "ucbScore": 2.4473578721117484
+        },
+        {
+          "task": "LB",
+          "pulls": 1,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.7941225779941015,
+          "ucbScore": 2.7142577131292365
+        },
+        {
+          "task": "DCCS",
+          "pulls": 0,
+          "averageReward": null,
+          "explorationBonus": null,
+          "ucbScore": "untried"
+        }
+      ],
+      "selected": "DCCS",
+      "reward": 0.5387500000000001,
+      "totalPullsAfter": 6,
+      "durationMs": 0.019599999999854845
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 7,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 1,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.8930184728248454,
+          "ucbScore": 2.8405184728248454
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.8930184728248454,
+          "ucbScore": 2.346589901396274
+        },
+        {
+          "task": "SRT",
+          "pulls": 1,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.8930184728248454,
+          "ucbScore": 2.6970507308893614
+        },
+        {
+          "task": "ARI",
+          "pulls": 1,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.8930184728248454,
+          "ucbScore": 2.5462537669424923
+        },
+        {
+          "task": "LB",
+          "pulls": 1,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.8930184728248454,
+          "ucbScore": 2.8131536079599804
+        },
+        {
+          "task": "DCCS",
+          "pulls": 1,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.8930184728248454,
+          "ucbScore": 2.4317684728248454
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 7,
+      "durationMs": 0.06729999999993197
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 8,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 2,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.3949588341794583,
+          "ucbScore": 2.342458834179458
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.9727697022487511,
+          "ucbScore": 2.42634113082018
+        },
+        {
+          "task": "SRT",
+          "pulls": 1,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.9727697022487511,
+          "ucbScore": 2.7768019603132674
+        },
+        {
+          "task": "ARI",
+          "pulls": 1,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.9727697022487511,
+          "ucbScore": 2.6260049963663983
+        },
+        {
+          "task": "LB",
+          "pulls": 1,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.9727697022487511,
+          "ucbScore": 2.8929048373838864
+        },
+        {
+          "task": "DCCS",
+          "pulls": 1,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.9727697022487511,
+          "ucbScore": 2.5115197022487514
+        }
+      ],
+      "selected": "LB",
+      "reward": 0.9201351351351351,
+      "totalPullsAfter": 8,
+      "durationMs": 0.024499999999989086
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 9,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 2,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.442026886600883,
+          "ucbScore": 2.389526886600883
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 2.039333980337618,
+          "ucbScore": 2.4929054089090465
+        },
+        {
+          "task": "SRT",
+          "pulls": 1,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 2.039333980337618,
+          "ucbScore": 2.843366238402134
+        },
+        {
+          "task": "ARI",
+          "pulls": 1,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 2.039333980337618,
+          "ucbScore": 2.692569274455265
+        },
+        {
+          "task": "LB",
+          "pulls": 2,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.442026886600883,
+          "ucbScore": 2.362162021736018
+        },
+        {
+          "task": "DCCS",
+          "pulls": 1,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 2.039333980337618,
+          "ucbScore": 2.5780839803376177
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 9,
+      "durationMs": 0.018299999999953798
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 10,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 2,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.4823038073675112,
+          "ucbScore": 2.4298038073675112
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 2.09629414793641,
+          "ucbScore": 2.549865576507839
+        },
+        {
+          "task": "SRT",
+          "pulls": 2,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.4823038073675112,
+          "ucbScore": 2.2863360654320273
+        },
+        {
+          "task": "ARI",
+          "pulls": 1,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 2.09629414793641,
+          "ucbScore": 2.7495294420540572
+        },
+        {
+          "task": "LB",
+          "pulls": 2,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.4823038073675112,
+          "ucbScore": 2.4024389425026462
+        },
+        {
+          "task": "DCCS",
+          "pulls": 1,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 2.09629414793641,
+          "ucbScore": 2.6350441479364104
+        }
+      ],
+      "selected": "ARI",
+      "reward": 0.653235294117647,
+      "totalPullsAfter": 10,
+      "durationMs": 0.021999999999934516
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 11,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 2,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.5174271293851465,
+          "ucbScore": 2.4649271293851465
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 2.145966026289347,
+          "ucbScore": 2.599537454860776
+        },
+        {
+          "task": "SRT",
+          "pulls": 2,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.5174271293851465,
+          "ucbScore": 2.3214593874496625
+        },
+        {
+          "task": "ARI",
+          "pulls": 2,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.5174271293851465,
+          "ucbScore": 2.1706624235027934
+        },
+        {
+          "task": "LB",
+          "pulls": 2,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.5174271293851465,
+          "ucbScore": 2.4375622645202815
+        },
+        {
+          "task": "DCCS",
+          "pulls": 1,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 2.145966026289347,
+          "ucbScore": 2.6847160262893475
+        }
+      ],
+      "selected": "DCCS",
+      "reward": 0.5387500000000001,
+      "totalPullsAfter": 11,
+      "durationMs": 0.020099999999956708
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 12,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 2,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.5485138917033876,
+          "ucbScore": 2.4960138917033876
+        },
+        {
+          "task": "PM",
+          "pulls": 1,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 2.189929347170073,
+          "ucbScore": 2.6435007757415017
+        },
+        {
+          "task": "SRT",
+          "pulls": 2,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.5485138917033876,
+          "ucbScore": 2.3525461497679037
+        },
+        {
+          "task": "ARI",
+          "pulls": 2,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.5485138917033876,
+          "ucbScore": 2.2017491858210345
+        },
+        {
+          "task": "LB",
+          "pulls": 2,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.5485138917033876,
+          "ucbScore": 2.4686490268385226
+        },
+        {
+          "task": "DCCS",
+          "pulls": 2,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.5485138917033876,
+          "ucbScore": 2.0872638917033877
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 12,
+      "durationMs": 0.017900000000054206
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 13,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 2,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.5763586678760644,
+          "ucbScore": 2.5238586678760644
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.5763586678760644,
+          "ucbScore": 2.029930096447493
+        },
+        {
+          "task": "SRT",
+          "pulls": 2,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.5763586678760644,
+          "ucbScore": 2.3803909259405804
+        },
+        {
+          "task": "ARI",
+          "pulls": 2,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.5763586678760644,
+          "ucbScore": 2.2295939619937113
+        },
+        {
+          "task": "LB",
+          "pulls": 2,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.5763586678760644,
+          "ucbScore": 2.4964938030111994
+        },
+        {
+          "task": "DCCS",
+          "pulls": 2,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.5763586678760644,
+          "ucbScore": 2.1151086678760644
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 13,
+      "durationMs": 0.01939999999990505
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 14,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 3,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.307656773892787,
+          "ucbScore": 2.2551567738927867
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.6015459273656616,
+          "ucbScore": 2.05511735593709
+        },
+        {
+          "task": "SRT",
+          "pulls": 2,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.6015459273656616,
+          "ucbScore": 2.4055781854301777
+        },
+        {
+          "task": "ARI",
+          "pulls": 2,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.6015459273656616,
+          "ucbScore": 2.2547812214833085
+        },
+        {
+          "task": "LB",
+          "pulls": 2,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.6015459273656616,
+          "ucbScore": 2.5216810625007966
+        },
+        {
+          "task": "DCCS",
+          "pulls": 2,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.6015459273656616,
+          "ucbScore": 2.1402959273656617
+        }
+      ],
+      "selected": "LB",
+      "reward": 0.9201351351351351,
+      "totalPullsAfter": 14,
+      "durationMs": 0.019000000000005457
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 15,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 3,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.3264130401488214,
+          "ucbScore": 2.2739130401488215
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.624517568269195,
+          "ucbScore": 2.0780889968406235
+        },
+        {
+          "task": "SRT",
+          "pulls": 2,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.624517568269195,
+          "ucbScore": 2.428549826333711
+        },
+        {
+          "task": "ARI",
+          "pulls": 2,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.624517568269195,
+          "ucbScore": 2.277752862386842
+        },
+        {
+          "task": "LB",
+          "pulls": 3,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.3264130401488214,
+          "ucbScore": 2.2465481752839564
+        },
+        {
+          "task": "DCCS",
+          "pulls": 2,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.624517568269195,
+          "ucbScore": 2.163267568269195
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 15,
+      "durationMs": 0.018600000000105865
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 16,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 3,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.343639386418397,
+          "ucbScore": 2.291139386418397
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.6456154475156735,
+          "ucbScore": 2.099186876087102
+        },
+        {
+          "task": "SRT",
+          "pulls": 3,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.343639386418397,
+          "ucbScore": 2.147671644482913
+        },
+        {
+          "task": "ARI",
+          "pulls": 2,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.6456154475156735,
+          "ucbScore": 2.2988507416333204
+        },
+        {
+          "task": "LB",
+          "pulls": 3,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.343639386418397,
+          "ucbScore": 2.263774521553532
+        },
+        {
+          "task": "DCCS",
+          "pulls": 2,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.6456154475156735,
+          "ucbScore": 2.1843654475156735
+        }
+      ],
+      "selected": "ARI",
+      "reward": 0.653235294117647,
+      "totalPullsAfter": 16,
+      "durationMs": 0.018299999999953798
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 17,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 3,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.3595559868917453,
+          "ucbScore": 2.3070559868917453
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.6651092223153954,
+          "ucbScore": 2.118680650886824
+        },
+        {
+          "task": "SRT",
+          "pulls": 3,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.3595559868917453,
+          "ucbScore": 2.1635882449562613
+        },
+        {
+          "task": "ARI",
+          "pulls": 3,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.3595559868917453,
+          "ucbScore": 2.012791281009392
+        },
+        {
+          "task": "LB",
+          "pulls": 3,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.3595559868917453,
+          "ucbScore": 2.2796911220268803
+        },
+        {
+          "task": "DCCS",
+          "pulls": 2,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.6651092223153954,
+          "ucbScore": 2.2038592223153954
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 17,
+      "durationMs": 0.01869999999985339
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 18,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 4,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.190212868367717,
+          "ucbScore": 2.137712868367717
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.6832151805566085,
+          "ucbScore": 2.136786609128037
+        },
+        {
+          "task": "SRT",
+          "pulls": 3,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.3743394398901159,
+          "ucbScore": 2.178371697954632
+        },
+        {
+          "task": "ARI",
+          "pulls": 3,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.3743394398901159,
+          "ucbScore": 2.027574734007763
+        },
+        {
+          "task": "LB",
+          "pulls": 3,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.3743394398901159,
+          "ucbScore": 2.294474575025251
+        },
+        {
+          "task": "DCCS",
+          "pulls": 2,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.6832151805566085,
+          "ucbScore": 2.2219651805566087
+        }
+      ],
+      "selected": "LB",
+      "reward": 0.9201351351351351,
+      "totalPullsAfter": 18,
+      "durationMs": 0.019199999999955253
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 19,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 4,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.2021588409807094,
+          "ucbScore": 2.149658840980709
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.70010933704164,
+          "ucbScore": 2.1536807656130685
+        },
+        {
+          "task": "SRT",
+          "pulls": 3,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.388133460897802,
+          "ucbScore": 2.1921657189623183
+        },
+        {
+          "task": "ARI",
+          "pulls": 3,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.388133460897802,
+          "ucbScore": 2.041368755015449
+        },
+        {
+          "task": "LB",
+          "pulls": 4,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.2021588409807094,
+          "ucbScore": 2.1222939761158446
+        },
+        {
+          "task": "DCCS",
+          "pulls": 2,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.70010933704164,
+          "ucbScore": 2.23885933704164
+        }
+      ],
+      "selected": "DCCS",
+      "reward": 0.5387500000000001,
+      "totalPullsAfter": 19,
+      "durationMs": 0.018000000000029104
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 20,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 4,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.213350522142394,
+          "ucbScore": 2.1608505221423937
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.71593676432625,
+          "ucbScore": 2.1695081928976787
+        },
+        {
+          "task": "SRT",
+          "pulls": 3,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.4010565011605682,
+          "ucbScore": 2.2050887592250845
+        },
+        {
+          "task": "ARI",
+          "pulls": 3,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.4010565011605682,
+          "ucbScore": 2.0542917952782154
+        },
+        {
+          "task": "LB",
+          "pulls": 4,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.213350522142394,
+          "ucbScore": 2.133485657277529
+        },
+        {
+          "task": "DCCS",
+          "pulls": 3,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.4010565011605682,
+          "ucbScore": 1.9398065011605683
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 20,
+      "durationMs": 0.05259999999998399
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 21,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 4,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.2238734153404083,
+          "ucbScore": 2.1713734153404083
+        },
+        {
+          "task": "PM",
+          "pulls": 2,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.7308183826022854,
+          "ucbScore": 2.184389811173714
+        },
+        {
+          "task": "SRT",
+          "pulls": 4,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.2238734153404083,
+          "ucbScore": 2.0279056734049243
+        },
+        {
+          "task": "ARI",
+          "pulls": 3,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.4132072916016227,
+          "ucbScore": 2.06644258571927
+        },
+        {
+          "task": "LB",
+          "pulls": 4,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.2238734153404083,
+          "ucbScore": 2.1440085504755433
+        },
+        {
+          "task": "DCCS",
+          "pulls": 3,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.4132072916016227,
+          "ucbScore": 1.9519572916016228
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 21,
+      "durationMs": 0.0181999999999789
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 22,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 4,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.2337995051310855,
+          "ucbScore": 2.1812995051310855
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.4246689528269185,
+          "ucbScore": 1.878240381398347
+        },
+        {
+          "task": "SRT",
+          "pulls": 4,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.2337995051310855,
+          "ucbScore": 2.0378317631956016
+        },
+        {
+          "task": "ARI",
+          "pulls": 3,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.4246689528269185,
+          "ucbScore": 2.0779042469445654
+        },
+        {
+          "task": "LB",
+          "pulls": 4,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.2337995051310855,
+          "ucbScore": 2.1539346402662205
+        },
+        {
+          "task": "DCCS",
+          "pulls": 3,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.4246689528269185,
+          "ucbScore": 1.9634189528269186
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 22,
+      "durationMs": 0.016599999999925785
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 23,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 5,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.1119428858279217,
+          "ucbScore": 2.0594428858279215
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.4355120929151186,
+          "ucbScore": 1.8890835214865471
+        },
+        {
+          "task": "SRT",
+          "pulls": 4,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.24318993990426,
+          "ucbScore": 2.047222197968776
+        },
+        {
+          "task": "ARI",
+          "pulls": 3,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.4355120929151186,
+          "ucbScore": 2.0887473870327655
+        },
+        {
+          "task": "LB",
+          "pulls": 4,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.24318993990426,
+          "ucbScore": 2.163325075039395
+        },
+        {
+          "task": "DCCS",
+          "pulls": 3,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.4355120929151186,
+          "ucbScore": 1.9742620929151187
+        }
+      ],
+      "selected": "LB",
+      "reward": 0.9201351351351351,
+      "totalPullsAfter": 23,
+      "durationMs": 0.016700000000128057
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 24,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 5,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.1199096777739086,
+          "ucbScore": 2.0674096777739086
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.445797177091621,
+          "ucbScore": 1.8993686056630494
+        },
+        {
+          "task": "SRT",
+          "pulls": 4,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.2520970840811725,
+          "ucbScore": 2.0561293421456885
+        },
+        {
+          "task": "ARI",
+          "pulls": 3,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.445797177091621,
+          "ucbScore": 2.099032471209268
+        },
+        {
+          "task": "LB",
+          "pulls": 5,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.1199096777739086,
+          "ucbScore": 2.0400448129090436
+        },
+        {
+          "task": "DCCS",
+          "pulls": 3,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.445797177091621,
+          "ucbScore": 1.984547177091621
+        }
+      ],
+      "selected": "ARI",
+      "reward": 0.653235294117647,
+      "totalPullsAfter": 24,
+      "durationMs": 0.024499999999989086
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 25,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 5,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.1274846039477338,
+          "ucbScore": 2.0749846039477338
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.4555763647316127,
+          "ucbScore": 1.9091477933030414
+        },
+        {
+          "task": "SRT",
+          "pulls": 4,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.2605661090057803,
+          "ucbScore": 2.0645983670702965
+        },
+        {
+          "task": "ARI",
+          "pulls": 4,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.2605661090057803,
+          "ucbScore": 1.9138014031234274
+        },
+        {
+          "task": "LB",
+          "pulls": 5,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.1274846039477338,
+          "ucbScore": 2.0476197390828688
+        },
+        {
+          "task": "DCCS",
+          "pulls": 3,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.4555763647316127,
+          "ucbScore": 1.9943263647316127
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 25,
+      "durationMs": 0.01630000000000109
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 26,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 6,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.0358371533640798,
+          "ucbScore": 1.9833371533640798
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.4648949506974214,
+          "ucbScore": 1.91846637926885
+        },
+        {
+          "task": "SRT",
+          "pulls": 4,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.2686362411795196,
+          "ucbScore": 2.0726684992440356
+        },
+        {
+          "task": "ARI",
+          "pulls": 4,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.2686362411795196,
+          "ucbScore": 1.9218715352971665
+        },
+        {
+          "task": "LB",
+          "pulls": 5,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.1347027495988895,
+          "ucbScore": 2.0548378847340247
+        },
+        {
+          "task": "DCCS",
+          "pulls": 3,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.4648949506974214,
+          "ucbScore": 2.0036449506974217
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 26,
+      "durationMs": 0.015599999999949432
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 27,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 6,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.0421286769590856,
+          "ucbScore": 1.9896286769590854
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.4737925086934687,
+          "ucbScore": 1.9273639372648974
+        },
+        {
+          "task": "SRT",
+          "pulls": 5,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.141594768387011,
+          "ucbScore": 1.9456270264515272
+        },
+        {
+          "task": "ARI",
+          "pulls": 4,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.276341752435742,
+          "ucbScore": 1.9295770465533892
+        },
+        {
+          "task": "LB",
+          "pulls": 5,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.141594768387011,
+          "ucbScore": 2.061729903522146
+        },
+        {
+          "task": "DCCS",
+          "pulls": 3,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.4737925086934687,
+          "ucbScore": 2.0125425086934685
+        }
+      ],
+      "selected": "LB",
+      "reward": 0.9201351351351351,
+      "totalPullsAfter": 27,
+      "durationMs": 0.015999999999849024
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 28,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 6,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.048147073968205,
+          "ucbScore": 1.9956470739682048
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.4823038073675112,
+          "ucbScore": 1.9358752359389397
+        },
+        {
+          "task": "SRT",
+          "pulls": 5,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.1481875919908435,
+          "ucbScore": 1.9522198500553598
+        },
+        {
+          "task": "ARI",
+          "pulls": 4,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.2837127533066595,
+          "ucbScore": 1.9369480474243064
+        },
+        {
+          "task": "LB",
+          "pulls": 6,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.048147073968205,
+          "ucbScore": 1.9682822091033403
+        },
+        {
+          "task": "DCCS",
+          "pulls": 3,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.4823038073675112,
+          "ucbScore": 2.0210538073675113
+        }
+      ],
+      "selected": "DCCS",
+      "reward": 0.5387500000000001,
+      "totalPullsAfter": 28,
+      "durationMs": 0.01639999999997599
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 29,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 6,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 1.053914055663491,
+          "ucbScore": 2.0014140556634907
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.490459551094942,
+          "ucbScore": 1.9440309796663708
+        },
+        {
+          "task": "SRT",
+          "pulls": 5,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.1545050039172986,
+          "ucbScore": 1.9585372619818147
+        },
+        {
+          "task": "ARI",
+          "pulls": 4,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.2907758345613702,
+          "ucbScore": 1.9440111286790174
+        },
+        {
+          "task": "LB",
+          "pulls": 6,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.053914055663491,
+          "ucbScore": 1.9740491907986262
+        },
+        {
+          "task": "DCCS",
+          "pulls": 4,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.2907758345613702,
+          "ucbScore": 1.8295258345613703
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 29,
+      "durationMs": 0.015399999999999636
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 30,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 7,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.9808590739006691,
+          "ucbScore": 1.928359073900669
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.4982869840780335,
+          "ucbScore": 1.9518584126494622
+        },
+        {
+          "task": "SRT",
+          "pulls": 5,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.1605681074347123,
+          "ucbScore": 1.9646003654992286
+        },
+        {
+          "task": "ARI",
+          "pulls": 4,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.2975545903711478,
+          "ucbScore": 1.950789884488795
+        },
+        {
+          "task": "LB",
+          "pulls": 6,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.0594488866051184,
+          "ucbScore": 1.9795840217402536
+        },
+        {
+          "task": "DCCS",
+          "pulls": 4,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.2975545903711478,
+          "ucbScore": 1.836304590371148
+        }
+      ],
+      "selected": "LB",
+      "reward": 0.9201351351351351,
+      "totalPullsAfter": 30,
+      "durationMs": 0.01700000000005275
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 31,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 7,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.9857842971334558,
+          "ucbScore": 1.9332842971334556
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.5058103868376336,
+          "ucbScore": 1.959381815409062
+        },
+        {
+          "task": "SRT",
+          "pulls": 5,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.1663957101536606,
+          "ucbScore": 1.9704279682181767
+        },
+        {
+          "task": "ARI",
+          "pulls": 4,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.3040700482838634,
+          "ucbScore": 1.9573053424015106
+        },
+        {
+          "task": "LB",
+          "pulls": 7,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 0.9857842971334558,
+          "ucbScore": 1.905919432268591
+        },
+        {
+          "task": "DCCS",
+          "pulls": 4,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.3040700482838634,
+          "ucbScore": 1.8428200482838635
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 31,
+      "durationMs": 0.015499999999974534
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 32,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 7,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.9905247100812127,
+          "ucbScore": 1.9380247100812125
+        },
+        {
+          "task": "PM",
+          "pulls": 3,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.5130514872237817,
+          "ucbScore": 1.9666229157952104
+        },
+        {
+          "task": "SRT",
+          "pulls": 6,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.0698889669003269,
+          "ucbScore": 1.873921224964843
+        },
+        {
+          "task": "ARI",
+          "pulls": 4,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.310341025169621,
+          "ucbScore": 1.963576319287268
+        },
+        {
+          "task": "LB",
+          "pulls": 7,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 0.9905247100812127,
+          "ucbScore": 1.910659845216348
+        },
+        {
+          "task": "DCCS",
+          "pulls": 4,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.310341025169621,
+          "ucbScore": 1.849091025169621
+        }
+      ],
+      "selected": "PM",
+      "reward": 0.4535714285714286,
+      "totalPullsAfter": 32,
+      "durationMs": 0.014900000000125146
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 33,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 7,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.995093090088952,
+          "ucbScore": 1.9425930900889519
+        },
+        {
+          "task": "PM",
+          "pulls": 4,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.3163844238670797,
+          "ucbScore": 1.7699558524385082
+        },
+        {
+          "task": "SRT",
+          "pulls": 6,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.0748233812739851,
+          "ucbScore": 1.8788556393385014
+        },
+        {
+          "task": "ARI",
+          "pulls": 4,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.3163844238670797,
+          "ucbScore": 1.9696197179847266
+        },
+        {
+          "task": "LB",
+          "pulls": 7,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 0.995093090088952,
+          "ucbScore": 1.915228225224087
+        },
+        {
+          "task": "DCCS",
+          "pulls": 4,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.3163844238670797,
+          "ucbScore": 1.8551344238670797
+        }
+      ],
+      "selected": "ARI",
+      "reward": 0.653235294117647,
+      "totalPullsAfter": 33,
+      "durationMs": 0.016499999999950887
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 34,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 7,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.9995009556868839,
+          "ucbScore": 1.947000955686884
+        },
+        {
+          "task": "PM",
+          "pulls": 4,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.3222154819594423,
+          "ucbScore": 1.7757869105308708
+        },
+        {
+          "task": "SRT",
+          "pulls": 6,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.0795844202695901,
+          "ucbScore": 1.8836166783341062
+        },
+        {
+          "task": "ARI",
+          "pulls": 5,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.182625479425584,
+          "ucbScore": 1.835860773543231
+        },
+        {
+          "task": "LB",
+          "pulls": 7,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 0.9995009556868839,
+          "ucbScore": 1.919636090822019
+        },
+        {
+          "task": "DCCS",
+          "pulls": 4,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.3222154819594423,
+          "ucbScore": 1.8609654819594423
+        }
+      ],
+      "selected": "CBT",
+      "reward": 0.9474999999999999,
+      "totalPullsAfter": 34,
+      "durationMs": 0.0159000000001015
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 35,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 8,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.9389303121925718,
+          "ucbScore": 1.8864303121925716
+        },
+        {
+          "task": "PM",
+          "pulls": 4,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.3278479816259392,
+          "ucbScore": 1.7814194101973677
+        },
+        {
+          "task": "SRT",
+          "pulls": 6,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.0841833369893614,
+          "ucbScore": 1.8882155950538775
+        },
+        {
+          "task": "ARI",
+          "pulls": 5,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.1876633402805967,
+          "ucbScore": 1.8408986343982439
+        },
+        {
+          "task": "LB",
+          "pulls": 7,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 1.0037587252232283,
+          "ucbScore": 1.9238938603583633
+        },
+        {
+          "task": "DCCS",
+          "pulls": 4,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.3278479816259392,
+          "ucbScore": 1.8665979816259393
+        }
+      ],
+      "selected": "LB",
+      "reward": 0.9201351351351351,
+      "totalPullsAfter": 35,
+      "durationMs": 0.015700000000151704
+    },
+    {
+      "candidates": [
+        "CBT",
+        "PM",
+        "SRT",
+        "ARI",
+        "LB",
+        "DCCS"
+      ],
+      "index": 36,
+      "arms": [
+        {
+          "task": "CBT",
+          "pulls": 8,
+          "averageReward": 0.9474999999999999,
+          "explorationBonus": 0.9427815310942156,
+          "ucbScore": 1.8902815310942156
+        },
+        {
+          "task": "PM",
+          "pulls": 4,
+          "averageReward": 0.4535714285714286,
+          "explorationBonus": 1.3332944276283114,
+          "ucbScore": 1.7868658561997401
+        },
+        {
+          "task": "SRT",
+          "pulls": 6,
+          "averageReward": 0.8040322580645162,
+          "explorationBonus": 1.088630341528506,
+          "ucbScore": 1.892662599593022
+        },
+        {
+          "task": "ARI",
+          "pulls": 5,
+          "averageReward": 0.653235294117647,
+          "explorationBonus": 1.1925347896794312,
+          "ucbScore": 1.845770083797078
+        },
+        {
+          "task": "LB",
+          "pulls": 8,
+          "averageReward": 0.9201351351351351,
+          "explorationBonus": 0.9427815310942156,
+          "ucbScore": 1.8629166662293506
+        },
+        {
+          "task": "DCCS",
+          "pulls": 4,
+          "averageReward": 0.5387500000000001,
+          "explorationBonus": 1.3332944276283114,
+          "ucbScore": 1.8720444276283115
+        }
+      ],
+      "selected": "SRT",
+      "reward": 0.8040322580645162,
+      "totalPullsAfter": 36,
+      "durationMs": 0.015100000000074942
+    }
+  ]
+}

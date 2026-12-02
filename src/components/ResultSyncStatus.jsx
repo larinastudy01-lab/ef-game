@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { getResultSyncState, RESULT_SYNC_EVENT, retryResultStorage, startResultSync } from "../utils/resultSync";
+import { getStorageDiagnostics } from "../utils/storageDiagnostics";
 
 export default function ResultSyncStatus() {
   const [state, setState] = useState(getResultSyncState);
   const [retrying, setRetrying] = useState(false);
+  const [diagnostic, setDiagnostic] = useState(null);
   useEffect(() => {
     const refresh = () => setState(getResultSyncState());
     window.addEventListener(RESULT_SYNC_EVENT, refresh);
@@ -39,5 +41,10 @@ export default function ResultSyncStatus() {
   }}>{message}{state.pending > 0 || state.storageError ? "請勿清除瀏覽器資料，以免遺失尚未上傳的紀錄。" : ""}
     {state.storageError && <button type="button" onClick={retry} disabled={retrying}
       style={{ display: "block", marginTop: 8, padding: "4px 10px", cursor: "pointer" }}>{retrying ? "正在重試…" : "重試儲存"}</button>}
+    {state.storageError && <details><summary>家長儲存說明</summary>
+      <p>先保持此頁開啟並恢復網路。若持續失敗，請將下方不含個資的儲存資訊提供給管理者。</p>
+      <button type="button" onClick={async () => setDiagnostic(await getStorageDiagnostics())}>查看儲存資訊</button>
+      {diagnostic && <pre style={{ whiteSpace: "pre-wrap", maxHeight: 200, overflow: "auto" }}>{JSON.stringify(diagnostic, null, 2)}</pre>}
+    </details>}
   </div>;
 }

@@ -2046,6 +2046,16 @@ export default function TrainingPage_LB() {
       finishedAt: new Date().toISOString(),
     };
 
+    try {
+    saveUnifiedResult({
+      rawResult: payload,
+      gameId: "LB",
+      mode: TRAINING_CONFIG.mode,
+      difficulty: adaptiveDifficulty,
+      route: "/training-linking-balloons",
+      visibleRoles: ["child", "parent", "clinician"],
+    });
+    } catch (error) { console.warn("LB 紀錄尚未安全保存，請重試。", error); return; }
     const serializedPayload = JSON.stringify(payload);
     const serializedCompactPayload = JSON.stringify(compactTrainingResult(payload));
     try {
@@ -2063,14 +2073,6 @@ export default function TrainingPage_LB() {
       completed: isLevelCompleted,
     });
 
-    saveUnifiedResult({
-      rawResult: payload,
-      gameId: "LB",
-      mode: TRAINING_CONFIG.mode,
-      difficulty: adaptiveDifficulty,
-      route: "/training-linking-balloons",
-      visibleRoles: ["child", "parent", "clinician"],
-    });
 
     setSummary(payload);
     setTrainingPhase("endingVideo");

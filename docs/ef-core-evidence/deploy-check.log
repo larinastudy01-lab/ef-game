@@ -1,0 +1,2 @@
+Validation target: .tmp/ef-core-pages-release, via .tmp/ef-core-release-validation/build junction
+Deployment check passed: 254.16 MiB, no forbidden paths, source maps, oversized assets, or LFS pointers.

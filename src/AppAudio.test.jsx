@@ -9,6 +9,7 @@ function MockGamePage() {
 jest.mock("./components/ResultSyncStatus", () => () => null);
 jest.mock("./components/ResultAccessRoute", () => ({ children }) => children);
 jest.mock("./components/ProtectedRoute", () => ({ children }) => children);
+jest.mock("./components/TrainingAccessRoute", () => ({ children }) => children);
 jest.mock("./pages/ResearchTools", () => ({ __esModule: true, default: MockGamePage }));
 jest.mock("./pages/HomePage", () => () => (
   <main>首頁<button>操作</button><video aria-label="教學影片" muted /><audio aria-label="旁白" /></main>

@@ -1,0 +1,47 @@
+
+> ef-game@0.1.0 test:api
+> node --test src/api/api-security.test.mjs src/api/assistant-email.test.mjs src/api/server.test.mjs src/api/model-provider.test.mjs src/api/parent-assistant.test.mjs
+
+✔ extracts only Bearer tokens (1.9558ms)
+✔ requires explicit production origin allowlist (2.4487ms)
+✔ allows a verified clinical profile (1.2634ms)
+✔ development accepts CRA's rewritten proxy Origin without expanding production origins (2.0811ms)
+✔ rejects an authenticated non-clinical profile (0.8618ms)
+✔ rate limiter is keyed by authenticated user (0.7589ms)
+✔ opt-out never contacts the email service, even without service configuration (2.5543ms)
+✔ sending requires an explicit boolean opt-in (0.8153ms)
+✔ a forged frontend recipient is ignored and the email is sent only to the verified account (37.4743ms)
+✔ clinical emails include the current question, reply, fallback label and safe sources only (2.5533ms)
+✔ the idempotency key and provider payload remain stable on retry and differ between users (3.4752ms)
+✔ unconfigured service reports unavailable instead of pretending to send (3.4671ms)
+✔ anonymous users and unknown roles cannot send (0.5001ms)
+✔ invalid content, missing email, oversized bodies and bad methods are rejected (1.5895ms)
+✔ provider errors, missing IDs and network failures never leak provider secrets or report success (3.4829ms)
+✔ email route authenticates registered email via Supabase and permits parents without expanding the clinical route (1.5817ms)
+Using retrieval-only response: { code: 'OLLAMA_UNAVAILABLE' }
+✔ local model requires no OpenAI key and cannot send data to a remote model host (2.6763ms)
+✔ Ollama receives system rules, history and retrieved passages without any API key (3.5815ms)
+✔ oversized input is refused before generation instead of silently truncating clinical data (1.609ms)
+✔ empty or truncated local output is not counted as a generated answer (0.9612ms)
+✔ missing local service and missing model produce safe errors (1.1249ms)
+✔ retrieval mode makes no model calls; OpenAI remains an explicit non-storing option (0.8442ms)
+✔ model failure returns labeled source excerpts, while no matches remains unavailable (3.6405ms)
+Using retrieval-only response: { code: 'PARENT_UNSUPPORTED_CONCLUSION' }
+✔ parent RAG checks patient ownership and both result filters before sharing minimal context (3.9383ms)
+✔ foreign children, missing authentication and professional accounts cannot reach parent RAG (0.9931ms)
+✔ device results stay labeled unverified and cannot claim another child or overwrite cloud values (1.0184ms)
+✔ data access failures stop generation and never expose database details (0.4994ms)
+✔ verified family profiles are admitted by the family guard while the clinical guard stays restricted (1.3033ms)
+✔ family handler actually retrieves sources and sends family instructions and context to the model (3.65ms)
+✔ unsupported normality claims are rewritten and persistent claims fall back to labeled excerpts (2.841ms)
+✔ API uses CLINICAL_API_PORT when frontend PORT is occupied (1583.8561ms)
+✔ API retains hosting provider PORT fallback (1124.8546ms)
+✔ occupied API port exits with failure and never claims to be running (1063.5616ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3993.1222

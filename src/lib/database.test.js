@@ -10,7 +10,7 @@ import { TRIAL_PROCESSING_VERSION } from "../analytics/trials/constants";
 import { startResultSync, queueGameResult, flushResultOutbox, readResultOutbox } from "../utils/resultSync";
 
 jest.mock("./supabaseClient", () => ({
-  supabase: { supabaseUrl: "http://127.0.0.1:54321", auth: { getUser: jest.fn(), onAuthStateChange: jest.fn() }, from: jest.fn() },
+  supabase: { supabaseUrl: "http://127.0.0.1:54321", auth: { getUser: jest.fn(), onAuthStateChange: jest.fn() }, from: jest.fn(), rpc: jest.fn() },
 }));
 let store;
 const networkError = () => ({ data: null, error: new Error("Network interrupted") });
@@ -20,6 +20,33 @@ beforeEach(() => {
   store.tables.profiles.push({ id: "owner-a", role: "clinician" });
   supabase.auth.getUser.mockResolvedValue({ data: { user: { id: "owner-a" } } });
   supabase.from.mockImplementation(store.client.from);
+  supabase.rpc.mockImplementation(store.client.rpc);
+});
+
+test("first participant uses the existing ownership RPC without a direct table upsert", async () => {
+  await saveGameResultToCloud(behavioralResult());
+  expect(supabase.rpc).toHaveBeenCalledWith("ensure_research_participant", { target_patient_id: "child-1" });
+  expect(supabase.from.mock.calls.some(([table]) => table === "research_participants")).toBe(false);
+});
+
+test.each(["42501", "PGRST301", "NETWORK_ERROR"])("participant RPC %s stays pending without a direct-table fallback", async (code) => {
+  supabase.rpc.mockResolvedValueOnce({ data: null, error: { code, message: "Participant refused" } });
+  await expect(saveGameResultToCloud(behavioralResult())).rejects.toMatchObject({ code,
+    syncState: { gameResult: "saved", researchHierarchy: "pending" } });
+  expect(store.tables.behavioral_trials).toHaveLength(0);
+  expect(supabase.from.mock.calls.some(([table]) => table === "research_participants")).toBe(false);
+});
+
+test.each(["PGRST202", "42883"])("only a missing participant RPC (%s) uses the legacy RLS path", async (code) => {
+  supabase.rpc.mockResolvedValueOnce({ data: null, error: { code } });
+  expect((await saveGameResultToCloud(behavioralResult())).syncState.researchHierarchy).toBe("verified");
+  expect(supabase.from.mock.calls.some(([table]) => table === "research_participants")).toBe(true);
+});
+
+test("an empty participant RPC acknowledgement never advances the hierarchy", async () => {
+  supabase.rpc.mockResolvedValueOnce({ data: null, error: null });
+  await expect(saveGameResultToCloud(behavioralResult())).rejects.toThrow("participant not acknowledged");
+  expect(store.tables.behavioral_trials).toHaveLength(0);
 });
 
 test("an account change before upload never writes under the other account", async () => {

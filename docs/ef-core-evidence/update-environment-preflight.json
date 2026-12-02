@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-12-02T16:16:23.988Z",
+  "dockerCommandOnPath": false,
+  "currentDockerProjectLocated": false,
+  "retainedPortableToolsFound": true,
+  "newNativeClusterStarted": true,
+  "loopbackOnly": true,
+  "resourceGuardAccepted": true,
+  "source": "database-integration.json",
+  "standardDockerSupabaseParity": false,
+  "databaseTests": {
+    "pass": 25,
+    "fail": 3,
+    "total": 28
+  },
+  "productionTestWrites": 0
+}

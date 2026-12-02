@@ -1,0 +1,199 @@
+node : FAIL src/utils/trainingPersistence.integration.test.js (7.508 s)
+位於 線路:2 字元:209
++ ... guard.cjs'; node node_modules/react-scripts/scripts/test.js --watchAl ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FAIL src/utils/...st.js (7.508 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  SRT real training persistence pipeline
+    √ offline completion survives sync restart and uploads the same trials and IDs (57 ms)
+    √ failed and partially acknowledged uploads retain the source until verified retry (9 ms)
+    √ duplicate save awards once; a zero-star replay replaces only its own stage (12 ms)
+    √ interrupted attempt preserves trials without advancing progress or awarding coins (4 ms)
+    × quota failure retries the complete save with stable IDs, progress, mirrors and one reward (40 ms)
+    √ display-cache failure retries after upload without re-awarding or replacing a newer attempt (9 ms)
+    √ account switch cannot upload or expose the original child's result under another guardian (7 ms)
+  PM real training persistence pipeline
+    √ offline completion survives sync restart and uploads the same trials and IDs (8 ms)
+    √ failed and partially acknowledged uploads retain the source until verified retry (5 ms)
+    √ duplicate save awards once; a zero-star replay replaces only its own stage (8 ms)
+    √ interrupted attempt preserves trials without advancing progress or awarding coins (4 ms)
+    × quota failure retries the complete save with stable IDs, progress, mirrors and one reward (5 ms)
+    √ display-cache failure retries after upload without re-awarding or replacing a newer attempt (8 ms)
+    √ account switch cannot upload or expose the original child's result under another guardian (13 ms)
+  CBT real training persistence pipeline
+    √ offline completion survives sync restart and uploads the same trials and IDs (6 ms)
+    √ failed and partially acknowledged uploads retain the source until verified retry (4 ms)
+    √ duplicate save awards once; a zero-star replay replaces only its own stage (7 ms)
+    √ interrupted attempt preserves trials without advancing progress or awarding coins (3 ms)
+    × quota failure retries the complete save with stable IDs, progress, mirrors and one reward (5 ms)
+    √ display-cache failure retries after upload without re-awarding or replacing a newer attempt (6 ms)
+    √ account switch cannot upload or expose the original child's result under another guardian (5 ms)
+  DCCS real training persistence pipeline
+    √ offline completion survives sync restart and uploads the same trials and IDs (5 ms)
+    √ failed and partially acknowledged uploads retain the source until verified retry (4 ms)
+    √ duplicate save awards once; a zero-star replay replaces only its own stage (6 ms)
+    √ interrupted attempt preserves trials without advancing progress or awarding coins (3 ms)
+    × quota failure retries the complete save with stable IDs, progress, mirrors and one reward (3 ms)
+    √ display-cache failure retries after upload without re-awarding or replacing a newer attempt (5 ms)
+    √ account switch cannot upload or expose the original child's result under another guardian (5 ms)
+  ARI real training persistence pipeline
+    √ offline completion survives sync restart and uploads the same trials and IDs (4 ms)
+    √ failed and partially acknowledged uploads retain the source until verified retry (4 ms)
+    √ duplicate save awards once; a zero-star replay replaces only its own stage (9 ms)
+    √ interrupted attempt preserves trials without advancing progress or awarding coins (4 ms)
+    × quota failure retries the complete save with stable IDs, progress, mirrors and one reward (6 ms)
+    √ display-cache failure retries after upload without re-awarding or replacing a newer attempt (8 ms)
+    √ account switch cannot upload or expose the original child's result under another guardian (6 ms)
+  LB real training persistence pipeline
+    √ offline completion survives sync restart and uploads the same trials and IDs (7 ms)
+    √ failed and partially acknowledged uploads retain the source until verified retry (4 ms)
+    √ duplicate save awards once; a zero-star replay replaces only its own stage (7 ms)
+    √ interrupted attempt preserves trials without advancing progress or awarding coins (4 ms)
+    × quota failure retries the complete save with stable IDs, progress, mirrors and one reward (4 ms)
+    √ display-cache failure retries after upload without re-awarding or replacing a newer attempt (8 ms)
+    √ account switch cannot upload or expose the original child's result under another guardian (5 ms)
+
+  ● SRT real training persistence pipeline › quota failure retries the complete save with stable IDs, progress, mirrors
+ and one reward
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "synthetic-training-child_SRT_training_1796224176829_ca674c8c-e9bb-46fa-836f-b6de248126d0",
+    - ]
+    + Array []
+
+      147 |     expect(recovered.trials).toEqual(raw.trials);
+      148 |     expect(progress()).toMatchObject({ resultId: recovered.resultId, stars: 3 });
+    > 149 |     expect(getAllUnifiedResults().map((row) => row.resultId)).toEqual([recovered.resultId]);
+          |                                                               ^
+      150 |     expect(getEconomy(child.childId).coins).toBe(calculateCoinReward({ stars: 3, difficulty: "easy" }));
+      151 |     const balance = getEconomy(child.childId).coins;
+      152 |     expect(save(gameId, raw).resultId).toBe(recovered.resultId);
+
+      at Object.<anonymous> (src/utils/trainingPersistence.integration.test.js:149:63)
+
+  ● PM real training persistence pipeline › quota failure retries the complete save with stable IDs, progress, mirrors 
+and one reward
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "synthetic-training-child_PM_training_1796224176923_e6f3c47d-d98e-4c2b-9f73-1428812e530c",
+    - ]
+    + Array []
+
+      147 |     expect(recovered.trials).toEqual(raw.trials);
+      148 |     expect(progress()).toMatchObject({ resultId: recovered.resultId, stars: 3 });
+    > 149 |     expect(getAllUnifiedResults().map((row) => row.resultId)).toEqual([recovered.resultId]);
+          |                                                               ^
+      150 |     expect(getEconomy(child.childId).coins).toBe(calculateCoinReward({ stars: 3, difficulty: "easy" }));
+      151 |     const balance = getEconomy(child.childId).coins;
+      152 |     expect(save(gameId, raw).resultId).toBe(recovered.resultId);
+
+      at Object.<anonymous> (src/utils/trainingPersistence.integration.test.js:149:63)
+
+  ● CBT real training persistence pipeline › quota failure retries the complete save with stable IDs, progress, mirrors
+ and one reward
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "synthetic-training-child_CBT_training_1796224176970_6c1ad22c-17b5-4495-9c91-0ac4aca771c2",
+    - ]
+    + Array []
+
+      147 |     expect(recovered.trials).toEqual(raw.trials);
+      148 |     expect(progress()).toMatchObject({ resultId: recovered.resultId, stars: 3 });
+    > 149 |     expect(getAllUnifiedResults().map((row) => row.resultId)).toEqual([recovered.resultId]);
+          |                                                               ^
+      150 |     expect(getEconomy(child.childId).coins).toBe(calculateCoinReward({ stars: 3, difficulty: "easy" }));
+      151 |     const balance = getEconomy(child.childId).coins;
+      152 |     expect(save(gameId, raw).resultId).toBe(recovered.resultId);
+
+      at Object.<anonymous> (src/utils/trainingPersistence.integration.test.js:149:63)
+
+  ● DCCS real training persistence pipeline › quota failure retries the complete save with stable IDs, progress, mirror
+s and one reward
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "synthetic-training-child_DCCS_training_1796224177005_fe382fda-708b-40cf-8217-c1694d6f0a15",
+    - ]
+    + Array []
+
+      147 |     expect(recovered.trials).toEqual(raw.trials);
+      148 |     expect(progress()).toMatchObject({ resultId: recovered.resultId, stars: 3 });
+    > 149 |     expect(getAllUnifiedResults().map((row) => row.resultId)).toEqual([recovered.resultId]);
+          |                                                               ^
+      150 |     expect(getEconomy(child.childId).coins).toBe(calculateCoinReward({ stars: 3, difficulty: "easy" }));
+      151 |     const balance = getEconomy(child.childId).coins;
+      152 |     expect(save(gameId, raw).resultId).toBe(recovered.resultId);
+
+      at Object.<anonymous> (src/utils/trainingPersistence.integration.test.js:149:63)
+
+  ● ARI real training persistence pipeline › quota failure retries the complete save with stable IDs, progress, mirrors
+ and one reward
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "synthetic-training-child_ARI_training_1796224177040_219c404b-16e4-437e-8c8a-e545f6d145ce",
+    - ]
+    + Array []
+
+      147 |     expect(recovered.trials).toEqual(raw.trials);
+      148 |     expect(progress()).toMatchObject({ resultId: recovered.resultId, stars: 3 });
+    > 149 |     expect(getAllUnifiedResults().map((row) => row.resultId)).toEqual([recovered.resultId]);
+          |                                                               ^
+      150 |     expect(getEconomy(child.childId).coins).toBe(calculateCoinReward({ stars: 3, difficulty: "easy" }));
+      151 |     const balance = getEconomy(child.childId).coins;
+      152 |     expect(save(gameId, raw).resultId).toBe(recovered.resultId);
+
+      at Object.<anonymous> (src/utils/trainingPersistence.integration.test.js:149:63)
+
+  ● LB real training persistence pipeline › quota failure retries the complete save with stable IDs, progress, mirrors 
+and one reward
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "synthetic-training-child_LB_training_1796224177082_649d9cb1-5aae-42c9-a142-aee48e8267d6",
+    - ]
+    + Array []
+
+      147 |     expect(recovered.trials).toEqual(raw.trials);
+      148 |     expect(progress()).toMatchObject({ resultId: recovered.resultId, stars: 3 });
+    > 149 |     expect(getAllUnifiedResults().map((row) => row.resultId)).toEqual([recovered.resultId]);
+          |                                                               ^
+      150 |     expect(getEconomy(child.childId).coins).toBe(calculateCoinReward({ stars: 3, difficulty: "easy" }));
+      151 |     const balance = getEconomy(child.childId).coins;
+      152 |     expect(save(gameId, raw).resultId).toBe(recovered.resultId);
+
+      at Object.<anonymous> (src/utils/trainingPersistence.integration.test.js:149:63)
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 36 passed, 42 total
+Snapshots:   0 total
+Time:        11.017 s
+Ran all test suites within paths "src/utils/trainingPersistence.integration.test.js".

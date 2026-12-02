@@ -19,6 +19,16 @@ const save = (rawResult, mode = "training", childId = "child-1") => saveUnifiedR
   rawResult, mode, gameId: "DCCS", child: { childId },
 });
 
+test("failed durable queue cannot award coins or advance a stage", () => {
+  queueGameResult.mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
+  const warning = jest.spyOn(console, "warn").mockImplementation(() => {});
+  expect(() => save({ stageId: "must-stay-incomplete", completed: true, stars: 3 })).toThrow("Full");
+  expect(awardTrainingCoins).not.toHaveBeenCalled();
+  expect(completeActiveRecommendation).not.toHaveBeenCalled();
+  expect(Object.keys(localStorage).some((key) => key.startsWith("ef_training_progress_v1:"))).toBe(false);
+  warning.mockRestore();
+});
+
 test("LB keeps its official finalScore and averageReactionTime in the saved summary", () => {
   const raw = { finalScore: 98, averageReactionTime: 290, accuracy: 100,
     trials: [{ stageId: "forward", stepIndex: 0, isCorrect: true }] };

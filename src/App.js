@@ -34,6 +34,7 @@ const GameTestingMenu = lazy(() => import("./temporaryGameTesting/GameTestingMen
 
 const ProtectedRoute = lazy(() => import("./components/ProtectedRoute"));
 const ResultAccessRoute = lazy(() => import("./components/ResultAccessRoute"));
+const TrainingAccessRoute = lazy(() => import("./components/TrainingAccessRoute"));
 const ResultSyncStatus = lazy(() => import("./components/ResultSyncStatus"));
 const GameMenuPage = lazy(() => import("./pages/GameMenuPage"));
 const ChildSelectPage = lazy(() => import("./pages/ChildSelectPage"));
@@ -447,7 +448,7 @@ function AppContent() {
         <Route path="/result-dc" element={<ResultAccessRoute audience="clinical"><ResultPageDC /></ResultAccessRoute>} />
 
         {/* SRT */}
-        <Route path="/training-srt" element={<TrainingPageSRT />} />
+        <Route path="/training-srt" element={<TrainingAccessRoute><TrainingPageSRT /></TrainingAccessRoute>} />
         <Route path="/test-srt" element={<TestPageSRT />} />
         <Route path="/result-srt" element={<ResultAccessRoute audience="shared" allowGameTesting><ResultPageSRT /></ResultAccessRoute>} />
 
@@ -460,7 +461,7 @@ function AppContent() {
         {/* Picture Memory */}
         <Route
           path="/training-picture-memory"
-          element={<TrainingPagePM />}
+          element={<TrainingAccessRoute><TrainingPagePM /></TrainingAccessRoute>}
         />
         <Route
           path="/test-picture-memory"
@@ -472,14 +473,14 @@ function AppContent() {
         />
 
         {/* CBT */}
-        <Route path="/training-cbt" element={<TrainingPageCBT />} />
+        <Route path="/training-cbt" element={<TrainingAccessRoute><TrainingPageCBT /></TrainingAccessRoute>} />
         <Route path="/test-cbt" element={<TestPageCBT />} />
         <Route path="/result-cbt" element={<ResultAccessRoute audience="shared" allowGameTesting><ResultPageCBT /></ResultAccessRoute>} />
 
         {/* Linking Balloons */}
         <Route
           path="/training-linking-balloons"
-          element={<TrainingPageLB />}
+          element={<TrainingAccessRoute><TrainingPageLB /></TrainingAccessRoute>}
         />
         <Route
           path="/test-linking-balloons"
@@ -490,7 +491,7 @@ function AppContent() {
         {/* ARI */}
         <Route
           path="/training-ari"
-          element={<TrainingPageARI />}
+          element={<TrainingAccessRoute><TrainingPageARI /></TrainingAccessRoute>}
         />
         <Route path="/test-ari" element={<TestPageARI />} />
         <Route path="/result-ari" element={<ResultAccessRoute audience="shared" allowGameTesting><ResultPageARI /></ResultAccessRoute>} />
@@ -498,7 +499,7 @@ function AppContent() {
         {/* DCCS */}
         <Route
           path="/training-dccs"
-          element={<TrainingPageDCCS />}
+          element={<TrainingAccessRoute><TrainingPageDCCS /></TrainingAccessRoute>}
         />
         <Route path="/test-dccs" element={<TestPageDCCS />} />
         <Route path="/result-dccs" element={<ResultAccessRoute audience="shared" allowGameTesting><ResultPageDCCS /></ResultAccessRoute>} />

@@ -7,10 +7,11 @@ export const buildActionCatalog = (tasks = TRAINING_TASKS, difficulties = DIFFIC
   })));
 
 /** Exploration may change at most one level; no current level starts at 1 or 2. */
-export function allowedActionBoundary(actions, { current_difficulty = null, allowed_tasks = TRAINING_TASKS, max_step = 1 } = {}) {
+export function allowedActionBoundary(actions, { current_difficulty = null, allowed_tasks = TRAINING_TASKS, max_step = 1, task_difficulties = null } = {}) {
   const current = Number(current_difficulty);
   const allowedTaskSet = new Set(allowed_tasks);
-  return actions.filter((action) => allowedTaskSet.has(action.task_code) && (Number.isFinite(current)
+  return actions.filter((action) => allowedTaskSet.has(action.task_code) && (task_difficulties
+    ? action.difficulty_level === task_difficulties[action.task_code] : Number.isFinite(current)
     ? Math.abs(action.difficulty_level - current) <= max_step : action.difficulty_level <= 2));
 }
 

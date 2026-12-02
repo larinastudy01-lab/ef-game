@@ -1,0 +1,4894 @@
+{
+  "projection": "Actual run counts and assertion status; raw console omitted",
+  "success": true,
+  "startTime": 1796228107907,
+  "numTotalTests": 1042,
+  "numPassedTests": 1042,
+  "numFailedTests": 0,
+  "numTotalTestSuites": 119,
+  "numPassedTestSuites": 119,
+  "testResults": [
+    {
+      "name": "src\\pages\\cbtProtocolTiming.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "assessment keeps all nine stone positions fixed and reaches at most seven steps",
+          "status": "passed"
+        },
+        {
+          "fullName": "training stone click targets do not overlap neighboring rows",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment stone click targets do not overlap neighboring rows",
+          "status": "passed"
+        },
+        {
+          "fullName": "beginner training retains the stone layout between questions",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy training retains the stone layout between questions",
+          "status": "passed"
+        },
+        {
+          "fullName": "beginner training completes at its 3-step ceiling with no more than nine visible stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy training completes at its 4-step ceiling with no more than nine visible stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "medium training completes at its 5-step ceiling with no more than nine visible stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard training completes at its 6-step ceiling with no more than nine visible stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert training completes at its 7-step ceiling with no more than nine visible stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "medium changes positions and confines weather to observation outside the stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard changes positions and confines weather to observation outside the stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert changes positions and confines weather to observation outside the stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "beginner shows each target for 1000ms without flashing unrelated stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy shows each target for 800ms without flashing unrelated stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "medium shows each target for 800ms without flashing unrelated stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard shows each target for 800ms without flashing unrelated stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert shows each target for 800ms without flashing unrelated stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "training records early taps silently and announces when playback finishes",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment records early taps silently and announces when playback finishes",
+          "status": "passed"
+        },
+        {
+          "fullName": "entry training prompts at three seconds and saves actual reminders and early taps",
+          "status": "passed"
+        },
+        {
+          "fullName": "entry training reveals the correct second target after an error and lets the child retry",
+          "status": "passed"
+        },
+        {
+          "fullName": "training ends an unanswered trial at fifteen seconds even during a walking animation",
+          "status": "passed"
+        },
+        {
+          "fullName": "training timeout records the full fifteen seconds after an accepted early step",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment records timeout at fifteen seconds even during a walking animation",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment timeout retains all fifteen seconds after a completed walking animation",
+          "status": "passed"
+        },
+        {
+          "fullName": "training without hints still enforces the same fifteen-second answer limit",
+          "status": "passed"
+        },
+        {
+          "fullName": "map beginner keeps its 1 level and 2-step load for the full stage",
+          "status": "passed"
+        },
+        {
+          "fullName": "map easy keeps its 2 level and 3-step load for the full stage",
+          "status": "passed"
+        },
+        {
+          "fullName": "map medium keeps its 3 level and 4-step load for the full stage",
+          "status": "passed"
+        },
+        {
+          "fullName": "map hard keeps its 4 level and 5-step load for the full stage",
+          "status": "passed"
+        },
+        {
+          "fullName": "map expert keeps its 5 level and 6-step load for the full stage",
+          "status": "passed"
+        },
+        {
+          "fullName": "map CBT retains two fixed-load trials with mixed answers",
+          "status": "passed"
+        },
+        {
+          "fullName": "map CBT retains two fixed-load trials with all-wrong answers",
+          "status": "passed"
+        },
+        {
+          "fullName": "map CBT queue failure cannot write a completion flag",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\pmProtocolTiming.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "beginner training adjusts memory load with the agreed viewing times and one fifteen-second limit",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy training adjusts memory load with the agreed viewing times and one fifteen-second limit",
+          "status": "passed"
+        },
+        {
+          "fullName": "medium training adjusts memory load with the agreed viewing times and one fifteen-second limit",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard training adjusts memory load with the agreed viewing times and one fifteen-second limit",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert training adjusts memory load with the agreed viewing times and one fifteen-second limit",
+          "status": "passed"
+        },
+        {
+          "fullName": "formal copy 01 holds viewing at five seconds across twelve trials with loads two through seven",
+          "status": "passed"
+        },
+        {
+          "fullName": "formal copy 02 holds viewing at five seconds across twelve trials with loads two through seven",
+          "status": "passed"
+        },
+        {
+          "fullName": "usage counts only displayed formal pictures, is stable during clicks, and leaves practice uncounted",
+          "status": "passed"
+        },
+        {
+          "fullName": "training copy 01 uses only food and shared items",
+          "status": "passed"
+        },
+        {
+          "fullName": "training copy 02 uses only ball and shared items",
+          "status": "passed"
+        },
+        {
+          "fullName": "entry reminder appears after three seconds on an option and saves each actual display once",
+          "status": "passed"
+        },
+        {
+          "fullName": "an entry object click cancels the reminder even if the child later deselects it",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy training has no idle object reminder",
+          "status": "passed"
+        },
+        {
+          "fullName": "medium training has no idle object reminder",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard training has no idle object reminder",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert training has no idle object reminder",
+          "status": "passed"
+        },
+        {
+          "fullName": "beginner training cannot extend the fifteen-second deadline by toggling an option",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert training cannot extend the fifteen-second deadline by toggling an option",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment timeout is fifteen seconds even after a late object selection",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment ends automatically after two consecutive timeout trials without another countdown",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment ends automatically after two consecutive wrong answer trials without another countdown",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving during the next-trial countdown cancels it without generating or recording another trial",
+          "status": "passed"
+        },
+        {
+          "fullName": "a selected lookalike is recorded as possible confusion with a missed target and preserves click history",
+          "status": "passed"
+        },
+        {
+          "fullName": "a wrong item from the same category stays distinct from an explicitly defined visual lookalike",
+          "status": "passed"
+        },
+        {
+          "fullName": "a corrected wrong click remains in the click history without becoming a final confusion error",
+          "status": "passed"
+        },
+        {
+          "fullName": "training preserves a blocked selection at the limit without changing answers or counting a confusion error",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment preserves a blocked selection at the limit without changing answers or counting a confusion error",
+          "status": "passed"
+        },
+        {
+          "fullName": "map beginner holds a fixed 1 level with 2 objects until completion",
+          "status": "passed"
+        },
+        {
+          "fullName": "map easy holds a fixed 2 level with 3 objects until completion",
+          "status": "passed"
+        },
+        {
+          "fullName": "map medium holds a fixed 3 level with 4 objects until completion",
+          "status": "passed"
+        },
+        {
+          "fullName": "map hard holds a fixed 4 level with 5 objects until completion",
+          "status": "passed"
+        },
+        {
+          "fullName": "map expert holds a fixed 5 level with 6 objects until completion",
+          "status": "passed"
+        },
+        {
+          "fullName": "map PM queue failure cannot mark the stage complete",
+          "status": "passed"
+        },
+        {
+          "fullName": "map PM retains both fixed-load trials with mixed answers",
+          "status": "passed"
+        },
+        {
+          "fullName": "map PM retains both fixed-load trials with all-wrong answers",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving map PM after one answered trial cancels timers without marking the stage complete",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\lbPracticeFlow.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "STEP ends directly on practice one, with the existing art and controls locked during its one-step demonstration",
+          "status": "passed"
+        },
+        {
+          "fullName": "re-entering after formal use alternates 01, 02, 01 while practice and rule speech do not consume a copy",
+          "status": "passed"
+        },
+        {
+          "fullName": "idle reminders start five seconds after controls unlock and reset after a selection, removal or blank click without showing a mouse",
+          "status": "passed"
+        },
+        {
+          "fullName": "incomplete or wrong practice answers cannot advance, and the shared undo button removes only the last selection",
+          "status": "passed"
+        },
+        {
+          "fullName": "practice two demonstrates yellow 1 then blue 2, clears them, and requires the complete A-rule sequence before formal mode",
+          "status": "passed"
+        },
+        {
+          "fullName": "error audio still allows practice and cleans up on unmount",
+          "status": "passed"
+        },
+        {
+          "fullName": "rejected audio still allows practice and cleans up on unmount",
+          "status": "passed"
+        },
+        {
+          "fullName": "timeout audio still allows practice and cleans up on unmount",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving during demonstration cancels all later animation and voice callbacks",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving during practice route review cancels the walker, completion cue and transition",
+          "status": "passed"
+        },
+        {
+          "fullName": "copy 01 submits twenty scored trials, excluding practice answers and time",
+          "status": "passed"
+        },
+        {
+          "fullName": "copy 02 submits twenty scored trials, excluding practice answers and time",
+          "status": "passed"
+        },
+        {
+          "fullName": "the existing formal scoring still accepts a wrong answer without forcing practice-style retry",
+          "status": "passed"
+        },
+        {
+          "fullName": "practice one replaces idle speech with a number reminder and stops it on the next operation",
+          "status": "passed"
+        },
+        {
+          "fullName": "practice two distinguishes the first selection yellow-2 by number before color",
+          "status": "passed"
+        },
+        {
+          "fullName": "practice two distinguishes the first selection blue-1 by number before color",
+          "status": "passed"
+        },
+        {
+          "fullName": "practice two distinguishes the first selection blue-2 by number before color",
+          "status": "passed"
+        },
+        {
+          "fullName": "retry speech finishes before editing unlocks, and leaving cancels its callbacks",
+          "status": "passed"
+        },
+        {
+          "fullName": "formal speech excludes all introduction time and gives no number, color or idle reminders in either rule",
+          "status": "passed"
+        },
+        {
+          "fullName": "formal introduction error releases controls without counting speech as response time",
+          "status": "passed"
+        },
+        {
+          "fullName": "formal introduction timeout releases controls without counting speech as response time",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving during formal rule speech stops playback and prevents a late assessment start",
+          "status": "passed"
+        },
+        {
+          "fullName": "the large chicken centers without icons, moves beside the rule's cards, and follows the recording clock",
+          "status": "passed"
+        },
+        {
+          "fullName": "spoken yellow one and blue two light separately, including after a seek, without selecting either card",
+          "status": "passed"
+        },
+        {
+          "fullName": "voice failure removes the chicken and glow and late media events cannot restore them",
+          "status": "passed"
+        },
+        {
+          "fullName": "formal rule speech lights the spoken card and removes both companion and highlight before assessed answers",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\cbtPractice.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "beginner training enters formal play after the STEP ended countdown with 5 stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy training enters formal play after the STEP 跳過動畫 countdown with 6 stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "medium training enters formal play after the STEP 下一步 countdown with 7 stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard training enters formal play after the STEP ended countdown with 8 stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert training enters formal play after the STEP ended countdown with 9 stones",
+          "status": "passed"
+        },
+        {
+          "fullName": "training chicken narration gates the full answer deadline and keeps second-step help text-free",
+          "status": "passed"
+        },
+        {
+          "fullName": "blocked training narration retries through the chicken before the answer deadline starts",
+          "status": "passed"
+        },
+        {
+          "fullName": "STEP ended enters practice directly with the existing assets and grid",
+          "status": "passed"
+        },
+        {
+          "fullName": "STEP 跳過動畫 enters practice directly with the existing assets and grid",
+          "status": "passed"
+        },
+        {
+          "fullName": "STEP 下一步 enters practice directly with the existing assets and grid",
+          "status": "passed"
+        },
+        {
+          "fullName": "narration gates exactly 1000 ms lights and a 500 ms gap, with no overlapping audio",
+          "status": "passed"
+        },
+        {
+          "fullName": "the hand guides stone clicks only during practice response and moves to the next stone",
+          "status": "passed"
+        },
+        {
+          "fullName": "a narrow viewport uniformly scales the same nine coordinates without replaying narration",
+          "status": "passed"
+        },
+        {
+          "fullName": "two taps are judged together, with neutral ripple feedback and rapid-click protection",
+          "status": "passed"
+        },
+        {
+          "fullName": "every accepted tap shows step.webp, finishes a landing and keeps footprints until the next question",
+          "status": "passed"
+        },
+        {
+          "fullName": "a second tap before the deadline completes even when its landing finishes after fifteen seconds",
+          "status": "passed"
+        },
+        {
+          "fullName": "the chicken stops its mouth while waiting or paused and stays outside all icons",
+          "status": "passed"
+        },
+        {
+          "fullName": "the completed scene centers a large chicken and keeps the start button in a separate footer",
+          "status": "passed"
+        },
+        {
+          "fullName": "only two consecutive correct answers pass; mistakes reset the streak and use fresh questions",
+          "status": "passed"
+        },
+        {
+          "fullName": "a partial response times out at the original deadline and resets a previous success",
+          "status": "passed"
+        },
+        {
+          "fullName": "a NotAllowedError offers an explicit click to retry without starting sequence or deadline",
+          "status": "passed"
+        },
+        {
+          "fullName": "a NetworkError offers an explicit click to retry without starting sequence or deadline",
+          "status": "passed"
+        },
+        {
+          "fullName": "the passed button counts down before formal stones and records only formal trials",
+          "status": "passed"
+        },
+        {
+          "fullName": "formal narration uses the voice folder, shows a chicken without text, then starts a full fifteen seconds",
+          "status": "passed"
+        },
+        {
+          "fullName": "formal taps use step.webp for both correct=true outcomes and clear footprints next question",
+          "status": "passed"
+        },
+        {
+          "fullName": "formal taps use step.webp for both correct=false outcomes and clear footprints next question",
+          "status": "passed"
+        },
+        {
+          "fullName": "blocked formal narration retries through the chicken without opening the answer timer",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving formal narration stops audio and makes its old completion callback inert",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving INTRO clears every audio callback and timer",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving SHOW_SEQUENCE clears every audio callback and timer",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving YOUR_TURN clears every audio callback and timer",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving WAIT_RESPONSE clears every audio callback and timer",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving LANDING clears every audio callback and timer",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving FEEDBACK clears every audio callback and timer",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving PASSED clears every audio callback and timer",
+          "status": "passed"
+        },
+        {
+          "fullName": "StrictMode cancels its first setup before the active practice flow",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\dccsTraining.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "training completes all selected-level trials with mixed answers",
+          "status": "passed"
+        },
+        {
+          "fullName": "training completes all selected-level trials with all-wrong answers",
+          "status": "passed"
+        },
+        {
+          "fullName": "training queue failure cannot enter the ending or write a completion flag",
+          "status": "passed"
+        },
+        {
+          "fullName": "beginner uses the selected level, rule order and time limit",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy uses the selected level, rule order and time limit",
+          "status": "passed"
+        },
+        {
+          "fullName": "medium uses the selected level, rule order and time limit",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard uses the selected level, rule order and time limit",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert uses the selected level, rule order and time limit",
+          "status": "passed"
+        },
+        {
+          "fullName": "3-second hint counts once; 15-second timeout advances and saves no answer",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard times out after 10 seconds without an answer hint",
+          "status": "passed"
+        },
+        {
+          "fullName": "wind ends with one correct response and never carries into the next question",
+          "status": "passed"
+        },
+        {
+          "fullName": "wind ends with one wrong response and never carries into the next question",
+          "status": "passed"
+        },
+        {
+          "fullName": "wind ends with one timeout response and never carries into the next question",
+          "status": "passed"
+        },
+        {
+          "fullName": "each new wind waits a full calm interval after the previous affected question",
+          "status": "passed"
+        },
+        {
+          "fullName": "feedback pauses a pending wind and active wind lasts until its question ends",
+          "status": "passed"
+        },
+        {
+          "fullName": "early answers cancel hints, rapid double clicks save one trial, and unmount clears timers",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving beginner during an active trial clears hint, wind and deadline timers",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving expert during an active trial clears hint, wind and deadline timers",
+          "status": "passed"
+        },
+        {
+          "fullName": "rule narration has no text, follows actual playback, and gates the full answer deadline",
+          "status": "passed"
+        },
+        {
+          "fullName": "medium plays the matching bag instructions before starting the final block",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard plays the matching bag instructions before starting the final block",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert plays the matching bag instructions before starting the final block",
+          "status": "passed"
+        },
+        {
+          "fullName": "a failed recording requires icon retry and stale playback cannot unlock a replay",
+          "status": "passed"
+        },
+        {
+          "fullName": "wind announcements use the chicken, replace pending speech, and do not restart the answer clock",
+          "status": "passed"
+        },
+        {
+          "fullName": "unmount during a synthesized rule cancels speech and every late callback",
+          "status": "passed"
+        },
+        {
+          "fullName": "finishing the narrated game still shows the result and supports replay",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\temporaryGameTesting\\AssessmentVersions.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "ARI QA copy 01 overrides rotation and uses matching practice images and rule audio",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI QA copy 02 overrides rotation and uses matching practice images and rule audio",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM QA copy 01 overrides usage selection and gives practice the same categories",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM QA copy 02 overrides usage selection and gives practice the same categories",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS QA copy 01 overrides rotation and never uses training stimuli",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS QA copy 02 overrides rotation and never uses training stimuli",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT copy 01 uses the SRT opening icon and matching fruit narration",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT copy 02 uses the SRT opening icon and matching fruit narration",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB copy 01 loads its matching practice board",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB copy 02 loads its matching practice board",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT copy 01 uses matching images, footprints and audio for correct=true",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT copy 01 uses matching images, footprints and audio for correct=false",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT copy 02 uses matching images, footprints and audio for correct=true",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT copy 02 uses matching images, footprints and audio for correct=false",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\ariPractice.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "original start screen and STEP precede practice after ended",
+          "status": "passed"
+        },
+        {
+          "fullName": "original start screen and STEP precede practice after skip",
+          "status": "passed"
+        },
+        {
+          "fullName": "original start screen and STEP precede practice after next",
+          "status": "passed"
+        },
+        {
+          "fullName": "practice after STEP plays serial cues and passes only after both opposite answers (0.1)",
+          "status": "passed"
+        },
+        {
+          "fullName": "practice after STEP plays serial cues and passes only after both opposite answers (0.9)",
+          "status": "passed"
+        },
+        {
+          "fullName": "replay uses only the current stimulus, blocks overlapping clicks and does not advance the question",
+          "status": "passed"
+        },
+        {
+          "fullName": "one position twice cannot pass; a mistake clears the streak and begins a new random pair",
+          "status": "passed"
+        },
+        {
+          "fullName": "three unsuccessful pairs offer assistance; restart clears all progress and the round cap",
+          "status": "passed"
+        },
+        {
+          "fullName": "existing STEP ended returns directly to a fresh practice",
+          "status": "passed"
+        },
+        {
+          "fullName": "existing STEP skip returns directly to a fresh practice",
+          "status": "passed"
+        },
+        {
+          "fullName": "existing STEP next returns directly to a fresh practice",
+          "status": "passed"
+        },
+        {
+          "fullName": "failed stimulus (error) retries the same sound and never unlocks an unheard question",
+          "status": "passed"
+        },
+        {
+          "fullName": "failed stimulus (timeout) retries the same sound and never unlocks an unheard question",
+          "status": "passed"
+        },
+        {
+          "fullName": "failed stimulus (rejected) retries the same sound and never unlocks an unheard question",
+          "status": "passed"
+        },
+        {
+          "fullName": "blocked intro can resume from a gesture, and completion failure must be replayed fully",
+          "status": "passed"
+        },
+        {
+          "fullName": "short feedback still holds the answer lock for the minimum feedback time",
+          "status": "passed"
+        },
+        {
+          "fullName": "the chicken uses both mouth images and stops talking during pauses, buffering, errors and recovery",
+          "status": "passed"
+        },
+        {
+          "fullName": "failed correct narration retries only the failed cue without counting another answer",
+          "status": "passed"
+        },
+        {
+          "fullName": "failed wrong narration retries only the failed cue without counting another answer",
+          "status": "passed"
+        },
+        {
+          "fullName": "failed retry narration retries only the failed cue without counting another answer",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment reminder error never starts timing before a successful retry",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment reminder timeout never starts timing before a successful retry",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment reminder rejected never starts timing before a successful retry",
+          "status": "passed"
+        },
+        {
+          "fullName": "unmount during intro cancels playback, timers and stale callbacks",
+          "status": "passed"
+        },
+        {
+          "fullName": "unmount during rule cancels playback, timers and stale callbacks",
+          "status": "passed"
+        },
+        {
+          "fullName": "unmount during feedback cancels playback, timers and stale callbacks",
+          "status": "passed"
+        },
+        {
+          "fullName": "unmount during retry_prompt cancels playback, timers and stale callbacks",
+          "status": "passed"
+        },
+        {
+          "fullName": "unmount during replay cancels playback, timers and stale callbacks",
+          "status": "passed"
+        },
+        {
+          "fullName": "unmount during completed cancels playback, timers and stale callbacks",
+          "status": "passed"
+        },
+        {
+          "fullName": "unmount during assessment_intro cancels playback, timers and stale callbacks",
+          "status": "passed"
+        },
+        {
+          "fullName": "StrictMode cancels its first setup before starting the active intro",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\lbProtocolTiming.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "training retains mixed clicks and times out without completing an unfinished route",
+          "status": "passed"
+        },
+        {
+          "fullName": "training retains all-wrong clicks and times out without completing an unfinished route",
+          "status": "passed"
+        },
+        {
+          "fullName": "training queue failure cannot mark the route complete",
+          "status": "passed"
+        },
+        {
+          "fullName": "beginner keeps shuffled positions through answers and hints, then reshuffles on replay",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy keeps shuffled positions through answers and hints, then reshuffles on replay",
+          "status": "passed"
+        },
+        {
+          "fullName": "beginner completes only its specified ten-target route and records the selected difficulty",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy completes only its specified ten-target route and records the selected difficulty",
+          "status": "passed"
+        },
+        {
+          "fullName": "medium completes only its specified ten-target route and records the selected difficulty",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard completes only its specified ten-target route and records the selected difficulty",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert completes only its specified ten-target route and records the selected difficulty",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving during route review cancels the walk and prevents a late completion save",
+          "status": "passed"
+        },
+        {
+          "fullName": "beginner waits exactly three seconds, counts one visible reminder, and times out at twenty seconds despite wrong clicks",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy gives an immediate color-rule hint, avoids duplicates, and resets hints only for a new target",
+          "status": "passed"
+        },
+        {
+          "fullName": "a partially completed timeout retains progress without earning a completion achievement",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy number-only errors use the three-second timer and do not extend the fifteen-second deadline",
+          "status": "passed"
+        },
+        {
+          "fullName": "medium never reveals the answer after errors, finish-button presses or waiting",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard never reveals the answer after errors, finish-button presses or waiting",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert never reveals the answer after errors, finish-button presses or waiting",
+          "status": "passed"
+        },
+        {
+          "fullName": "formal assessment retains its two original ascending routes and red/blue parity",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\ariProtocolTiming.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "training records all twelve all-correct responses exactly once",
+          "status": "passed"
+        },
+        {
+          "fullName": "training records all twelve mixed responses exactly once",
+          "status": "passed"
+        },
+        {
+          "fullName": "training records all twelve all-wrong responses exactly once",
+          "status": "passed"
+        },
+        {
+          "fullName": "training queue failure cannot write the legacy result or enter the ending",
+          "status": "passed"
+        },
+        {
+          "fullName": "training plays START, STEP and END around the challenge without interactive teaching",
+          "status": "passed"
+        },
+        {
+          "fullName": "beginner enforces its exact time, replay, hint and interference settings",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy enforces its exact time, replay, hint and interference settings",
+          "status": "passed"
+        },
+        {
+          "fullName": "medium enforces its exact time, replay, hint and interference settings",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard enforces its exact time, replay, hint and interference settings",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert enforces its exact time, replay, hint and interference settings",
+          "status": "passed"
+        },
+        {
+          "fullName": "beginner points MOUSE at the opposite animal at exactly three seconds and records the actual appearance once",
+          "status": "passed"
+        },
+        {
+          "fullName": "three consecutive errors prompt the next trial immediately; a correct response resets the streak",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy gives no answer hint after three errors or slow answers",
+          "status": "passed"
+        },
+        {
+          "fullName": "medium gives no answer hint after three errors or slow answers",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard gives no answer hint after three errors or slow answers",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert gives no answer hint after three errors or slow answers",
+          "status": "passed"
+        },
+        {
+          "fullName": "beginner replays through voice.webp without restarting the deadline or reminder timer",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy replays through voice.webp without restarting the deadline or reminder timer",
+          "status": "passed"
+        },
+        {
+          "fullName": "failed sound never reveals the answer; restricted levels end as an interrupted technical attempt",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving training cancels animal/replay/noise sounds and later timers",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment retains twenty trials and five seconds, without replay, hints or interference",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment audio errors interrupt the attempt and never offer a replay",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\ResearchTools.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "five tools share a single main, dataset, theme, and current task catalog",
+          "status": "passed"
+        },
+        {
+          "fullName": "tab-specific controls survive switching while participant and task scopes synchronize",
+          "status": "passed"
+        },
+        {
+          "fullName": "tab keyboard navigation updates selection and focus",
+          "status": "passed"
+        },
+        {
+          "fullName": "sidebar uses the game logo and provides six game guides when expanded or collapsed",
+          "status": "passed"
+        },
+        {
+          "fullName": "mobile navigation and quality drawers close with Escape and export navigation reveals original exports",
+          "status": "passed"
+        },
+        {
+          "fullName": "an unavailable primary source exposes a retry instead of an empty analysis",
+          "status": "passed"
+        },
+        {
+          "fullName": "quarantined historical results leave healthy research usable and appear in quality details",
+          "status": "passed"
+        },
+        {
+          "fullName": "a dataset consisting entirely of quarantined records is not reported as missing history",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\pmScatterLayout.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "1120 × 470 boards keep up to thirteen selected cards and their halos separated and inside bounds",
+          "status": "passed"
+        },
+        {
+          "fullName": "768 × 690 boards keep up to thirteen selected cards and their halos separated and inside bounds",
+          "status": "passed"
+        },
+        {
+          "fullName": "980 × 460 boards keep up to thirteen selected cards and their halos separated and inside bounds",
+          "status": "passed"
+        },
+        {
+          "fullName": "560 × 380 boards keep up to thirteen selected cards and their halos separated and inside bounds",
+          "status": "passed"
+        },
+        {
+          "fullName": "344 × 350 boards keep up to thirteen selected cards and their halos separated and inside bounds",
+          "status": "passed"
+        },
+        {
+          "fullName": "360 × 470 boards keep up to thirteen selected cards and their halos separated and inside bounds",
+          "status": "passed"
+        },
+        {
+          "fullName": "740 × 350 boards keep up to thirteen selected cards and their halos separated and inside bounds",
+          "status": "passed"
+        },
+        {
+          "fullName": "the same question and container retain their positions, and new seeds rearrange them",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\srtTiming.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "assessment 01 uses SRT_step and waits for practice after ended",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment 01 uses SRT_step and waits for practice after 跳過動畫",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment 01 uses SRT_step and waits for practice after 下一步",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment 02 uses SRT_step and waits for practice after ended",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment 02 uses SRT_step and waits for practice after 跳過動畫",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment 02 uses SRT_step and waits for practice after 下一步",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment presents only the two requested stimuli at 3:1, with 500ms windows (random 0)",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment presents only the two requested stimuli at 3:1, with 500ms windows (random 0.25)",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment presents only the two requested stimuli at 3:1, with 500ms windows (random 0.99)",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment random 0 keeps 500ms stimuli and finishes at exactly eight minutes",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment random 0.99 keeps 500ms stimuli and finishes at exactly eight minutes",
+          "status": "passed"
+        },
+        {
+          "fullName": "entry level waits for the click, prompts once after 3s and saves even an unclicked prompt",
+          "status": "passed"
+        },
+        {
+          "fullName": "entry level clears its prompt on click and records assistance without timing out",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy spawns every second even after an early hit or a timeout",
+          "status": "passed"
+        },
+        {
+          "fullName": "medium spawns every second even after an early hit or a timeout",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard waits 3s between onsets and expires at its response window",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert waits 3s between onsets and expires at its response window",
+          "status": "passed"
+        },
+        {
+          "fullName": "advanced training can select interval 0.01 → 1000ms",
+          "status": "passed"
+        },
+        {
+          "fullName": "advanced training can select interval 0.25 → 1500ms",
+          "status": "passed"
+        },
+        {
+          "fullName": "advanced training can select interval 0.45 → 2000ms",
+          "status": "passed"
+        },
+        {
+          "fullName": "advanced training can select interval 0.65 → 2500ms",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment 01 random 0 uses 1000ms onsets, independent of hit time",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment 01 random 0.99 uses 3000ms onsets, independent of hit time",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment 02 random 0 uses 1000ms onsets, independent of hit time",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment 02 random 0.99 uses 3000ms onsets, independent of hit time",
+          "status": "passed"
+        },
+        {
+          "fullName": "assessment records clicks during the empty gap",
+          "status": "passed"
+        },
+        {
+          "fullName": "formal starts alternate 01 → 02 → 01 across visits, while training leaves the sequence alone",
+          "status": "passed"
+        },
+        {
+          "fullName": "training completes a full hard session with all-correct responses",
+          "status": "passed"
+        },
+        {
+          "fullName": "training completes a full hard session with mixed responses",
+          "status": "passed"
+        },
+        {
+          "fullName": "training completes a full hard session with all-wrong responses",
+          "status": "passed"
+        },
+        {
+          "fullName": "training queue failure does not write a completion flag or show the ending",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\dccsAssessment.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "STEP ended enters rule-one practice with existing assets",
+          "status": "passed"
+        },
+        {
+          "fullName": "STEP 跳過 enters rule-one practice with existing assets",
+          "status": "passed"
+        },
+        {
+          "fullName": "STEP 下一步 enters rule-one practice with existing assets",
+          "status": "passed"
+        },
+        {
+          "fullName": "copy 01 keeps its stimuli through all three practice gates and completes once",
+          "status": "passed"
+        },
+        {
+          "fullName": "copy 02 keeps its stimuli through all three practice gates and completes once",
+          "status": "passed"
+        },
+        {
+          "fullName": "the practice hand guides only the correct box and disappears as soon as an answer locks",
+          "status": "passed"
+        },
+        {
+          "fullName": "a wrong practice response resets the streak, retains practice-only logs and reveals no answer",
+          "status": "passed"
+        },
+        {
+          "fullName": "failed-audio retries cancel old callbacks, never overlap and count separately from formal trials",
+          "status": "passed"
+        },
+        {
+          "fullName": "chicken mouth follows playback and enlarges when the central stimulus is absent",
+          "status": "passed"
+        },
+        {
+          "fullName": "first-click locking and monotonic RT exclude entry, reveal and deposit, even if the wall clock changes",
+          "status": "passed"
+        },
+        {
+          "fullName": "missing stimulus pixels keep responses locked until images are actually loaded",
+          "status": "passed"
+        },
+        {
+          "fullName": "audio failure supports replay and an explicit recorded text fallback",
+          "status": "passed"
+        },
+        {
+          "fullName": "unmount cancels pending transitions and stale voice callbacks",
+          "status": "passed"
+        },
+        {
+          "fullName": "a hidden/restored page cannot advance or resubmit its completed formal response",
+          "status": "passed"
+        },
+        {
+          "fullName": "a failed formal introduction requires acknowledgment and grants no replay during formal questions",
+          "status": "passed"
+        },
+        {
+          "fullName": "classification follows metadata when targets exchange positions; practice construction leaves formal data exact",
+          "status": "passed"
+        },
+        {
+          "fullName": "opening, STEP and practice do not consume a copy; the next assessment alternates 01, 02, 01",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\assistantEmailFlow.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "parent chat calls RAG, shows sources, and mails the returned answer only when that question opts in",
+          "status": "passed"
+        },
+        {
+          "fullName": "failed parent RAG shows the connection error without replacing it with a canned answer or emailing",
+          "status": "passed"
+        },
+        {
+          "fullName": "changing children discards a late RAG answer from the previous child",
+          "status": "passed"
+        },
+        {
+          "fullName": "clinical quick questions mail the returned answer and sources, and reset the next question to opt-out",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\lib\\database.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "first participant uses the existing ownership RPC without a direct table upsert",
+          "status": "passed"
+        },
+        {
+          "fullName": "participant RPC 42501 stays pending without a direct-table fallback",
+          "status": "passed"
+        },
+        {
+          "fullName": "participant RPC PGRST301 stays pending without a direct-table fallback",
+          "status": "passed"
+        },
+        {
+          "fullName": "participant RPC NETWORK_ERROR stays pending without a direct-table fallback",
+          "status": "passed"
+        },
+        {
+          "fullName": "only a missing participant RPC (PGRST202) uses the legacy RLS path",
+          "status": "passed"
+        },
+        {
+          "fullName": "only a missing participant RPC (42883) uses the legacy RLS path",
+          "status": "passed"
+        },
+        {
+          "fullName": "an empty participant RPC acknowledgement never advances the hierarchy",
+          "status": "passed"
+        },
+        {
+          "fullName": "an account change before upload never writes under the other account",
+          "status": "passed"
+        },
+        {
+          "fullName": "research reads retain an expired-session error for reauthentication",
+          "status": "passed"
+        },
+        {
+          "fullName": "research loading isolates duplicated LB operation keys while retaining valid sessions and exact sources",
+          "status": "passed"
+        },
+        {
+          "fullName": "complete LB upload verifies every raw/derived trial and idempotently reads back",
+          "status": "passed"
+        },
+        {
+          "fullName": "complete PM upload verifies every raw/derived trial and idempotently reads back",
+          "status": "passed"
+        },
+        {
+          "fullName": "game_results insert failure never acknowledges complete and a retry fills all data",
+          "status": "passed"
+        },
+        {
+          "fullName": "research_participants upsert failure never acknowledges complete and a retry fills all data",
+          "status": "passed"
+        },
+        {
+          "fullName": "behavioral_sessions upsert failure never acknowledges complete and a retry fills all data",
+          "status": "passed"
+        },
+        {
+          "fullName": "behavioral_task_sessions upsert failure never acknowledges complete and a retry fills all data",
+          "status": "passed"
+        },
+        {
+          "fullName": "behavioral_trials upsert failure never acknowledges complete and a retry fills all data",
+          "status": "passed"
+        },
+        {
+          "fullName": "behavioral_trial_derivations upsert failure never acknowledges complete and a retry fills all data",
+          "status": "passed"
+        },
+        {
+          "fullName": "behavioral_trial_derivations update failure never acknowledges complete and a retry fills all data",
+          "status": "passed"
+        },
+        {
+          "fullName": "game_results update failure never acknowledges complete and a retry fills all data",
+          "status": "passed"
+        },
+        {
+          "fullName": "existing session survives a later main-result failure",
+          "status": "passed"
+        },
+        {
+          "fullName": "silently incomplete raw insert fails count verification; partial rows are filled on retry",
+          "status": "passed"
+        },
+        {
+          "fullName": "missing derivations are read from the complete main payload even when a session already exists",
+          "status": "passed"
+        },
+        {
+          "fullName": "content mismatches are retained and rejected rather than overwritten or falsely acknowledged",
+          "status": "passed"
+        },
+        {
+          "fullName": "a changed source answer cannot overwrite a durable main result",
+          "status": "passed"
+        },
+        {
+          "fullName": "raw history aliases cannot be changed while keeping normalized trials unchanged",
+          "status": "passed"
+        },
+        {
+          "fullName": "compare-and-set refuses to overwrite a concurrent main-result update",
+          "status": "passed"
+        },
+        {
+          "fullName": "legacy revision adoption cannot overwrite a concurrent first adoption",
+          "status": "passed"
+        },
+        {
+          "fullName": "lost initial-insert acknowledgement retries without duplicate main or trial rows",
+          "status": "passed"
+        },
+        {
+          "fullName": "legacy invalid timestamps remain in immutable raw data and use nullable occurred_at",
+          "status": "passed"
+        },
+        {
+          "fullName": "verification reads paginate beyond a server row limit",
+          "status": "passed"
+        },
+        {
+          "fullName": "zero-trial interrupted attempts still verify session, task and main result",
+          "status": "passed"
+        },
+        {
+          "fullName": "dry-run then repeatable historical repair preserves legacy keys, IDs, raw history and old versions",
+          "status": "passed"
+        },
+        {
+          "fullName": "non-guardian cannot apply a repair, and missing original trials require manual recovery",
+          "status": "passed"
+        },
+        {
+          "fullName": "real outbox integration survives partial sync and application restart, then verifies research readback",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\ariAssessment.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "copy 01 stays consistent through practice, twenty scored trials, completion and next visit",
+          "status": "passed"
+        },
+        {
+          "fullName": "copy 02 stays consistent through practice, twenty scored trials, completion and next visit",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving before formal start keeps the same copy and another child starts at 01",
+          "status": "passed"
+        },
+        {
+          "fullName": "copy 01 balances both sounds and both answer positions",
+          "status": "passed"
+        },
+        {
+          "fullName": "copy 02 balances both sounds and both answer positions",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\pmPracticeFlow.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "React StrictMode starts the memory instruction once, and selection renders do not restart narration",
+          "status": "passed"
+        },
+        {
+          "fullName": "selection and cancellation keep positions fixed; empty submit is disabled and options start unselected",
+          "status": "passed"
+        },
+        {
+          "fullName": "a wrong answer resets the streak; only two consecutive exact answers pass, and completion waits for its recording",
+          "status": "passed"
+        },
+        {
+          "fullName": "automatic instructions preserve memory timing, selections and the unhurried answer stage",
+          "status": "passed"
+        },
+        {
+          "fullName": "audio failure unlocks the practice and unmount stops narration and all pending work",
+          "status": "passed"
+        },
+        {
+          "fullName": "the two chicken frames follow actual playback, pause, buffering, stage transitions, completion and errors",
+          "status": "passed"
+        },
+        {
+          "fullName": "every practice narration has a chicken; only the scene without question pictures centers it",
+          "status": "passed"
+        },
+        {
+          "fullName": "STEP goes straight to practice; one start click after passing begins the formal five-second countdown",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\Achievement.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "all six badges show the common rule, retained award, next goal and original difficulty evidence",
+          "status": "passed"
+        },
+        {
+          "fullName": "existing legacy badges freeze permanently, stay out of new progress, and remain isolated by child",
+          "status": "passed"
+        },
+        {
+          "fullName": "finishing an assigned LB route grants exactly one persisted credit and uploads assignment evidence",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\ClinicianProfessionalWorkspace.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "six task summaries remain neutral about low performance and all task/type filters still reach the default eight-column table",
+          "status": "passed"
+        },
+        {
+          "fullName": "a failed note save keeps the draft and does not create a pretend saved note; switching patients restores the correct draft",
+          "status": "passed"
+        },
+        {
+          "fullName": "an account change clears selected patient data and ignores a late note response from the previous owner",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\ResearchToolsPresentation.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "all-task statistics show distributions for every task with visible units",
+          "status": "passed"
+        },
+        {
+          "fullName": "a single observation displays its value without drawing a box plot",
+          "status": "passed"
+        },
+        {
+          "fullName": "participant tools include personal context and a separate quality review",
+          "status": "passed"
+        },
+        {
+          "fullName": "participant tools include personal context and a separate quality review",
+          "status": "passed"
+        },
+        {
+          "fullName": "AI never silently substitutes simulations for insufficient observations",
+          "status": "passed"
+        },
+        {
+          "fullName": "adaptive research retains separate simulation and observed sections",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\ariProtocol.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "beginner keeps its identity in scoring, recommendation, and achievement evidence",
+          "status": "passed"
+        },
+        {
+          "fullName": "easy keeps its identity in scoring, recommendation, and achievement evidence",
+          "status": "passed"
+        },
+        {
+          "fullName": "medium keeps its identity in scoring, recommendation, and achievement evidence",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard keeps its identity in scoring, recommendation, and achievement evidence",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert keeps its identity in scoring, recommendation, and achievement evidence",
+          "status": "passed"
+        },
+        {
+          "fullName": "legacy normal difficulty resolves to medium for training, while formal scoring retains its original definition",
+          "status": "passed"
+        },
+        {
+          "fullName": "actual reminders and replay counts reach local/cloud clinical views and Excel in the correct units",
+          "status": "passed"
+        },
+        {
+          "fullName": "legacy records without reminder data stay unknown, and explicit empty event lists represent zero",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\temporaryGameTesting\\GameTestingMenu.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "lists six assessments, all copies, all 30 training levels, and all five hat rounds",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT 01 葡萄 opens the selected copy in isolated testing mode",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT 02 蘋果 opens the selected copy in isolated testing mode",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT 01 荷葉 opens the selected copy in isolated testing mode",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT 02 木塊 opens the selected copy in isolated testing mode",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB 01 石頭 opens the selected copy in isolated testing mode",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB 02 信箱 opens the selected copy in isolated testing mode",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS 01 褲子／襪子 opens the selected copy in isolated testing mode",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS 02 拖鞋／圍巾 opens the selected copy in isolated testing mode",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM 01 交通工具／穿戴配件 opens the selected copy in isolated testing mode",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM 02 交通工具／家具 opens the selected copy in isolated testing mode",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI 01 小豬／綿羊 opens the selected copy in isolated testing mode",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI 02 乳牛／猴子 opens the selected copy in isolated testing mode",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\srtAssessmentAudio.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "rules finish before timing starts; responses use training click feedback without extra speech",
+          "status": "passed"
+        },
+        {
+          "fullName": "intro error keeps timing paused until a successful replay",
+          "status": "passed"
+        },
+        {
+          "fullName": "intro timeout keeps timing paused until a successful replay",
+          "status": "passed"
+        },
+        {
+          "fullName": "intro rejection keeps timing paused until a successful replay",
+          "status": "passed"
+        },
+        {
+          "fullName": "02 completes with apple audio and preserves its version in the result and detailed explanation",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving during introduction cancels speech and prevents late events from starting assessment",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\AppAudio.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "/research-tools pauses existing music and stays silent after interaction and media ends",
+          "status": "passed"
+        },
+        {
+          "fullName": "/research-tools/?view=statistics pauses existing music and stays silent after interaction and media ends",
+          "status": "passed"
+        },
+        {
+          "fullName": "/research-statistics pauses existing music and stays silent after interaction and media ends",
+          "status": "passed"
+        },
+        {
+          "fullName": "/research-professional-dashboard pauses existing music and stays silent after interaction and media ends",
+          "status": "passed"
+        },
+        {
+          "fullName": "/ai-behavioral-analysis pauses existing music and stays silent after interaction and media ends",
+          "status": "passed"
+        },
+        {
+          "fullName": "/adaptive-recommendation-research pauses existing music and stays silent after interaction and media ends",
+          "status": "passed"
+        },
+        {
+          "fullName": "/longitudinal-dashboard pauses existing music and stays silent after interaction and media ends",
+          "status": "passed"
+        },
+        {
+          "fullName": "/test-srt stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/training-srt stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/test-picture-memory stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/training-picture-memory stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/test-cbt stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/training-cbt stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/test-linking-balloons stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/training-linking-balloons stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/test-ari stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/training-ari stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/test-dccs stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/training-dccs stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/result-srt stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/result-pa stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/hat-sticker-game stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "/test-srt/?gameTesting=1 stays without BGM after interaction and after video/narration end",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving a music page pauses BGM for the whole game, including when the user enables music",
+          "status": "passed"
+        },
+        {
+          "fullName": "on other pages, overlapping foreground video/audio both have to stop before music resumes",
+          "status": "passed"
+        },
+        {
+          "fullName": "manual mute is preserved after narration finishes and after returning from a game",
+          "status": "passed"
+        },
+        {
+          "fullName": "removing a playing video during navigation does not leave music stuck on the map",
+          "status": "passed"
+        },
+        {
+          "fullName": "a failed narration releases music on other pages",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\srtPractice.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "a go tap after 1.5 seconds still updates progress, and repeated taps only record one response",
+          "status": "passed"
+        },
+        {
+          "fullName": "the guided example also responds immediately, without awarding independent practice credit",
+          "status": "passed"
+        },
+        {
+          "fullName": "an unanswered practice acorn stays visible and accepts input for two seconds",
+          "status": "passed"
+        },
+        {
+          "fullName": "each two-second acorn is followed by a 500ms blank, independent of early taps",
+          "status": "passed"
+        },
+        {
+          "fullName": "tapping the example gives feedback while keeping voice cues sequential",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving during the example cancels both hand and display timers",
+          "status": "passed"
+        },
+        {
+          "fullName": "a tap hides the target immediately, while success speech waits for the original trial end",
+          "status": "passed"
+        },
+        {
+          "fullName": "missedGo plays its own correction after the response window, then retry and teaching",
+          "status": "passed"
+        },
+        {
+          "fullName": "wrongNoGo plays its own correction after the response window, then retry and teaching",
+          "status": "passed"
+        },
+        {
+          "fullName": "500ms visibility is independent from a longer response window, including late go responses",
+          "status": "passed"
+        },
+        {
+          "fullName": "two correct go trials are insufficient; no-go only succeeds after its entire response window",
+          "status": "passed"
+        },
+        {
+          "fullName": "a missed go or clicked no-go resets progress and replays only a go example between trials",
+          "status": "passed"
+        },
+        {
+          "fullName": "the practice cap pauses for adult help and offers a fresh attempt without bypassing the gate",
+          "status": "passed"
+        },
+        {
+          "fullName": "copy 01 uses matching rules, practice feedback and formal audio end to end",
+          "status": "passed"
+        },
+        {
+          "fullName": "copy 02 uses matching rules, practice feedback and formal audio end to end",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving during the automatic start speech never starts assessment later",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving during the automatic start pause never starts assessment later",
+          "status": "passed"
+        },
+        {
+          "fullName": "leaving practice stops voice playback, clears all timers and persists only an interrupted practice",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\App.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "renders the home route",
+          "status": "passed"
+        },
+        {
+          "fullName": "the app retains the suggested AI service after a family entry link navigates away",
+          "status": "passed"
+        },
+        {
+          "fullName": "typing ... opens the QA menu and non-game navigation stays inside it",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\ParentFlow.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "guardian login loads children and preserves the selected child for the next page",
+          "status": "passed"
+        },
+        {
+          "fullName": "parent login loads children and preserves the selected child for the next page",
+          "status": "passed"
+        },
+        {
+          "fullName": "continue session returns a parent to the requested results page",
+          "status": "passed"
+        },
+        {
+          "fullName": "invalid login shows a useful error and never loads children",
+          "status": "passed"
+        },
+        {
+          "fullName": "a clinician account is rejected from the parent entry",
+          "status": "passed"
+        },
+        {
+          "fullName": "results keep test and training separate, exclude incomplete attempts from totals, and switch children",
+          "status": "passed"
+        },
+        {
+          "fullName": "a cloud outage shows this child's local records with an explicit notice",
+          "status": "passed"
+        },
+        {
+          "fullName": "an older child request cannot replace the newly selected child's records",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\professional\\ProfessionalV21.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "Reward defaults to UCB1, enables all six, selects round range and formats raw tooltip",
+          "status": "passed"
+        },
+        {
+          "fullName": "sparse and incomparable results keep detail access and never create a chart",
+          "status": "passed"
+        },
+        {
+          "fullName": "zero results show a reason while three comparable valid results enable the descriptive chart",
+          "status": "passed"
+        },
+        {
+          "fullName": "quality issues group by task without putting UUID in the default row and explain LB ambiguity",
+          "status": "passed"
+        },
+        {
+          "fullName": "incomplete records retain actual planned count, compact operations and source-specific difficulty",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\pmItems.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "all 81 new assets have unique category-qualified identifiers and exclude the background",
+          "status": "passed"
+        },
+        {
+          "fullName": "a 1-object question includes every target once and caps recognition options at 12",
+          "status": "passed"
+        },
+        {
+          "fullName": "a 2-object question includes every target once and caps recognition options at 12",
+          "status": "passed"
+        },
+        {
+          "fullName": "a 3-object question includes every target once and caps recognition options at 12",
+          "status": "passed"
+        },
+        {
+          "fullName": "a 4-object question includes every target once and caps recognition options at 12",
+          "status": "passed"
+        },
+        {
+          "fullName": "a 5-object question includes every target once and caps recognition options at 12",
+          "status": "passed"
+        },
+        {
+          "fullName": "a 6-object question includes every target once and caps recognition options at 12",
+          "status": "passed"
+        },
+        {
+          "fullName": "a 7-object question includes every target once and caps recognition options at 12",
+          "status": "passed"
+        },
+        {
+          "fullName": "formal and training questions keep their category pools separate with shared unclassified objects",
+          "status": "passed"
+        },
+        {
+          "fullName": "test rejects forbidden categories [ 'food' ]",
+          "status": "passed"
+        },
+        {
+          "fullName": "test rejects forbidden categories [ 'ball' ]",
+          "status": "passed"
+        },
+        {
+          "fullName": "practice rejects forbidden categories [ 'food' ]",
+          "status": "passed"
+        },
+        {
+          "fullName": "training rejects forbidden categories [ 'car' ]",
+          "status": "passed"
+        },
+        {
+          "fullName": "training rejects forbidden categories [ 'clothes' ]",
+          "status": "passed"
+        },
+        {
+          "fullName": "training rejects forbidden categories [ 'furniture' ]",
+          "status": "passed"
+        },
+        {
+          "fullName": "test pool [ 'car', 'clothes' ] has exactly the permitted assets",
+          "status": "passed"
+        },
+        {
+          "fullName": "test pool [ 'car', 'furniture' ] has exactly the permitted assets",
+          "status": "passed"
+        },
+        {
+          "fullName": "training pool [ 'food' ] has exactly the permitted assets",
+          "status": "passed"
+        },
+        {
+          "fullName": "training pool [ 'ball' ] has exactly the permitted assets",
+          "status": "passed"
+        },
+        {
+          "fullName": "uncategorized objects are not classified as semantically similar just because they share a folder",
+          "status": "passed"
+        },
+        {
+          "fullName": "wrong selections distinguish a defined visual match, a category association, and an unrelated item",
+          "status": "passed"
+        },
+        {
+          "fullName": "similarity is checked against missed targets, not targets already recalled correctly",
+          "status": "passed"
+        },
+        {
+          "fullName": "one wrong selected object is counted once even when it resembles multiple missed targets",
+          "status": "passed"
+        },
+        {
+          "fullName": "chopsticks share a kitchen category without inheriting the spoon and fork visual group",
+          "status": "passed"
+        },
+        {
+          "fullName": "correct recall has no confusion errors and unknown ids do not acquire a category",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\pmScoring.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "speed and RT variation stay observations and do not change the primary score",
+          "status": "passed"
+        },
+        {
+          "fullName": "actual hints, unfinished clicks and supported correct responses remain distinguishable",
+          "status": "passed"
+        },
+        {
+          "fullName": "final lookalike confusion uses missed targets and survives clinical and per-trial summaries",
+          "status": "passed"
+        },
+        {
+          "fullName": "timeout upper limits do not invent an observed RT or standard deviation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\pmStimulusUsage.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "read-only selection is stable; actual category exposures determine the next version",
+          "status": "passed"
+        },
+        {
+          "fullName": "lower category exposure takes priority; equal totals alternate away from the last version",
+          "status": "passed"
+        },
+        {
+          "fullName": "food/ball training usage is separate from assessment and rejects cross-mode stimuli",
+          "status": "passed"
+        },
+        {
+          "fullName": "QA exposures stay in memory and never alter a real child's usage history",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\ai\\pmTrainingAnalyzer.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "RT and variability are retained without changing the principal score or memory recommendation",
+          "status": "passed"
+        },
+        {
+          "fullName": "recommendation uses five levels and their 2/4/5/6/7 memory ceilings",
+          "status": "passed"
+        },
+        {
+          "fullName": "speed does not affect recommendations from complete recorded trials",
+          "status": "passed"
+        },
+        {
+          "fullName": "actual prompts and click histories from unfinished trials survive without lowering completed-answer accuracy",
+          "status": "passed"
+        },
+        {
+          "fullName": "assisted completion remains distinct and blocks automatic promotion",
+          "status": "passed"
+        },
+        {
+          "fullName": "wrong selections are reported as possible visual/category confusion without making a causal impulsivity claim",
+          "status": "passed"
+        },
+        {
+          "fullName": "timeouts are censored limits and never enter reaction-time averages or variability",
+          "status": "passed"
+        },
+        {
+          "fullName": "interrupted sessions with no completed answers retain events and preserve the current level",
+          "status": "passed"
+        },
+        {
+          "fullName": "two failures reduce memory load without changing the viewing rule or answer limit",
+          "status": "passed"
+        },
+        {
+          "fullName": "legacy numeric difficulty and excessive memory counts clamp to five levels and seven objects",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\cbtProtocol.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "expert trials change visible positions even with the same random values",
+          "status": "passed"
+        },
+        {
+          "fullName": "variable training targets stay inside the board without overlapping at extreme offsets",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\clinicianExcelExport.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "JSON flattening preserves nested arrays, empty values and long strings",
+          "status": "passed"
+        },
+        {
+          "fullName": "single and combined records survive an actual XLSX round trip",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS exports actual mouse counts, time limits and reverse-rule trials",
+          "status": "passed"
+        },
+        {
+          "fullName": "professional export includes definitions and refuses to calculate changes across versions",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\config\\dccsAssessmentVersions.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "copy 01 uses its own normal/plastic stimuli and the identities printed on its boxes",
+          "status": "passed"
+        },
+        {
+          "fullName": "copy 02 uses its own normal/plastic stimuli and the identities printed on its boxes",
+          "status": "passed"
+        },
+        {
+          "fullName": "test supports only 01/02; training keeps its own hat/shirt catalog",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\ResultAccessRoute.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "authorized guardian can render only after real-user and patient checks",
+          "status": "passed"
+        },
+        {
+          "fullName": "foreign or revoked patient cannot fall back to a local private result",
+          "status": "passed"
+        },
+        {
+          "fullName": "a claimed local clinical role does not grant clinical result access",
+          "status": "passed"
+        },
+        {
+          "fullName": "failed storage isolation refuses to render retained original-owner mirrors",
+          "status": "passed"
+        },
+        {
+          "fullName": "an old pending authorization cannot reveal results after account replacement",
+          "status": "passed"
+        },
+        {
+          "fullName": "routine outbox notifications preserve an authorized result page selection",
+          "status": "passed"
+        },
+        {
+          "fullName": "sync, focus and initial-session events do not restart a pending check",
+          "status": "passed"
+        },
+        {
+          "fullName": "a hanging auth check times out and can be retried without reloading",
+          "status": "passed"
+        },
+        {
+          "fullName": "a hanging profiles request is aborted at the deadline",
+          "status": "passed"
+        },
+        {
+          "fullName": "a hanging patients request is aborted at the deadline",
+          "status": "passed"
+        },
+        {
+          "fullName": "sign-out immediately blocks an authorized page and ignores a late request",
+          "status": "passed"
+        },
+        {
+          "fullName": "focus rechecks an older grant and respects revoked patient access",
+          "status": "passed"
+        },
+        {
+          "fullName": "only recovered isolation restarts a storage-blocked check",
+          "status": "passed"
+        },
+        {
+          "fullName": "navigating to another patient cannot reuse the previous route grant",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\lbClinicalMetrics.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "LB actual reminder counts survive normalization and both local and uploaded clinical records",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB does not invent reminder counts from legacy hintShown click rows",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\AssistantEmailControls.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "each question independently defaults to opt-out; choosing once sends only that question and answer",
+          "status": "passed"
+        },
+        {
+          "fullName": "failed delivery keeps the answer available and retries the identical record",
+          "status": "passed"
+        },
+        {
+          "fullName": "expired or switched account cannot send a previous account's record",
+          "status": "passed"
+        },
+        {
+          "fullName": "changing the patient clears opt-in and failed-delivery retry records",
+          "status": "passed"
+        },
+        {
+          "fullName": "sign-out clears a chosen option and disables email until login",
+          "status": "passed"
+        },
+        {
+          "fullName": "anonymous sessions cannot select automatic delivery",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\research\\ResearchDataExports.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "preview and Excel exports follow the current scope and preserve acquisition values",
+          "status": "passed"
+        },
+        {
+          "fullName": "missing raw data disables trial export while keeping field documentation available",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\temporaryGameTesting\\HatTesting.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "directly plays hat round five, previews a reward and never changes real collections",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\registration.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "parent registration with an immediate session saves the profile and enters child selection",
+          "status": "passed"
+        },
+        {
+          "fullName": "registration without a session does not write protected profile data or navigate",
+          "status": "passed"
+        },
+        {
+          "fullName": "registration without a session does not write protected profile data or navigate",
+          "status": "passed"
+        },
+        {
+          "fullName": "a thrown signup network error restores the registration form",
+          "status": "passed"
+        },
+        {
+          "fullName": "a rejected signup does not enter the system",
+          "status": "passed"
+        },
+        {
+          "fullName": "a profile write failure keeps the parent informed instead of navigating",
+          "status": "passed"
+        },
+        {
+          "fullName": "clinician signup enters the application form without granting clinician access",
+          "status": "passed"
+        },
+        {
+          "fullName": "clinician signup without a session keeps protected application data unread",
+          "status": "passed"
+        },
+        {
+          "fullName": "an existing pending clinician application still requires administrator review",
+          "status": "passed"
+        },
+        {
+          "fullName": "auth callbacks return synchronously and defer protected queries until after the auth lock",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\config\\lbAssessmentConfig.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "test 01 keeps practice and assessment in the same stimulus family",
+          "status": "passed"
+        },
+        {
+          "fullName": "test 02 keeps practice and assessment in the same stimulus family",
+          "status": "passed"
+        },
+        {
+          "fullName": "the assessment catalog excludes training and landmark",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\research\\ResearchStudioUI.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "table sorting and searching operate on display copies and retain missing observations",
+          "status": "passed"
+        },
+        {
+          "fullName": "drawer traps keyboard focus, closes with Escape and restores the invoking control",
+          "status": "passed"
+        },
+        {
+          "fullName": "model progress reports observed participant readiness and never presents it as accuracy",
+          "status": "passed"
+        },
+        {
+          "fullName": "record details expose the existing trial-level fields without adding values",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\GameMenuPage.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "getTrainingRoute routes srt stages to their own training page",
+          "status": "passed"
+        },
+        {
+          "fullName": "getTrainingRoute routes ari stages to their own training page",
+          "status": "passed"
+        },
+        {
+          "fullName": "getTrainingRoute routes pm stages to their own training page",
+          "status": "passed"
+        },
+        {
+          "fullName": "getTrainingRoute routes cbt stages to their own training page",
+          "status": "passed"
+        },
+        {
+          "fullName": "getTrainingRoute routes dccs stages to their own training page",
+          "status": "passed"
+        },
+        {
+          "fullName": "getTrainingRoute routes lb stages to their own training page",
+          "status": "passed"
+        },
+        {
+          "fullName": "getTrainingRoute supports legacy stages that only contain a short task name",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\ClinicianLoginPage.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "expired login replaces only the local session, preserves pending results and resumes research after sign-in",
+          "status": "passed"
+        },
+        {
+          "fullName": "sign-in waits for old local-session cleanup to finish",
+          "status": "passed"
+        },
+        {
+          "fullName": "a rejected stored refresh token leaves a usable sign-in form with an explanation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\ClinicianAiConnectionFlow.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "a Pages share link keeps its destination through login and requires confirmation before sending",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\ResultSyncStatus.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "the quota alert remains until retry succeeds",
+          "status": "passed"
+        },
+        {
+          "fullName": "a display cache failure explains that the original result is retained",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\professional\\ProfessionalWorkspaceContext.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "shared selection and drafts survive child remounts but clear on identity change",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\research\\ResearchDataIntegrity.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "UI redesign preserves statistics, longitudinal results and exact export bytes for P1 / ALL",
+          "status": "passed"
+        },
+        {
+          "fullName": "UI redesign preserves statistics, longitudinal results and exact export bytes for P2 / ARI",
+          "status": "passed"
+        },
+        {
+          "fullName": "UI redesign preserves statistics, longitudinal results and exact export bytes for ALL / PM",
+          "status": "passed"
+        },
+        {
+          "fullName": "P0 PM timeout provenance is exported additively without mutating source inputs",
+          "status": "passed"
+        },
+        {
+          "fullName": "UI redesign preserves seeded model and every strategy simulation result",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\ResearchToolsRouting.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "legacy research-statistics bookmarks resolve to their integrated tab",
+          "status": "passed"
+        },
+        {
+          "fullName": "legacy ai-behavioral-analysis bookmarks resolve to their integrated tab",
+          "status": "passed"
+        },
+        {
+          "fullName": "legacy adaptive-recommendation-research bookmarks resolve to their integrated tab",
+          "status": "passed"
+        },
+        {
+          "fullName": "legacy longitudinal-dashboard bookmarks resolve to their integrated tab",
+          "status": "passed"
+        },
+        {
+          "fullName": "legacy research-professional-dashboard bookmarks resolve to their integrated tab",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\CBTReadyCountdown.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "shows every number for a full second and completes once in StrictMode",
+          "status": "passed"
+        },
+        {
+          "fullName": "uses the latest callback without restarting and cancels on unmount",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\clinician\\ClinicianDashboardShell.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "dashboard header delegates actions to its controller",
+          "status": "passed"
+        },
+        {
+          "fullName": "add-patient modal preserves form and submit contracts",
+          "status": "passed"
+        },
+        {
+          "fullName": "overview components render cached-data notice and all metrics",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\research\\ResearchWorkspaceContext.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "refresh_token_not_found opens reauthentication instead of a database permission error",
+          "status": "passed"
+        },
+        {
+          "fullName": "refresh_token_already_used opens reauthentication instead of a database permission error",
+          "status": "passed"
+        },
+        {
+          "fullName": "session_expired opens reauthentication instead of a database permission error",
+          "status": "passed"
+        },
+        {
+          "fullName": "a missing session opens reauthentication",
+          "status": "passed"
+        },
+        {
+          "fullName": "expired research requests also open reauthentication",
+          "status": "passed"
+        },
+        {
+          "fullName": "a transient failure keeps the user signed in and can be retried",
+          "status": "passed"
+        },
+        {
+          "fullName": "signing out invalidates an in-flight load before it can expose results",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\AssistantConnectionSettings.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "shows a suggested destination for confirmation and preserves the current route",
+          "status": "passed"
+        },
+        {
+          "fullName": "invalid destinations are rejected without changing API routing",
+          "status": "passed"
+        },
+        {
+          "fullName": "an unconfigured Pages website opens the settings and explains how to connect",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\trainingPersistence.integration.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "SRT real training persistence pipeline offline completion survives sync restart and uploads the same trials and IDs",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT real training persistence pipeline failed and partially acknowledged uploads retain the source until verified retry",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT real training persistence pipeline duplicate save awards once; a zero-star replay replaces only its own stage",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT real training persistence pipeline interrupted attempt preserves trials without advancing progress or awarding coins",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT real training persistence pipeline quota failure retries the complete save with stable IDs, progress, mirrors and one reward",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT real training persistence pipeline display-cache failure retries after upload without re-awarding or replacing a newer attempt",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT real training persistence pipeline account switch cannot upload or expose the original child's result under another guardian",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT real training persistence pipeline quota during the reward write resumes the completion effects after the result is durable",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT real training persistence pipeline a failed recommendation outcome retains the verified acquisition until outcome retry succeeds",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM real training persistence pipeline offline completion survives sync restart and uploads the same trials and IDs",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM real training persistence pipeline failed and partially acknowledged uploads retain the source until verified retry",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM real training persistence pipeline duplicate save awards once; a zero-star replay replaces only its own stage",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM real training persistence pipeline interrupted attempt preserves trials without advancing progress or awarding coins",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM real training persistence pipeline quota failure retries the complete save with stable IDs, progress, mirrors and one reward",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM real training persistence pipeline display-cache failure retries after upload without re-awarding or replacing a newer attempt",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM real training persistence pipeline account switch cannot upload or expose the original child's result under another guardian",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM real training persistence pipeline quota during the reward write resumes the completion effects after the result is durable",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM real training persistence pipeline a failed recommendation outcome retains the verified acquisition until outcome retry succeeds",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT real training persistence pipeline offline completion survives sync restart and uploads the same trials and IDs",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT real training persistence pipeline failed and partially acknowledged uploads retain the source until verified retry",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT real training persistence pipeline duplicate save awards once; a zero-star replay replaces only its own stage",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT real training persistence pipeline interrupted attempt preserves trials without advancing progress or awarding coins",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT real training persistence pipeline quota failure retries the complete save with stable IDs, progress, mirrors and one reward",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT real training persistence pipeline display-cache failure retries after upload without re-awarding or replacing a newer attempt",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT real training persistence pipeline account switch cannot upload or expose the original child's result under another guardian",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT real training persistence pipeline quota during the reward write resumes the completion effects after the result is durable",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT real training persistence pipeline a failed recommendation outcome retains the verified acquisition until outcome retry succeeds",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS real training persistence pipeline offline completion survives sync restart and uploads the same trials and IDs",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS real training persistence pipeline failed and partially acknowledged uploads retain the source until verified retry",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS real training persistence pipeline duplicate save awards once; a zero-star replay replaces only its own stage",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS real training persistence pipeline interrupted attempt preserves trials without advancing progress or awarding coins",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS real training persistence pipeline quota failure retries the complete save with stable IDs, progress, mirrors and one reward",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS real training persistence pipeline display-cache failure retries after upload without re-awarding or replacing a newer attempt",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS real training persistence pipeline account switch cannot upload or expose the original child's result under another guardian",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS real training persistence pipeline quota during the reward write resumes the completion effects after the result is durable",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS real training persistence pipeline a failed recommendation outcome retains the verified acquisition until outcome retry succeeds",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI real training persistence pipeline offline completion survives sync restart and uploads the same trials and IDs",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI real training persistence pipeline failed and partially acknowledged uploads retain the source until verified retry",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI real training persistence pipeline duplicate save awards once; a zero-star replay replaces only its own stage",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI real training persistence pipeline interrupted attempt preserves trials without advancing progress or awarding coins",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI real training persistence pipeline quota failure retries the complete save with stable IDs, progress, mirrors and one reward",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI real training persistence pipeline display-cache failure retries after upload without re-awarding or replacing a newer attempt",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI real training persistence pipeline account switch cannot upload or expose the original child's result under another guardian",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI real training persistence pipeline quota during the reward write resumes the completion effects after the result is durable",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI real training persistence pipeline a failed recommendation outcome retains the verified acquisition until outcome retry succeeds",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB real training persistence pipeline offline completion survives sync restart and uploads the same trials and IDs",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB real training persistence pipeline failed and partially acknowledged uploads retain the source until verified retry",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB real training persistence pipeline duplicate save awards once; a zero-star replay replaces only its own stage",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB real training persistence pipeline interrupted attempt preserves trials without advancing progress or awarding coins",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB real training persistence pipeline quota failure retries the complete save with stable IDs, progress, mirrors and one reward",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB real training persistence pipeline display-cache failure retries after upload without re-awarding or replacing a newer attempt",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB real training persistence pipeline account switch cannot upload or expose the original child's result under another guardian",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB real training persistence pipeline quota during the reward write resumes the completion effects after the result is durable",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB real training persistence pipeline a failed recommendation outcome retains the verified acquisition until outcome retry succeeds",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\explainability\\__tests__\\explainability.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "global and individual explanations are derived from the selected model",
+          "status": "passed"
+        },
+        {
+          "fullName": "linear individual contributions reproduce the prediction scale",
+          "status": "passed"
+        },
+        {
+          "fullName": "fold stability is disclosed rather than hidden",
+          "status": "passed"
+        },
+        {
+          "fullName": "human-readable explanation remains non-diagnostic",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\research\\ResearchPresentation.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "critical rules require explicit acknowledgement and a changed observation needs acknowledgement again",
+          "status": "passed"
+        },
+        {
+          "fullName": "unvalidated rules cannot create a critical alert or acknowledgement control",
+          "status": "passed"
+        },
+        {
+          "fullName": "dark mode persists when another research page mounts",
+          "status": "passed"
+        },
+        {
+          "fullName": "accuracy charts use a complete percentage scale and preserve invalid observations as gaps",
+          "status": "passed"
+        },
+        {
+          "fullName": "generated summaries express rate differences as percentage points and disclose missing current values",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\dccsTrainingProtocol.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "wind starts after calm time and stays active until the trial resets it",
+          "status": "passed"
+        },
+        {
+          "fullName": "legacy IDs and out-of-range routes resolve to the five supported levels",
+          "status": "passed"
+        },
+        {
+          "fullName": "analysis recommendations for beginner stay within the five levels",
+          "status": "passed"
+        },
+        {
+          "fullName": "analysis recommendations for easy stay within the five levels",
+          "status": "passed"
+        },
+        {
+          "fullName": "analysis recommendations for medium stay within the five levels",
+          "status": "passed"
+        },
+        {
+          "fullName": "analysis recommendations for hard stay within the five levels",
+          "status": "passed"
+        },
+        {
+          "fullName": "analysis recommendations for expert stay within the five levels",
+          "status": "passed"
+        },
+        {
+          "fullName": "actual hints, including zero, survive unified payloads and clinical fallbacks",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\lib\\behavioralRepairSafety.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "historical repair defaults to read-only and exposes a frozen source/identity plan",
+          "status": "passed"
+        },
+        {
+          "fullName": "dryRun false without environment and per-result authorization never queries or writes",
+          "status": "passed"
+        },
+        {
+          "fullName": "known production target is blocked even with every confirmation",
+          "status": "passed"
+        },
+        {
+          "fullName": "ambiguous dryRun null never implies permission to write",
+          "status": "passed"
+        },
+        {
+          "fullName": "ambiguous dryRun 0 never implies permission to write",
+          "status": "passed"
+        },
+        {
+          "fullName": "ambiguous dryRun \"false\" never implies permission to write",
+          "status": "passed"
+        },
+        {
+          "fullName": "unconfirmed or mismatched client target cannot write",
+          "status": "passed"
+        },
+        {
+          "fullName": "ordinary historical IDs cannot be applied in P0-B even on an isolated client",
+          "status": "passed"
+        },
+        {
+          "fullName": "missing and stale reviewed plans stop before the first mutation",
+          "status": "passed"
+        },
+        {
+          "fullName": "a frozen plan supplies missing technical IDs, survives retries and leaves main history/status unchanged",
+          "status": "passed"
+        },
+        {
+          "fullName": "raw conflicts stop repair without overwriting acquired answers",
+          "status": "passed"
+        },
+        {
+          "fullName": "declared source count and current processing version are both checked",
+          "status": "passed"
+        },
+        {
+          "fullName": "a source changed during a repair is never acknowledged as verified",
+          "status": "passed"
+        },
+        {
+          "fullName": "missing historical start time stays null instead of being fabricated from finish time",
+          "status": "passed"
+        },
+        {
+          "fullName": "ART is preserved for reading, never guessed to be ARI",
+          "status": "passed"
+        },
+        {
+          "fullName": "SSG is preserved for reading, never guessed to be ARI",
+          "status": "passed"
+        },
+        {
+          "fullName": "DPT is preserved for reading, never guessed to be ARI",
+          "status": "passed"
+        },
+        {
+          "fullName": "UNKNOWN is preserved for reading, never guessed to be ARI",
+          "status": "passed"
+        },
+        {
+          "fullName": "current code CBT has one explicit storage mapping",
+          "status": "passed"
+        },
+        {
+          "fullName": "current code PM has one explicit storage mapping",
+          "status": "passed"
+        },
+        {
+          "fullName": "current code SRT has one explicit storage mapping",
+          "status": "passed"
+        },
+        {
+          "fullName": "current code ARI has one explicit storage mapping",
+          "status": "passed"
+        },
+        {
+          "fullName": "current code LB has one explicit storage mapping",
+          "status": "passed"
+        },
+        {
+          "fullName": "current code DCCS has one explicit storage mapping",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\ProtectedRouteRecovery.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "an expired initial session opens reauthentication",
+          "status": "passed"
+        },
+        {
+          "fullName": "an earlier profile response cannot reopen a page after sign-out",
+          "status": "passed"
+        },
+        {
+          "fullName": "auth event queries run after the callback returns and a stale account response is ignored",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\rewardPresentation.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "all six strategies map by version and actual round with correct raw summary values",
+          "status": "passed"
+        },
+        {
+          "fullName": "invalid reward null is retained in source and becomes a chart gap, never clamped or averaged",
+          "status": "passed"
+        },
+        {
+          "fullName": "invalid reward NaN is retained in source and becomes a chart gap, never clamped or averaged",
+          "status": "passed"
+        },
+        {
+          "fullName": "invalid reward Infinity is retained in source and becomes a chart gap, never clamped or averaged",
+          "status": "passed"
+        },
+        {
+          "fullName": "invalid reward -0.2 is retained in source and becomes a chart gap, never clamped or averaged",
+          "status": "passed"
+        },
+        {
+          "fullName": "invalid reward 1.2 is retained in source and becomes a chart gap, never clamped or averaged",
+          "status": "passed"
+        },
+        {
+          "fullName": "invalid reward \"\" is retained in source and becomes a chart gap, never clamped or averaged",
+          "status": "passed"
+        },
+        {
+          "fullName": "invalid reward false is retained in source and becomes a chart gap, never clamped or averaged",
+          "status": "passed"
+        },
+        {
+          "fullName": "invalid reward [] is retained in source and becomes a chart gap, never clamped or averaged",
+          "status": "passed"
+        },
+        {
+          "fullName": "numeric strings are disclosed and policy mismatches are excluded rather than mislabeled",
+          "status": "passed"
+        },
+        {
+          "fullName": "summary sample SD and cumulative Reward match a known sequence without rounding source values",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\resultManager.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "failed durable queue cannot award coins or advance a stage",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB keeps its official finalScore and averageReactionTime in the saved summary",
+          "status": "passed"
+        },
+        {
+          "fullName": "explicit CBT accuracyPercent supplies percent without guessing legacy ratio units",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT variability, actual hints and interval protocol reach the unified clinical payload",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT reminder and playback-click events reach the clinical payload independently",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM actual prompts, confusion associations and click history reach the unified payload",
+          "status": "passed"
+        },
+        {
+          "fullName": "retrying a completed attempt reuses result and behavioral IDs for cloud upsert",
+          "status": "passed"
+        },
+        {
+          "fullName": "new attempts, children and modes each keep their own result",
+          "status": "passed"
+        },
+        {
+          "fullName": "same raw object without timestamps can be retried without duplicating",
+          "status": "passed"
+        },
+        {
+          "fullName": "retrying a failed display cache restores history without repeating rewards or queuing",
+          "status": "passed"
+        },
+        {
+          "fullName": "display quota failure reports storage risk after durable queuing instead of hiding it",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\resetTestRecords.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "resetTestRecords removes every CBT key used by the test page and test map",
+          "status": "passed"
+        },
+        {
+          "fullName": "resetTestRecords removes only the selected child's unified test history",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\reproducibility\\__tests__\\experimentRegistry.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "registry requires complete reproducibility metadata",
+          "status": "passed"
+        },
+        {
+          "fullName": "registry exports both CSV and structured JSON",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\achievementProtocol.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "SRT uses the same 80-percent rule and allows original hints",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM uses the same 80-percent rule and allows original hints",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT uses the same 80-percent rule and allows original hints",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI uses the same 80-percent rule and allows original hints",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS uses the same 80-percent rule and allows original hints",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB uses the same 80-percent rule and allows original hints",
+          "status": "passed"
+        },
+        {
+          "fullName": "ineligible result {\"accuracy\":79.99} does not change permanent progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "ineligible result {\"accuracy\":null} does not change permanent progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "ineligible result {\"accuracy\":101} does not change permanent progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "ineligible result {\"mode\":\"test\"} does not change permanent progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "ineligible result {\"completed\":false,\"accuracy\":100} does not change permanent progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "ineligible result {} does not change permanent progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "ineligible result {\"status\":\"interrupted\"} does not change permanent progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "ineligible result {\"totalTrials\":0} does not change permanent progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "ineligible result {\"difficulty\":\"hard\"} does not change permanent progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "ineligible result {} does not change permanent progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "ineligible result {} does not change permanent progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "ineligible result {} does not change permanent progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "ineligible result {\"achievementAssignment\":null} does not change permanent progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "ineligible result {\"finishedAt\":\"bad-date\"} does not change permanent progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "ratio accuracy, literal one percent and clinician assignment keep their intended meanings",
+          "status": "passed"
+        },
+        {
+          "fullName": "one credit per game per Taipei day, isolated by child, with retry deduplication",
+          "status": "passed"
+        },
+        {
+          "fullName": "all five tiers unlock at 1/3/6/10/15 and remain after later failure, difficulty reduction, or old-history eviction",
+          "status": "passed"
+        },
+        {
+          "fullName": "legacy owned levels freeze once and remain in their child's collection",
+          "status": "passed"
+        },
+        {
+          "fullName": "QA records never grant achievements or persist state",
+          "status": "passed"
+        },
+        {
+          "fullName": "assignment evidence distinguishes the training plan, clinical assignment, recommendation, default and manual practice",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\resultSync.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "a failed durable write retries the original result and clears only its own warning",
+          "status": "passed"
+        },
+        {
+          "fullName": "a verified upload frees space and automatically retries an unsaved result",
+          "status": "passed"
+        },
+        {
+          "fullName": "temporary game testing cannot execute real pending storage retries",
+          "status": "passed"
+        },
+        {
+          "fullName": "a successful outbox write cannot hide an outstanding cache failure",
+          "status": "passed"
+        },
+        {
+          "fullName": "a delayed cache retry receives the verified cloud acknowledgement",
+          "status": "passed"
+        },
+        {
+          "fullName": "denied lock inspection falls back to heartbeats without reporting a storage failure",
+          "status": "passed"
+        },
+        {
+          "fullName": "cache retries wait for their original account and cannot write into another account",
+          "status": "passed"
+        },
+        {
+          "fullName": "offline records persist; the online event automatically uploads the same ID",
+          "status": "passed"
+        },
+        {
+          "fullName": "failed and unauthenticated uploads remain pending while other records succeed",
+          "status": "passed"
+        },
+        {
+          "fullName": "pending attempts survive reopening and wait for their original account",
+          "status": "passed"
+        },
+        {
+          "fullName": "account changes archive display mirrors, preserve outbox and restore the original account",
+          "status": "passed"
+        },
+        {
+          "fullName": "initial same-account session retains mirrors and legacy unassigned mirrors are kept privately",
+          "status": "passed"
+        },
+        {
+          "fullName": "a second tab isolates its session mirrors even after another tab changed the shared owner",
+          "status": "passed"
+        },
+        {
+          "fullName": "a mirror removed by another tab cannot overwrite its saved archive with null",
+          "status": "passed"
+        },
+        {
+          "fullName": "unbound offline records upload only after the database verifies the child's guardian",
+          "status": "passed"
+        },
+        {
+          "fullName": "an older upload cannot remove a newer completion of the same attempt",
+          "status": "passed"
+        },
+        {
+          "fullName": "recovery preserves answers and marks abandoned drafts interrupted without unlocking tests",
+          "status": "passed"
+        },
+        {
+          "fullName": "live attempts, including a background tab holding a lock, are not recovered",
+          "status": "passed"
+        },
+        {
+          "fullName": "pending records are not limited to the 200-record display history",
+          "status": "passed"
+        },
+        {
+          "fullName": "storage failure is reported and never treated as a successful local save",
+          "status": "passed"
+        },
+        {
+          "fullName": "a damaged outbox entry is preserved while valid records still upload",
+          "status": "passed"
+        },
+        {
+          "fullName": "a partial or unverified acknowledgement retains the durable source: {\"id\":\"attempt-1\"}",
+          "status": "passed"
+        },
+        {
+          "fullName": "a partial or unverified acknowledgement retains the durable source: {\"id\":\"attempt-1\",\"syncState\":{\"gameResult\":\"saved\",\"researchHierarchy\":\"pending\",\"expectedTrialCount\":1,\"verifiedTrialCount\":0}}",
+          "status": "passed"
+        },
+        {
+          "fullName": "a partial or unverified acknowledgement retains the durable source: {\"id\":\"attempt-1\",\"syncState\":{\"gameResult\":\"saved\",\"researchHierarchy\":\"verified\",\"expectedTrialCount\":1,\"verifiedTrialCount\":0}}",
+          "status": "passed"
+        },
+        {
+          "fullName": "partial failure state survives restart without clearing raw answers",
+          "status": "passed"
+        },
+        {
+          "fullName": "expanded legacy aliases stay private and return without retaining duplicate archive copies",
+          "status": "passed"
+        },
+        {
+          "fullName": "old uncovered aliases require explicit ownership; ambiguous history is retained unassigned",
+          "status": "passed"
+        },
+        {
+          "fullName": "failed account archival blocks result rendering and retains raw pending data for the original owner",
+          "status": "passed"
+        },
+        {
+          "fullName": "denied storage reads are reported even after the outbox has drained",
+          "status": "passed"
+        },
+        {
+          "fullName": "different archived history is retained exactly when a new active history is archived and acknowledged",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\ml\\__tests__\\pipeline.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "regression baselines produce grouped CV metrics",
+          "status": "passed"
+        },
+        {
+          "fullName": "classification reports distribution and required metrics",
+          "status": "passed"
+        },
+        {
+          "fullName": "synthetic experiments are rejected by persistent research tracking",
+          "status": "passed"
+        },
+        {
+          "fullName": "classification refuses a one-class target",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\pages\\ModeSelectPage.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "getRecommendedGameIdFromDecision maps the adaptive recommendation task to a selectable game id",
+          "status": "passed"
+        },
+        {
+          "fullName": "getRecommendedGameIdFromDecision rejects missing or unsupported recommendation tasks",
+          "status": "passed"
+        },
+        {
+          "fullName": "saveTrainingSettings stores one compact canonical copy in each storage",
+          "status": "passed"
+        },
+        {
+          "fullName": "saveTrainingSettings does not throw when both storage quotas are exceeded",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\ProtectedRoute.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "isAllowedRole accepts configured roles without depending on casing or whitespace",
+          "status": "passed"
+        },
+        {
+          "fullName": "isAllowedRole rejects missing and non-clinical roles",
+          "status": "passed"
+        },
+        {
+          "fullName": "isAllowedRole allows any authenticated role when no role restriction is configured",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\dccsCardUtils.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "normalizes DCCS asset identifiers",
+          "status": "passed"
+        },
+        {
+          "fullName": "arranges targets and resolves their side",
+          "status": "passed"
+        },
+        {
+          "fullName": "selects unique card identities and color-type pairs",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\lbAssessmentVersion.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "formal use alternates 01/02 independently for each child; reading never consumes a copy",
+          "status": "passed"
+        },
+        {
+          "fullName": "QA alternation never advances the saved version of a real child",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\srtPracticeAudio.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "audio ended always releases the practice flow and cleans up",
+          "status": "passed"
+        },
+        {
+          "fullName": "audio error always releases the practice flow and cleans up",
+          "status": "passed"
+        },
+        {
+          "fullName": "audio timeout always releases the practice flow and cleans up",
+          "status": "passed"
+        },
+        {
+          "fullName": "audio rejection always releases the practice flow and cleans up",
+          "status": "passed"
+        },
+        {
+          "fullName": "audio abort always releases the practice flow and cleans up",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\cbtScoring.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "scoring and recommendations use five levels with the requested sequence ceilings",
+          "status": "passed"
+        },
+        {
+          "fullName": "early clicks remain timing events and do not change correct-answer scoring or imply impulsivity",
+          "status": "passed"
+        },
+        {
+          "fullName": "actual prompt totals include unfinished trials without counting them as failed answers",
+          "status": "passed"
+        },
+        {
+          "fullName": "an interrupted session with only event records preserves medical evidence",
+          "status": "passed"
+        },
+        {
+          "fullName": "wrong-answer hints mark assisted completion even if older booleans say no hint",
+          "status": "passed"
+        },
+        {
+          "fullName": "missing response times are not converted to zero-speed measurements",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\srtPracticeProtocol.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "practice uses a two-second display and response window followed by a half-second blank",
+          "status": "passed"
+        },
+        {
+          "fullName": "practice has three go and one no-go per shuffled block (seed 0)",
+          "status": "passed"
+        },
+        {
+          "fullName": "practice has three go and one no-go per shuffled block (seed 0.25)",
+          "status": "passed"
+        },
+        {
+          "fullName": "practice has three go and one no-go per shuffled block (seed 0.5)",
+          "status": "passed"
+        },
+        {
+          "fullName": "practice has three go and one no-go per shuffled block (seed 0.99)",
+          "status": "passed"
+        },
+        {
+          "fullName": "practice order varies instead of presenting a fixed rule sequence",
+          "status": "passed"
+        },
+        {
+          "fullName": "two correct go trials alone cannot pass; a mistake resets the streak but preserves independently demonstrated rules",
+          "status": "passed"
+        },
+        {
+          "fullName": "practice persistence only writes a child-scoped practice key",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\lbPracticeAudio.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "a 13.49-second copy guide plays past the old 12-second cutoff and finishes on ended",
+          "status": "passed"
+        },
+        {
+          "fullName": "duration-based fallback still releases controls and abort removes metadata listeners",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\ai\\lbTrainingAnalyzer.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "LB recommendation 1 selects one fixed protocol rather than adding a second assistance scale",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB recommendation 2 selects one fixed protocol rather than adding a second assistance scale",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB recommendation 3 selects one fixed protocol rather than adding a second assistance scale",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB recommendation 4 selects one fixed protocol rather than adding a second assistance scale",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB recommendation 5 selects one fixed protocol rather than adding a second assistance scale",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\recommendation\\__tests__\\onlineRecommendation.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "online recommendation adapters normalizes percentage accuracy and builds per-task history",
+          "status": "passed"
+        },
+        {
+          "fullName": "online recommendation adapters converts a unified result into a bounded reward outcome",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\temporaryGameTesting\\runtime.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "normal play continues using browser storage",
+          "status": "passed"
+        },
+        {
+          "fullName": "copy selection survives a marked URL refresh and rejects unknown copies",
+          "status": "passed"
+        },
+        {
+          "fullName": "QA isolates writes, deletions, identity and result synchronization from both real stores",
+          "status": "passed"
+        },
+        {
+          "fullName": "refreshing a marked game URL retains QA isolation without storing a mode flag",
+          "status": "passed"
+        },
+        {
+          "fullName": "the ... shortcut ignores form input, held keys, modifiers and interrupted sequences",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\dccsAssessmentVersion.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "copy selection is stable before formal use and alternates independently for each child",
+          "status": "passed"
+        },
+        {
+          "fullName": "QA copy history stays in memory and cannot change a real child's saved version",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\researchDashboard\\__tests__\\readableExports.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "CBT exposes the actual acquisition answers without filling from derived trials",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM exposes the actual acquisition answers without filling from derived trials",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT exposes the actual acquisition answers without filling from derived trials",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI exposes the actual acquisition answers without filling from derived trials",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB exposes the actual acquisition answers without filling from derived trials",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS exposes the actual acquisition answers without filling from derived trials",
+          "status": "passed"
+        },
+        {
+          "fullName": "false, zero, versions and sequence values survive CSV export and source bytes stay unchanged",
+          "status": "passed"
+        },
+        {
+          "fullName": "unavailable raw trials remain absent and task fields have separate documented columns",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\recommendation\\__tests__\\policies.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "Random recommends only an allowed action and accepts feedback",
+          "status": "passed"
+        },
+        {
+          "fullName": "Rule-based recommends only an allowed action and accepts feedback",
+          "status": "passed"
+        },
+        {
+          "fullName": "Epsilon-Greedy recommends only an allowed action and accepts feedback",
+          "status": "passed"
+        },
+        {
+          "fullName": "UCB1 recommends only an allowed action and accepts feedback",
+          "status": "passed"
+        },
+        {
+          "fullName": "Thompson Sampling recommends only an allowed action and accepts feedback",
+          "status": "passed"
+        },
+        {
+          "fullName": "Contextual Bandit recommends only an allowed action and accepts feedback",
+          "status": "passed"
+        },
+        {
+          "fullName": "rule baseline prioritizes lower-performing task and adjusts one level",
+          "status": "passed"
+        },
+        {
+          "fullName": "UCB explores every task arm before exploitation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\researchStudioPresentation.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "display aliases are independent of load order and never renumber existing participants",
+          "status": "passed"
+        },
+        {
+          "fullName": "quality counts keep sample units distinct and unknown source counts unavailable",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\features\\__tests__\\featurePipeline.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "general feature edge cases empty trials",
+          "status": "passed"
+        },
+        {
+          "fullName": "general feature edge cases single trial",
+          "status": "passed"
+        },
+        {
+          "fullName": "general feature edge cases all correct",
+          "status": "passed"
+        },
+        {
+          "fullName": "general feature edge cases all incorrect",
+          "status": "passed"
+        },
+        {
+          "fullName": "general feature edge cases extreme RT remains if quality layer marks it valid",
+          "status": "passed"
+        },
+        {
+          "fullName": "general feature edge cases missing RT does not become zero",
+          "status": "passed"
+        },
+        {
+          "fullName": "general feature edge cases interrupted session produces no analytical trials",
+          "status": "passed"
+        },
+        {
+          "fullName": "general feature edge cases duplicated and invalid trials are excluded, not removed from quality counts",
+          "status": "passed"
+        },
+        {
+          "fullName": "temporal and speed-accuracy features preserve their base variables",
+          "status": "passed"
+        },
+        {
+          "fullName": "participant cross-task dataset prefixes features and excludes identity bridge",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\cbtClinicalMetrics.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "medical CBT event counts survive unified payloads and preserve zero values",
+          "status": "passed"
+        },
+        {
+          "fullName": "trial-only medical results retain hint totals without conflating early clicks with answer errors",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\components\\TrainingAccessRoute.test.jsx",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "a query cannot bypass the previous-stage completion requirement",
+          "status": "passed"
+        },
+        {
+          "fullName": "rejects manipulated stage or difficulty ?stage=unknown&level=1",
+          "status": "passed"
+        },
+        {
+          "fullName": "rejects manipulated stage or difficulty ?stage=first&level=5",
+          "status": "passed"
+        },
+        {
+          "fullName": "rejects manipulated stage or difficulty ?stage=first&level=1&difficulty=expert",
+          "status": "passed"
+        },
+        {
+          "fullName": "rejects another task and another child's plan",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\dccsAssessmentAudio.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "replacing a clip removes old handlers and callbacks, and completion fires only once",
+          "status": "passed"
+        },
+        {
+          "fullName": "a rejected play is reported once and cannot advance into a question",
+          "status": "passed"
+        },
+        {
+          "fullName": "stalled clips have a bounded watchdog and explicit stop cancels it",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\recommendation\\__tests__\\safetyRewardSimulation.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "allowed boundary prevents lowest-to-highest jumps",
+          "status": "passed"
+        },
+        {
+          "fullName": "decision log contains policy, context, action and reward version",
+          "status": "passed"
+        },
+        {
+          "fullName": "reward versions produce auditable bounded rewards",
+          "status": "passed"
+        },
+        {
+          "fullName": "simulation compares six policies and is explicitly labeled",
+          "status": "passed"
+        },
+        {
+          "fullName": "simulation decision cannot be persisted as observed history",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\clinicalApi.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "default API stays same-origin; only HTTPS or local HTTP origins are accepted",
+          "status": "passed"
+        },
+        {
+          "fullName": "a shared endpoint never redirects a login token until explicitly confirmed",
+          "status": "passed"
+        },
+        {
+          "fullName": "reset restores a deployment's configured default endpoint",
+          "status": "passed"
+        },
+        {
+          "fullName": "GitHub Pages never receives clinical requests when the local API is not configured",
+          "status": "passed"
+        },
+        {
+          "fullName": "a suggested service survives family login and game navigation but still requires confirmation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\researchDashboard\\__tests__\\exports.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "raw export uses immutable acquisition payload and anonymous participant id",
+          "status": "passed"
+        },
+        {
+          "fullName": "CSV safely serializes nested values and quotes delimiters",
+          "status": "passed"
+        },
+        {
+          "fullName": "research bundle exposes the six required export files without identifiers",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\recommendation\\__tests__\\onlineRepair.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "36 adapter decisions explore selected tasks and persist one outcome each",
+          "status": "passed"
+        },
+        {
+          "fullName": "20 simultaneous requests return the same persisted decision",
+          "status": "passed"
+        },
+        {
+          "fullName": "cache cannot return an excluded task or another session",
+          "status": "passed"
+        },
+        {
+          "fullName": "cache still requires an authenticated patient",
+          "status": "passed"
+        },
+        {
+          "fullName": "lost-response retry is idempotent and rejects a different attempt",
+          "status": "passed"
+        },
+        {
+          "fullName": "interrupted result cannot change reward or clear an active decision",
+          "status": "passed"
+        },
+        {
+          "fullName": "pulls include history after the first 1000 decisions",
+          "status": "passed"
+        },
+        {
+          "fullName": "replaying a different stage cannot consume the next stage's recommendation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\professionalMetrics.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "missing values never become zero and an unknown completion status is not a valid formal assessment",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT keeps Go omissions and No-Go withholds in separate denominators; RT uses correct valid responses only",
+          "status": "passed"
+        },
+        {
+          "fullName": "marked invalid, unadministered and unfinished trials are excluded; source arrays remain exact",
+          "status": "passed"
+        },
+        {
+          "fullName": "duplicate source keys quarantine derived metrics without deleting raw operations",
+          "status": "passed"
+        },
+        {
+          "fullName": "task metrics honor actual load/condition fields and do not invent stable spans or perseveration",
+          "status": "passed"
+        },
+        {
+          "fullName": "comparison requires task, mode, difficulty, protocol and condition composition; gaps are never matches",
+          "status": "passed"
+        },
+        {
+          "fullName": "low accuracy never creates a clinical risk status; normative scoring stays disabled",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI uses recorded animals and stimulus versions rather than interpreting legacy role names as stimuli",
+          "status": "passed"
+        },
+        {
+          "fullName": "research summary counts only completed records with known valid outcomes, retaining the raw denominator",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\config\\researchTasks.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "research accepts only the six current tasks and never relabels retired protocols",
+          "status": "passed"
+        },
+        {
+          "fullName": "established aliases normalize before analysis, without admitting removed task codes",
+          "status": "passed"
+        },
+        {
+          "fullName": "recommendations exclude retired decisions and their task history and available actions",
+          "status": "passed"
+        },
+        {
+          "fullName": "shared scope filters participant exports while cohort model training retains all participants",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\useTestAttempt.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "begin and every answer persist an incomplete attempt with stable behavioral IDs",
+          "status": "passed"
+        },
+        {
+          "fullName": "failed performance can finish; completion retains the attempt and original account",
+          "status": "passed"
+        },
+        {
+          "fullName": "unmount and closing the page preserve incomplete answers without legacy completion keys",
+          "status": "passed"
+        },
+        {
+          "fullName": "pagehide marks interruption; starting again creates a separate attempt",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\pmProtocol.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "the five training stages increase memory load with ceilings 2, 4, 5, 6, and 7",
+          "status": "passed"
+        },
+        {
+          "fullName": "every stage retains a 15-second answer limit while training viewing time follows memory load",
+          "status": "passed"
+        },
+        {
+          "fullName": "only the entry stage requests a mouse prompt after 3 seconds",
+          "status": "passed"
+        },
+        {
+          "fullName": "canonical keys, Chinese labels, and existing saved difficulty values resolve to five levels",
+          "status": "passed"
+        },
+        {
+          "fullName": "recommendations follow demonstrated memory capacity and accuracy",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\trials\\__tests__\\behavioralHierarchy.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "six-task raw field mapping maps CBT without discarding raw data",
+          "status": "passed"
+        },
+        {
+          "fullName": "six-task raw field mapping maps PM without discarding raw data",
+          "status": "passed"
+        },
+        {
+          "fullName": "six-task raw field mapping maps SRT without discarding raw data",
+          "status": "passed"
+        },
+        {
+          "fullName": "six-task raw field mapping maps ARI without discarding raw data",
+          "status": "passed"
+        },
+        {
+          "fullName": "six-task raw field mapping maps LB without discarding raw data",
+          "status": "passed"
+        },
+        {
+          "fullName": "six-task raw field mapping maps DCCS without discarding raw data",
+          "status": "passed"
+        },
+        {
+          "fullName": "trial validation retains multiple exclusion reasons",
+          "status": "passed"
+        },
+        {
+          "fullName": "trial validation marks duplicate source keys instead of deleting them",
+          "status": "passed"
+        },
+        {
+          "fullName": "builds Participant to Session to Task to Trial hierarchy without names",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\pmClinicalMetrics.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "local, cloud and normalized metrics preserve explicit zero and confusion distinctions",
+          "status": "passed"
+        },
+        {
+          "fullName": "trial fallback sums aliases once and leaves unrecorded historical values unknown",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\longitudinal\\__tests__\\rollingReadiness.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "rolling values are withheld until enough ordered sessions exist",
+          "status": "passed"
+        },
+        {
+          "fullName": "all six task series exist even when some tasks have no observations",
+          "status": "passed"
+        },
+        {
+          "fullName": "mixed-effects architecture never claims a fitted result",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\ariAssessmentVersion.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "formal starts rotate 01 → 02 → 01 independently for each child",
+          "status": "passed"
+        },
+        {
+          "fullName": "the selected child can be resolved from legacy and session profiles",
+          "status": "passed"
+        },
+        {
+          "fullName": "QA rotation and child selection use isolated memory",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\resultIdentity.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "cloud, unified history and legacy caches count as one attempt",
+          "status": "passed"
+        },
+        {
+          "fullName": "two cloud IDs from resaving an identical original attempt collapse",
+          "status": "passed"
+        },
+        {
+          "fullName": "separate attempts in the same second, children, modes and games stay separate",
+          "status": "passed"
+        },
+        {
+          "fullName": "unknown dates and incomplete records are not accidentally merged",
+          "status": "passed"
+        },
+        {
+          "fullName": "explicit IDs reconcile copies even when display metrics differ",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\activePatientStorage.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "writes canonical and legacy active-patient keys",
+          "status": "passed"
+        },
+        {
+          "fullName": "migrates a legacy profile into canonical versioned storage",
+          "status": "passed"
+        },
+        {
+          "fullName": "recovers and migrates an id-only legacy selection",
+          "status": "passed"
+        },
+        {
+          "fullName": "ignores malformed canonical data and falls back to a valid legacy profile",
+          "status": "passed"
+        },
+        {
+          "fullName": "clears canonical and compatible aliases",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\longitudinal\\__tests__\\timelineFeatures.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "timeline combines assessment, training, task, result, and recommendation chronologically",
+          "status": "passed"
+        },
+        {
+          "fullName": "feature summary compares latest with personal baseline and includes task-specific change",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\numericUtils.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "numeric utilities averages finite numbers and rounds the result",
+          "status": "passed"
+        },
+        {
+          "fullName": "numeric utilities ignores non-numeric and non-finite values",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\trainingCoreRepair.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "SRT independently credits only the durable stage, including zero stars",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM independently credits only the durable stage, including zero stars",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT independently credits only the durable stage, including zero stars",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS independently credits only the durable stage, including zero stars",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI independently credits only the durable stage, including zero stars",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB independently credits only the durable stage, including zero stars",
+          "status": "passed"
+        },
+        {
+          "fullName": "in_progress does not award progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "interrupted does not award progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "abandoned does not award progress",
+          "status": "passed"
+        },
+        {
+          "fullName": "unfinished training and assessment do not advance training",
+          "status": "passed"
+        },
+        {
+          "fullName": "replay replaces latest stars without accumulating, and stale retry cannot overwrite it",
+          "status": "passed"
+        },
+        {
+          "fullName": "durable acquisition recovers progress after its display projection fails",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM map level 1 has one memory load",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM map level 2 has one memory load",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM map level 3 has one memory load",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM map level 4 has one memory load",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM map level 5 has one memory load",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM accepts the analyzer's next span only inside the configured level",
+          "status": "passed"
+        },
+        {
+          "fullName": "per-task difficulty survives UCB task selection without cross-task difficulty leakage",
+          "status": "passed"
+        },
+        {
+          "fullName": "interrupted training cannot change a task's next difficulty",
+          "status": "passed"
+        },
+        {
+          "fullName": "storage diagnostics report aggregate usage without exposing IDs or answers",
+          "status": "passed"
+        },
+        {
+          "fullName": "stalled recommendation settles at its deadline and can be retried",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\clinicianDashboardFormatters.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "clinician dashboard formatters calculates age in completed years and months",
+          "status": "passed"
+        },
+        {
+          "fullName": "clinician dashboard formatters formats stored gender values",
+          "status": "passed"
+        },
+        {
+          "fullName": "clinician dashboard formatters returns fallbacks for invalid dates",
+          "status": "passed"
+        },
+        {
+          "fullName": "clinician dashboard formatters calculates completed days since a timestamp",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\srtAssessmentVersion.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "selection is stable until a formal start and each child has an independent sequence",
+          "status": "passed"
+        },
+        {
+          "fullName": "QA alternation uses memory and never advances a real child's saved version",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\reproducibility\\__tests__\\exportBundle.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "manifest records versions, hierarchy counts, and retained exclusions",
+          "status": "passed"
+        },
+        {
+          "fullName": "cleaned trial export retains validity and processing lineage",
+          "status": "passed"
+        },
+        {
+          "fullName": "unified bundle contains every required research artifact and JSON metadata",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\features\\__tests__\\taskSpecificFeatures.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "CBT uses recorded sequence length and span",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM stratifies observed memory load",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI explicitly does not invent attentional bias",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS calculates switch cost only from observed switch markers",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB preserves sequence completion and error behavior",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\parentAssistant.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "the current result snapshot omits identity and raw trials and preserves missing values",
+          "status": "passed"
+        },
+        {
+          "fullName": "family RAG cannot send tokens or results to an unconfirmed shared destination",
+          "status": "passed"
+        },
+        {
+          "fullName": "confirmed parent requests carry the signed-in token and safely expose citations",
+          "status": "passed"
+        },
+        {
+          "fullName": "an account switch while waiting discards the returned answer",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\statistics\\__tests__\\correlationComparison.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "small samples default to Spearman and explain the method",
+          "status": "passed"
+        },
+        {
+          "fullName": "missing paired values are excluded rather than converted to zero",
+          "status": "passed"
+        },
+        {
+          "fullName": "feature matrix identifies method for every pair",
+          "status": "passed"
+        },
+        {
+          "fullName": "Benjamini-Hochberg adjusted values are monotonic and bounded",
+          "status": "passed"
+        },
+        {
+          "fullName": "group comparison refuses inadequate samples",
+          "status": "passed"
+        },
+        {
+          "fullName": "non-normal independent comparison returns effect size and bootstrap CI",
+          "status": "passed"
+        },
+        {
+          "fullName": "normal assumption must be explicit for Welch t-test",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\statistics\\__tests__\\descriptiveDistribution.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "descriptive statistics report N, central tendency, spread and missingness",
+          "status": "passed"
+        },
+        {
+          "fullName": "histogram retains every numeric observation",
+          "status": "passed"
+        },
+        {
+          "fullName": "Tukey outlier summary does not delete observations",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\srtProtocol.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "medium keeps the requested gold/no-go proportions after shuffling",
+          "status": "passed"
+        },
+        {
+          "fullName": "hard keeps the requested gold/no-go proportions after shuffling",
+          "status": "passed"
+        },
+        {
+          "fullName": "expert keeps the requested gold/no-go proportions after shuffling",
+          "status": "passed"
+        },
+        {
+          "fullName": "legacy links and recommendations stay within five canonical levels",
+          "status": "passed"
+        },
+        {
+          "fullName": "equal average speed still exposes increasing late-session variation",
+          "status": "passed"
+        },
+        {
+          "fullName": "gold earns game rewards without an independent assessment score",
+          "status": "passed"
+        },
+        {
+          "fullName": "insufficient RT samples are not presented as zero variation",
+          "status": "passed"
+        },
+        {
+          "fullName": "medical view reads unified results and preserves real zero values and unclicked prompts",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\resultCompletion.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "interrupted local and cloud payloads do not count as completed results",
+          "status": "passed"
+        },
+        {
+          "fullName": "a completed zero score and legacy records remain completed",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\trials\\__tests__\\p0TrialCorrectness.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "LB phase-qualified keys preserve all twenty raw steps, order and existing behavioral IDs",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB legacy records without a stage keep their original explicit source identity",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM one correct choice is not inferred to be a double click",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM wrong choice cancelled is not inferred to be a double click",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM cancelled then selected again is not inferred to be a double click",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM multiple legal cancellations is not inferred to be a double click",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM legacy absent duplicate fields is not inferred to be a double click",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM explicitly recorded duplicate evidence remains excluded: {\"doubleClickCount\":1}",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM explicitly recorded duplicate evidence remains excluded: {\"repeatedClickCount\":2}",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM explicitly recorded duplicate evidence remains excluded: {\"tapLogs\":[{\"action\":\"doubleClick\"}]}",
+          "status": "passed"
+        },
+        {
+          "fullName": "CBT duplicate-count mapping remains unchanged",
+          "status": "passed"
+        },
+        {
+          "fullName": "SRT duplicate-count mapping remains unchanged",
+          "status": "passed"
+        },
+        {
+          "fullName": "ARI duplicate-count mapping remains unchanged",
+          "status": "passed"
+        },
+        {
+          "fullName": "LB duplicate-count mapping remains unchanged",
+          "status": "passed"
+        },
+        {
+          "fullName": "DCCS duplicate-count mapping remains unchanged",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM timeout denominator includes 12 administered trials with 0 timeouts",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM timeout denominator includes 12 administered trials with 3 timeouts",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM timeout denominator includes 12 administered trials with 12 timeouts",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM timeout denominator includes 6 administered trials with 2 timeouts",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM never fabricates 0% for exclusively unadministered questions",
+          "status": "passed"
+        },
+        {
+          "fullName": "PM keeps timed-out and other excluded administered events even in interrupted sessions",
+          "status": "passed"
+        },
+        {
+          "fullName": "legacy persisted derivations retain timeout evidence through exclusion reasons",
+          "status": "passed"
+        },
+        {
+          "fullName": "explicit PM response status remains distinct from analytical exclusion",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\statistics\\__tests__\\longitudinalReports.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "longitudinal comparison orders assessments and ignores training",
+          "status": "passed"
+        },
+        {
+          "fullName": "small longitudinal samples remain descriptive",
+          "status": "passed"
+        },
+        {
+          "fullName": "analysis pipeline creates the four required exports",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\professionalFormatters.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "display precision preserves valid denominators and distinguishes unavailable states",
+          "status": "passed"
+        },
+        {
+          "fullName": "null, nonfinite and nonnumeric source types never become zero or receive a unit",
+          "status": "passed"
+        },
+        {
+          "fullName": "list and detail timestamps use explicit Taipei time and fixed 24-hour notation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\researchPresentation.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "missing and nonnumeric values are never presented as zero",
+          "status": "passed"
+        },
+        {
+          "fullName": "personal baseline uses chronological observations of the same participant, task, mode and difficulty",
+          "status": "passed"
+        },
+        {
+          "fullName": "a missing latest value is withheld rather than replaced with an older observation",
+          "status": "passed"
+        },
+        {
+          "fullName": "invalid and unfinished observations remain gaps and never generate clinical critical alerts",
+          "status": "passed"
+        },
+        {
+          "fullName": "legacy observations without recorded protocol conditions never produce change estimates",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\utils\\trainingDataUtils.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "training data utilities parses JSON and preserves the requested fallback",
+          "status": "passed"
+        },
+        {
+          "fullName": "training data utilities clamps numeric values",
+          "status": "passed"
+        },
+        {
+          "fullName": "training data utilities creates a local calendar date key",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\ml\\__tests__\\splittingPreprocessing.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "GroupKFold never places one participant in train and test",
+          "status": "passed"
+        },
+        {
+          "fullName": "StratifiedGroupKFold remains participant-safe",
+          "status": "passed"
+        },
+        {
+          "fullName": "imputation and scaling are fitted from training rows only",
+          "status": "passed"
+        },
+        {
+          "fullName": "outer test participants are untouched by development data",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "src\\analytics\\ml\\__tests__\\targets.test.js",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "fullName": "future target uses only the late trial segment",
+          "status": "passed"
+        },
+        {
+          "fullName": "next-session target uses assessment sessions only",
+          "status": "passed"
+        },
+        {
+          "fullName": "invalid trials cannot enter future-performance features or target",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

@@ -1933,14 +1933,8 @@ export default function TrainingPage_CBT() {
       hideMedicalResult: false,
     };
 
-    unifiedResultSavedRef.current = true;
 
-    // 舊版會把同一份大型結果存三次，容易迅速耗盡瀏覽器配額。
-    // 保留目前各結果頁優先讀取的主鍵，並清掉兩份重複快取。
-    localStorage.removeItem(CBT_TRAINING_RESULT_KEY);
-    localStorage.removeItem("latestCBTTrainingResult");
-    safeLocalStorageSet("cbtTrainingResult", JSON.stringify(resultPayload));
-
+    // Keep existing copies until remote persistence has been verified.
     saveUnifiedResult({
       rawResult: resultPayload,
       gameId: "CBT",
@@ -1950,6 +1944,7 @@ export default function TrainingPage_CBT() {
       visibleRoles: ["child", "parent", "clinician"],
       saveLegacy: false,
     });
+    unifiedResultSavedRef.current = true;
   }
 
   function goResultPage(finalHistory = historyRef.current, showDetail = false) {
@@ -2018,6 +2013,8 @@ export default function TrainingPage_CBT() {
       updatedAt: new Date().toISOString(),
     };
 
+    try { saveUnifiedCbtTrainingResult(summary, finalHistory); }
+    catch (error) { console.warn("CBT 紀錄尚未安全保存，請重試。", error); return; }
     saveTrainingStageResult({
       stageId: trainingStageId,
       gameId: "cbt",
@@ -2028,7 +2025,6 @@ export default function TrainingPage_CBT() {
       summary,
     });
 
-    saveUnifiedCbtTrainingResult(summary, finalHistory);
 
     if (!showDetail) {
       setFinalSummary(summary);
@@ -2114,6 +2110,11 @@ export default function TrainingPage_CBT() {
 
     if (currentSpanTimeoutCountRef.current >= TRIALS_PER_MEMORY_SPAN) {
       stopReasonRef.current = "two_timeout_same_memory_span";
+      return { shouldFinish: true };
+    }
+
+    if (location.state?.fromTrainingMap || new URLSearchParams(location.search).has("stage")) {
+      stopReasonRef.current = "map_stage_completed";
       return { shouldFinish: true };
     }
 

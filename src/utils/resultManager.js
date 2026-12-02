@@ -6,6 +6,7 @@ import { awardTrainingCoins } from "./economyManager";
 import { completeActiveRecommendation } from "../analytics/recommendation/onlineRecommendation";
 import { getAttemptKeys } from "./resultIdentity";
 import { recordAchievementResult } from "./achievementProtocol";
+import { recordTrainingStageProgress } from "./trainingStageProgress";
 
 const savedResultObjects = new WeakMap();
 
@@ -506,13 +507,15 @@ export const saveUnifiedResult = ({
       normalized.syncState = syncUpdate.syncState;
       normalized.rawResult = { ...normalized.rawResult, syncStatus: syncUpdate.syncStatus };
     }
+    recordTrainingStageProgress(normalized);
+    const serialized = JSON.stringify(normalized);
     // Retrying a display cache never queues another acquisition or awards a reward.
     // Read current history again so a delayed retry cannot replace newer results.
     for (const storage of [localStorage, sessionStorage]) {
       for (const key of [unifiedLatestKey, childScopedLatestKey]) {
         const current = safeParse(storage?.getItem(key));
         if (!current || getResultTimestamp(current) <= getResultTimestamp(normalized)) {
-          storage?.setItem(key, JSON.stringify(normalized));
+          storage?.setItem(key, serialized);
         }
       }
     }
@@ -523,10 +526,10 @@ export const saveUnifiedResult = ({
       }
     }
     const history = safeArray(safeParse(localStorage?.getItem(ALL_RESULTS_KEY), []));
+    const seen = new Set();
     const nextResults = [normalized, ...history]
-      .map((item) => sanitizeForStorage(item))
       .filter((item) => item?.resultId)
-      .filter((item, index, array) => array.findIndex((candidate) => candidate.resultId === item.resultId) === index)
+      .filter((item) => { if (seen.has(item.resultId)) return false; seen.add(item.resultId); return true; })
       .sort((a, b) => getResultTimestamp(b) - getResultTimestamp(a))
       .slice(0, MAX_LOCAL_RESULTS);
     localStorage?.setItem(ALL_RESULTS_KEY, JSON.stringify(nextResults));
@@ -534,6 +537,48 @@ export const saveUnifiedResult = ({
 
   let queued = false;
   let queueAttempted = false;
+  let completionEffectsApplied = false;
+  const finishLocalSave = (syncUpdate) => {
+    if (!completionEffectsApplied) {
+      if (normalized.session.mode === "training" && normalized.session.status === "completed"
+          && normalized.rawResult.completed !== false) {
+        try {
+          const achievement = recordAchievementResult(normalized);
+          normalized.achievement = achievement;
+          normalized.rawResult = { ...normalized.rawResult, achievementEligibility: achievement };
+        } catch (error) {
+          console.warn("徽章進度暫存失敗，訓練結果仍會保存：", error);
+        }
+      }
+      const safeRawResult = sanitizeForStorage({
+        ...normalized.rawResult, resultId: normalized.resultId, behavioral: normalized.behavioral,
+      });
+      normalized.rawResult = safeRawResult;
+
+      if (normalized?.session?.mode === "training" && normalized.session.status === "completed"
+          && normalized.rawResult.completed !== false) {
+        const reward = awardTrainingCoins({
+          resultId: normalized.resultId,
+          stars: normalized.summary?.stars,
+          difficulty: normalized.session?.difficulty,
+          childId: normalized.child?.childId || "default",
+        });
+        normalized.reward = {
+          coins: reward.awarded ? reward.amount : 0,
+          coinBalance: reward.economy?.coins || 0,
+          awarded: reward.awarded,
+        };
+      }
+
+      completionEffectsApplied = true;
+    }
+    if (normalized?.session?.mode === "training") {
+      completeActiveRecommendation(normalized).catch((recommendationError) => {
+        console.warn("Adaptive recommendation outcome sync failed:", recommendationError);
+      });
+    }
+    saveDisplayCache(syncUpdate);
+  };
   try {
     const allResults = safeArray(
       safeParse(localStorage?.getItem(ALL_RESULTS_KEY), [])
@@ -555,51 +600,28 @@ export const saveUnifiedResult = ({
       };
     }
     if (isPlainObject(rawResult)) savedResultObjects.set(rawResult, normalized);
-    if (normalized.session.mode === "training") {
-      try {
-        const achievement = recordAchievementResult(normalized);
-        normalized.achievement = achievement;
-        normalized.rawResult = { ...normalized.rawResult, achievementEligibility: achievement };
-      } catch (error) {
-        console.warn("徽章進度暫存失敗，訓練結果仍會保存：", error);
-      }
-    }
-    const safeRawResult = sanitizeForStorage({
-      ...normalized.rawResult, resultId: normalized.resultId, behavioral: normalized.behavioral,
-    });
-    normalized.rawResult = safeRawResult;
-
-    if (normalized?.session?.mode === "training") {
-      const reward = awardTrainingCoins({
-        resultId: normalized.resultId,
-        stars: normalized.summary?.stars,
-        difficulty: normalized.session?.difficulty,
-        childId: normalized.child?.childId || "default",
-      });
-      normalized.reward = {
-        coins: reward.awarded ? reward.amount : 0,
-        coinBalance: reward.economy?.coins || 0,
-        awarded: reward.awarded,
-      };
-    }
-
+    // The research acquisition must be durable before any reward or progress.
     normalized.syncStatus = "pending";
-    normalized.rawResult.syncStatus = "pending";
+    normalized.rawResult = { ...normalized.rawResult, resultId: normalized.resultId,
+      behavioral: normalized.behavioral, syncStatus: "pending" };
     queueAttempted = true;
     queueGameResult(normalized);
     queued = true;
 
-    saveDisplayCache();
+    finishLocalSave();
     reportResultStorageRecovered(`cache:${normalized.resultId}`);
-
-    if (normalized?.session?.mode === "training") {
-      completeActiveRecommendation(normalized).catch((recommendationError) => {
-        console.warn("Adaptive recommendation outcome sync failed:", recommendationError);
-      });
-    }
   } catch (error) {
     console.warn("統一結果資料儲存失敗：", error);
-    if (queued) reportResultStorageFailure(error, { source: `cache:${normalized.resultId}`, retry: saveDisplayCache });
+    if (queued) reportResultStorageFailure(error, { source: `cache:${normalized.resultId}`,
+      retry: completionEffectsApplied ? saveDisplayCache : finishLocalSave });
+    else if (queueAttempted) {
+      // A queue-only retry would skip the completion pipeline (history,
+      // achievements and reward). Resume the same acquisition after storage
+      // recovers; its persisted IDs keep reward and upload retries idempotent.
+      reportResultStorageFailure(error, { source: `outbox:${normalized.resultId}`,
+        retry: () => saveUnifiedResult({ rawResult: normalized.rawResult,
+          gameId, mode, difficulty, child, route, visibleRoles, saveLegacy }) });
+    }
     else if (!queueAttempted) reportResultStorageFailure(error, { source: "read" });
     if (!queued) throw error;
   }
