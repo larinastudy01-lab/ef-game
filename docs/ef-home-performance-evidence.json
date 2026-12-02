@@ -1,0 +1,357 @@
+{
+  "observedAt": "2026-12-02T16:52:52.945Z",
+  "baselineCommit": "2ae89683cbb58b37896244b71f8bc5a0bf21984f",
+  "scope": "Home first paint only; local controlled HTTP/gzip lab, not same-device reproduction of user screenshot",
+  "screenshot": {
+    "lcpMs": 7860,
+    "cls": 0,
+    "viewport": {
+      "width": 1376,
+      "height": 1032
+    },
+    "networkThrottling": "none shown",
+    "originalDeviceTimingTraceAvailable": false
+  },
+  "conditions": {
+    "coldCache": true,
+    "viewport": {
+      "width": 1376,
+      "height": 1032
+    },
+    "networkThrottling": "150ms latency, 1.6Mbps down",
+    "cpuThrottling": "4x",
+    "samplesPerVersion": 3,
+    "browser": "headless Microsoft Edge; fresh context per sample"
+  },
+  "before": [
+    {
+      "index": 1,
+      "lcpMs": 2520,
+      "ttfbMs": 171.89999997615814,
+      "resourceLoadDelayMs": 1299.7000000476837,
+      "resourceLoadDurationMs": 1025.6000000238419,
+      "elementRenderDelayMs": 22.799999952316284,
+      "cls": 0,
+      "lcpImagePath": "/ef-game/static/media/login.13ed1760feebd3ba1020.webp",
+      "fontRequested": true,
+      "pageErrors": [],
+      "requestFailures": []
+    },
+    {
+      "index": 2,
+      "lcpMs": 2268,
+      "ttfbMs": 158.19999992847443,
+      "resourceLoadDelayMs": 1050.7000000476837,
+      "resourceLoadDurationMs": 1034.7000000476837,
+      "elementRenderDelayMs": 24.399999976158142,
+      "cls": 0,
+      "lcpImagePath": "/ef-game/static/media/login.13ed1760feebd3ba1020.webp",
+      "fontRequested": true,
+      "pageErrors": [],
+      "requestFailures": []
+    },
+    {
+      "index": 3,
+      "lcpMs": 2352,
+      "ttfbMs": 161.39999997615814,
+      "resourceLoadDelayMs": 1146.8000000715256,
+      "resourceLoadDurationMs": 1025.1000000238419,
+      "elementRenderDelayMs": 18.699999928474426,
+      "cls": 0,
+      "lcpImagePath": "/ef-game/static/media/login.13ed1760feebd3ba1020.webp",
+      "fontRequested": true,
+      "pageErrors": [],
+      "requestFailures": []
+    }
+  ],
+  "after": [
+    {
+      "index": 1,
+      "lcpMs": 2388,
+      "ttfbMs": 163.89999997615814,
+      "resourceLoadDelayMs": 92.40000009536743,
+      "resourceLoadDurationMs": 600.1999999284744,
+      "elementRenderDelayMs": 1531.5,
+      "cls": 0,
+      "lcpImagePath": "/ef-game/static/media/login.13ed1760feebd3ba1020.webp",
+      "fontRequested": false,
+      "pageErrors": [],
+      "requestFailures": []
+    },
+    {
+      "index": 2,
+      "lcpMs": 1908,
+      "ttfbMs": 158.60000002384186,
+      "resourceLoadDelayMs": 98.20000004768372,
+      "resourceLoadDurationMs": 586.6999999284744,
+      "elementRenderDelayMs": 1064.5,
+      "cls": 0,
+      "lcpImagePath": "/ef-game/static/media/login.13ed1760feebd3ba1020.webp",
+      "fontRequested": false,
+      "pageErrors": [],
+      "requestFailures": []
+    },
+    {
+      "index": 3,
+      "lcpMs": 1812,
+      "ttfbMs": 158.79999995231628,
+      "resourceLoadDelayMs": 94.10000002384186,
+      "resourceLoadDurationMs": 583.7999999523163,
+      "elementRenderDelayMs": 975.3000000715256,
+      "cls": 0,
+      "lcpImagePath": "/ef-game/static/media/login.13ed1760feebd3ba1020.webp",
+      "fontRequested": false,
+      "pageErrors": [],
+      "requestFailures": []
+    }
+  ],
+  "comparison": {
+    "beforeMedianLcpMs": 2352,
+    "afterMedianLcpMs": 1908,
+    "improvementPercent": 18.877551020408163,
+    "beforeMedianImageDiscoveryDelayMs": 1146.8000000715256,
+    "afterMedianImageDiscoveryDelayMs": 94.10000002384186
+  },
+  "font": {
+    "sourceBytes": 22478944,
+    "observedLiveTransferBytesIncludingHeaders": 11438451,
+    "liveSample": "live-before sample 1; complete font response",
+    "homeRequestsBefore": 3,
+    "homeRequestsAfter": 0,
+    "otherPagesFontUnchanged": true
+  },
+  "assets": [
+    {
+      "file": "src/asset/home/dashboard_background.webp",
+      "bytes": 323326,
+      "unchanged": true
+    },
+    {
+      "file": "src/asset/home/register.webp",
+      "bytes": 19632,
+      "unchanged": true
+    },
+    {
+      "file": "src/asset/home/login.webp",
+      "bytes": 20324,
+      "unchanged": true
+    },
+    {
+      "file": "src/asset/home/dc_register.webp",
+      "bytes": 25064,
+      "unchanged": true
+    },
+    {
+      "file": "public/fonts/Regular.ttf",
+      "bytes": 22478944,
+      "unchanged": true
+    }
+  ],
+  "ui": [
+    {
+      "viewport": {
+        "width": 1376,
+        "height": 1032
+      },
+      "font": "\"Noto Sans TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "preloads": [
+        "/ef-game/static/media/register.771ab6e440fdeaf33baf.webp",
+        "/ef-game/static/media/login.13ed1760feebd3ba1020.webp",
+        "/ef-game/static/media/dc_register.42bce1aebfe53f177959.webp"
+      ],
+      "sources": [
+        "/ef-game/static/media/dashboard_background.39c45143feb5289729e6.webp",
+        "/ef-game/static/media/register.771ab6e440fdeaf33baf.webp",
+        "/ef-game/static/media/login.13ed1760feebd3ba1020.webp",
+        "/ef-game/static/media/dc_register.42bce1aebfe53f177959.webp"
+      ],
+      "buttons": [
+        {
+          "label": "註冊",
+          "x": 158,
+          "y": 830.4375,
+          "width": 316.640625,
+          "height": 137.59375
+        },
+        {
+          "label": "遊戲登入",
+          "x": 529.671875,
+          "y": 830.4375,
+          "width": 316.65625,
+          "height": 137.59375
+        },
+        {
+          "label": "醫療人員登入",
+          "x": 901.359375,
+          "y": 830.4375,
+          "width": 316.640625,
+          "height": 137.59375
+        }
+      ],
+      "overflow": false,
+      "duplicateImageRequests": 0,
+      "homeFontRequested": false,
+      "settingsOpened": true,
+      "navigation": [
+        {
+          "label": "遊戲登入",
+          "route": "login",
+          "originalPageFontRetained": true
+        },
+        {
+          "label": "註冊",
+          "route": "register",
+          "originalPageFontRetained": true
+        },
+        {
+          "label": "醫療人員登入",
+          "route": "clinician-login",
+          "originalPageFontRetained": true
+        }
+      ],
+      "directLoginHomePreloads": 0,
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 1366
+      },
+      "font": "\"Noto Sans TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "preloads": [
+        "/ef-game/static/media/register.771ab6e440fdeaf33baf.webp",
+        "/ef-game/static/media/login.13ed1760feebd3ba1020.webp",
+        "/ef-game/static/media/dc_register.42bce1aebfe53f177959.webp"
+      ],
+      "sources": [
+        "/ef-game/static/media/dashboard_background.39c45143feb5289729e6.webp",
+        "/ef-game/static/media/register.771ab6e440fdeaf33baf.webp",
+        "/ef-game/static/media/login.13ed1760feebd3ba1020.webp",
+        "/ef-game/static/media/dc_register.42bce1aebfe53f177959.webp"
+      ],
+      "buttons": [
+        {
+          "label": "註冊",
+          "x": 40.9609375,
+          "y": 1187.609375,
+          "width": 286.71875,
+          "height": 102.390625
+        },
+        {
+          "label": "遊戲登入",
+          "x": 368.6328125,
+          "y": 1187.609375,
+          "width": 286.734375,
+          "height": 102.390625
+        },
+        {
+          "label": "醫療人員登入",
+          "x": 696.3203125,
+          "y": 1187.609375,
+          "width": 286.71875,
+          "height": 102.390625
+        }
+      ],
+      "overflow": false,
+      "duplicateImageRequests": 0,
+      "homeFontRequested": false,
+      "settingsOpened": true,
+      "navigation": [
+        {
+          "label": "遊戲登入",
+          "route": "login",
+          "originalPageFontRetained": true
+        },
+        {
+          "label": "註冊",
+          "route": "register",
+          "originalPageFontRetained": true
+        },
+        {
+          "label": "醫療人員登入",
+          "route": "clinician-login",
+          "originalPageFontRetained": true
+        }
+      ],
+      "directLoginHomePreloads": 0,
+      "pageErrors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "font": "\"Noto Sans TC\", \"Microsoft JhengHei\", system-ui, sans-serif",
+      "preloads": [
+        "/ef-game/static/media/register.771ab6e440fdeaf33baf.webp",
+        "/ef-game/static/media/login.13ed1760feebd3ba1020.webp",
+        "/ef-game/static/media/dc_register.42bce1aebfe53f177959.webp"
+      ],
+      "sources": [
+        "/ef-game/static/media/dashboard_background.39c45143feb5289729e6.webp",
+        "/ef-game/static/media/register.771ab6e440fdeaf33baf.webp",
+        "/ef-game/static/media/login.13ed1760feebd3ba1020.webp",
+        "/ef-game/static/media/dc_register.42bce1aebfe53f177959.webp"
+      ],
+      "buttons": [
+        {
+          "label": "註冊",
+          "x": 75,
+          "y": 568,
+          "width": 240,
+          "height": 80
+        },
+        {
+          "label": "遊戲登入",
+          "x": 75,
+          "y": 656,
+          "width": 240,
+          "height": 80
+        },
+        {
+          "label": "醫療人員登入",
+          "x": 75,
+          "y": 744,
+          "width": 240,
+          "height": 80
+        }
+      ],
+      "overflow": false,
+      "duplicateImageRequests": 0,
+      "homeFontRequested": false,
+      "settingsOpened": true,
+      "navigation": [
+        {
+          "label": "遊戲登入",
+          "route": "login",
+          "originalPageFontRetained": true
+        },
+        {
+          "label": "註冊",
+          "route": "register",
+          "originalPageFontRetained": true
+        },
+        {
+          "label": "醫療人員登入",
+          "route": "clinician-login",
+          "originalPageFontRetained": true
+        }
+      ],
+      "directLoginHomePreloads": 0,
+      "pageErrors": []
+    }
+  ],
+  "tests": {
+    "passed": 41,
+    "total": 41,
+    "suites": 3
+  },
+  "build": {
+    "ci": true,
+    "publicUrl": "/ef-game",
+    "success": true,
+    "deploymentPackageMiB": 254.16
+  },
+  "productionDatabaseChanged": false,
+  "experimentalAllImagePreloadDiscarded": true
+}

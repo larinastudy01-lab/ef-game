@@ -339,6 +339,7 @@ function AppContent() {
     <div
       className={[
         "app-settings-shell",
+        isHomePage ? "app-home" : "",
         isGameTesting ? "game-testing-active" : "",
         appSettings.eyeCareMode ? "app-eye-care" : "",
         appSettings.fontSize === "large" ? "app-font-large" : "",
