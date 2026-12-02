@@ -1,3 +1,4 @@
+import { getVerifiedUser, getVerifiedProfile } from "../lib/accessVerification";
 import { largestComparableCount, ObservationResults } from "../components/professional/ObservationResults";
 import { formatMetric as metricText, formatAccuracy, formatDifficulty, formatReactionTime } from "../utils/professionalFormatters";
 import { ProfessionalNavigation } from "../components/professional/ProfessionalNavigation";
@@ -845,13 +846,10 @@ function ClinicianDashboard() {
       if (!hasLoadedDashboardRef.current) setLoading(true);
       setLoadError("");
 
-      const {
-        data: { user },
-        error: userError,
-      } = await supabase.auth.getUser();
+      const user = await getVerifiedUser();
 
       if (!isMountedRef.current || requestId !== fetchRequestIdRef.current) return;
-      if (userError || !user) {
+      if (!user) {
         navigate(CLINICIAN_LOGIN_ROUTE, { replace: true });
         return;
       }
@@ -861,16 +859,12 @@ function ClinicianDashboard() {
         window.setTimeout(fetchClinicianAndPatients, 0); return;
       }
       ownerRef.current = user.id;
-      const { data: profileData, error: profileError } = await supabase
-        .from("profiles")
-        .select("id, full_name, role")
-        .eq("id", user.id)
-        .single();
+      const profileData = await getVerifiedProfile(user);
 
       if (!isMountedRef.current || requestId !== fetchRequestIdRef.current) return;
 
       const isClinician = isClinicianRole(profileData?.role);
-      if (profileError || !profileData || !isClinician) {
+      if (!profileData || !isClinician) {
         await supabase.auth.signOut();
         navigate(CLINICIAN_LOGIN_ROUTE, { replace: true });
         return;

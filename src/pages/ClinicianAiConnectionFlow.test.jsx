@@ -1,3 +1,4 @@
+import { observeVerifiedAuth, resetVerifiedAccess } from "../lib/accessVerification";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import ProtectedRoute from "../components/ProtectedRoute";
@@ -13,6 +14,7 @@ jest.mock("../lib/supabaseClient", () => ({ supabase: {
 const roles = ["clinician"];
 
 test("a Pages share link keeps its destination through login and requires confirmation before sending", async () => {
+  resetVerifiedAccess();
   sessionStorage.clear();
   const query = "?aiEndpoint=https%3A%2F%2Fsynthetic.trycloudflare.com";
   window.history.replaceState({}, "", "/ef-game/clinician-dashboard" + query);
@@ -20,7 +22,7 @@ test("a Pages share link keeps its destination through login and requires confir
     .mockResolvedValue({ data: { user: { id: "synthetic-doctor" } }, error: null });
   supabase.auth.getSession.mockResolvedValue({ data: { session: null }, error: null });
   supabase.auth.signOut.mockResolvedValue({ error: null });
-  supabase.auth.signInWithPassword.mockResolvedValue({ data: { user: { id: "synthetic-doctor" } }, error: null });
+  supabase.auth.signInWithPassword.mockImplementation(async () => { observeVerifiedAuth("SIGNED_IN", { user: { id: "synthetic-doctor" } }); return { data: { user: { id: "synthetic-doctor" } }, error: null }; });
   supabase.auth.onAuthStateChange.mockReturnValue({ data: { subscription: { unsubscribe: jest.fn() } } });
   supabase.from.mockReturnValue({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { role: "clinician" }, error: null }) }) }) });
   render(<BrowserRouter basename="/ef-game" future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>

@@ -12,9 +12,11 @@ import { startResultSync, queueGameResult, flushResultOutbox, readResultOutbox }
 jest.mock("./supabaseClient", () => ({
   supabase: { supabaseUrl: "http://127.0.0.1:54321", auth: { getUser: jest.fn(), onAuthStateChange: jest.fn() }, from: jest.fn(), rpc: jest.fn() },
 }));
+import { resetVerifiedAccess } from "./accessVerification";
 let store;
 const networkError = () => ({ data: null, error: new Error("Network interrupted") });
 beforeEach(() => {
+  resetVerifiedAccess();
   jest.clearAllMocks();
   store = createBehavioralStore();
   store.tables.profiles.push({ id: "owner-a", role: "clinician" });

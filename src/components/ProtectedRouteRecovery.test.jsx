@@ -5,12 +5,14 @@ import { screen } from "@testing-library/dom";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 import { supabase } from "../lib/supabaseClient";
+import { resetVerifiedAccess } from "../lib/accessVerification";
 
 jest.mock("../lib/supabaseClient", () => ({ supabase: { auth: { getUser: jest.fn(), onAuthStateChange: jest.fn() }, from: jest.fn() } }));
 const ROLES = ["clinician"];
 let root, container, authChanged;
 function Login() { return <p>{useLocation().state?.authExpired ? "expired login" : "login"}</p>; }
 beforeEach(() => {
+  resetVerifiedAccess();
   jest.clearAllMocks(); jest.useFakeTimers();
   supabase.auth.getUser.mockResolvedValue({ data: { user: { id: "doctor-a" } }, error: null });
   supabase.auth.onAuthStateChange.mockImplementation((callback) => {
@@ -49,9 +51,10 @@ test("auth event queries run after the callback returns and a stale account resp
     .mockResolvedValue({ data: { role: "guardian" }, error: null });
   supabase.from.mockReturnValue({ select: () => ({ eq: () => ({ maybeSingle: profile }) }) });
   await renderPage();
+  supabase.auth.getUser.mockResolvedValue({ data: { user: { id: "parent-b" } }, error: null });
   await act(async () => authChanged("SIGNED_IN", { user: { id: "parent-b" } }));
   expect(profile).toHaveBeenCalledTimes(1);
-  await act(async () => jest.runOnlyPendingTimers());
+  await act(async () => jest.advanceTimersByTime(0));
   await act(async () => resolveOldProfile({ data: { role: "clinician" }, error: null }));
   expect(screen.getByText("login")).toBeInTheDocument();
   expect(screen.queryByText("private research")).not.toBeInTheDocument();

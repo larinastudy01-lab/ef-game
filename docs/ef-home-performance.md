@@ -37,3 +37,8 @@
 - 修改範圍只有 public/index.html、src/App.js、src/App.css 與本報告／證據；正式測驗、計分、資料結構及資料庫政策均未變更。
 
 逐次資料與圖片原樣檢查見 [驗證 JSON](ef-home-performance-evidence.json)。最終發布完成與線上版本核對另記於本機 artifacts／.tmp，部署狀態以 GitHub Pages workflow 為準。
+
+
+## 後續全站稽核（2026-12-03）
+
+此文件保留前次量測背景。最新全站帳號隔離快取、系統字型、/site/ 發布來源修復與實測，請看 [全站稽核](performance-audit.md)、[前後比較](performance-before-after.md) 與 [原始數據](performance-test-results.json)。新舊測試條件不同，不能直接混合為同一組正式服務改善幅度。

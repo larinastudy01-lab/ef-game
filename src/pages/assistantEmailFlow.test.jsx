@@ -1,3 +1,4 @@
+import { resetVerifiedAccess } from "../lib/accessVerification";
 import React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, useNavigate } from "react-router-dom";
@@ -12,6 +13,7 @@ const session = { access_token: "synthetic-token", user: { id: "registered-user"
 const emailCalls = () => global.fetch.mock.calls.filter(([url]) => url === "/api/assistant-email");
 
 beforeEach(() => {
+  resetVerifiedAccess();
   localStorage.clear(); sessionStorage.clear();
   supabase.auth.getSession.mockResolvedValue({ data: { session }, error: null });
   supabase.auth.getUser.mockResolvedValue({ data: { user: session.user }, error: null });
@@ -21,6 +23,7 @@ beforeEach(() => {
       : table === "patients" ? [{ id: "child-1", nickname: "測試個案", birth_date: "2018-01-01" }] : [];
     const query = {
       select() { return this; }, eq() { return this; }, in() { return this; }, order() { return this; }, limit() { return this; },
+      maybeSingle: async () => ({ data: { id: session.user.id, full_name: "王醫師", role: "doctor" }, error: null }),
       single: async () => ({ data: { id: session.user.id, full_name: "王醫師", role: "doctor" }, error: null }),
       then(resolve) { return Promise.resolve({ data: rows, error: null }).then(resolve); },
     };

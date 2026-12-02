@@ -22,7 +22,9 @@ export function isTrainingStageAccessible(location, storage = localStorage) {
   try { plan = JSON.parse(storage.getItem(`ef_training_plan_v1:${childId}:${sessionId}`) || "null"); } catch { return false; }
   const stages = Object.entries(plan || {}).sort(([a], [b]) => Number(a) - Number(b)).map(([, stage]) => stage);
   const index = stages.findIndex((stage) => stage.stageId === stageId && stage.id === taskByPath[location.pathname] && Number(stage.level) === level);
-  return index >= 0 && stages.slice(0, index).every((stage) => readTrainingStageProgress(childId, stage.stageId, getResultsByChild(childId))?.completed);
+  if (index < 0) return false;
+  const history = getResultsByChild(childId);
+  return stages.slice(0, index).every((stage) => readTrainingStageProgress(childId, stage.stageId, history)?.completed);
 }
 
 export default function TrainingAccessRoute({ children }) {

@@ -1,3 +1,4 @@
+import { getVerifiedUser } from "../lib/accessVerification";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
@@ -717,10 +718,9 @@ function GameMenuPage() {
 
     const checkUser = async () => {
       try {
-        const { data, error } = await supabase.auth.getUser();
-        const user = data?.user ?? null;
+        const user = await getVerifiedUser();
 
-        if (error || !user) {
+        if (!user) {
           if (isMounted) navigate("/login", { replace: true });
           return;
         }

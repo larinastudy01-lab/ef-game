@@ -4,6 +4,8 @@ import { createBehavioralId } from "../analytics/trials/buildBehavioralHierarchy
 import { isTemporaryGameTesting } from "../temporaryGameTesting/runtime";
 import { completeActiveRecommendation, readActiveRecommendation } from "../analytics/recommendation/onlineRecommendation";
 import { recordTrainingStageProgress } from "./trainingStageProgress";
+import { measureSync } from "../lib/performance";
+import { observeVerifiedAuth } from "../lib/accessVerification";
 
 export const RESULT_OUTBOX_PREFIX = "efGameResultOutbox:";
 export const RESULT_SYNC_EVENT = "ef-game-result-sync";
@@ -404,9 +406,10 @@ export function startResultSync() {
     if (event.key?.startsWith(RESULT_OUTBOX_PREFIX)) { notify(); scheduleSync(); }
   };
   const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+    observeVerifiedAuth(_event, session);
     const nextOwnerId = session?.user?.id || null;
     accountId = nextOwnerId;
-    try { switchResultMirrors(nextOwnerId); storageFailures.delete("mirrors"); }
+    try { measureSync("sync.mirror-switch", () => switchResultMirrors(nextOwnerId)); storageFailures.delete("mirrors"); }
     catch (error) { reportResultStorageFailure(error, { source: "mirrors", retry: () => switchResultMirrors(accountId) }); }
     notify();
     scheduleSync();

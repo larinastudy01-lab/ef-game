@@ -34,7 +34,7 @@ jobs:
 
       - name: Build game
         env:
-          PUBLIC_URL: /ef-game
+          PUBLIC_URL: /ef-game/site
           REACT_APP_GIT_COMMIT: ${{ github.sha }}
           GENERATE_SOURCEMAP: "false"
           # Keep warnings fatal in deployment so hook/lint regressions cannot
@@ -49,6 +49,9 @@ jobs:
       - name: Verify deployment size and assets
         run: npm run check:deploy
 
+      - name: Package canonical site and root redirect
+        run: node scripts/prepare-pages-artifact.mjs
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -57,7 +60,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: build
+          path: pages-artifact
 
   deploy:
     environment:

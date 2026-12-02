@@ -1,5 +1,6 @@
 import { supabase } from "./supabaseClient";
 import { isSessionExpiredError } from "./authErrors";
+import { getVerifiedPatientList, getVerifiedUser, getVerifiedProfile, invalidateVerifiedPatients } from "./accessVerification";
 import { buildBehavioralHierarchy } from "../analytics/trials/buildBehavioralHierarchy";
 import {
   syncGameResult, normalizedStoredResult, prepareBehavioralHierarchy,
@@ -20,35 +21,17 @@ export const getCurrentUser = async () => {
 };
 
 export const getMyProfile = async () => {
-  const user = await getCurrentUser();
-  if (!user) return null;
-
-  const { data, error } = await supabase
-    .from("profiles")
-    .select("*")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (error) throw error;
-  return data || null;
+  const user = await getVerifiedUser();
+  return user ? getVerifiedProfile(user) : null;
 };
 
 export const getMyPatients = async () => {
-  const user = await getCurrentUser();
-  if (!user) return [];
-
-  const { data, error } = await supabase
-    .from("patients")
-    .select("*")
-    .eq("guardian_id", user.id)
-    .order("created_at", { ascending: false });
-
-  if (error) throw error;
-  return data || [];
+  const { patients } = await getVerifiedPatientList();
+  return patients;
 };
 
 export const getPatientById = async (patientId) => {
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user || !patientId) return null;
 
   const { data, error } = await supabase
@@ -91,6 +74,7 @@ export const createMyPatient = async ({
   });
 
   if (error) throw error;
+  invalidateVerifiedPatients();
   return Array.isArray(data) ? data[0] || null : data;
 };
 
@@ -129,6 +113,7 @@ export const updateMyPatient = async (
     .single();
 
   if (error) throw error;
+  invalidateVerifiedPatients();
   return data;
 };
 
@@ -144,6 +129,7 @@ export const deleteMyPatient = async (patientId) => {
     .eq("guardian_id", user.id);
 
   if (error) throw error;
+  invalidateVerifiedPatients();
   return true;
 };
 
@@ -172,7 +158,7 @@ export const repairBehavioralHierarchyFromResultId = async (resultId, options = 
 };
 
 export const getResultsByPatientFromCloud = async (patientId) => {
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user || !patientId) return [];
 
   const profile = await getMyProfile();
@@ -195,7 +181,7 @@ export const getResultsByPatientFromCloud = async (patientId) => {
 };
 
 export const getMyReminders = async (patientId) => {
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user || !patientId) return [];
 
   const { data, error } = await supabase
@@ -209,7 +195,7 @@ export const getMyReminders = async (patientId) => {
 };
 
 export const getUnreadReminderCount = async (patientId) => {
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user || !patientId) return 0;
 
   const { count, error } = await supabase
@@ -295,7 +281,7 @@ export const createParentReminder = async ({
 };
 
 export const getRemindersByPatientFromCloud = async (patientId) => {
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user || !patientId) return [];
 
   const { data, error } = await supabase
@@ -309,7 +295,7 @@ export const getRemindersByPatientFromCloud = async (patientId) => {
 };
 
 export const getClinicianNotes = async (patientId) => {
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user || !patientId) return [];
 
   const { data, error } = await supabase
@@ -347,7 +333,7 @@ export const createClinicianNote = async ({ patientId, note }) => {
 };
 
 export const getAssignedPatientsForClinician = async () => {
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user) return [];
 
   const { data: accessData, error: accessError } = await supabase
@@ -374,7 +360,7 @@ export const getAssignedPatientsForClinician = async () => {
 };
 
 export const getResearchFeatureInputsFromCloud = async ({ includeDiagnostics = false } = {}) => {
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user) return includeDiagnostics ? { inputs: [], issues: [] } : [];
   const profile = await getMyProfile();
   const role = String(profile?.role || "").toLowerCase();
@@ -511,7 +497,7 @@ export const getResearchFeatureInputsFromCloud = async ({ includeDiagnostics = f
 };
 
 export const getResearchExperimentHistory = async (limit = 100) => {
-  const user = await getCurrentUser(); if (!user) return [];
+  const user = await getVerifiedUser(); if (!user) return [];
   const profile = await getMyProfile(); const role = String(profile?.role || "").toLowerCase();
   if (!["clinician", "medical", "doctor"].includes(role)) throw new Error("Research experiment metadata requires an authorized professional account.");
   const { data, error } = await supabase.from("ml_experiments").select("*")

@@ -1,3 +1,4 @@
+import { resetVerifiedAccess, observeVerifiedAuth } from "../lib/accessVerification";
 import React, { act } from "react";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
@@ -13,6 +14,7 @@ const gameRows = ["SRT", "PM", "CBT", "ARI", "DCCS", "LB"].map((game_id, index) 
     trials: [{ isCorrect: false, reactionTime: 500, targetType: "normal", action: "miss", memorySpan: 3 }] },
 }));
 beforeEach(() => {
+  resetVerifiedAccess();
   owner = "doctor-a"; localStorage.clear(); sessionStorage.clear(); window.confirm = jest.fn(() => true);
   window.HTMLElement.prototype.scrollIntoView = jest.fn(); saveNote = jest.fn().mockResolvedValue({ data: null, error: { message: "offline" } });
   supabase.auth.getUser.mockImplementation(async () => ({ data: { user: { id: owner } } }));
@@ -22,6 +24,7 @@ beforeEach(() => {
     let inserted = false;
     const rows = owner === "doctor-a" ? table === "patients" ? patientRows : table === "game_results" ? gameRows : table === "clinician_patient_access" ? patientRows.map((p) => ({ patient_id: p.id })) : [] : [];
     const query = { select() { return this; }, eq() { return this; }, in() { return this; }, order() { return this; }, limit() { return this; }, insert() { inserted = true; return this; },
+      maybeSingle: () => Promise.resolve({ data: { id: owner, full_name: owner, role: "doctor" }, error: null }),
       single: () => inserted ? saveNote() : Promise.resolve({ data: { id: owner, full_name: owner, role: "doctor" }, error: null }),
       then: (resolve) => Promise.resolve({ data: rows, error: null }).then(resolve) };
     return query;
@@ -68,7 +71,7 @@ test("an account change clears selected patient data and ignores a late note res
   fireEvent.change(screen.getByRole("textbox", { name: "醫療備註草稿" }), { target: { value: "舊帳號的敏感草稿" } });
   fireEvent.click(screen.getByRole("button", { name: "儲存備註" })); await waitFor(() => expect(saveNote).toHaveBeenCalledTimes(1));
   owner = "doctor-b";
-  await act(async () => authCallback("SIGNED_IN", { user: { id: owner } }));
+  await act(async () => { observeVerifiedAuth("SIGNED_IN", { user: { id: owner } }); authCallback("SIGNED_IN", { user: { id: owner } }); });
   await screen.findByText("您好，doctor-b");
   await act(async () => finish({ data: { id: "old-note", patient_id: "p1", note: "舊帳號的敏感草稿" }, error: null }));
   expect(screen.queryByText("個案甲")).not.toBeInTheDocument(); expect(screen.queryByDisplayValue("舊帳號的敏感草稿")).not.toBeInTheDocument();

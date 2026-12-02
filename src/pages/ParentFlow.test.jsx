@@ -15,6 +15,11 @@ jest.mock("../lib/database", () => ({
   getMyPatients: jest.fn(), getResultsByPatientFromCloud: jest.fn(), createMyPatient: jest.fn(), deleteMyPatient: jest.fn(), isSupabaseConfigured: () => true,
 }));
 jest.mock("../utils/resultManager", () => ({ getResultsByChild: jest.fn() }));
+jest.mock("../lib/accessVerification", () => ({
+  currentVerificationTicket: () => ({ownerId:"synthetic-parent",generation:1}), isVerificationCurrent: () => true,
+  getVerifiedUser: async () => ({id:"synthetic-parent"}), getVerifiedPatient: async (_user,id) => ({id,guardian_id:"synthetic-parent"}), invalidateVerifiedPatients: jest.fn(),
+}));
+jest.mock("../utils/resultSync", () => ({areResultMirrorsReady: () => true}));
 const children = [
   { id: "synthetic-child-a", nickname: "測試孩子甲", birth_date: "2020-01-01", guardian_id: "synthetic-parent" },
   { id: "synthetic-child-b", nickname: "測試孩子乙", birth_date: "2021-02-02", guardian_id: "synthetic-parent" },

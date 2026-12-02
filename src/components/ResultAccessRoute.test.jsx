@@ -4,6 +4,7 @@ import { MemoryRouter, useLocation, useNavigate } from "react-router-dom";
 import ResultAccessRoute from "./ResultAccessRoute";
 import { supabase } from "../lib/supabaseClient";
 import { areResultMirrorsReady, retryResultStorage } from "../utils/resultSync";
+import { resetVerifiedAccess } from "../lib/accessVerification";
 
 let mockAuthChanged;
 jest.mock("../lib/supabaseClient", () => ({ supabase: { auth: {
@@ -17,6 +18,7 @@ jest.mock("../temporaryGameTesting/runtime", () => ({ isTemporaryGameTesting: ()
 
 let patient;
 beforeEach(() => {
+  resetVerifiedAccess();
   jest.clearAllMocks();
   supabase.auth.onAuthStateChange.mockImplementation((callback) => { mockAuthChanged = callback; return { data: { subscription: { unsubscribe: jest.fn() } } }; });
   localStorage.clear(); sessionStorage.clear();
@@ -196,7 +198,7 @@ test("only recovered isolation restarts a storage-blocked check", async () => {
     for (let index = 0; index < 5; index += 1) window.dispatchEvent(new CustomEvent("ef-game-result-sync"));
   });
   expect(await screen.findByText("private trial history")).toBeInTheDocument();
-  expect(supabase.auth.getUser).toHaveBeenCalledTimes(2);
+  expect(supabase.auth.getUser).toHaveBeenCalledTimes(1);
 });
 
 test("navigating to another patient cannot reuse the previous route grant", async () => {
@@ -210,14 +212,36 @@ test("navigating to another patient cannot reuse the previous route grant", asyn
   }
   render(<MemoryRouter initialEntries={[{ pathname: "/result-pa", state: { childId: "child-a" } }]}><Fixture /></MemoryRouter>);
   expect(await screen.findByText("private child-a")).toBeInTheDocument();
-  const auth = deferred();
-  supabase.auth.getUser.mockReturnValueOnce(auth.promise);
+  const nextPatient = deferred();
+  supabase.from.mockImplementation(() => ({ select: () => ({ eq: () => ({ maybeSingle: () => nextPatient.promise }) }) }));
   patient = null;
   await act(async () => { screen.getByRole("button", { name: "next patient" }).click(); });
   expect(screen.queryByText("private child-a")).toBeNull();
   expect(screen.queryByText("private child-b")).toBeNull();
   expect(screen.getByRole("status")).toHaveTextContent("正在準備頁面");
-  await act(async () => { auth.resolve({ data: { user: { id: "owner-a" } } }); });
+  await act(async () => { nextPatient.resolve({ data: null }); });
   expect(await screen.findByRole("alert")).toHaveTextContent("無法讀取");
   expect(screen.queryByText("private child-b")).toBeNull();
+});
+
+
+test("returning to the same patient reuses only a fresh server-verified grant", async () => {
+  const first = open();
+  expect(await screen.findByText("private trial history")).toBeInTheDocument();
+  first.unmount();
+  open();
+  expect(await screen.findByText("private trial history")).toBeInTheDocument();
+  expect(supabase.auth.getUser).toHaveBeenCalledTimes(1);
+  expect(supabase.from.mock.calls.filter(([table]) => table === "patients")).toHaveLength(1);
+});
+test("changing the active patient invalidates the preceding route immediately", async () => {
+  localStorage.setItem("ef_active_patient_id", "child-a");
+  open();
+  expect(await screen.findByText("private trial history")).toBeInTheDocument();
+  await act(async () => {
+    localStorage.setItem("ef_active_patient_id", "child-b");
+    window.dispatchEvent(new Event("ef-active-patient-changed"));
+  });
+  expect(screen.queryByText("private trial history")).toBeNull();
+  expect(await screen.findByRole("alert")).toHaveTextContent("無法讀取");
 });
