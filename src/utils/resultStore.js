@@ -151,6 +151,10 @@ export async function persistResultEntry(entry) {
     activeTabId: entry.activeTabId, recommendation: entry.recommendation || null, updatedAt: entry.updatedAt,
     localStatus: result.session?.status === "completed" ? "COMPLETED_LOCAL" : result.session?.status === "interrupted" ? "INTERRUPTED" : "IN_PROGRESS",
     syncPhase: entry.syncPhase || "PENDING_SYNC", syncErrorCode: entry.syncErrorCode || null,
+    dataVersion: 1, createdAt: entry.createdAt || entry.updatedAt, retryCount: entry.retryCount || 0,
+    retryClass: entry.retryClass || null, nextRetryAt: entry.nextRetryAt || null,
+    serverRetryAt: entry.serverRetryAt || null,
+    lastAttemptAt: entry.lastAttemptAt || null, lastErrorCode: entry.lastErrorCode || null, lastHttpStatus: entry.lastHttpStatus || null,
     completionStatus: result.session?.status, keepNewest: true };
   const rows = ["outbox", "pending"].map((store) => ({ store, record: metadata, value: result }));
   if (result.session?.status === "interrupted") rows.push({ store: "interrupted", record: metadata, value: result });
@@ -166,7 +170,8 @@ export async function acknowledgeResultEntry(entry, syncState) {
     const current = await request(tx.objectStore("outbox").get(id));
     if (current?.revision !== entry.revision) return false;
     await request(tx.objectStore("payloads").put(payload));
-    await request(tx.objectStore("history").put({ ...current, ...resultMetadata(result, entry.ownerId), syncPhase: "SYNCED", payloadId: payload.id }));
+    await request(tx.objectStore("history").put({ ...current, ...resultMetadata(result, entry.ownerId), syncPhase: "SYNCED",
+      retryClass: null, nextRetryAt: null, serverConfirmedAt: new Date().toISOString(), payloadId: payload.id }));
     // Raw acquisition ACK and the independent recommendation job commit atomically.
     // Reuse the verified payload by reference; never upload the raw hierarchy again for a policy retry.
     if (entry.recommendation && result.session?.mode === "training" && result.session.status === "completed" && result.rawResult?.completed !== false) {
@@ -176,7 +181,7 @@ export async function acknowledgeResultEntry(entry, syncState) {
         updatedAt: new Date().toISOString() }));
     }
     for (const name of ["outbox", "pending", "interrupted"]) await request(tx.objectStore(name).delete(id));
-    await request(tx.objectStore("metadata").put({ id: "lastSync", updatedAt: new Date().toISOString() }));
+    await request(tx.objectStore("metadata").put({ id: recordKey("lastSync", entry.ownerId), ownerId: entry.ownerId, updatedAt: new Date().toISOString() }));
     const summary = { gameId: result.game?.gameId, mode: result.session?.mode, summary: result.summary, finishedAt: result.session?.finishedAt };
     await request(tx.objectStore("displayCache").put({ id, ownerId: entry.ownerId, resultId: result.resultId,
       cloudVerified: true, accessedAt: Date.now(), bytes: new TextEncoder().encode(JSON.stringify(summary)).byteLength, summary }));
@@ -186,14 +191,28 @@ export async function acknowledgeResultEntry(entry, syncState) {
   return removed;
 }
 
-export async function updateResultEntrySyncPhase(entry, syncPhase, syncErrorCode = null) {
+export async function updateResultEntrySyncPhase(entry, syncPhase, syncErrorCode = null, retry = {}) {
   const id = recordKey(entry.ownerId, entry.result.resultId);
-  return transaction(["outbox"], "readwrite", async (tx) => {
+  return transaction(["outbox", "pending"], "readwrite", async (tx) => {
     const store = tx.objectStore("outbox"), current = await request(store.get(id));
     if (current?.revision !== entry.revision) return false;
-    await request(store.put({ ...current, syncPhase, syncErrorCode }));
+    for (const name of ["outbox", "pending"]) {
+      const target = tx.objectStore(name), row = await request(target.get(id));
+      if (row?.revision === entry.revision) await request(target.put({ ...row, syncPhase, syncErrorCode, ...retry }));
+    }
     return true;
   });
+}
+export async function updateRecommendationRetry(entry, retry) {
+  return transaction(["metadata"], "readwrite", async tx => {
+    const store = tx.objectStore("metadata"), current = await request(store.get(entry.id));
+    if (current?.revision !== entry.revision || current.ownerId !== entry.ownerId) return false;
+    await request(store.put({ ...current, ...retry })); return true;
+  });
+}
+export async function readLastResultConfirmation(ownerId) {
+  return transaction(["metadata"], "readonly", async tx =>
+    (await request(tx.objectStore("metadata").get(recordKey("lastSync", ownerId))))?.updatedAt || null);
 }
 export async function heartbeatResultEntry(entry) {
   const id = recordKey(entry.ownerId, entry.result.resultId);

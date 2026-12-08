@@ -63,9 +63,9 @@ export function createRecordWorkbook({ patientName, age, gender, records, format
   });
   addSheet("逐題紀錄", ["紀錄 ID", "題目索引", "題號", "結果", "反應時間 (ms)", "難度", "實際提醒次數", "PM 可能混淆錯選數", "PM 相近外形錯選數", "PM 同類物品錯選數", "PM 其他錯選數", "每題作答上限 (秒)", "風中相反規則"], trialRows);
   addSheet("原始資料", ["紀錄 ID", "來源", "題目索引", "欄位路徑", "資料型別", "分段", "值"], rawRows);
-  addSheet("分析摘要", ["紀錄 ID", "任務", "完成狀態確認", "資料狀態", "正確題數", "有效題數", "正確率 (%)", "正確有效 RT 平均 (ms)", "RT 標準差 (ms)", "有效 RT 題數", "待確認題次", "任務指標 JSON"], records.map((r) => {
+  addSheet("分析摘要", ["紀錄 ID", "任務", "完成狀態確認", "資料狀態", "正確題數", "有效題數", "正確率 (%)", "正確有效 RT 平均 (ms)", "RT 標準差 (ms)", "有效 RT 題數", "待確認題次", "任務指標 JSON", "雲端資料完整性", "完整正式評測資格", "技術性中斷原因"], records.map((r) => {
     const d = describeRecord(r);
-    return [r.id, d.task, d.complete ? "已完成" : "待確認", d.status.label, d.correct, d.total, d.accuracy, d.rtMean, d.rtSd, d.rtN, d.unknownTrials, JSON.stringify(d.specific)];
+    return [r.id, d.task, d.complete ? "已完成" : "待確認", d.status.label, d.correct, d.total, d.accuracy, d.rtMean, d.rtSd, d.rtN, d.unknownTrials, JSON.stringify(d.specific), d.dataIntegrity.label, d.dataIntegrity.eligibleForFormal ? "雲端完整性已確認，品質另列" : "不可列為完整有效評測", d.dataIntegrity.technical ? d.dataIntegrity.reason || "音訊／儲存技術問題" : "未標記"];
   }));
   addSheet("比較條件", ["紀錄 ID", "任務", "模式", "難度", "施測版本", "計分版本", "題本版本", "作答上限 (ms)", "條件組成"], records.map((r) => {
     const c = recordConditions(r); return [r.id, c.task, c.mode, c.difficulty, c.protocol, c.scoring, c.form, c.timeLimit, c.composition];

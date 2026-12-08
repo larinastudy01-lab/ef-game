@@ -5,6 +5,7 @@ import { loadRecommendationHistory } from "../../analytics/recommendation";
 import { supabase } from "../../lib/supabaseClient";
 import { prepareResearchInputs, prepareResearchRecommendations } from "../../config/researchTasks";
 import { isSessionExpiredError, researchLoadErrorMessage } from "../../lib/authErrors";
+import { partitionResearchIntegrity } from "../../utils/professionalResearch";
 
 const WorkspaceContext = createContext(null);
 const INITIAL_DATA = { inputs: [], recommendations: [], experiments: [], notices: [], readIssues: [], excludedCount: 0, loading: true, error: "", errorDetails: null };
@@ -61,10 +62,12 @@ export function useResearchData() {
         if (inputState.status === "rejected") throw inputState.reason;
         stage = "整理研究紀錄";
         const source = inputState.value || [];
-        const readIssues = Array.isArray(source) ? [] : source.issues || [];
-        const { inputs, excludedCount } = prepareResearchInputs(Array.isArray(source) ? source : source.inputs);
+        const prepared = prepareResearchInputs(Array.isArray(source) ? source : source.inputs);
+        const { inputs, issues } = partitionResearchIntegrity(prepared.inputs);
+        const excludedCount = prepared.excludedCount;
+        const readIssues = [...(Array.isArray(source) ? [] : source.issues || []), ...issues];
         const notices = [];
-        if (readIssues.length) notices.push(`有 ${readIssues.length} 筆歷史紀錄未通過題次來源校驗，暫未納入研究分析；其他紀錄可正常分析，原始資料已保留。`);
+        if (readIssues.length) notices.push(`有 ${readIssues.length} 筆紀錄的題次來源或同步完整性待確認，暫未納入研究分析；其他紀錄可正常分析，原始資料已保留。`);
         if (historyState.status === "rejected") notices.push("建議歷程尚未可用。");
         if (experimentState.status === "rejected") notices.push("實驗歷程尚未可用。");
         stage = "整理建議歷程";

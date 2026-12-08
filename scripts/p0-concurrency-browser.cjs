@@ -45,7 +45,7 @@ const server = http.createServer(async (req, res) => {
       }
       if (fault.status) {
         const body = JSON.stringify({ code: fault.status === 401 ? 'PGRST301' : fault.status === 403 ? '42501' : fault.status === 409 ? '23505' : 'PGRST000', message: 'Isolated HTTP fault injection' });
-        res.writeHead(fault.status, { 'Content-Type': 'application/json' }); res.end(body);
+        res.writeHead(fault.status, { 'Content-Type': 'application/json', ...(fault.retryAfter ? {'Retry-After':String(fault.retryAfter)} : {}) }); res.end(body);
         requests.push({ ...currentPhase, user: accounts.findIndex(a => a.ownerId === uid), path: url.pathname, method: req.method, status: fault.status, durationMs: Date.now() - started, fault: 'injected-http' });
         return;
       }
@@ -57,7 +57,26 @@ const server = http.createServer(async (req, res) => {
       if (fault?.db && response.statusCode >= 500) {
         sql(c, `delete from public.ef_p0_concurrency_faults where owner_id='${uid}';`); fault.db = false;
       }
-      res.writeHead(response.statusCode, response.headers); response.pipe(res);
+      if (fault?.loseAck && req.method==='PATCH' && url.pathname==='/rest/v1/game_results' && response.statusCode<300) {
+        const chunks=[];response.on('data',chunk=>chunks.push(chunk));response.on('end',()=>{
+          const body=Buffer.concat(chunks);
+          let rows;try{const encoding=response.headers['content-encoding'];
+            const decoded=encoding==='gzip'?require('node:zlib').gunzipSync(body):encoding==='br'?require('node:zlib').brotliDecompressSync(body):encoding==='deflate'?require('node:zlib').inflateSync(body):body;
+            rows=JSON.parse(decoded.toString('utf8'));}catch{}
+          if ((Array.isArray(rows)?rows[0]:rows)?.payload?.syncState?.researchHierarchy==='verified') {
+            fault.ackDrops=(fault.ackDrops||0)+1;
+            if(!fault.repeatLostAck)fault.loseAck=false;
+            res.destroy(); return; // Actual database commit, lost client ACK.
+          }
+          res.writeHead(response.statusCode,response.headers);res.end(body);
+        });return;
+      }
+      res.writeHead(response.statusCode, response.headers);
+      if(fault?.bodyDelay && !fault.bodyUsed && url.pathname==='/rest/v1/game_results' && req.method==='GET') {
+        fault.bodyUsed=true;res.flushHeaders();const timer=setTimeout(()=>response.pipe(res),fault.bodyDelay);
+        res.once('close',()=>{clearTimeout(timer);response.destroy();});return;
+      }
+      response.pipe(res);
     });
     upstream.on('error', () => { res.writeHead(502); res.end(); }); req.pipe(upstream); return;
   }
@@ -72,11 +91,13 @@ const server = http.createServer(async (req, res) => {
 });
 async function bundle() {
   const conf = { mode: 'development', devtool: false, entry: path.join(root, process.env.EF_P0_AUDIT_ENTRY || 'scripts/p0-concurrency-browser-entry.js'),
+    resolve: { extensions: ['.js', '.jsx', '.json'] },
     output: { path: path.join(work, 'bundle'), filename: 'audit.js' },
     module: { rules: [{ test: /\.[jt]sx?$/, exclude: /node_modules/, use: { loader: require.resolve('babel-loader'), options: { babelrc: false, configFile: false,
-      presets: [['@babel/preset-env', { targets: { chrome: '119' } }], '@babel/preset-react'] } } }, { test: /\.(webp|png|mp4|mp3|ttf)$/, type: 'asset/resource' }] },
+      presets: [['@babel/preset-env', { targets: { chrome: '119' } }], ['@babel/preset-react', { runtime: 'automatic' }]] } } }, { test: /\.(webp|png|mp4|mp3|ttf)$/, type: 'asset/resource' }] },
     plugins: [new webpack.DefinePlugin({ 'process.env': JSON.stringify({ NODE_ENV: 'development', REACT_APP_SUPABASE_URL: origin,
       REACT_APP_SUPABASE_ANON_KEY: sign(c, { role: 'anon' }) }) })] };
+  if(process.env.EF_P0_BASELINE_REF)conf.module.rules.unshift({test:/\.[jt]sx?$/,include:path.join(root,'src'),enforce:'pre',use:path.join(__dirname,'p0-integrity-baseline-loader.cjs')});
   await new Promise((resolve, reject) => webpack(conf, (error, stats) => error || stats.hasErrors() ? reject(error || Error(stats.toString({ all: false, errors: true }))) : resolve()));
 }
 const active = [];
@@ -240,5 +261,6 @@ if (require.main === module) (async () => {
 
 module.exports = { server, open, accounts, c, runRound, requests, created, codeHashes, faults, setPhase: value => { phase = value; }, async start() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve)); origin = 'http://127.0.0.1:' + server.address().port;
-  await bundle(); return origin;
+  try { await bundle(); return origin; }
+  catch(error) { server.closeAllConnections?.(); await new Promise(resolve=>server.close(resolve)); throw error; }
 } };

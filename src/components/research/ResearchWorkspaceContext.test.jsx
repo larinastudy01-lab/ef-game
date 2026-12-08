@@ -14,7 +14,7 @@ jest.mock("../../analytics/recommendation", () => ({ loadRecommendationHistory: 
 
 function Data() {
   const data = useResearchData();
-  return <><p>{data.loading ? "loading" : data.error || "loaded"}</p><button onClick={data.refresh}>retry</button></>;
+  return <><p>{data.loading ? "loading" : data.error || "loaded"}</p><span data-testid="analysis-count">{data.inputs.length}</span><span data-testid="integrity-count">{data.readIssues.length}</span><button onClick={data.refresh}>retry</button></>;
 }
 function Login() {
   const location = useLocation();
@@ -37,6 +37,19 @@ afterEach(() => { act(() => root.unmount()); container.remove(); });
 const renderPage = async () => act(async () => root.render(<MemoryRouter initialEntries={["/research-tools"]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
   <Routes><Route path="/research-tools" element={<Data/>}/><Route path="/clinician-login" element={<Login/>}/></Routes>
 </MemoryRouter>));
+test("unsynced and legacy cloud-adapter records stay in quality review until verified", async () => {
+  const input = { participantId: "a", taskSession: { id: "t", task_code: "PM", completion_status: "completed" },
+    trials: [{ is_correct: true, reaction_time_ms: 500 }], presentationMetadata: { syncState: null } };
+  getResearchFeatureInputsFromCloud.mockResolvedValueOnce({ inputs: [input], issues: [] });
+  await renderPage();
+  expect(screen.getByTestId("analysis-count")).toHaveTextContent("0");
+  expect(screen.getByTestId("integrity-count")).toHaveTextContent("1");
+  getResearchFeatureInputsFromCloud.mockResolvedValueOnce({ inputs: [{ ...input, presentationMetadata: { syncState: {
+    gameResult: "saved", researchHierarchy: "verified", expectedTrialCount: 1, verifiedTrialCount: 1 } } }], issues: [] });
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "retry" })));
+  expect(screen.getByTestId("analysis-count")).toHaveTextContent("1");
+  expect(screen.getByTestId("integrity-count")).toHaveTextContent("0");
+});
 
 test.each(["refresh_token_not_found", "refresh_token_already_used", "session_expired"])("%s opens reauthentication instead of a database permission error", async (code) => {
   getMyProfile.mockRejectedValueOnce(Object.assign(new Error("Invalid session"), { code }));

@@ -1,5 +1,6 @@
 import { getTrialResponseState } from "../analytics/trials/validation";
 import { REACTION_TIME_LIMITS_MS } from "../analytics/trials/constants";
+import { recordDataIntegrity } from "./recordDataIntegrity";
 
 export const numberOrNull = (value) => !["number", "string"].includes(typeof value) || (typeof value === "string" && !value.trim()) || !Number.isFinite(Number(value)) ? null : Number(value);
 export const metricText = (value, unit = "", digits = 1) => numberOrNull(value) === null ? "未記錄" : `${Number(Number(value).toFixed(digits))}${unit}`;
@@ -56,6 +57,7 @@ export function compareRecords(previous, latest) {
   if (previous.participantId && latest.participantId && previous.participantId !== latest.participantId) reasons.push("參與者不同");
   const pa = describeRecord(previous); const pb = describeRecord(latest);
   if (!pa.complete || !pb.complete) reasons.push("含未完成紀錄");
+  if (!pa.dataIntegrity.eligibleForFormal || !pb.dataIntegrity.eligibleForFormal) reasons.push("同步完整性或來源尚未確認");
   if (pa.integrityError || pb.integrityError) reasons.push("題次來源校驗失敗");
   if (pa.accuracy === null || pb.accuracy === null) reasons.push("有效結果不足");
   return { comparable: !reasons.length, reasons: [...new Set(reasons)], change: reasons.length ? null : pb.accuracy - pa.accuracy, previous: pa, latest: pb, conditions: b };
@@ -133,13 +135,15 @@ export function describeRecord(record = {}) {
     specific.stageCompletion = Array.isArray(stages) ? stages.filter((stage) => stage && typeof stage === "object").map((stage) => ({ stage: first(stage.stageTitle, stage.stageId, "未記錄階段"), completed: numberOrNull(stage.completedSteps), planned: numberOrNull(stage.totalSteps) })).map((stage) => ({ ...stage, completion: stage.planned > 0 && stage.completed !== null && stage.completed <= stage.planned ? pct(stage.completed, stage.planned) : null })) : [];
   }
   const errors = rows.reduce((map, t) => { if (t.error) map[t.error] = (map[t.error] || 0) + 1; return map; }, {});
+  const dataIntegrity = recordDataIntegrity(record, trials.length);
   return { task, complete, integrityError, correct: total ? correct : null, total: total || null, accuracy: pct(correct, total), rtMean, rtSd, rtN: rts.length, recordedTrials: trials.length, unknownTrials: trials.length - total, specific, errors, finishReason: pick(record, ["finishReason", "reason", "stopReason"]) || null,
+    dataIntegrity,
     status: integrityError ? { tone: "error", label: "題次來源異常" } : !trials.length ? { tone: "neutral", label: "題次資料不足" } : !complete ? { tone: "warning", label: "完成狀態待確認" } : total !== trials.length ? { tone: "warning", label: "部分題次待確認" } : { tone: "success", label: "題次品質檢查通過" } };
 }
 
 export function taskHistory(records, task) {
   const formal = records.filter((r) => r.gameKey === task && ["test", "assessment"].includes(r.type)).sort((a, b) => new Date(b.date) - new Date(a.date));
-  const valid = formal.filter((r) => { const d = describeRecord(r); return d.complete && !d.integrityError && d.total > 0; });
+  const valid = formal.filter((r) => { const d = describeRecord(r); return d.dataIntegrity.eligibleForFormal && d.complete && !d.integrityError && d.total > 0; });
   const latest = valid[0] || null; const previous = latest ? valid.slice(1).find((r) => compareRecords(r, latest).comparable) || null : null;
   return { latest, previous, comparison: compareRecords(previous, latest), history: valid, otherCount: records.filter((r) => r.gameKey === task).length - valid.length };
 }

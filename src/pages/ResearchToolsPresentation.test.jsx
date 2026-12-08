@@ -26,6 +26,7 @@ let container, root;
 const inputs = ["CBT", "PM"].flatMap((task) => [1, 2, 3].map((day) => ({ participantId: "anonymous-a", sessionId: `session-${day}`,
   taskSession: { id: `${task}-${day}`, task_code: task, difficulty: 1, raw_data: { protocolVersion: "fixture-v1" }, completion_status: "completed" },
   sessionMetadata: { assessment_or_training: "assessment", session_started_at: `2026-10-0${day}T00:00:00Z` },
+  presentationMetadata: { syncState: { gameResult: "saved", researchHierarchy: "verified", expectedTrialCount: 4, verifiedTrialCount: 4 } },
   trials: [1, 2, 3, 4].map((index) => ({ trial_index: index, is_correct: index <= day, reaction_time_ms: day * 100 + index, valid_trial: true })) })));
 
 beforeEach(() => { localStorage.clear(); mockNavigate.mockClear(); getMyProfile.mockResolvedValue({ role: "clinician" }); getResearchFeatureInputsFromCloud.mockResolvedValue(inputs);

@@ -2,6 +2,7 @@ import {
   areResultMirrorsReady, flushResultOutbox, getResultSyncState, queueGameResult, readResultOutbox,
   recoverInterruptedResults, registerLiveAttempt, RESULT_OUTBOX_PREFIX,
   reportResultStorageFailure, retryResultStorage, startResultSync, unregisterLiveAttempt,
+  retryPendingResults,
 } from "./resultSync";
 import { getPatientById, saveGameResultToCloud } from "../lib/database";
 import { supabase } from "../lib/supabaseClient";
@@ -24,6 +25,28 @@ const acknowledged = (record) => ({ id: record.resultId, syncState: {
   expectedTrialCount: record.trials.length, verifiedTrialCount: record.trials.length,
 } });
 const online = (value) => Object.defineProperty(navigator, "onLine", { configurable: true, value });
+
+test("permanent failures survive restart without an automatic loop; explicit retry retains the original ID", async () => {
+  const record = result("permanent-error");
+  queueGameResult(record);
+  saveGameResultToCloud.mockRejectedValueOnce({ httpStatus: 403, code: "42501" });
+  await flushResultOutbox();
+  expect(readResultOutbox()[0]).toMatchObject({ retryClass: "permanent_failed", retryCount: 1 });
+  const calls = saveGameResultToCloud.mock.calls.length;
+  await flushResultOutbox(); stop(); stop = startResultSync(); await flushResultOutbox();
+  expect(saveGameResultToCloud).toHaveBeenCalledTimes(calls);
+  await retryPendingResults();
+  expect(readResultOutbox()).toHaveLength(0);
+  expect(saveGameResultToCloud.mock.calls.at(-1)[0].resultId).toBe(record.resultId);
+});
+test("the server Retry-After deadline also applies to an explicit flush", async () => {
+  queueGameResult(result("server-backoff"));
+  saveGameResultToCloud.mockRejectedValueOnce({ httpStatus: 429, _efTransport: { retryAfterMs: 90000 } });
+  await flushResultOutbox(); const calls = saveGameResultToCloud.mock.calls.length;
+  await flushResultOutbox(); expect(saveGameResultToCloud).toHaveBeenCalledTimes(calls);
+  expect(readResultOutbox()[0].serverRetryAt).toBeGreaterThan(Date.now());
+  online(false); // Cleanup must not flush before the deadline.
+});
 
 beforeEach(async () => {
   jest.useFakeTimers();

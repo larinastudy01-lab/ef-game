@@ -1,10 +1,10 @@
 import { compareRecords, describeRecord, metricText, recordConditions, taskHistory } from "./professionalMetrics";
 import { patientDataStatus } from "./professionalStatus";
 import { NORMATIVE_SCORING } from "../config/professionalIndicators";
-import { summarizeProfessionalResearch } from "./professionalResearch";
+import { summarizeProfessionalResearch, partitionResearchIntegrity } from "./professionalResearch";
 
 const trial = (correct, rest = {}) => ({ isCorrect: correct, reactionTime: 400, ...rest });
-const record = (rest = {}) => ({ id: "r1", patientId: "p1", gameKey: "SRT", type: "test", date: "2026-11-01", difficulty: "easy", raw: { status: "completed", protocolVersion: "srt-v1" }, trials: [trial(true, { targetType: "normal", action: "hit" }), trial(false, { targetType: "normal", action: "miss", reactionTime: null })], ...rest });
+const record = (rest = {}) => { const r = { id: "r1", patientId: "p1", gameKey: "SRT", type: "test", date: "2026-11-01", difficulty: "easy", raw: { status: "completed", protocolVersion: "srt-v1" }, trials: [trial(true, { targetType: "normal", action: "hit" }), trial(false, { targetType: "normal", action: "miss", reactionTime: null })], ...rest }; return { ...r, syncState: { gameResult: "saved", researchHierarchy: "verified", expectedTrialCount: r.trials.length, verifiedTrialCount: r.trials.length } }; };
 
 test("missing values never become zero and an unknown completion status is not a valid formal assessment", () => {
   const d = describeRecord({ gameKey: "PM", trials: [] });
@@ -69,6 +69,17 @@ test("ARI uses recorded animals and stimulus versions rather than interpreting l
 });
 test("research summary counts only completed records with known valid outcomes, retaining the raw denominator", () => {
   const inputs = [{ participantId: "a", taskSession: { task_code: "CBT", completion_status: "completed" }, trials: [{ is_correct: true, valid_trial: true, reaction_time_ms: 500 }, { administered: false }] }, { participantId: "b", taskSession: { task_code: "PM", completion_status: "interrupted" }, trials: [{ is_correct: false }] }];
+  inputs[0].presentationMetadata = { syncState: { gameResult: "saved", researchHierarchy: "verified", expectedTrialCount: 2, verifiedTrialCount: 2 } };
   expect(summarizeProfessionalResearch(inputs)).toMatchObject({ validParticipantCount: 1, validTrials: 1, recordedTrials: 3 });
   expect(summarizeProfessionalResearch(inputs).completeness).toBeCloseTo(100/3);
+});
+test("read-only research fallback remains available but cannot enter verified analytics before cloud completion", () => {
+  const base = { participantId: "a", sourceResultId: "result-a", taskSession: { id: "task-a", task_code: "ARI", completion_status: "completed" },
+    trials: [{ is_correct: true, reaction_time_ms: 500 }], presentationMetadata: { syncState: { gameResult: "saved", researchHierarchy: "pending", expectedTrialCount: 1, verifiedTrialCount: null } } };
+  const before = JSON.stringify(base);
+  expect(partitionResearchIntegrity([base])).toMatchObject({ inputs: [], issues: [{ code: "SYNC_INCOMPLETE" }] });
+  expect(JSON.stringify(base)).toBe(before);
+  const verified = { ...base, presentationMetadata: { syncState: { ...base.presentationMetadata.syncState, researchHierarchy: "verified", verifiedTrialCount: 1 } } };
+  expect(partitionResearchIntegrity([verified]).inputs).toEqual([verified]);
+  expect(partitionResearchIntegrity([{ ...base, presentationMetadata: { syncState: null } }]).inputs).toHaveLength(0);
 });

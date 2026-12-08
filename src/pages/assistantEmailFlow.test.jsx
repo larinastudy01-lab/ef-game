@@ -22,7 +22,7 @@ beforeEach(() => {
     const rows = table === "clinician_patient_access" ? [{ patient_id: "child-1" }]
       : table === "patients" ? [{ id: "child-1", nickname: "測試個案", birth_date: "2018-01-01" }] : [];
     const query = {
-      select() { return this; }, eq() { return this; }, in() { return this; }, order() { return this; }, limit() { return this; },
+      select() { return this; }, eq() { return this; }, in() { return this; }, order() { return this; }, range() { return this; }, abortSignal() { return this; }, limit() { return this; },
       maybeSingle: async () => ({ data: { id: session.user.id, full_name: "王醫師", role: "doctor" }, error: null }),
       single: async () => ({ data: { id: session.user.id, full_name: "王醫師", role: "doctor" }, error: null }),
       then(resolve) { return Promise.resolve({ data: rows, error: null }).then(resolve); },

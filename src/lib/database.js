@@ -461,6 +461,10 @@ export const getResearchFeatureInputsFromCloud = async ({ includeDiagnostics = f
       } });
       const complete = existing && existing.rawTrials.length === hierarchy.trials.length
         && existing.trials.length === hierarchy.trials.length;
+      presentationMetadata.syncState = normalized.syncState || null;
+      presentationMetadata.completionReason = raw.completionReason || null;
+      presentationMetadata.audioPlaybackFailure = raw.audioPlaybackFailure ? true : false;
+      presentationMetadata.__cloudIntegrity = { status: complete ? "verified" : "missing", trialCount: existing?.rawTrials?.length || 0 };
       // LB/PM are re-derived IN MEMORY from preserved source data with the new
       // processing version. Other complete task datasets remain unchanged.
       if (complete && !["LB", "PM"].includes(hierarchy.taskSession.taskCode)) {
@@ -488,7 +492,8 @@ export const getResearchFeatureInputsFromCloud = async ({ includeDiagnostics = f
         message: duplicate ? "同一題次來源鍵對應多筆操作，需確認歷史題次定義。" : "原始資料與研究階層尚未通過一致性校驗。" });
     }
   });
-  const readableInputs = inputs.filter((input) => !quarantinedInputs.has(input));
+  const readableInputs = inputs.filter((input) => !quarantinedInputs.has(input)).map(input => ({ ...input,
+    presentationMetadata: { ...input.presentationMetadata, syncState: input.presentationMetadata?.syncState || null } }));
   if (resultError && readableInputs.some((input) => input.taskSession.total_trials !== input.rawTrials.length
     || input.trials.length !== input.rawTrials.length)) {
     throw new Error("Research hierarchy is incomplete and its main-result source cannot be read.");

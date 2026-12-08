@@ -1,6 +1,6 @@
 // Read-only public static-asset verification. Never contacts Supabase.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..'),out=path.join(root,'artifacts/ari-audio');
+const root=path.resolve(__dirname,'..'),out=path.resolve(root,process.env.EF_AUDIO_ASSET_REPORT_DIR||'artifacts/ari-audio');
 (async()=>{
  const manifest=await (await fetch('https://larinastudy01-lab.github.io/ef-game/site/asset-manifest.json',{signal:AbortSignal.timeout(20000)})).json();
  const rows=await Promise.all(['pig','sheep','cow','monkey','cat','dog'].map(async name=>{

@@ -15,7 +15,7 @@ jest.mock("recharts", () => {
     Tooltip: ({ formatter }) => <span data-testid="tooltip">{formatter(.123456, "UCB1").join(" ")}</span>,
     Line: ({ name }) => <span data-testid="series">{name}</span> };
 });
-const record = (id = "a", overrides = {}) => ({ id, participantId: "p", gameKey: "PM", type: "test", difficulty: "medium", date: "2026-11-01T00:00:00Z", raw: { status: "completed", protocolVersion: "fixture-v1" }, trials: [{ isCorrect: true, reactionTime: 400 }], ...overrides });
+const record = (id = "a", overrides = {}) => ({ id, participantId: "p", gameKey: "PM", type: "test", difficulty: "medium", date: "2026-11-01T00:00:00Z", raw: { status: "completed", protocolVersion: "fixture-v1" }, syncState: { gameResult: "saved", researchHierarchy: "verified", expectedTrialCount: 1, verifiedTrialCount: 1 }, trials: [{ isCorrect: true, reactionTime: 400 }], ...overrides });
 
 test("Reward defaults to UCB1, enables all six, selects round range and formats raw tooltip", () => {
   render(<RewardSimulation simulation={runPolicySimulation({ rounds: 120, seed: 20260730 })} rounds={120} seed={20260730}/>);

@@ -10,7 +10,8 @@ import { acknowledgeDurableResult, classifyStorageError, getDurableStorageState,
   isResultStorageReady, probeDurableResultStorage, queueDurableResult, readDurableOutbox,
   RESULT_STORAGE_EVENT, retryDurableStorage, switchDurableResultOwner, isEFStorageKey,
   migrateLegacyResultStorage, refreshResultStorageView, heartbeatDurableResult, updateDurableResultSyncPhase, waitForDurableStorage } from "./resultStorageRuntime";
-import { withResultStoreLease, readRecommendationJobs, acknowledgeRecommendationJob } from "./resultStore";
+import { withResultStoreLease, readRecommendationJobs, acknowledgeRecommendationJob, updateRecommendationRetry } from "./resultStore";
+import { canRetrySync, planSyncRetry } from "./syncRetryPolicy";
 import { recordReliabilityEvent } from "./reliabilityDiagnostics";
 import { isSessionExpiredError } from "../lib/authErrors";
 
@@ -28,10 +29,21 @@ const fallbackTabId = createBehavioralId();
 let accountId = null;
 let worker = null;
 let syncScheduled = null;
+let retryTimer = null;
 const storageFailures = new Map();
 const retryAfter = new Map();
 const recommendationRetryAfter = new Map();
 let recommendationPending = 0;
+let lastConfirmedAt = null;
+
+async function persistSyncMetadata(entry, phase, code, metadata = {}) {
+  if (isDurableResultStorageEnabled()) return updateDurableResultSyncPhase(entry, phase, code, metadata);
+  const key = `${RESULT_OUTBOX_PREFIX}${entry.result.resultId}`;
+  const current = JSON.parse(localStorage.getItem(key) || "null");
+  if (current?.revision !== entry.revision || current.ownerId !== entry.ownerId) return false;
+  localStorage.setItem(key, JSON.stringify({ ...current, syncPhase: phase, syncErrorCode: code, ...metadata }));
+  return true;
+}
 
 function storageErrorKind(error) {
   if (error?.name === "QuotaExceededError" || /quota/i.test(error?.message || "")) return "quota";
@@ -208,6 +220,10 @@ export function getResultSyncState() {
         : (entries.some(entry => entry.syncErrorCode === "SessionExpired") || [...retryAfter.values()].some(item => item.ownerId === accountId && item.authExpired)) ? "SessionExpired"
           : syncFailed ? "DatabaseSyncFailed" : null,
       recommendationPending,
+      permanentFailed: entries.filter(entry => entry.retryClass === "permanent_failed").length,
+      retryCount: Math.max(0, ...entries.map(entry => entry.retryCount || 0)),
+      nextRetryAt: entries.some(entry => entry.nextRetryAt) ? Math.min(...entries.filter(entry => entry.nextRetryAt).map(entry => entry.nextRetryAt)) : null,
+      lastConfirmedAt: durable.lastConfirmedAt || lastConfirmedAt,
       lifecycleStatus: error ? "STORAGE_FAILED" : worker ? "SYNCING" : syncFailed ? "SYNC_FAILED" : entries.some(entry => !entry.activeTabId) ? "PENDING_SYNC" : entries.length ? "IN_PROGRESS" : "SYNCED",
       unsafeToContinue: Boolean(error) || Boolean(accountId && !durable.ready),
       durabilityPending: durable.finalSavesPending, pendingWrites: durable.pendingWrites,
@@ -224,6 +240,9 @@ export function getResultSyncState() {
       online: navigator.onLine !== false,
       syncing: Boolean(worker),
       signedIn: Boolean(accountId),
+      syncErrorCode: entries.some(entry => entry.syncErrorCode === "SessionExpired") ? "SessionExpired"
+        : entries.some(entry => entry.syncPhase === "SYNC_FAILED") ? "DatabaseSyncFailed" : null,
+      permanentFailed: entries.filter(entry => entry.retryClass === "permanent_failed").length, lastConfirmedAt,
       storageError: failures.length > 0,
       storageErrorKind: failure ? storageErrorKind(failure.error) : null,
       storageErrorSource,
@@ -381,7 +400,7 @@ async function uploadPendingResults({ respectBackoff = false } = {}) {
   while (navigator.onLine !== false && accountId === ownerId) {
     const entry = readResultOutbox().find((candidate) =>
       !candidate.activeTabId && (candidate.ownerId === ownerId || (!isDurableResultStorageEnabled() && !candidate.ownerId)) && !attempted.has(candidate.revision)
-        && (!respectBackoff || (retryAfter.get(candidate.result.resultId)?.at || 0) <= Date.now())
+        && canRetrySync(candidate, respectBackoff)
     );
     if (!entry) break;
     attempted.add(entry.revision);
@@ -399,6 +418,7 @@ async function uploadPendingResults({ respectBackoff = false } = {}) {
       }
       if (isDurableResultStorageEnabled() && !await updateDurableResultSyncPhase(entry, "SYNCING")) continue;
       const saved = await saveGameResultToCloud(entry.result, { expectedOwnerId: ownerId });
+      if (!saved && isDurableResultStorageEnabled()) throw Object.assign(new Error("Verified login is required"), { code: "SessionExpired" });
       // Only a verified hierarchy and acknowledged main result are a complete
       // upload. Legacy/partial acknowledgements must retain the durable source.
       if (saved?.id !== entry.result.resultId || saved.syncState?.gameResult !== "saved"
@@ -418,8 +438,8 @@ async function uploadPendingResults({ respectBackoff = false } = {}) {
       if (!isDurableResultStorageEnabled() && entry.recommendation) await completeActiveRecommendation(entry.result, entry.recommendation);
       retryAfter.delete(entry.result.resultId);
       if (isDurableResultStorageEnabled()) {
-        if (accountId === ownerId) await acknowledgeDurableResult(entry, saved.syncState);
-        recordReliabilityEvent({ attemptId: entry.result.resultId, game: entry.result.game?.gameId, mode: entry.result.session?.mode,
+        if (accountId === ownerId && await acknowledgeDurableResult(entry, saved.syncState)) lastConfirmedAt = new Date().toISOString();
+        recordReliabilityEvent({ attemptId: entry.result.resultId, resultId: entry.result.resultId, sessionId: entry.result.behavioral?.sessionId, game: entry.result.game?.gameId, mode: entry.result.session?.mode,
           stage: "raw.verified", syncStatus: "SYNCED", durationMs: Date.now() - started });
         notify(); continue;
       }
@@ -429,22 +449,23 @@ async function uploadPendingResults({ respectBackoff = false } = {}) {
       if (latest?.revision === entry.revision) {
         markLocalResultSynced(entry.result.resultId, saved.syncState);
         localStorage.removeItem(key);
+        lastConfirmedAt = new Date().toISOString();
         notify();
       }
     } catch (error) {
-      const failures = (retryAfter.get(entry.result.resultId)?.failures || 0) + 1;
-      retryAfter.set(entry.result.resultId, { ownerId, authExpired: isSessionExpiredError(error), failures,
-        at: Date.now() + Math.min(300000, RETRY_MS * (2 ** Math.min(failures - 1, 4))) });
-      recordReliabilityEvent({ attemptId: entry.result.resultId, game: entry.result.game?.gameId, mode: entry.result.session?.mode,
+      const retry = planSyncRetry(isSessionExpiredError(error) ? { ...error, code: "SessionExpired" } : error, entry);
+      const expired = retry.retryClass === "auth_required" || isSessionExpiredError(error);
+      const code = expired ? "SessionExpired" : "DatabaseSyncFailed";
+      retryAfter.set(entry.result.resultId, { ownerId, authExpired: expired });
+      recordReliabilityEvent({ attemptId: entry.result.resultId, resultId: entry.result.resultId, sessionId: entry.result.behavioral?.sessionId, game: entry.result.game?.gameId, mode: entry.result.session?.mode,
         stage: "raw.sync", error, kind: isSessionExpiredError(error) ? "auth" : "cloud", syncStatus: "SYNC_FAILED",
-        durationMs: Date.now() - started, retryCount: failures });
-      if (isDurableResultStorageEnabled()) {
-        try { await updateDurableResultSyncPhase(entry, "SYNC_FAILED", isSessionExpiredError(error) ? "SessionExpired" : "DatabaseSyncFailed"); } catch { /* Local failure is reported independently. */ }
-      }
+        durationMs: Date.now() - started, retryCount: retry.retryCount, failureCode: retry.lastErrorCode, queueLength: readResultOutbox().length });
+      try { await persistSyncMetadata(entry, "SYNC_FAILED", code, retry); }
+      catch (storageError) { reportResultStorageFailure(storageError, { source: "sync-metadata", ownerId }); }
       if (error.syncState) {
         if (isDurableResultStorageEnabled()) {
           const latest = readDurableOutbox().find((record) => record.result.resultId === entry.result.resultId);
-          if (latest?.revision === entry.revision) await queueDurableResult({ ...latest, syncPhase: "SYNC_FAILED", syncErrorCode: isSessionExpiredError(error) ? "SessionExpired" : "DatabaseSyncFailed",
+          if (latest?.revision === entry.revision) await queueDurableResult({ ...latest, ...retry, syncPhase: "SYNC_FAILED", syncErrorCode: code,
             result: { ...latest.result, syncStatus: "pending", syncState: error.syncState } }, { background: true });
           continue;
         }
@@ -473,8 +494,9 @@ async function syncPendingRecommendations({ respectBackoff = false } = {}) {
   }
   recommendationPending = jobs.length;
   for (const job of jobs) {
+    recommendationRetryAfter.set(job.id, { ...job, ownerId });
     if (accountId !== ownerId || navigator.onLine === false) break;
-    if (respectBackoff && (recommendationRetryAfter.get(job.id)?.at || 0) > Date.now()) continue;
+    if (!canRetrySync(job, respectBackoff)) continue;
     const started = Date.now();
     try {
       await completeActiveRecommendation(job.result, job.recommendation);
@@ -482,10 +504,11 @@ async function syncPendingRecommendations({ respectBackoff = false } = {}) {
       if (await acknowledgeRecommendationJob(job)) recommendationPending -= 1;
       recommendationRetryAfter.delete(job.id);
     } catch (error) {
-      const failures = (recommendationRetryAfter.get(job.id)?.failures || 0) + 1;
-      recommendationRetryAfter.set(job.id, { failures, at: Date.now() + Math.min(300000, RETRY_MS * 2 ** Math.min(failures - 1, 4)) });
+      const retry = planSyncRetry(isSessionExpiredError(error) ? { ...error, code: "SessionExpired" } : error, job);
+      await updateRecommendationRetry(job, retry);
+      recommendationRetryAfter.set(job.id, { ...retry, ownerId });
       recordReliabilityEvent({ attemptId: job.resultId, game: job.result.game?.gameId, mode: job.result.session?.mode,
-        stage: "recommendation.sync", error, syncStatus: "SYNC_FAILED", durationMs: Date.now() - started, retryCount: failures });
+        stage: "recommendation.sync", error, syncStatus: "SYNC_FAILED", durationMs: Date.now() - started, retryCount: retry.retryCount });
     }
   }
 }
@@ -510,6 +533,7 @@ export function flushResultOutbox(options = {}) {
     // A verified upload releases its outbox space. Retry failed writes while
     // that space is available, retaining every unsent source on failure.
     if (currentStorageFailures().length) await retryResultStorage({ automatic: true });
+    scheduleNextRetry();
     notify();
   });
   notify();
@@ -520,6 +544,31 @@ function scheduleSync() {
   // Supabase auth callbacks must return before starting another auth operation.
   if (syncScheduled !== null) return;
   syncScheduled = window.setTimeout(() => { syncScheduled = null; void flushResultOutbox({ respectBackoff: true }); }, 0);
+}
+function scheduleNextRetry() {
+  window.clearTimeout(retryTimer);
+  const plans = [...readResultOutbox(), ...recommendationRetryAfter.values()].filter(entry => entry.ownerId === accountId
+    && entry.retryClass === "retryable_failed" && entry.nextRetryAt);
+  if (plans.length && navigator.onLine !== false) retryTimer = window.setTimeout(scheduleSync,
+    Math.min(2147483647, Math.max(1000, Math.min(...plans.map(entry => entry.nextRetryAt)) - Date.now())));
+}
+
+// Explicit parent action only. Retains payloads, IDs and Retry-After deadlines.
+export async function retryPendingResults({ authOnly = false } = {}) {
+  const ownerId = accountId;
+  for (const entry of readResultOutbox()) {
+    if (entry.ownerId !== ownerId || entry.activeTabId || (authOnly && entry.retryClass !== "auth_required")) continue;
+    await persistSyncMetadata(entry, "PENDING_SYNC", null, { retryClass: null, nextRetryAt: entry.serverRetryAt || null });
+    retryAfter.delete(entry.result.resultId);
+  }
+  if (isDurableResultStorageEnabled() && ownerId) {
+    for (const job of await readRecommendationJobs(ownerId)) {
+      if (!authOnly || job.retryClass === "auth_required") await updateRecommendationRetry(job, { retryClass: null, nextRetryAt: job.serverRetryAt || null });
+    }
+  }
+  notify();
+  if (authOnly) { scheduleSync(); return getResultSyncState(); }
+  await flushResultOutbox({ respectBackoff: true }); return getResultSyncState();
 }
 
 export function startResultSync() {
@@ -546,19 +595,30 @@ export function startResultSync() {
     observeVerifiedAuth(_event, session);
     const nextOwnerId = session?.user?.id || null;
     if (isDurableResultStorageEnabled()) {
-      if (accountId === nextOwnerId && isResultStorageReady(nextOwnerId)) return;
+      if (accountId === nextOwnerId && isResultStorageReady(nextOwnerId)) {
+        if (["TOKEN_REFRESHED", "SIGNED_IN"].includes(_event)) window.setTimeout(() => {
+          void retryPendingResults({ authOnly: true }).catch(() => notify());
+        }, 0);
+        return;
+      }
       accountId = nextOwnerId;
       recommendationPending = 0;
+      lastConfirmedAt = null;
       void switchDurableResultOwner(nextOwnerId).then(() => {
         if (accountId !== nextOwnerId || !isResultStorageReady(nextOwnerId)) return;
         storageFailures.delete("mirrors"); notify(); recoverAndSync();
       }).catch(() => { notify(); });
       notify(); return;
     }
+    const previousOwnerId = accountId;
     accountId = nextOwnerId;
+    if (previousOwnerId !== nextOwnerId) lastConfirmedAt = null;
     try { measureSync("sync.mirror-switch", () => switchResultMirrors(nextOwnerId)); storageFailures.delete("mirrors"); }
     catch (error) { reportResultStorageFailure(error, { source: "mirrors", retry: () => switchResultMirrors(accountId) }); }
     notify();
+    if (previousOwnerId === nextOwnerId && ["TOKEN_REFRESHED", "SIGNED_IN"].includes(_event)) {
+      window.setTimeout(() => { void retryPendingResults({ authOnly: true }).catch(() => notify()); }, 0);
+    }
     scheduleSync();
   });
   window.addEventListener("online", recoverAndSync);
@@ -574,6 +634,7 @@ export function startResultSync() {
     data?.subscription?.unsubscribe();
     window.clearInterval(timer);
     window.clearTimeout(legacyRefresh);
+    window.clearTimeout(retryTimer);
     if (syncScheduled !== null) { window.clearTimeout(syncScheduled); syncScheduled = null; }
     window.removeEventListener("online", recoverAndSync);
     window.removeEventListener("offline", notify);

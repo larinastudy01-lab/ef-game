@@ -20,6 +20,7 @@ jest.mock("recharts", () => {
 const inputs = ["a", "b"].flatMap((participantId) => ["CBT", "ARI", "PM"].flatMap((task_code) => [1, 2].map((day) => ({
   participantId, sessionId: `${participantId}-${day}`, taskSession: { id: `${participantId}-${task_code}-${day}`, task_code, difficulty: 1, raw_data: { protocolVersion: "fixture-v1" }, completion_status: "completed" },
   sessionMetadata: { assessment_or_training: "assessment", session_started_at: `2026-10-0${day}T00:00:00Z` },
+  presentationMetadata: { syncState: { gameResult: "saved", researchHierarchy: "verified", expectedTrialCount: 4, verifiedTrialCount: 4 } },
   trials: [1, 2, 3, 4].map((trial_index) => ({ trial_index, is_correct: trial_index <= day, reaction_time_ms: 500 + trial_index, valid_trial: true })),
 }))));
 const retired = ["DPT", "SSG", "SSS"].map((task_code) => ({ ...inputs[0], participantId: `old-${task_code}`, taskSession: { task_code }, trials: [] }));
@@ -132,7 +133,7 @@ test("quarantined historical results leave healthy research usable and appear in
   await renderWorkspace();
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   expect(screen.getByRole("tabpanel")).toBeInTheDocument();
-  expect(screen.getByText(/有 1 筆歷史紀錄未通過題次來源校驗/)).toBeInTheDocument();
+  expect(screen.getByText(/有 1 筆紀錄的題次來源或同步完整性待確認/)).toBeInTheDocument();
   await act(async () => fireEvent.click(screen.getByRole("button", { name: "開啟資料品質詳情" })));
   const quality = screen.getByRole("dialog", { name: "資料品質詳情" });
   expect(quality).toHaveTextContent("legacy-lb-operations");

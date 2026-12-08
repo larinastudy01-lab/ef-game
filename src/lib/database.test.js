@@ -155,6 +155,7 @@ test("missing derivations are read from the complete main payload even when a se
   expect(input.rawTrials.map((row) => row.raw_data)).toEqual(behavioralResult().trials);
   expect(store.writes).toHaveLength(before);
   expect(input.researchReadStatus).toBe("reconstructed_from_main_payload");
+  expect(input.presentationMetadata.syncState.researchHierarchy).toBe("pending");
 });
 
 test("content mismatches are retained and rejected rather than overwritten or falsely acknowledged", async () => {

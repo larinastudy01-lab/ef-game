@@ -4,6 +4,7 @@ const row = (session, overrides = {}) => {
   const result = { participant_id: "anonymous-a", task_code: "CBT", assessment_or_training: "assessment", difficulty: 1,
     session_started_at: `2026-10-${String(session).padStart(2, "0")}T00:00:00Z`, session_completion_status: "completed", accuracy: .5, rt_mean: 500, rt_variability_ms: 20, ...overrides };
   result.professionalRecord = { participantId: result.participant_id, gameKey: result.task_code, type: result.assessment_or_training, difficulty: result.difficulty,
+    syncState: { gameResult: "saved", researchHierarchy: "verified", expectedTrialCount: 1, verifiedTrialCount: 1 },
     raw: { status: "completed", protocolVersion: "fixture-v1" }, trials: [{ isCorrect: true, reactionTime: 500 }] };
   return result;
 };

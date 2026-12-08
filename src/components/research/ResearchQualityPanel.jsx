@@ -20,7 +20,7 @@ export function ResearchQualityPanel({ inputs = [], issues = [], excludedCount =
   const grouped = new Map();
   issues.forEach((issue) => {
     const key = `${issue.gameId}:${issue.mode}:${issue.code}`;
-    const group = grouped.get(key) || { key, task: issue.gameId, mode: issue.mode, type: issue.code === "DUPLICATE_SOURCE_KEY" ? "同一題次來源鍵對應多筆操作" : "題次來源校驗待確認", tone: "warning", entries: [] };
+    const group = grouped.get(key) || { key, task: issue.gameId, mode: issue.mode, type: issue.code === "DUPLICATE_SOURCE_KEY" ? "同一題次來源鍵對應多筆操作" : issue.code === "SYNC_INCOMPLETE" ? "雲端完整性／來源待確認" : "題次來源校驗待確認", tone: "warning", entries: [] };
     group.entries.push(issue); grouped.set(key, group);
   });
   classified.filter((r) => r.tone !== "success").forEach((row) => {

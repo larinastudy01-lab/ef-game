@@ -17,7 +17,8 @@ const isoTimestamp = (value) => {
 };
 const checked = async (query) => {
   const started = Date.now();
-  const { data, error, status } = await query;
+  // One persisted outbox policy owns retries, including transient verification reads.
+  const { data, error, status } = await (query.retry ? query.retry(false) : query);
   if (error) throw Object.assign(error, { httpStatus: status, apiPath: query.url?.pathname, requestDurationMs: Date.now() - started });
   return data;
 };

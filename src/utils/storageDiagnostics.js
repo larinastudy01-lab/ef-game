@@ -1,5 +1,5 @@
 import { resultDatabaseStatistics } from "./resultStore";
-import { getReliabilityDiagnostics } from "./reliabilityDiagnostics";
+import { getReliabilityDiagnostics, getReliabilityStatistics } from "./reliabilityDiagnostics";
 import { getAriAudioDiagnostics } from "./ariAudioDiagnostics";
 import { getDurableStorageState, isEFStorageKey } from "./resultStorageRuntime";
 // Read-only, aggregate diagnostics. Never export keys, answers or identities.
@@ -26,6 +26,7 @@ export async function getStorageDiagnostics() {
   return {
     capturedAt: new Date().toISOString(),
     reliability: getReliabilityDiagnostics(),
+    apiStatistics: getReliabilityStatistics(),
     audio: getAriAudioDiagnostics(),
     localStorage: await capture(() => measure(window.localStorage)),
     sessionStorage: await capture(() => measure(window.sessionStorage)),

@@ -1,7 +1,7 @@
 // Actual compiled app and real native audio; isolated QA memory, no API writes.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('./p0-storage-browser-deps.cjs').playwright;
-const root=path.resolve(__dirname,'..'),build=path.join(root,'build'),out=path.join(root,'artifacts/ari-audio');
+const root=path.resolve(__dirname,'..'),build=path.join(root,'build'),out=path.resolve(root,process.env.EF_AUDIO_UI_REPORT_DIR||'artifacts/ari-audio');
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.mp4':'video/mp4','.mp3':'audio/mpeg','.ttf':'font/ttf','.ico':'image/x-icon'};
 const server=http.createServer((req,res)=>{
  if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return;}

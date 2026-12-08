@@ -556,7 +556,7 @@ function AppContent() {
       </Routes>
       )}
       </Suspense></ResultStorageBoundary>
-      {!isGameTesting && <Suspense fallback={null}><ResultSyncStatus /></Suspense>}
+      {!isGameTesting && <Suspense fallback={null}><ResultSyncStatus quiet={isTaskPage} /></Suspense>}
     </div>
   );
 }

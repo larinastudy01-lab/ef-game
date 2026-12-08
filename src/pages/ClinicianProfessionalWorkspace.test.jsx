@@ -10,7 +10,7 @@ let owner, authCallback, saveNote;
 const patientRows = [{ id: "p1", nickname: "個案甲" }, { id: "p2", nickname: "個案乙" }];
 const gameRows = ["SRT", "PM", "CBT", "ARI", "DCCS", "LB"].map((game_id, index) => ({
   id: `r${index}`, patient_id: "p1", game_id, game_name: game_id === "ARI" ? "蒼蠅派對任務" : undefined, mode: "test", difficulty: "normal", created_at: "2026-11-01",
-  payload: { session: { status: "completed", mode: "test", difficulty: "normal" }, rawResult: { protocolVersion: "fixture-v1" },
+  payload: { syncState: { gameResult: "saved", researchHierarchy: "verified", expectedTrialCount: 1, verifiedTrialCount: 1 }, session: { status: "completed", mode: "test", difficulty: "normal" }, rawResult: { protocolVersion: "fixture-v1" },
     trials: [{ isCorrect: false, reactionTime: 500, targetType: "normal", action: "miss", memorySpan: 3 }] },
 }));
 beforeEach(() => {
@@ -22,8 +22,11 @@ beforeEach(() => {
   supabase.auth.onAuthStateChange.mockImplementation((fn) => { authCallback = fn; return { data: { subscription: { unsubscribe: jest.fn() } } }; });
   supabase.from.mockImplementation((table) => {
     let inserted = false;
-    const rows = owner === "doctor-a" ? table === "patients" ? patientRows : table === "game_results" ? gameRows : table === "clinician_patient_access" ? patientRows.map((p) => ({ patient_id: p.id })) : [] : [];
-    const query = { select() { return this; }, eq() { return this; }, in() { return this; }, order() { return this; }, limit() { return this; }, insert() { inserted = true; return this; },
+    const rows = owner === "doctor-a" ? table === "patients" ? patientRows : table === "game_results" ? gameRows : table === "clinician_patient_access" ? patientRows.map((p) => ({ patient_id: p.id }))
+      : table === "behavioral_sessions" ? gameRows.map(r => ({ id: "s-"+r.id, source_result_id: r.id, session_status: "completed" }))
+        : table === "behavioral_task_sessions" ? gameRows.map(r => ({ id: "t-"+r.id, session_id: "s-"+r.id, task_code: r.game_id, total_trials: 1, completion_status: "completed" }))
+          : table === "behavioral_trials" ? gameRows.map(r => ({ id: "trial-"+r.id, task_session_id: "t-"+r.id, source_trial_key: "1" })) : [] : [];
+    const query = { select() { return this; }, eq() { return this; }, in() { return this; }, order() { return this; }, range() { return this; }, abortSignal() { return this; }, limit() { return this; }, insert() { inserted = true; return this; },
       maybeSingle: () => Promise.resolve({ data: { id: owner, full_name: owner, role: "doctor" }, error: null }),
       single: () => inserted ? saveNote() : Promise.resolve({ data: { id: owner, full_name: owner, role: "doctor" }, error: null }),
       then: (resolve) => Promise.resolve({ data: rows, error: null }).then(resolve) };
@@ -78,4 +81,24 @@ test("an account change clears selected patient data and ignores a late note res
   await screen.findByText("您好，doctor-b");
   await act(async () => finish({ data: { id: "old-note", patient_id: "p1", note: "舊帳號的敏感草稿" }, error: null }));
   expect(screen.queryByText("個案甲")).not.toBeInTheDocument(); expect(screen.queryByDisplayValue("舊帳號的敏感草稿")).not.toBeInTheDocument();
+});
+
+test("refresh reflects a completed cloud upload without changing trial quality or discarding a draft", async () => {
+  const previous = gameRows[0].payload.syncState;
+  gameRows[0].payload.syncState = { ...previous, researchHierarchy: "pending", verifiedTrialCount: null };
+  try {
+    await mount(); openTab(/紀錄與比較/);
+    const row = within(screen.getByRole("table")).getByText("松鼠接橡實").closest("tr"); // eslint-disable-line testing-library/no-node-access
+    expect(within(row).getByText("雲端完整性待確認")).toBeInTheDocument();
+    expect(within(row).getByText("✓ 通過")).toBeInTheDocument();
+    openTab(/個案工具/);
+    fireEvent.change(screen.getByRole("textbox", { name: "醫療備註草稿" }), { target: { value: "尚未儲存的觀察" } });
+    gameRows[0].payload.syncState = previous;
+    fireEvent.focus(window);
+    await waitFor(() => expect(supabase.from.mock.calls.filter(([table]) => table === "game_results").length).toBe(2));
+    expect(screen.getByRole("textbox", { name: "醫療備註草稿" })).toHaveValue("尚未儲存的觀察");
+    openTab(/紀錄與比較/);
+    const refreshed = within(screen.getByRole("table")).getByText("松鼠接橡實").closest("tr"); // eslint-disable-line testing-library/no-node-access
+    expect(within(refreshed).getByText("雲端完整性已確認")).toBeInTheDocument();
+  } finally { gameRows[0].payload.syncState = previous; }
 });

@@ -89,12 +89,12 @@ describe.each(games)("%s real training persistence pipeline", (gameId) => {
     online(true);
     saveGameResultToCloud.mockRejectedValueOnce(new Error("Synthetic network interruption"));
     await flushResultOutbox();
-    expect(localStorage.getItem(key)).toBe(source);
+    expect(JSON.parse(localStorage.getItem(key)).result).toEqual(JSON.parse(source).result);
     saveGameResultToCloud.mockResolvedValueOnce({ ...acknowledged(result), syncState: {
       ...acknowledged(result).syncState, verifiedTrialCount: 3,
     } });
     await flushResultOutbox();
-    expect(localStorage.getItem(key)).toBe(source);
+    expect(JSON.parse(localStorage.getItem(key)).result).toEqual(JSON.parse(source).result);
     await flushResultOutbox();
     expect(readResultOutbox()).toHaveLength(0);
     expect(saveGameResultToCloud.mock.calls.every(([record]) => record.resultId === result.resultId)).toBe(true);
@@ -220,7 +220,7 @@ describe.each(games)("%s real training persistence pipeline", (gameId) => {
     const source = localStorage.getItem(key);
     expect(readResultOutbox()[0].recommendation).toEqual(decision);
     online(true); await flushResultOutbox();
-    expect(localStorage.getItem(key)).toBe(source);
+    expect(JSON.parse(localStorage.getItem(key)).result).toEqual(JSON.parse(source).result);
     completeActiveRecommendation.mockResolvedValue(null);
     await flushResultOutbox();
     expect(completeActiveRecommendation).toHaveBeenLastCalledWith(expect.objectContaining({ resultId: result.resultId }), decision);

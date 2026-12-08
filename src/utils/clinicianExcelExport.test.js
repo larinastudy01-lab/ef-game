@@ -82,5 +82,9 @@ test("professional export includes definitions and refuses to calculate changes 
   expect(comparison.getCell("D2").value).toBe("");
   expect(comparison.getCell("E2").value).toContain("施測版本不同");
   expect(restored.getWorksheet("指標定義").rowCount).toBeGreaterThan(1);
+  const summary = restored.getWorksheet("分析摘要");
+  expect(summary.getCell("M1").value).toBe("雲端資料完整性");
+  expect(summary.getCell("M2").value).toBe("舊版來源待人工確認");
+  expect(summary.getCell("N2").value).toBe("不可列為完整有效評測");
   expect(JSON.stringify(records)).toBe(before);
 });

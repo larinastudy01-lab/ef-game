@@ -1,6 +1,6 @@
 import { acknowledgeResultEntry, commitResultRows, openResultDatabase, payloadFor, persistResultEntry,
   probeResultDatabase, readResultRows, recordKey, removeResultMirror, resultMetadata, withResultStoreLease,
-  heartbeatResultEntry, updateResultEntrySyncPhase, applyResultMirrorActionOnce } from "./resultStore";
+  heartbeatResultEntry, updateResultEntrySyncPhase, applyResultMirrorActionOnce, readLastResultConfirmation } from "./resultStore";
 import { getResultAcquisition } from "./resultIdentity";
 import { recordReliabilityEvent } from "./reliabilityDiagnostics";
 
@@ -20,6 +20,7 @@ let retryFailures = 0, nextRetryAt = 0;
 const views = { localStorage: new Map(), sessionStorage: new Map() };
 const viewScopes = { localStorage: new Map(), sessionStorage: new Map() };
 let outbox = [];
+let lastConfirmedAt = null;
 const jobs = [];
 let tabId = typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "unavailable";
 let tabReady;
@@ -106,7 +107,7 @@ function recordFailure(error, stage, area) {
 }
 export function getDurableStorageState() {
   return { enabled, initialized, ready, migrating: Boolean(switching), pendingWrites: jobs.length,
-    finalSavesPending: jobs.some((job) => job.final), error: lastError, nextRetryAt };
+    finalSavesPending: jobs.some((job) => job.final), error: lastError, nextRetryAt, lastConfirmedAt };
 }
 async function runJobs() {
   let refresh = false;
@@ -169,8 +170,8 @@ export async function applyDurableResultMirrorAction(options) {
 }
 export async function refreshResultStorageView() {
   const currentOwner = ownerId, ticket = generation;
-  if (!currentOwner) { outbox = []; return; }
-  const [mirrors, records, history] = await Promise.all([readResultRows("mirrors", currentOwner), readResultRows("outbox", currentOwner), readResultRows("history", currentOwner)]);
+  if (!currentOwner) { outbox = []; lastConfirmedAt = null; return; }
+  const [mirrors, records, history, confirmed] = await Promise.all([readResultRows("mirrors", currentOwner), readResultRows("outbox", currentOwner), readResultRows("history", currentOwner), readLastResultConfirmation(currentOwner)]);
   if (ticket !== generation || currentOwner !== ownerId) return;
   // Pending writes own the live view until their transaction has finished.
   if (!jobs.length) {
@@ -186,12 +187,21 @@ export async function refreshResultStorageView() {
       .sort((a, b) => Date.parse(b.createdAt || b.session?.finishedAt || 0) - Date.parse(a.createdAt || a.session?.finishedAt || 0)).slice(0, 200)));
   }
   outbox = records.map(({ value, ...metadata }) => ({ ...metadata, result: JSON.parse(value) }));
+  lastConfirmedAt = confirmed;
   emit();
 }
 export const readDurableOutbox = () => ready && ownerId ? outbox.filter((entry) => entry.ownerId === ownerId) : [];
 export const heartbeatDurableResult = (entry) => enqueue(() => heartbeatResultEntry(entry), { stage: "heartbeat", refresh: false });
-export async function updateDurableResultSyncPhase(entry, phase, errorCode = null) {
-  try { return await updateResultEntrySyncPhase(entry, phase, errorCode); }
+export async function updateDurableResultSyncPhase(entry, phase, errorCode = null, retry = {}) {
+  try {
+    const updated = await updateResultEntrySyncPhase(entry, phase, errorCode, retry);
+    if (updated && ownerId === entry.ownerId) {
+      outbox = outbox.map(row => row.revision === entry.revision && row.result.resultId === entry.result.resultId
+        ? { ...row, syncPhase: phase, syncErrorCode: errorCode, ...retry } : row);
+      emit(); channel?.postMessage({ changed: true });
+    }
+    return updated;
+  }
   catch (error) { recordFailure(error, "sync-metadata"); throw error; }
 }
 export function queueDurableResult(entry, { background = false } = {}) {
@@ -324,7 +334,7 @@ export function switchDurableResultOwner(nextOwner) {
   nextOwner = nextOwner || null;
   if (nextOwner === ownerId && (switching || ready)) return switching || Promise.resolve();
   ++generation; const ticket = generation;
-  ownerId = nextOwner || null; ready = false;
+  ownerId = nextOwner || null; ready = false; lastConfirmedAt = null;
   Object.values(views).forEach((view) => view.clear()); Object.values(viewScopes).forEach((view) => view.clear()); outbox = []; emit();
   const operation = async () => {
     await ensureResultTab();

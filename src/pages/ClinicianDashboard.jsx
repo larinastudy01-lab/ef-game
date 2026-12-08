@@ -2,7 +2,7 @@ import { TASK_DISPLAY_NAMES, getTaskDisplayName } from "../config/taskDisplayNam
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import { getVerifiedUser, getVerifiedProfile } from "../lib/accessVerification";
 import { largestComparableCount, ObservationResults } from "../components/professional/ObservationResults";
-import { formatMetric as metricText, formatAccuracy, formatDifficulty, formatReactionTime } from "../utils/professionalFormatters";
+import { formatMetric as metricText, formatAccuracy, formatDifficulty, formatReactionTime, formatDateTime } from "../utils/professionalFormatters";
 import { ProfessionalNavigation } from "../components/professional/ProfessionalNavigation";
 import { useProfessionalWorkspace } from "../components/professional/ProfessionalWorkspaceContext";
 import { DataStatus, ProfessionalTaskCards, TaskMetricDetail, RecordComparison } from "../components/professional/ProfessionalData";
@@ -10,6 +10,7 @@ import { ProfessionalRecords } from "../components/professional/ProfessionalReco
 import { compareRecords, describeRecord, numberOrNull, taskHistory } from "../utils/professionalMetrics";
 import { patientDataStatus } from "../utils/professionalStatus";
 import { buildProfessionalReport } from "../utils/professionalReport";
+import { readClinicalPages, verifyClinicalCloudRecords } from "../lib/clinicalRecordIntegrity";
 
 import assistIcon from "../asset/assist.webp";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -764,6 +765,9 @@ function ClinicianDashboard() {
   const fetchRequestIdRef = useRef(0);
   const hasLoadedDashboardRef = useRef(false);
   const refreshTimerRef = useRef(null);
+  const fetchControllerRef = useRef(null);
+  const fetchBusyRef = useRef(false);
+  const [lastRefreshedAt, setLastRefreshedAt] = useState(null);
   const recordDetailRef = useRef(null);
 
   useEffect(() => {
@@ -796,6 +800,7 @@ function ClinicianDashboard() {
   };
   const clearSensitiveData = () => {
     fetchRequestIdRef.current += 1;
+    fetchControllerRef.current?.abort(); fetchBusyRef.current = false; setLastRefreshedAt(null);
     setPatients([]); setRecords([]); setNotes([]); setReminders([]); setSelectedPatientId("");
     setSelectedRecord(null); setSelectedRecordIds([]); setRecordDetailOpen(false); setNoteText("");
     setClinicianId(""); setClinicianName(""); setSearchText(""); setLoadError(""); setNoteError(""); setNoteHistoryError(""); setReminderHistoryError("");
@@ -827,13 +832,18 @@ function ClinicianDashboard() {
 
     window.addEventListener("focus", scheduleRefresh);
     window.addEventListener("pageshow", scheduleRefresh);
+    window.addEventListener("online", scheduleRefresh);
+    const refreshInterval = window.setInterval(scheduleRefresh, 60000);
     document.addEventListener("visibilitychange", scheduleRefresh);
 
     return () => {
       isMountedRef.current = false;
+      fetchControllerRef.current?.abort();
+      window.clearInterval(refreshInterval);
       if (refreshTimerRef.current) window.clearTimeout(refreshTimerRef.current);
       window.removeEventListener("focus", scheduleRefresh);
       window.removeEventListener("pageshow", scheduleRefresh);
+      window.removeEventListener("online", scheduleRefresh);
       document.removeEventListener("visibilitychange", scheduleRefresh);
       authListener?.subscription?.unsubscribe?.();
     };
@@ -842,6 +852,9 @@ function ClinicianDashboard() {
   }, []);
 
   const fetchClinicianAndPatients = async () => {
+    if (fetchBusyRef.current) return;
+    fetchBusyRef.current = true;
+    const controller = new AbortController(); fetchControllerRef.current = controller;
     const requestId = fetchRequestIdRef.current + 1;
     fetchRequestIdRef.current = requestId;
 
@@ -876,7 +889,7 @@ function ClinicianDashboard() {
       const { data: accessData, error: accessError } = await supabase
         .from("clinician_patient_access")
         .select("patient_id")
-        .eq("clinician_id", user.id);
+        .eq("clinician_id", user.id).abortSignal(controller.signal);
 
       const patientIds = [...new Set((accessData || []).map((item) => item.patient_id).filter(Boolean))];
       if (accessError) {
@@ -900,9 +913,9 @@ function ClinicianDashboard() {
           .from("patients")
           .select("*")
           .in("id", patientIds)
-          .order("created_at", { ascending: false }),
-        fetchClinicalRecords(patientIds, user.id),
-        fetchClinicalNotes(patientIds),
+          .order("created_at", { ascending: false }).abortSignal(controller.signal),
+        fetchClinicalRecords(patientIds, user.id, controller.signal),
+        fetchClinicalNotes(patientIds, controller.signal),
       ]);
 
       if (!isMountedRef.current || requestId !== fetchRequestIdRef.current) return;
@@ -921,6 +934,8 @@ function ClinicianDashboard() {
       setClinicianName(profileData.full_name || "醫療人員");
       setPatients(safePatients);
       setRecords(safeRecords);
+      setSelectedRecord(current => current ? safeRecords.find(record => record.id === current.id) || null : null);
+      setLastRefreshedAt(new Date().toISOString());
       if (Array.isArray(clinicalNotes)) setNotes(safeNotes);
       setSelectedPatientId((currentId) => {
         const remembered = workspaceRef.current?.owner === user.id ? workspaceRef.current.patientId : "";
@@ -929,30 +944,25 @@ function ClinicianDashboard() {
       setLoadError("");
       hasLoadedDashboardRef.current = true;
     } catch (error) {
+      if (controller.signal.aborted) return;
       console.error("fetchClinicianAndPatients 發生錯誤：", error);
       if (isMountedRef.current && requestId === fetchRequestIdRef.current) {
         setLoadError(error?.message || "醫療端資料讀取失敗，請稍後重新整理。");
       }
     } finally {
+      if (fetchControllerRef.current === controller) fetchBusyRef.current = false;
       if (isMountedRef.current && requestId === fetchRequestIdRef.current) setLoading(false);
     }
   };
 
 
-  const fetchClinicalRecords = async (patientIds = [], ownerId) => {
+  const fetchClinicalRecords = async (patientIds = [], ownerId, signal) => {
     if (!patientIds.length) return [];
 
     const settledResults = await Promise.all(
       RECORD_SOURCES.map(async (source) => {
-        const { data, error } = await supabase
-          .from(source.table)
-          .select("*")
-          .in("patient_id", patientIds)
-          .order("created_at", { ascending: false });
-
-        if (error) {
-          throw new Error(`${source.table} 讀取失敗：${error.message}`);
-        }
+        const rows = await readClinicalPages(supabase, source.table, "*", query => query.in("patient_id", patientIds), signal);
+        const data = await verifyClinicalCloudRecords(supabase, rows, signal);
 
         return (data || []).map((item) =>
           normalizeRecord(item, source.table, source.fallbackType, source.gameKey)
@@ -979,7 +989,7 @@ function ClinicianDashboard() {
   };
 
 
-  const fetchClinicalNotes = async (patientIds = []) => {
+  const fetchClinicalNotes = async (patientIds = [], signal) => {
     if (!patientIds.length) return [];
 
     const noteOwner = ownerRef.current;
@@ -987,7 +997,7 @@ function ClinicianDashboard() {
       .from("clinician_notes")
       .select("*")
       .in("patient_id", patientIds)
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false }).abortSignal(signal);
 
     if (noteOwner !== ownerRef.current) return null;
     if (error) {
@@ -1380,12 +1390,12 @@ function ClinicianDashboard() {
   }, [filteredRecords, recordPage, recordPageSize, recordTotalPages]);
 
   const testRecords = useMemo(
-    () => selectedPatientRecords.filter((record) => record.type === "test" && describeRecord(record).complete),
+    () => selectedPatientRecords.filter((record) => record.type === "test" && describeRecord(record).dataIntegrity.eligibleForFormal),
     [selectedPatientRecords]
   );
 
   const trainingRecords = useMemo(
-    () => selectedPatientRecords.filter((record) => record.type === "training" && describeRecord(record).complete),
+    () => selectedPatientRecords.filter((record) => record.type === "training" && describeRecord(record).dataIntegrity.eligibleForFormal),
     [selectedPatientRecords]
   );
 
@@ -1520,7 +1530,7 @@ function ClinicianDashboard() {
 
   function buildGameTrendData(patientRecords, gameKey) {
     return [...patientRecords]
-      .filter((record) => record.gameKey === gameKey && describeRecord(record).complete && !describeRecord(record).integrityError && describeRecord(record).accuracy !== null)
+      .filter((record) => record.gameKey === gameKey && describeRecord(record).dataIntegrity.eligibleForFormal && describeRecord(record).complete && !describeRecord(record).integrityError && describeRecord(record).accuracy !== null)
       .sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0))
       .map((record, index) => ({
         recordId: record.id,
@@ -2077,6 +2087,7 @@ function ClinicianDashboard() {
       <ProfessionalNavigation active={searchParams.get("section") || activePatientTab} onSelect={selectSection} onLeave={guardDraft}/>
 
       <ClinicianDashboardHeader clinicianName={clinicianName} onAddPatient={() => setShowAddPatient(true)} onRefresh={fetchClinicianAndPatients} onLogout={handleLogout} />
+      <p role="status" style={{ margin: "8px 24px", fontSize: 13 }}>資料更新：{lastRefreshedAt ? formatDateTime(lastRefreshedAt) : "尚未完成"}。頁面可見時每分鐘重新查核；「品質檢查」與「雲端完整性」分開顯示。無法得知其他裝置尚未上傳的筆數。</p>
 
       {showAddPatient && (
         <AddPatientModal form={addPatientForm} error={addPatientError} submitting={addPatientSubmitting} onFieldChange={handleAddPatientField} onClose={closeAddPatient} onSubmit={handleClinicianAddPatient} />
@@ -2838,7 +2849,7 @@ function InfoItem({ label, value }) {
 }
 
 function TrendChart({ data, theme, gameName, selectedRecordId, onSelectRecord }) {
-  const valid = (data || []).filter((item) => { const d = describeRecord(item.record); return d.complete && !d.integrityError && d.total > 0; });
+  const valid = (data || []).filter((item) => { const d = describeRecord(item.record); return d.dataIntegrity.eligibleForFormal && d.complete && !d.integrityError && d.total > 0; });
   const comparableCount = largestComparableCount(valid.map((item) => item.record));
   if (comparableCount < 3) return <ObservationResults observations={valid.map((item) => ({ ...item, value: formatAccuracy(item.record.correct, item.record.total) }))} comparableCount={comparableCount} onOpen={onSelectRecord}/>;
   data = valid;

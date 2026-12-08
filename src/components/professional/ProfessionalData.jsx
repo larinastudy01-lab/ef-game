@@ -25,6 +25,8 @@ export function ProfessionalTaskCards({ records, active, onSelect, onDetail }) {
 }
 export function TaskMetricDetail({ record }) { const d = describeRecord(record); const s = d.specific; const definition = PROFESSIONAL_TASKS[d.task];
   const pairs = [["正確／有效題", d.total ? formatAccuracy(d.correct, d.total) : "資料不足"], ["正確有效 RT 平均", formatReactionTime(d.rtMean, { n: d.rtN })], ["RT 標準差", d.rtN < 2 ? "資料不足（需至少 2 筆有效反應）" : metricText(d.rtSd, " ms")], ["有效 RT 題數", d.rtN], ["實際原始題次", d.recordedTrials], ["待確認／排除題次", d.unknownTrials]];
+  pairs.unshift(["雲端資料完整性", d.dataIntegrity.label], ["技術性中斷", d.dataIntegrity.technical ? d.dataIntegrity.reason || "音訊或儲存技術問題" : "未標記"],
+    ["雲端已查核題次／預期題次", `${d.dataIntegrity.serverTrials ?? "未查核"}／${d.dataIntegrity.expectedTrials ?? "未記錄"}`]);
   if (d.task === "SRT") pairs.push(["命中率", metricText(s.hitRate, "%")], ["漏答率", metricText(s.omissionRate, "%")], ["誤擊率", metricText(s.commissionRate, "%")], ["前後半正確率差", metricText(s.splitChange, " 個百分點")]);
   if (["PM", "CBT"].includes(d.task)) pairs.push(["各負荷／長度表現", groupText(s.byLoad)], [d.task === "CBT" ? "最大正確廣度" : "最高曾答對負荷（非穩定廣度）", metricText(s.maxCorrectLoad, "", 0)], ["部分給分（原始順序；與答對題數分列，計分上限依原始題次）", s.partialScores.map((v) => metricText(v)).join("、") || "未記錄"], ["錯選次數", metricText(s.wrongTapCount, "", 0)], ["漏選目標數", metricText(s.missedTargetCount, "", 0)], ["明確順序錯誤", metricText(s.orderErrors, "", 0)], ["漏選／序列缺少項目", metricText(s.omissions, "", 0)]);
   if (d.task === "ARI") pairs.push(["聲音條件別表現", groupText(s.conditions)], ["實際選擇分布", Object.entries(s.selection).map(([key,v]) => `${ruleLabel(key)} ${v.total} 次`).join("；") || "未記錄"]);

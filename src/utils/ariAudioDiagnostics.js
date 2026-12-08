@@ -1,19 +1,8 @@
 // Device-local technical telemetry only. No account, child, answers, URLs or tokens.
+import { APP_VERSION } from "../config/appVersion";
+import { diagnosticAlias, diagnosticDevice } from "./reliabilityDiagnostics";
 const KEY = "ef-game:ari-audio-diagnostics:v1";
-const DEVICE_KEY = "ef-game:audio-device:v1";
 const LIMIT = 160;
-let serial = 0;
-const uuid = () => window.crypto?.randomUUID?.() || `audio-${Date.now().toString(36)}-${Math.round(performance.now() * 1000).toString(36)}-${++serial}`;
-const aliases = new Map();
-const alias = (value) => {
-  if (!value) return null;
-  if (!aliases.has(value)) {
-    if (aliases.size >= 200) aliases.delete(aliases.keys().next().value);
-    aliases.set(value, uuid());
-  }
-  return aliases.get(value);
-};
-let deviceId;
 let events;
 function storageRead(key) { try { return window.localStorage.getItem(key); } catch { return null; } }
 function storageWrite(key, value) { try { window.localStorage.setItem(key, value); } catch { /* Diagnostics cannot stop acquisition. */ } }
@@ -36,15 +25,13 @@ const messages = {
   InvalidStateError: "Audio runtime is not ready",
 };
 export function recordAriAudioDiagnostic(input = {}) {
-  const stored = storageRead(DEVICE_KEY);
-  deviceId ||= /^(?:[a-f0-9-]{36}|audio-[a-z0-9-]{1,70})$/.test(stored || "") ? stored : uuid();
-  storageWrite(DEVICE_KEY, deviceId);
   // Persist only this runtime's allowlisted events, never reserialize arbitrary stored input.
   events ||= [];
   const number = (value) => Number.isFinite(value) && value >= 0 ? Math.round(value * 100) / 100 : null;
   const name = Object.prototype.hasOwnProperty.call(messages, input.error?.name) ? input.error.name : input.error ? "AudioError" : null;
   const event = {
-    deviceId, ...platform(), sessionId: alias(input.sessionId), trialId: input.trialIndex ? alias(`${input.sessionId}:${input.trialIndex}`) : null,
+    deviceId: diagnosticDevice(), appVersion: APP_VERSION, ...platform(), sessionId: diagnosticAlias(input.sessionId, "session"),
+    trialId: input.trialIndex ? diagnosticAlias(`${input.sessionId}:${input.trialIndex}`, "trial") : null,
     trialIndex: number(input.trialIndex), game: "ARI", mode: input.mode === "training" ? "training" : "test",
     assetId: /^[a-z0-9_-]{1,40}$/.test(input.assetId || "") ? input.assetId : null,
     stage: /^[a-z_]{1,40}$/.test(input.stage || "") ? input.stage : "unknown",
