@@ -83,7 +83,7 @@ test("rules finish before timing starts; responses use training click feedback w
   await advance(3020);
   fireEvent.click(screen.getByRole("button", { name: "好葡萄" }));
   expect(screen.queryByTestId("srt-stimulus")).not.toBeInTheDocument();
-  expect(document.querySelector(".srt-target-feedback")).toBeInTheDocument();
+  expect(document.querySelector(".srt-neutral-touch-ripple")).toBeInTheDocument();
   expect(clickAudios).toHaveLength(1);
   expect(clickAudios[0].play).toHaveBeenCalledTimes(1);
   fireEvent.click(screen.getByTestId("srt-game-area"));
@@ -94,7 +94,7 @@ test("rules finish before timing starts; responses use training click feedback w
   await advance(16);
   expect(screen.getByTestId("srt-stimulus")).toHaveStyle({ width: "177px" });
   fireEvent.click(screen.getByRole("button", { name: "壞葡萄" }));
-  expect(document.querySelector(".srt-target-feedback")).toHaveAttribute("class", "srt-target-feedback");
+  expect(document.querySelector(".srt-neutral-touch-ripple")).toHaveAttribute("class", "srt-neutral-touch-ripple");
   expect(clickAudios).toHaveLength(1);
   expect(clickAudios[0].play).toHaveBeenCalledTimes(2);
   expect(useTestAttempt().checkpoint.mock.calls.at(-1)[0].trials.at(-1)).toMatchObject({
@@ -102,9 +102,9 @@ test("rules finish before timing starts; responses use training click feedback w
   });
   expect(audios).toHaveLength(3);
   await advance(219);
-  expect(document.querySelector(".srt-target-feedback")).toBeInTheDocument();
+  expect(document.querySelectorAll(".srt-neutral-touch-ripple")).toHaveLength(1);
   await advance(1);
-  expect(document.querySelector(".srt-target-feedback")).not.toBeInTheDocument();
+  expect(document.querySelectorAll(".srt-neutral-touch-ripple")).toHaveLength(1);
   await advance(480000 - (performance.now() - startedAt) - 1);
   expect(saveUnifiedResult).not.toHaveBeenCalled();
   expect(audios).toHaveLength(3);
@@ -112,7 +112,7 @@ test("rules finish before timing starts; responses use training click feedback w
   expect(saveUnifiedResult.mock.calls[0][0].rawResult).toMatchObject({ durationMs: 480000, completionReason: "time_up" });
   expect(audios).toHaveLength(4);
   expect(audios.at(-1).getAttribute("src")).toBe("完成囉！謝謝你幫忙收集葡萄！.mp3");
-  expect(screen.getByTestId("srt-narrator")).toHaveAttribute("data-narration-event", "assessmentComplete");
+  expect(screen.queryByTestId("srt-narrator")).not.toBeInTheDocument();
   expect(screen.getByAltText("SRT 關卡圖示")).toBeInTheDocument();
   await finishAudio();
   expect(screen.queryByTestId("srt-narrator")).not.toBeInTheDocument();
@@ -159,6 +159,10 @@ test("02 completes with apple audio and preserves its version in the result and 
   expect(result).toMatchObject({ testVersion: "02", stimulusSetId: "test02", stimulusName: "蘋果",
     protocol: { testVersion: "02", stimulusSetId: "test02" } });
   expect(audios.at(-1).getAttribute("src")).toBe("太棒啦！謝謝你幫忙收集蘋果！.mp3");
+  expect(screen.getByAltText("SRT 關卡圖示")).toHaveAttribute("src", "SRT_icon.webp");
+  expect(screen.queryByTestId("srt-narrator")).not.toBeInTheDocument();
+  expect(screen.getByRole("main")).toHaveClass("assessment-result-shell");
+  expect(screen.getByRole("button", { name: "回到森林" })).toBeEnabled();
   fireEvent.click(screen.getByRole("button", { name: "詳細結果" }));
   expect(screen.getByRole("heading", { name: "蘋果挑戰完成" })).toBeInTheDocument();
   expect(screen.queryByText(/橡實/)).not.toBeInTheDocument();

@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import bgImg from "../asset/SRT/SRT_background.webp";
 import startAvatar from "../asset/SRT/SRT_icon.webp";
+import resultIcon from "../asset/SRT_icon.webp";
 import tutorialVideo from "../asset/optimized/mp4/SRT_step.mp4";
 import homeStartBtn from "../asset/home/start.webp";
 import homeSkipBtn from "../asset/home/skip.webp";
@@ -17,7 +18,9 @@ import SrtResultPage from "./ResultPage_SRT";
 import SrtTestTutorial from "../components/SrtTestTutorial";
 import SrtRuleIllustration from "../components/SrtRuleIllustration";
 import SrtNarrator from "../components/SrtNarrator";
-import SrtTargetFeedback from "../components/SrtTargetFeedback";
+import SrtTouchFeedback from "../components/SrtTouchFeedback";
+import { isSrtTouchFeedbackEnabled } from "../config/srtTouchFeedback";
+import "../styles/AssessmentResultScene.css";
 import useSrtClickSound from "../utils/useSrtClickSound";
 import { calculateSrtScore } from "../utils/srtScoring";
 import { saveUnifiedResult } from "../utils/resultManager";
@@ -46,19 +49,19 @@ export default function TestPage_SRT() {
   const navigate = useNavigate();
   const playClickSound = useSrtClickSound();
   const { search } = useLocation();
+  const touchFeedbackRef = useRef(null);
+  const touchFeedbackEnabled = isSrtTouchFeedbackEnabled(search);
   const testingVersion = getGameTestingVersion(search, Object.keys(SRT_ASSESSMENT_VERSIONS));
   const testAttempt = useTestAttempt({ gameId: "SRT", route: "/test-srt" });
 
   const [phase, setPhase] = useState("start");
   const [item, setItem] = useState(null);
-  const [effect, setEffect] = useState(null);
   const [trialRecords, setTrialRecords] = useState([]);
   const [showDetailedResult, setShowDetailedResult] = useState(false);
   const [idleFlashId, setIdleFlashId] = useState(null);
   const [finalResult, setFinalResult] = useState(null);
   const [assessmentAudioError, setAssessmentAudioError] = useState(false);
   const [assessmentIntroCue, setAssessmentIntroCue] = useState(null);
-  const [completionNarrating, setCompletionNarrating] = useState(false);
 
   const phaseRef = useRef("start");
   const trialRecordsRef = useRef([]);
@@ -86,7 +89,6 @@ export default function TestPage_SRT() {
 
   const itemTimeoutRef = useRef(null);
   const nextTrialTimeoutRef = useRef(null);
-  const effectTimeoutRef = useRef(null);
   const testTimerRef = useRef(null);
   const idleCheckRef = useRef(null);
   const idleFlashTimeoutRef = useRef(null);
@@ -108,7 +110,7 @@ export default function TestPage_SRT() {
   const clearAllTimers = () => {
     if (itemTimeoutRef.current) clearTimeout(itemTimeoutRef.current);
     if (nextTrialTimeoutRef.current) clearTimeout(nextTrialTimeoutRef.current);
-    if (effectTimeoutRef.current) clearTimeout(effectTimeoutRef.current);
+    touchFeedbackRef.current?.clear();
     if (testTimerRef.current) clearTimeout(testTimerRef.current);
     if (idleCheckRef.current) clearInterval(idleCheckRef.current);
     if (idleFlashTimeoutRef.current) clearTimeout(idleFlashTimeoutRef.current);
@@ -116,7 +118,6 @@ export default function TestPage_SRT() {
 
     itemTimeoutRef.current = null;
     nextTrialTimeoutRef.current = null;
-    effectTimeoutRef.current = null;
     testTimerRef.current = null;
     idleCheckRef.current = null;
     idleFlashTimeoutRef.current = null;
@@ -135,7 +136,6 @@ export default function TestPage_SRT() {
   const resetRuntimeState = () => {
     clearAllTimers();
     setItem(null);
-    setEffect(null);
     setIdleFlashId(null);
     setTrialRecords([]);
     trialRecordsRef.current = [];
@@ -479,7 +479,6 @@ export default function TestPage_SRT() {
     completionReasonRef.current = completionReason;
     clearAllTimers();
     setItem(null);
-    setEffect(null);
     setIdleFlashId(null);
     currentItemRef.current = null;
     spawnTimeRef.current = null;
@@ -573,10 +572,7 @@ export default function TestPage_SRT() {
     setGamePhase("result");
     const audioController = new AbortController();
     assessmentAudioRef.current = audioController;
-    setCompletionNarrating(true);
-    void playSrtCue("assessmentComplete", assessment.audio, audioController.signal).then(() => {
-      if (!audioController.signal.aborted) setCompletionNarrating(false);
-    });
+    void playSrtCue("assessmentComplete", assessment.audio, audioController.signal);
 
     try {
       await saveUnifiedResult({
@@ -674,6 +670,7 @@ export default function TestPage_SRT() {
   const spawnTrial = () => {
     if (phaseRef.current !== "playing") return;
     if (finishingRef.current) return;
+    touchFeedbackRef.current?.clear();
 
     if (currentItemRef.current && !trialLockedRef.current) {
       handleMissedTrial(currentItemRef.current);
@@ -861,7 +858,6 @@ export default function TestPage_SRT() {
 
     lastActionTimeRef.current = Date.now();
 
-    setEffect({ x: targetItem.x, y: targetItem.y });
     setItem(null);
     currentItemRef.current = null;
     spawnTimeRef.current = null;
@@ -871,8 +867,6 @@ export default function TestPage_SRT() {
     lastBlankClickTimeRef.current = null;
     clearCurrentPrompt();
 
-    if (effectTimeoutRef.current) clearTimeout(effectTimeoutRef.current);
-    effectTimeoutRef.current = setTimeout(() => setEffect(null), 220);
 
   };
 
@@ -1055,7 +1049,10 @@ export default function TestPage_SRT() {
 
       {phase === "playing" && (
         <main className="srt-play-page" data-mode="assessment">
-          <div data-testid="srt-game-area" className={`srt-test-game-area ${idleFlashId ? "srt-idle-flash" : ""}`} onClick={handleGameAreaClick}>
+          <div data-testid="srt-game-area" className={`srt-test-game-area ${idleFlashId ? "srt-idle-flash" : ""}`} onClick={(event) => {
+            handleGameAreaClick();
+            touchFeedbackRef.current?.showAt(event.clientX, event.clientY);
+          }}>
             {item && (
               <button
                 type="button"
@@ -1064,7 +1061,10 @@ export default function TestPage_SRT() {
                 data-trial-index={item.trialIndex}
                 aria-label={item.label}
                 style={{ left: `${item.x}%`, top: `${item.y}%`, width: `${Math.round(itemSize * 1.42)}px`, height: `${Math.round(itemSize * 1.42)}px` }}
-                onClick={(event) => handleItemClick(event, item)}
+                onClick={(event) => {
+                  handleItemClick(event, item);
+                  touchFeedbackRef.current?.showAt(event.clientX, event.clientY);
+                }}
               >
                 <img
                   src={item.img}
@@ -1079,28 +1079,26 @@ export default function TestPage_SRT() {
               </button>
             )}
 
-            <SrtTargetFeedback position={effect} />
+            <SrtTouchFeedback ref={touchFeedbackRef} enabled={touchFeedbackEnabled} />
           </div>
         </main>
       )}
 
       {phase === "result" && !showDetailedResult && (
-        <main className="srt-center-shell srt-result-shell">
-          <section className="srt-soft-panel srt-result-panel game-result-card-artwork srt-summary-card-artwork" aria-label="測驗結果">
+        <main className="srt-center-shell srt-result-shell assessment-result-shell">
+          <div className="assessment-result-scene">
             <div className="srt-cute-stars" aria-label={`${resultStars} 顆星`}>
               {[1, 2, 3].map((star) => (
                 <span key={star} className={`srt-cute-star ${star <= resultStars ? "is-on" : ""}`}>★</span>
               ))}
             </div>
 
-            <div className={`srt-start-content srt-result-content ${completionNarrating ? "has-narrator" : ""}`}>
+          <section className="srt-soft-panel srt-result-panel game-result-card-artwork srt-summary-card-artwork" aria-label="測驗結果">
+            <div className="srt-start-content srt-result-content">
               <div className="srt-dialog-bubble">完成了！你有很認真看森林喔。</div>
-              <div className="srt-result-narrator-column">
                 <div className="srt-round-icon srt-result-icon">
-                  <img src={assessment.stimuli.normal.img} width={assessment.stimuli.normal.width} height={assessment.stimuli.normal.height} loading="lazy" alt="SRT 關卡圖示" />
+                  <img src={resultIcon} width={512} height={512} loading="lazy" alt="SRT 關卡圖示" />
                 </div>
-                {completionNarrating && <SrtNarrator event="assessmentComplete" />}
-              </div>
             </div>
 
             <div className="srt-result-actions">
@@ -1112,13 +1110,13 @@ export default function TestPage_SRT() {
               </div>
               <button type="button" className="srt-forest-button srt-image-button srt-btn-detail" onClick={() => {
                 assessmentAudioRef.current?.abort();
-                setCompletionNarrating(false);
                 setShowDetailedResult(true);
               }} aria-label="詳細結果">
                 <img src={homeResultBtn} width="305" height="236" loading="lazy" alt="查看詳細結果" />
               </button>
             </div>
           </section>
+          </div>
         </main>
       )}
 

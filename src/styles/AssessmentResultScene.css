@@ -1,0 +1,33 @@
+/* Opt-in ending layout for LB/SRT only. The other games retain their own layouts. */
+.lb-center-shell.assessment-result-shell,
+.srt-center-shell.assessment-result-shell {
+  min-height: 100dvh;
+  padding: 24px 0;
+}
+
+.assessment-result-scene {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.assessment-result-scene > .lb-cute-stars,
+.assessment-result-scene > .srt-cute-stars {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  margin: 0 0 12px;
+}
+
+.assessment-result-scene > .lb-cute-stars { padding-top: 54px; }
+.assessment-result-scene > .srt-cute-stars { padding-top: 24px; }
+
+.assessment-result-scene .srt-result-icon { padding: 8px; }
+
+.assessment-result-scene .srt-result-icon img {
+  object-fit: contain;
+  border-radius: 0;
+  transform: none;
+}

@@ -14,6 +14,7 @@ import useLBPracticeFlow from "../utils/useLBPracticeFlow";
 import { playLBFormalCue } from "../utils/lbPracticeAudio";
 import { getLBVoiceHighlightKey } from "../utils/lbVoiceGuide";
 import "../styles/LBPractice.css";
+import "../styles/AssessmentResultScene.css";
 
 import backgroundImg from "../asset/LB/LB_background.webp";
 import homeImg from "../asset/LB/grandma_sheep_house.webp";
@@ -889,14 +890,14 @@ function TestPageLB() {
     return (
       <div className="lb-simple-page lb-srt-skin">
         <LBResetStyle />
-        <main className="lb-center-shell lb-result-shell lb-result-with-guide">
-          <LBVoiceCompanion visible={Boolean(voicePlayback)} />
-          <section className="lb-soft-panel lb-result-panel game-result-card-artwork lb-summary-card-artwork" aria-label="測驗結果">
+        <main className="lb-center-shell lb-result-shell assessment-result-shell">
+          <div className="assessment-result-scene">
             <div className="lb-cute-stars" aria-label={`${resultStars} 顆星`}>
               {[1, 2, 3].map((star) => (
                 <span key={star} className={`lb-cute-star ${star <= resultStars ? "is-on" : ""}`}>★</span>
               ))}
             </div>
+          <section className="lb-soft-panel lb-result-panel game-result-card-artwork lb-summary-card-artwork" aria-label="測驗結果">
             <div className="lb-start-content lb-result-content">
               <div className="lb-dialog-bubble">完成了！你有照順序找到門牌屋。</div>
               <div className="lb-round-icon lb-result-icon">
@@ -915,6 +916,7 @@ function TestPageLB() {
               </button>
             </div>
           </section>
+          </div>
         </main>
       </div>
     );

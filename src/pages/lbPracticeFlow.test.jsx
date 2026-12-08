@@ -356,10 +356,13 @@ test.each(["01", "02"])("copy %s submits twenty scored trials, excluding practic
   expect(recordings).toHaveLength(12);
   expect(recordings.at(-1).getAttribute("src")).toBe(LB_FORMAL_AUDIO.complete);
   startVoiceAt(0);
-  expect(screen.getByAltText("小雞正在說明")).toBeInTheDocument();
-  expect(screen.getByRole("region", { name: "測驗結果" })).not.toContainElement(
-    screen.getByRole("complementary", { name: "語音說明區" })
-  );
+  expect(screen.queryByAltText("小雞正在說明")).not.toBeInTheDocument();
+  expect(screen.queryByRole("complementary", { name: "語音說明區" })).not.toBeInTheDocument();
+  expect(screen.getByRole("main")).toHaveClass("assessment-result-shell");
+  expect(screen.getByRole("main")).not.toHaveClass("lb-result-with-guide");
+  expect(screen.getByRole("region", { name: "測驗結果" })).toContainElement(screen.getByAltText("門牌屋"));
+  expect(screen.getByRole("button", { name: "回到森林" })).toBeEnabled();
+  expect(screen.getByRole("button", { name: "詳細結果" })).toBeEnabled();
   await finishFormalCue("complete");
   expect(screen.queryByAltText("小雞正在說明")).not.toBeInTheDocument();
   expect(jest.getTimerCount()).toBe(0);
