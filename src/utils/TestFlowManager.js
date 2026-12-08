@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 /**
  * src/utils/TestFlowManager.js
  *
@@ -85,16 +86,16 @@ export const FLOW_END_GAME = Object.freeze({
 });
 
 const isBrowserStorageAvailable = () => {
-  return typeof window !== "undefined" && Boolean(window.sessionStorage);
+  return typeof window !== "undefined" && Boolean(sessionStorage);
 };
 
 const getSessionStorage = () => {
-  return isBrowserStorageAvailable() ? window.sessionStorage : null;
+  return isBrowserStorageAvailable() ? sessionStorage : null;
 };
 
 const getLocalStorage = () => {
-  return typeof window !== "undefined" && window.localStorage
-    ? window.localStorage
+  return typeof window !== "undefined" && localStorage
+    ? localStorage
     : null;
 };
 

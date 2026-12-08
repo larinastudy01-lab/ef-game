@@ -1,4 +1,5 @@
 import { ENABLE_TEMPORARY_GAME_TESTING } from "../config/featureFlags";
+import { isDurableResultStorageEnabled, ownedGameStorage } from "../utils/resultStorageRuntime";
 
 export const GAME_TESTING_ROUTE = "/game-testing";
 export const GAME_TESTING_QUERY = "gameTesting";
@@ -50,14 +51,15 @@ function memoryStorage(map) {
 // original browser storage; nothing on window or Storage.prototype is patched.
 function gameStorage(kind, map) {
   const memory = memoryStorage(map);
-  const current = () => active || typeof window === "undefined" ? memory : window[kind];
+  const owned = typeof window === "undefined" ? memory : ownedGameStorage(kind);
+  const current = () => active || typeof window === "undefined" ? memory : isDurableResultStorageEnabled() ? owned : window[kind];
   return new Proxy({}, {
     get: (_, key) => {
       const storage = current();
       const value = storage[key];
       return typeof value === "function" ? value.bind(storage) : value;
     },
-    ownKeys: () => active ? Array.from(map.keys()) : Object.keys(current()),
+    ownKeys: () => active ? Array.from(map.keys()) : Array.from({ length: current().length }, (_, index) => current().key(index)),
     getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }),
   });
 }

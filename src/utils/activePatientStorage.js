@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 export const ACTIVE_PATIENT_ID_KEY = "ef_active_patient_id";
 export const ACTIVE_PATIENT_KEY = "ef_active_patient";
 export const ACTIVE_PATIENT_VERSION_KEY = "ef_active_patient_version";
@@ -15,7 +16,7 @@ const LEGACY_PROFILE_KEYS = [
 
 const availableStorages = () => {
   if (typeof window === "undefined") return [];
-  return [window.localStorage, window.sessionStorage].filter(Boolean);
+  return [localStorage, sessionStorage].filter(Boolean);
 };
 
 const safeGet = (storage, key) => {

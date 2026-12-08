@@ -1,3 +1,4 @@
+import { useResultAcquisitionIdentity } from "../utils/useResultAcquisitionIdentity";
 import { ARI_PROTOCOL_VERSION, ARI_TRAINING_CONFIG, normalizeAriDifficulty } from "../utils/ariProtocol";
 import { useTrainingAchievementAssignment } from "../utils/useTrainingAchievementAssignment";
 import { gameLocalStorage as localStorage } from "../temporaryGameTesting/runtime";
@@ -256,6 +257,7 @@ function buildTrials(difficultyKey) {
 }
 
 export default function TrainingPage_ARI() {
+  const acquisitionIdentity = useResultAcquisitionIdentity("ARI");
   const navigate = useNavigate();
   const location = useLocation();
   const [difficultyKey] = useState(() => getInitialDifficulty(location));
@@ -372,6 +374,7 @@ export default function TrainingPage_ARI() {
   }
 
   function startTest() {
+    acquisitionIdentity.current.checkpoint({ trials: [] });
     resetTestState();
     setPhase("playing");
     addTimeout(() => startTrial(0), 0);
@@ -582,6 +585,7 @@ export default function TrainingPage_ARI() {
     consecutiveErrorsRef.current = record.isCorrect ? 0 : consecutiveErrorsRef.current + 1;
     const updated = [...trialRecordsRef.current, record];
     trialRecordsRef.current = updated;
+    acquisitionIdentity.current.checkpoint({ trials: updated });
     setTrialRecords(updated);
     setCanAnswer(false);
     setHintType(null);
@@ -599,6 +603,7 @@ export default function TrainingPage_ARI() {
     consecutiveErrorsRef.current += 1;
     const updated = [...trialRecordsRef.current, record];
     trialRecordsRef.current = updated;
+    acquisitionIdentity.current.checkpoint({ trials: updated });
     setTrialRecords(updated);
     setCanAnswer(false);
     setHintType(null);
@@ -840,6 +845,7 @@ export default function TrainingPage_ARI() {
 
     try {
       saveUnifiedResult({
+      acquisition: acquisitionIdentity,
         rawResult: result,
         gameId: "ARI",
         mode: "training",

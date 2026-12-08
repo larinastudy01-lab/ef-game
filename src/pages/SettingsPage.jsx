@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage } from "../temporaryGameTesting/runtime";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ReturnButton from "../asset/return.webp";
 import { useNavigate } from "react-router-dom";

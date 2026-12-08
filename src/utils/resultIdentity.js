@@ -72,3 +72,11 @@ export function dedupeClinicalRecords(records) {
     return selected.trials?.length ? selected : { ...selected, trials: group.find((r) => r.trials?.length)?.trials || [] };
   });
 }
+// Metadata only. The durable acquisition remains in IndexedDB. A stable id
+// cannot be reinterpreted using whichever child another tab selected later.
+const acquisitionIdentities = new Map();
+export function rememberResultAcquisition(resultId, identity) {
+  acquisitionIdentities.set(resultId, identity);
+  if (acquisitionIdentities.size > 512) acquisitionIdentities.delete(acquisitionIdentities.keys().next().value);
+}
+export const getResultAcquisition = (resultId) => acquisitionIdentities.get(resultId);

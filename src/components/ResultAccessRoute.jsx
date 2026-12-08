@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
@@ -207,7 +208,7 @@ export default function ResultAccessRoute({ children, audience = "family", allow
     : storageBlocked ? "本機資料需要重新整理" : "目前無法開啟頁面";
   const message = checking ? "正在確認登入與個案資料，請稍候。"
     : state === "timeout" ? "目前無法完成資料確認，請檢查網路連線後重試。"
-      : storageBlocked ? "本機結果尚未完成帳號隔離，暫時無法顯示。請按重新嘗試；若儲存空間仍不足，請先保留瀏覽器資料，以免遺失尚未上傳的紀錄。"
+      : storageBlocked ? "本機結果尚未完成帳號隔離，暫時無法顯示。請按重新嘗試；若持續失敗，請暫停測驗並聯絡管理者。請保留瀏覽器資料。"
         : "無法讀取這個個案的結果。請確認登入身分、個案授權及網路連線。";
   return <main className="result-access-page">
     <section className="result-access-card" role={checking ? "status" : "alert"} aria-live="polite" aria-atomic="true">

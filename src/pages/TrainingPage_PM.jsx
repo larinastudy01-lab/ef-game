@@ -1,3 +1,4 @@
+import { useResultAcquisitionIdentity } from "../utils/useResultAcquisitionIdentity";
 import { useTrainingAchievementAssignment } from "../utils/useTrainingAchievementAssignment";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage, getGameTestingVersion } from "../temporaryGameTesting/runtime";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -286,6 +287,7 @@ const safeCalculatePMScore = (records, options) => {
 };
 
 export default function TrainingPage_PM() {
+  const acquisitionIdentity = useResultAcquisitionIdentity("PM");
   const navigate = useNavigate();
   const location = useLocation();
   const trainingStage = getTrainingStageInfo(location);
@@ -455,6 +457,7 @@ export default function TrainingPage_PM() {
   };
 
   const setupRound = () => {
+    acquisitionIdentity.current.checkpoint({ trials: recordsRef.current });
     const config = getDifficultyConfig();
 
     const question = buildPMQuestion(config.memoryCount, { mode: "training", categoryKeys: stimulus.categoryKeys });
@@ -734,6 +737,7 @@ export default function TrainingPage_PM() {
     hasSubmittedRef.current = true;
 
     recordsRef.current = [...recordsRef.current, record];
+    acquisitionIdentity.current.checkpoint({ trials: recordsRef.current });
     setLastRecord(record);
 
     if (isTimeout) {
@@ -962,6 +966,7 @@ export default function TrainingPage_PM() {
 
     try {
       saveUnifiedResult({
+      acquisition: acquisitionIdentity,
         rawResult: finalResult,
         gameId: "PM",
         mode: "training",

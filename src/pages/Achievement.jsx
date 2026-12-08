@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import React, {
   useCallback,
   useEffect,
@@ -336,14 +337,14 @@ function resolveChildId() {
   ];
 
   for (const key of directKeys) {
-    const id = normalizeStoredId(window.localStorage.getItem(key));
+    const id = normalizeStoredId(localStorage.getItem(key));
     if (id) return id;
   }
 
   const objectKeys = ["currentChild", "selectedChild", "activeChild"];
 
   for (const key of objectKeys) {
-    const child = safeJsonParse(window.localStorage.getItem(key), null);
+    const child = safeJsonParse(localStorage.getItem(key), null);
     const id =
       child?.childId ||
       child?.id ||
@@ -559,7 +560,7 @@ function scanBrowserStorage() {
   if (typeof window === "undefined") return [];
 
   const candidates = [];
-  const storages = [window.localStorage, window.sessionStorage];
+  const storages = [localStorage, sessionStorage];
 
   storages.forEach((storage) => {
     for (let index = 0; index < storage.length; index += 1) {
@@ -941,7 +942,7 @@ function syncAchievementLedger(childId) {
   if (typeof window === "undefined") return [];
 
   const key = ledgerStorageKey(childId);
-  const storedLedger = safeJsonParse(window.localStorage.getItem(key), []);
+  const storedLedger = safeJsonParse(localStorage.getItem(key), []);
   const sessionMap = new Map();
 
   if (Array.isArray(storedLedger)) {
@@ -972,7 +973,7 @@ function syncAchievementLedger(childId) {
     .slice(0, MAX_LEDGER_SESSIONS);
 
   try {
-    window.localStorage.setItem(key, JSON.stringify(mergedLedger));
+    localStorage.setItem(key, JSON.stringify(mergedLedger));
   } catch (error) {
     console.warn("成就訓練紀錄暫存失敗：", error);
   }
@@ -1161,11 +1162,11 @@ function readStickerCollection(childId) {
   if (typeof window === "undefined") return {};
 
   const childCollection = safeJsonParse(
-    window.localStorage.getItem(`hatStickerCollection_${childId}`),
+    localStorage.getItem(`hatStickerCollection_${childId}`),
     {}
   );
   const legacyCollection = safeJsonParse(
-    window.localStorage.getItem("hatStickerCollection"),
+    localStorage.getItem("hatStickerCollection"),
     {}
   );
 

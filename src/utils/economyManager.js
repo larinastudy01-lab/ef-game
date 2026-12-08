@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage } from "../temporaryGameTesting/runtime";
 export const ECONOMY_VERSION = 1;
 export const COINS_CHANGED_EVENT = "ef-game-coins-changed";
 
@@ -11,8 +12,8 @@ const parse = (value, fallback) => {
 
 export const getActiveChildId = () => {
   if (typeof window === "undefined") return "default";
-  const child = parse(window.localStorage.getItem("currentChild"), {});
-  return String(child?.childId || child?.id || window.localStorage.getItem("childId") || "default");
+  const child = parse(localStorage.getItem("currentChild"), {});
+  return String(child?.childId || child?.id || localStorage.getItem("childId") || "default");
 };
 
 const economyKey = (childId) => `ef_economy_${childId || getActiveChildId()}`;
@@ -26,12 +27,12 @@ const normalizeEconomy = (raw) => ({
 
 export const getEconomy = (childId) => {
   if (typeof window === "undefined") return normalizeEconomy({});
-  return normalizeEconomy(parse(window.localStorage.getItem(economyKey(childId)), {}));
+  return normalizeEconomy(parse(localStorage.getItem(economyKey(childId)), {}));
 };
 
 const saveEconomy = (economy, childId) => {
   const next = normalizeEconomy(economy);
-  window.localStorage.setItem(economyKey(childId), JSON.stringify(next));
+  localStorage.setItem(economyKey(childId), JSON.stringify(next));
   window.dispatchEvent(new CustomEvent(COINS_CHANGED_EVENT, { detail: next }));
   return next;
 };

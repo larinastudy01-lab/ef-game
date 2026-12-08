@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../../temporaryGameTesting/runtime";
 import { supabase } from "../../lib/supabaseClient";
 import { UCBPolicy } from "./policies/UCBPolicy";
 import { recommendAndLog, recordOutcomeAndUpdatePolicy } from "./decisionLog";
@@ -18,14 +19,14 @@ export { RECOMMENDATION_TIMEOUT_MS, boundedRecommendationRequest } from "../../u
 
 export function readActiveRecommendation(patientId) {
   if (typeof window === "undefined" || !patientId) return null;
-  try { return JSON.parse(window.localStorage.getItem(storageKey(patientId)) || window.sessionStorage.getItem(storageKey(patientId)) || "null"); }
+  try { return JSON.parse(localStorage.getItem(storageKey(patientId)) || sessionStorage.getItem(storageKey(patientId)) || "null"); }
   catch { return null; }
 }
 const storeActiveRecommendation = (patientId, decision) =>
-  window.localStorage.setItem(storageKey(patientId), JSON.stringify(decision));
+  localStorage.setItem(storageKey(patientId), JSON.stringify(decision));
 const clearActiveRecommendation = (patientId) => {
-  window.localStorage.removeItem(storageKey(patientId));
-  window.sessionStorage.removeItem(storageKey(patientId));
+  localStorage.removeItem(storageKey(patientId));
+  sessionStorage.removeItem(storageKey(patientId));
 };
 
 export function buildRecommendationContext(results = [], currentDifficulty = 1) {
@@ -137,7 +138,7 @@ async function createOnlineRecommendationRequest({ patientId, allowedTasks, curr
     boundary: { allowed_tasks: allowedTasks, task_difficulties: Object.fromEntries(catalog.map((action) => [action.task_code, action.difficulty_level])) } });
   decision.context.training_session_id = sessionId;
   decision.context.training_stage_id = stageId;
-  if (process.env.NODE_ENV !== "production" && window.sessionStorage.getItem("ef_recommendation_diagnostics") === "1") {
+  if (process.env.NODE_ENV !== "production" && sessionStorage.getItem("ef_recommendation_diagnostics") === "1") {
     window.dispatchEvent(new CustomEvent("ef-recommendation-diagnostics", { detail: {
       sessionId, candidates: allowedTasks, selected: decision.selected_action, cache: false,
       updatedAt: decision.timestamp, durationMs: performance.now() - startedAt,

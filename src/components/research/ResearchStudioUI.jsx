@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage } from "../../temporaryGameTesting/runtime";
 import { researchTaskLabel } from "../../utils/professionalLabels";
 import { STATUS_COLORS } from "../../utils/professionalStatus";
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from "react";

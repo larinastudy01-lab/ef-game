@@ -1,3 +1,4 @@
+import { useResultAcquisitionIdentity } from "../utils/useResultAcquisitionIdentity";
 import { useTrainingAchievementAssignment } from "../utils/useTrainingAchievementAssignment";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import React, { useCallback, useEffect, useRef, useState } from "react";
@@ -1446,6 +1447,7 @@ const cbtTrainingTouchCss = `
 `;
 
 export default function TrainingPage_CBT() {
+  const acquisitionIdentity = useResultAcquisitionIdentity("CBT");
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
@@ -1667,6 +1669,7 @@ export default function TrainingPage_CBT() {
   }
 
   function startTraining() {
+    acquisitionIdentity.current.checkpoint({ trials: [] });
     resetTrainingSession();
     currentMemorySpanRef.current = CBT_TRAINING_CONFIG[sessionDifficultyRef.current].minLevel;
     startRound(0);
@@ -1852,6 +1855,7 @@ export default function TrainingPage_CBT() {
     const nextHistory = [...historyRef.current, trial];
 
     historyRef.current = nextHistory;
+    acquisitionIdentity.current.checkpoint({ trials: nextHistory });
     setTrainingHistory(nextHistory);
 
     return nextHistory;
@@ -1937,6 +1941,7 @@ export default function TrainingPage_CBT() {
 
     // Keep existing copies until remote persistence has been verified.
     saveUnifiedResult({
+      acquisition: acquisitionIdentity,
       rawResult: resultPayload,
       gameId: "CBT",
       mode: "training",

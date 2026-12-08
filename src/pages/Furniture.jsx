@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage } from "../temporaryGameTesting/runtime";
 import React, { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import coinIcon from "../asset/coin.webp";

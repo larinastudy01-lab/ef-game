@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import { getVerifiedUser, getVerifiedProfile } from "../lib/accessVerification";
 import { largestComparableCount, ObservationResults } from "../components/professional/ObservationResults";
 import { formatMetric as metricText, formatAccuracy, formatDifficulty, formatReactionTime } from "../utils/professionalFormatters";
@@ -492,7 +493,7 @@ function readLocalResultPayloads(patientIds = []) {
 
   const getStoredPatientId = () => {
     for (const key of LOCAL_PATIENT_KEYS) {
-      const value = getStorageValue(window.localStorage, key) || getStorageValue(window.sessionStorage, key);
+      const value = getStorageValue(localStorage, key) || getStorageValue(sessionStorage, key);
       if (value) return value;
     }
     return "";
@@ -518,8 +519,8 @@ function readLocalResultPayloads(patientIds = []) {
   const payloads = [];
 
   [
-    { storage: window.localStorage, source: "localStorage" },
-    { storage: window.sessionStorage, source: "sessionStorage" },
+    { storage: localStorage, source: "localStorage" },
+    { storage: sessionStorage, source: "sessionStorage" },
   ].forEach(({ storage, source }) => {
     getAllResultMetas(storage).forEach((meta) => {
       const raw = getStorageValue(storage, meta.key);

@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage } from "../temporaryGameTesting/runtime";
 /**
  * hatRewardScheduler.js
  *
@@ -44,7 +45,7 @@ export const HAT_SESSION_STATUS = Object.freeze({
 function isBrowser() {
   return (
     typeof window !== "undefined" &&
-    typeof window.localStorage !== "undefined"
+    typeof localStorage !== "undefined"
   );
 }
 
@@ -310,7 +311,7 @@ function saveSchedule(schedule) {
   normalized.updatedAt = nowIso();
 
   try {
-    window.localStorage.setItem(
+    localStorage.setItem(
       getStorageKey(childId),
       JSON.stringify(normalized)
     );
@@ -338,7 +339,7 @@ export function getHatRewardSchedule(
     return createDefaultSchedule(normalizedChildId, randomFn);
   }
 
-  const rawValue = window.localStorage.getItem(
+  const rawValue = localStorage.getItem(
     getStorageKey(normalizedChildId)
   );
 
@@ -1088,7 +1089,7 @@ export function removeHatRewardSchedule(childId) {
   }
 
   try {
-    window.localStorage.removeItem(
+    localStorage.removeItem(
       getStorageKey(normalizedChildId)
     );
 

@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage } from "../temporaryGameTesting/runtime";
 // Compact progress is a projection of a durably queued result, never a second
 // copy of its trials. Old unscoped progress is retained for recovery only.
 export const TRAINING_PROGRESS_PREFIX = "ef_training_progress_v1:";

@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage } from "./temporaryGameTesting/runtime";
 import { ProfessionalWorkspaceProvider } from "./components/professional/ProfessionalWorkspaceContext";
 import { captureClinicalApiSuggestion } from "./utils/clinicalApi";
 import React, {
@@ -29,6 +30,7 @@ import ClinicianApplicationPage from "./pages/ClinicianApplicationPage";
 import { SHOW_AVATAR_ROOM } from "./config/featureFlags";
 import GameTestingControls, { useTemporaryGameTesting } from "./temporaryGameTesting/GameTestingControls";
 import { GAME_TESTING_ROUTE, gameTestingUrl, isGameTestingPath } from "./temporaryGameTesting/runtime";
+import ResultStorageBoundary from "./components/ResultStorageBoundary";
 
 const GameTestingMenu = lazy(() => import("./temporaryGameTesting/GameTestingMenu"));
 
@@ -410,7 +412,7 @@ function AppContent() {
         </div>
       )}
 
-      <Suspense fallback={<RouteFallback />}>
+      <ResultStorageBoundary><Suspense fallback={<RouteFallback />}>
       {isGameTesting && !isGameTestingPath(location.pathname) ? (
         <Navigate to={gameTestingUrl(GAME_TESTING_ROUTE)} replace />
       ) : (
@@ -553,7 +555,7 @@ function AppContent() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       )}
-      </Suspense>
+      </Suspense></ResultStorageBoundary>
       {!isGameTesting && <Suspense fallback={null}><ResultSyncStatus /></Suspense>}
     </div>
   );

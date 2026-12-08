@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage } from "../temporaryGameTesting/runtime";
 // src/utils/stickerManager.js
 
 import {
@@ -49,7 +50,7 @@ const MAX_ACHIEVEMENT_CLAIM_LENGTH = 500;
 /* -------------------------------------------------------------------------- */
 
 function isBrowser() {
-  return typeof window !== "undefined" && Boolean(window.localStorage);
+  return typeof window !== "undefined" && Boolean(localStorage);
 }
 
 function nowIso() {
@@ -404,7 +405,7 @@ function readCollection(childId) {
   }
 
   const key = getStorageKey(normalizedChildId);
-  const rawValue = window.localStorage.getItem(key);
+  const rawValue = localStorage.getItem(key);
   const parsedValue = safeJsonParse(rawValue, null);
 
   return normalizeCollection(parsedValue, normalizedChildId);
@@ -430,7 +431,7 @@ function writeCollection(childId, collection) {
   }
 
   try {
-    window.localStorage.setItem(
+    localStorage.setItem(
       getStorageKey(normalizedChildId),
       JSON.stringify(normalizedCollection)
     );
@@ -1454,7 +1455,7 @@ export function deleteStickerCollection(childId) {
   }
 
   try {
-    window.localStorage.removeItem(
+    localStorage.removeItem(
       getStorageKey(normalizedChildId)
     );
 

@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 const GAME_IDS = ["ARI", "DCCS", "PM", "CBT", "LB", "SRT"];
 
 const LEGACY_RESULT_KEYS = {

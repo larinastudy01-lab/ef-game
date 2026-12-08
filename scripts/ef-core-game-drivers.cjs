@@ -11,7 +11,7 @@ async function resultEntries(page) {
   return page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith('efGameResultOutbox:'))
     .map((key) => JSON.parse(localStorage.getItem(key))));
 }
-async function playPM(page) {
+async function playPM(page, { stopAfterTrial = false } = {}) {
   await click(page.getByRole('button', { name: '開始遊戲', exact: true }));
   await skipVideo(page); await skipVideo(page);
   for (let round = 0; round < 2; round++) {
@@ -23,11 +23,12 @@ async function playPM(page) {
     await page.locator('[data-phase="answer"]').waitFor();
     for (const id of ids) await click(page.locator(`[data-item-id="${id}"]`));
     await click(page.getByRole('button', { name: '放進小籃子', exact: true }));
+    if (stopAfterTrial) return;
     if (!round) await advance(page, 250);
   }
   await page.locator('[data-phase="endingVideo"]').waitFor(); await skipVideo(page);
 }
-async function playCBT(page) {
+async function playCBT(page, { stopAfterTrial = false } = {}) {
   await click(page.getByRole('button', { name: '開始練習', exact: true }));
   await skipVideo(page); await skipVideo(page);
   for (let round = 0; round < 2; round++) {
@@ -41,22 +42,24 @@ async function playCBT(page) {
     await advance(page, 50);
     for (const name of sequence) { await click(page.getByRole('button', { name, exact: true })); await advance(page, 300); }
     await advance(page, 700);
+    if (stopAfterTrial) return;
   }
   for (let tick = 0; tick < 7 && !(await page.locator('video').count()); tick++) await advance(page, 1000);
   await advance(page, 600); await skipVideo(page);
 }
-async function playSRT(page) {
+async function playSRT(page, { stopAfterTrial = false } = {}) {
   await click(page.getByRole('button', { name: '進入遊戲', exact: true }));
   await skipVideo(page); await skipVideo(page);
   for (let trial = 0; trial < 3; trial++) {
     await advance(page, 1100);
     await click(page.getByRole('button', { name: '普通橡實', exact: true }));
+    if (stopAfterTrial) return;
   }
   // The original beginner rule waits for the response and ends at 180 seconds.
   // Leave the next stimulus unanswered; the scorer retains its pendingTrial.
   await advance(page, 180000); await skipVideo(page);
 }
-async function playARI(page) {
+async function playARI(page, { stopAfterTrial = false } = {}) {
   await click(page.getByRole('button', { name: '進入遊戲', exact: true }));
   await skipVideo(page); await skipVideo(page);
   for (let trial = 0; trial < 12; trial++) {
@@ -64,10 +67,11 @@ async function playARI(page) {
     const hint = page.getByAltText('MOUSE 提示正確動物', { exact: true });
     await hint.waitFor(); await click(hint.locator('..'));
     await advance(page, 450); await advance(page, 300);
+    if (stopAfterTrial) return;
   }
   await skipVideo(page);
 }
-async function playDCCS(page) {
+async function playDCCS(page, { stopAfterTrial = false } = {}) {
   await click(page.getByRole('button', { name: '開始遊戲', exact: true }));
   await skipVideo(page); await skipVideo(page);
   await advance(page, 5100);
@@ -77,15 +81,17 @@ async function playDCCS(page) {
     const hint = page.getByTestId('dccs-training-mouse');
     await hint.waitFor(); await click(hint.locator('..'));
     await advance(page, 1200); trial++;
+    if (stopAfterTrial) return;
   }
   assert.ok(trial > 0 && trial < 20); await skipVideo(page);
 }
-async function playLB(page) {
+async function playLB(page, { stopAfterTrial = false } = {}) {
   await click(page.getByRole('button', { name: '開始訓練', exact: true }));
   await skipVideo(page); await skipVideo(page); await advance(page, 30);
   for (let number = 1; number <= 10; number++) {
     await click(page.getByRole('button', { name: `門牌${number}`, exact: true }));
     await advance(page, 450); await advance(page, 30);
+    if (stopAfterTrial) return;
   }
   for (let step = 0; step < 10; step++) await advance(page, 700);
   await advance(page, 1100); await skipVideo(page);
@@ -108,4 +114,4 @@ async function completeAndReturn(page, task) {
   assert.ok(completed.every((entry) => entry.result.game.gameId === task.toUpperCase()));
   return completed;
 }
-module.exports = { completeAndReturn, resultEntries };
+module.exports = { completeAndReturn, resultEntries, drivers };

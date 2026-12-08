@@ -1,3 +1,4 @@
+import { gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "ef_temporary_test_unlock";

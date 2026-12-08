@@ -1,3 +1,4 @@
+import { useResultAcquisitionIdentity } from "../utils/useResultAcquisitionIdentity";
 import { useTrainingAchievementAssignment } from "../utils/useTrainingAchievementAssignment";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -1241,6 +1242,7 @@ const DCCS_TRAINING_TOUCH_STYLE = `
 `;
 
 function TrainingPage_DCCS() {
+  const acquisitionIdentity = useResultAcquisitionIdentity("DCCS");
   const navigate = useNavigate();
   const location = useLocation();
   const trainingContext = useMemo(() => getRouteTrainingContext(location), [location]);
@@ -1438,6 +1440,7 @@ function TrainingPage_DCCS() {
   };
 
   const handleStepVideoDone = () => {
+    acquisitionIdentity.current.checkpoint({ trials: [] });
     clearPendingTiming();
     setPhase(PHASE.INITIAL_RULE);
   };
@@ -1616,6 +1619,7 @@ function TrainingPage_DCCS() {
     };
 
     const nextLogs = [...logs, nextLog];
+    acquisitionIdentity.current.checkpoint({ trials: nextLogs });
     setLogs(nextLogs);
 
     setFeedback({ type: isCorrect ? "correct" : "wrong" });
@@ -1634,6 +1638,7 @@ function TrainingPage_DCCS() {
   const saveTrainingResult = (resultWithStage, stars) => {
     try {
       saveUnifiedResult({
+      acquisition: acquisitionIdentity,
         rawResult: resultWithStage,
         gameId: "DCCS",
         mode: "training",

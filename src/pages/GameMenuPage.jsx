@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import { getVerifiedUser } from "../lib/accessVerification";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -1130,9 +1131,9 @@ function GameMenuPage() {
     };
   }, []);
 
-  const handleTrainingStageClick = (stage) => {
+  const handleTrainingStageClick = async (stage) => {
     if (recommendationPending) return;
-    try { assertResultStorageCapacity(); }
+    try { await assertResultStorageCapacity(); }
     catch { setAdaptiveRecommendationNotice("請家長先協助儲存紀錄，再繼續遊戲。請勿清除瀏覽器資料。"); return; }
     if (getResultSyncState().unsafeToContinue) {
       setAdaptiveRecommendationNotice("請家長先協助重試儲存，再繼續下一關。請勿清除瀏覽器資料。");

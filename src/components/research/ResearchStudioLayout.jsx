@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage } from "../../temporaryGameTesting/runtime";
 import { ResearchQualityPanel } from "./ResearchQualityPanel";
 import { researchTaskLabel } from "../../utils/professionalLabels";
 import { ProfessionalBrand, ProfessionalClinicalLinks } from "../professional/ProfessionalNavigation";

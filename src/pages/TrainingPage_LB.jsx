@@ -1,3 +1,4 @@
+import { useResultAcquisitionIdentity } from "../utils/useResultAcquisitionIdentity";
 import { useTrainingAchievementAssignment } from "../utils/useTrainingAchievementAssignment";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -1502,6 +1503,7 @@ function TrainingInlineStyle() {
 }
 
 export default function TrainingPage_LB() {
+  const acquisitionIdentity = useResultAcquisitionIdentity("LB");
   const navigate = useNavigate();
   const location = useLocation();
   const routedStage = getTrainingStageInfo(location);
@@ -1677,6 +1679,7 @@ export default function TrainingPage_LB() {
   }
 
   function startTraining(startIndex = stageLevelIndex) {
+    acquisitionIdentity.current.checkpoint({ trials: [] });
     logsRef.current = [];
     promptEventsRef.current = [];
     finishedRef.current = false;
@@ -1776,6 +1779,7 @@ export default function TrainingPage_LB() {
 
   function appendLog(log) {
     logsRef.current = [...logsRef.current, log];
+    acquisitionIdentity.current.checkpoint({ trials: logsRef.current });
     return logsRef.current;
   }
 
@@ -2048,6 +2052,7 @@ export default function TrainingPage_LB() {
 
     try {
     saveUnifiedResult({
+      acquisition: acquisitionIdentity,
       rawResult: payload,
       gameId: "LB",
       mode: TRAINING_CONFIG.mode,

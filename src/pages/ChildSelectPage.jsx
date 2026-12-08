@@ -1,3 +1,5 @@
+import { isDurableResultStorageEnabled, snapshotOwnedChildCache, restoreOwnedChildCache, waitForDurableStorage } from "../utils/resultStorageRuntime";
+import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/ChildSelectPage.css";
@@ -199,30 +201,7 @@ const clearGameplayCacheForChildSwitch = () => {
 
 const getChildGameCacheKey = (childId) => `${CHILD_GAME_CACHE_PREFIX}_${childId}`;
 
-const isChildGameCacheKey = (key) =>
-  typeof key === "string" && key.startsWith(`${CHILD_GAME_CACHE_PREFIX}_`);
-
-const isStorageQuotaError = (error) =>
-  error?.name === "QuotaExceededError" ||
-  error?.name === "NS_ERROR_DOM_QUOTA_REACHED" ||
-  error?.code === 22 ||
-  error?.code === 1014;
-
-const removeOtherChildGameCaches = (childId) => {
-  const currentCacheKey = getChildGameCacheKey(childId);
-  const keysToRemove = [];
-
-  for (let index = 0; index < localStorage.length; index += 1) {
-    const key = localStorage.key(index);
-    if (isChildGameCacheKey(key) && key !== currentCacheKey) {
-      keysToRemove.push(key);
-    }
-  }
-
-  keysToRemove.forEach((key) => localStorage.removeItem(key));
-};
-
-const snapshotGameplayCacheForChild = (childId) => {
+const snapshotGameplayCacheForChild = async (childId) => {
   if (!childId) return false;
 
   const cache = {};
@@ -234,6 +213,10 @@ const snapshotGameplayCacheForChild = (childId) => {
     }
   }
 
+  if (isDurableResultStorageEnabled()) {
+    await snapshotOwnedChildCache(childId, Object.keys(cache));
+    return true;
+  }
   const cacheKey = getChildGameCacheKey(childId);
   const serializedCache = JSON.stringify({
     version: CHILD_GAME_CACHE_VERSION,
@@ -242,34 +225,15 @@ const snapshotGameplayCacheForChild = (childId) => {
     values: cache,
   });
 
-  // Avoid temporarily storing both the live data and an equally large snapshot.
-  // The values remain in memory while their localStorage entries are released.
-  clearStorageKeys(localStorage, "local");
-  localStorage.removeItem(cacheKey);
-
-  try {
-    localStorage.setItem(cacheKey, serializedCache);
-    return true;
-  } catch (error) {
-    if (!isStorageQuotaError(error)) {
-      console.warn("Unable to save the child game cache.", error);
-      return false;
-    }
-
-    // Old per-child snapshots are disposable fallbacks. If storage is full,
-    // remove them and retry so switching children can still continue.
-    removeOtherChildGameCaches(childId);
-    try {
-      localStorage.setItem(cacheKey, serializedCache);
-      return true;
-    } catch (retryError) {
-      console.warn("Browser storage is full; the child game cache was skipped.", retryError);
-      return false;
-    }
-  }
+  // Verify the destination before releasing any source. Never remove another
+  // child's snapshot to make room for a failed save.
+  localStorage.setItem(cacheKey, serializedCache);
+  if (localStorage.getItem(cacheKey) !== serializedCache) throw new Error("Child cache not acknowledged");
+  return true;
 };
 
-const restoreGameplayCacheForChild = (childId) => {
+const restoreGameplayCacheForChild = async (childId) => {
+  if (isDurableResultStorageEnabled()) { await restoreOwnedChildCache(childId); return; }
   if (!childId) return;
 
   const cacheKey = getChildGameCacheKey(childId);
@@ -282,20 +246,18 @@ const restoreGameplayCacheForChild = (childId) => {
   const cache = stored.version ? stored.values : stored;
   if (!cache || typeof cache !== "object" || Array.isArray(cache)) return;
 
-  // Release the snapshot before restoring its entries, otherwise restoration
-  // can also require twice the available storage. It will be recreated when
-  // the user switches away from this child.
-  localStorage.removeItem(cacheKey);
-
+  let restored = true;
   Object.entries(cache).forEach(([key, value]) => {
     if (value !== null && value !== undefined) {
       try {
         localStorage.setItem(key, value);
       } catch (error) {
+        restored = false;
         console.warn(`Unable to restore game cache entry: ${key}`, error);
       }
     }
   });
+  if (restored) localStorage.removeItem(cacheKey);
 };
 
 const createChildId = () => `child_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -495,12 +457,13 @@ const ChildSelectPage = () => {
     const childToSave = { ...child, selectedAt: new Date().toISOString() };
 
     if (previousChildId && previousChildId !== child.childId) {
-      snapshotGameplayCacheForChild(previousChildId);
+      await snapshotGameplayCacheForChild(previousChildId);
       clearGameplayCacheForChildSwitch();
     }
 
     saveCurrentChild(childToSave);
-    restoreGameplayCacheForChild(child.childId);
+    await restoreGameplayCacheForChild(child.childId);
+    if (isDurableResultStorageEnabled()) await waitForDurableStorage();
     navigate("/mode-select", {
       state: {
         childId: child.childId,
@@ -643,7 +606,7 @@ const ChildSelectPage = () => {
       saveChildren(nextChildren);
 
       if (wasCurrentChild) {
-        snapshotGameplayCacheForChild(childId);
+        await snapshotGameplayCacheForChild(childId);
         clearActivePatient();
         clearGameplayCacheForChildSwitch();
       }

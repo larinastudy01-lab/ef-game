@@ -14,7 +14,7 @@ jest.mock("../lib/supabaseClient", () => ({ supabase: { auth: {
   }),
 }, from: jest.fn() } }));
 jest.mock("../utils/resultSync", () => ({ areResultMirrorsReady: jest.fn(), retryResultStorage: jest.fn(), RESULT_SYNC_EVENT: "ef-game-result-sync" }));
-jest.mock("../temporaryGameTesting/runtime", () => ({ isTemporaryGameTesting: () => false }));
+jest.mock("../temporaryGameTesting/runtime", () => ({ ...jest.requireActual("../temporaryGameTesting/runtime"), isTemporaryGameTesting: () => false }));
 
 let patient;
 beforeEach(() => {

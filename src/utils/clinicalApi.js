@@ -1,3 +1,4 @@
+import { gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 export const CLINICAL_API_STORAGE_KEY = "efGame.clinicalApiBaseUrl";
 export const CLINICAL_API_SUGGESTION_KEY = "efGame.suggestedClinicalApiBaseUrl";
 
@@ -6,13 +7,13 @@ export function captureClinicalApiSuggestion(search) {
   if (candidate === null) return;
   try {
     const base = normalizeClinicalApiBase(candidate);
-    if (base) window.sessionStorage.setItem(CLINICAL_API_SUGGESTION_KEY, base);
+    if (base) sessionStorage.setItem(CLINICAL_API_SUGGESTION_KEY, base);
   } catch { /* Invalid links cannot alter the confirmed service. */ }
 }
 
 export function readClinicalApiSuggestion() {
   if (typeof window === "undefined") return null;
-  return new URLSearchParams(window.location.search).get("aiEndpoint") ?? window.sessionStorage.getItem(CLINICAL_API_SUGGESTION_KEY);
+  return new URLSearchParams(window.location.search).get("aiEndpoint") ?? sessionStorage.getItem(CLINICAL_API_SUGGESTION_KEY);
 }
 
 export function normalizeClinicalApiBase(value) {
@@ -27,7 +28,7 @@ export function normalizeClinicalApiBase(value) {
 }
 
 export function readClinicalApiBase() {
-  const stored = typeof window !== "undefined" ? window.sessionStorage.getItem(CLINICAL_API_STORAGE_KEY) : null;
+  const stored = typeof window !== "undefined" ? sessionStorage.getItem(CLINICAL_API_STORAGE_KEY) : null;
   return normalizeClinicalApiBase(stored ?? process.env.REACT_APP_CLINICAL_API_BASE_URL ?? "");
 }
 
@@ -37,9 +38,9 @@ export function needsClinicalApiSetup() {
 
 export function saveClinicalApiBase(value) {
   const normalized = normalizeClinicalApiBase(value);
-  if (normalized) window.sessionStorage.setItem(CLINICAL_API_STORAGE_KEY, normalized);
-  else window.sessionStorage.removeItem(CLINICAL_API_STORAGE_KEY);
-  window.sessionStorage.removeItem(CLINICAL_API_SUGGESTION_KEY);
+  if (normalized) sessionStorage.setItem(CLINICAL_API_STORAGE_KEY, normalized);
+  else sessionStorage.removeItem(CLINICAL_API_STORAGE_KEY);
+  sessionStorage.removeItem(CLINICAL_API_SUGGESTION_KEY);
   const url = new URL(window.location.href);
   url.searchParams.delete("aiEndpoint");
   window.history.replaceState(window.history.state, "", url);

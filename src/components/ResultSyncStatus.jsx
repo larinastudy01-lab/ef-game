@@ -26,7 +26,10 @@ export default function ResultSyncStatus() {
     finally { setRetrying(false); }
   };
   const message = state.storageError
-    ? storageMessage + storageReason
+    ? state.storageErrorCode ? (state.storageErrorSource?.startsWith("cache:")
+      ? "測驗紀錄已保留，正在更新資料。" : "目前無法完成紀錄保存，請暫停測驗並聯絡管理者。") : storageMessage + storageReason
+    : state.storageErrorCode === "NetworkOffline" ? "測驗紀錄已暫存，連線後將自動同步。"
+    : state.initialized ? "測驗紀錄已暫存，連線後將自動同步。"
     : !state.online
       ? `已保留 ${state.pending} 筆紀錄，連線後自動上傳`
       : !state.signedIn

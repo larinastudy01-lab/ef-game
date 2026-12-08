@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import React, { useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "../styles/ResultPage_DC.css";

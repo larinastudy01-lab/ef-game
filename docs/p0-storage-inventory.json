@@ -1,0 +1,2910 @@
+{
+  "description": "Source key expressions only. No browser values, identities, tokens or raw answers.",
+  "entries": [
+    {
+      "file": "src/ai/lbTrainingAnalyzer.js",
+      "line": 1007,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChildId\""
+    },
+    {
+      "file": "src/ai/lbTrainingAnalyzer.js",
+      "line": 1008,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"selectedChildId\""
+    },
+    {
+      "file": "src/ai/lbTrainingAnalyzer.js",
+      "line": 1009,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/ai/lbTrainingAnalyzer.js",
+      "line": 1010,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"selectedChild\""
+    },
+    {
+      "file": "src/ai/lbTrainingAnalyzer.js",
+      "line": 1081,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "TRAINING_HISTORY_KEY"
+    },
+    {
+      "file": "src/ai/lbTrainingAnalyzer.js",
+      "line": 1096,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "ADAPTIVE_STATE_KEY"
+    },
+    {
+      "file": "src/ai/lbTrainingAnalyzer.js",
+      "line": 1489,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "ADAPTIVE_STATE_KEY"
+    },
+    {
+      "file": "src/ai/lbTrainingAnalyzer.js",
+      "line": 1490,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "TRAINING_HISTORY_KEY"
+    },
+    {
+      "file": "src/analytics/recommendation/onlineRecommendation.js",
+      "line": 22,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "storageKey(patientId)"
+    },
+    {
+      "file": "src/analytics/recommendation/onlineRecommendation.js",
+      "line": 22,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "storageKey(patientId)"
+    },
+    {
+      "file": "src/analytics/recommendation/onlineRecommendation.js",
+      "line": 26,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "storageKey(patientId)"
+    },
+    {
+      "file": "src/analytics/recommendation/onlineRecommendation.js",
+      "line": 28,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "storageKey(patientId)"
+    },
+    {
+      "file": "src/analytics/recommendation/onlineRecommendation.js",
+      "line": 29,
+      "operation": "removeItem",
+      "area": "sessionStorage",
+      "key": "storageKey(patientId)"
+    },
+    {
+      "file": "src/analytics/recommendation/onlineRecommendation.js",
+      "line": 141,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"ef_recommendation_diagnostics\""
+    },
+    {
+      "file": "src/App.js",
+      "line": 145,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "SETTINGS_STORAGE_KEY"
+    },
+    {
+      "file": "src/components/research/ResearchPresentation.jsx",
+      "line": 13,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"research-display-theme\""
+    },
+    {
+      "file": "src/components/research/ResearchPresentation.jsx",
+      "line": 20,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"research-display-theme\""
+    },
+    {
+      "file": "src/components/research/ResearchStudioLayout.jsx",
+      "line": 24,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"research-sidebar-collapsed\""
+    },
+    {
+      "file": "src/components/research/ResearchStudioLayout.jsx",
+      "line": 31,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"research-sidebar-collapsed\""
+    },
+    {
+      "file": "src/components/research/ResearchStudioUI.jsx",
+      "line": 11,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"research-participant-labels\""
+    },
+    {
+      "file": "src/components/research/ResearchStudioUI.jsx",
+      "line": 13,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"research-participant-labels\""
+    },
+    {
+      "file": "src/components/ResultAccessRoute.jsx",
+      "line": 24,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"ef_active_patient_id\""
+    },
+    {
+      "file": "src/components/ResultAccessRoute.jsx",
+      "line": 24,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"ef_active_patient_id\""
+    },
+    {
+      "file": "src/components/ResultAccessRoute.jsx",
+      "line": 29,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/components/ResultAccessRoute.jsx",
+      "line": 34,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/components/TrainingAccessRoute.jsx",
+      "line": 13,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/components/TrainingAccessRoute.jsx",
+      "line": 21,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "`ef_game_training_menu_session:${childId}`"
+    },
+    {
+      "file": "src/components/TrainingAccessRoute.jsx",
+      "line": 23,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "`ef_training_plan_v1:${childId}:${sessionId}`"
+    },
+    {
+      "file": "src/pages/Achievement.jsx",
+      "line": 340,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/Achievement.jsx",
+      "line": 347,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/Achievement.jsx",
+      "line": 570,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/Achievement.jsx",
+      "line": 945,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/Achievement.jsx",
+      "line": 976,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/Achievement.jsx",
+      "line": 1165,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "`hatStickerCollection_${childId}`"
+    },
+    {
+      "file": "src/pages/Achievement.jsx",
+      "line": 1169,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"hatStickerCollection\""
+    },
+    {
+      "file": "src/pages/Avatar_Room.jsx",
+      "line": 15,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/pages/Avatar_Room.jsx",
+      "line": 19,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"childId\""
+    },
+    {
+      "file": "src/pages/Avatar_Room.jsx",
+      "line": 23,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"childId\""
+    },
+    {
+      "file": "src/pages/Avatar_Room.jsx",
+      "line": 30,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "`avatar_room_layout_${childId}`"
+    },
+    {
+      "file": "src/pages/ChildSelectPage.jsx",
+      "line": 194,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ChildSelectPage.jsx",
+      "line": 212,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ChildSelectPage.jsx",
+      "line": 230,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "cacheKey"
+    },
+    {
+      "file": "src/pages/ChildSelectPage.jsx",
+      "line": 231,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "cacheKey"
+    },
+    {
+      "file": "src/pages/ChildSelectPage.jsx",
+      "line": 240,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "cacheKey"
+    },
+    {
+      "file": "src/pages/ChildSelectPage.jsx",
+      "line": 253,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ChildSelectPage.jsx",
+      "line": 260,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "cacheKey"
+    },
+    {
+      "file": "src/pages/ChildSelectPage.jsx",
+      "line": 369,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "childCacheKey(owner)"
+    },
+    {
+      "file": "src/pages/ChildSelectPage.jsx",
+      "line": 373,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "STORAGE_KEYS.children"
+    },
+    {
+      "file": "src/pages/ChildSelectPage.jsx",
+      "line": 375,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "STORAGE_KEYS.patients"
+    },
+    {
+      "file": "src/pages/ChildSelectPage.jsx",
+      "line": 411,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "childCacheKey(ownerTicket.ownerId)"
+    },
+    {
+      "file": "src/pages/ChildSelectPage.jsx",
+      "line": 426,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "childCacheKey(ownerTicket.ownerId)"
+    },
+    {
+      "file": "src/pages/ChildSelectPage.jsx",
+      "line": 614,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "getChildGameCacheKey(childId)"
+    },
+    {
+      "file": "src/pages/Furniture.jsx",
+      "line": 26,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "layoutKey"
+    },
+    {
+      "file": "src/pages/Furniture.jsx",
+      "line": 28,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "layoutKey"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 91,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 92,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 146,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "freshKey"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 148,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "scopedKey"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 149,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "freshKey"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 153,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "scopedKey"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 156,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "TRAINING_MENU_SESSION_STORAGE_KEY"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 162,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "scopedKey"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 170,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 188,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 251,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "getHoneyMissionStorageKey(childId)"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 256,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "HONEY_MISSION_STORAGE_KEY"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 259,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "migrationOwnerKey"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 262,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "migrationOwnerKey"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 421,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 421,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 820,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "seenKey"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 824,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "seenKey"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 910,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "assignmentKey"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 944,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "assignmentKey"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 1024,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "`${COMPLETION_VIDEO_SEEN_KEY}_${todayKey}`"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 1108,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`${COMPLETION_VIDEO_SEEN_KEY}_${todayKey}`"
+    },
+    {
+      "file": "src/pages/GameMenuPage.jsx",
+      "line": 1174,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "assignmentKey"
+    },
+    {
+      "file": "src/pages/HatStickerGamePage.jsx",
+      "line": 133,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/HatStickerGamePage.jsx",
+      "line": 147,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/HatStickerGamePage.jsx",
+      "line": 174,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "`activeHatSession_${childId}`"
+    },
+    {
+      "file": "src/pages/HatStickerGamePage.jsx",
+      "line": 218,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "`activeHatSession_${childId}`"
+    },
+    {
+      "file": "src/pages/HatStickerGamePage.jsx",
+      "line": 251,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "claimedStorageKey"
+    },
+    {
+      "file": "src/pages/HatStickerGamePage.jsx",
+      "line": 260,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "collectionStorageKey"
+    },
+    {
+      "file": "src/pages/HatStickerGamePage.jsx",
+      "line": 293,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "collectionStorageKey"
+    },
+    {
+      "file": "src/pages/HatStickerGamePage.jsx",
+      "line": 298,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "claimedStorageKey"
+    },
+    {
+      "file": "src/pages/HatStickerGamePage.jsx",
+      "line": 445,
+      "operation": "removeItem",
+      "area": "sessionStorage",
+      "key": "`activeHatSession_${childId}`"
+    },
+    {
+      "file": "src/pages/ModeSelectPage.jsx",
+      "line": 26,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/pages/ModeSelectPage.jsx",
+      "line": 27,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/pages/ModeSelectPage.jsx",
+      "line": 35,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChildId\""
+    },
+    {
+      "file": "src/pages/ModeSelectPage.jsx",
+      "line": 36,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"currentChildId\""
+    },
+    {
+      "file": "src/pages/ModeSelectPage.jsx",
+      "line": 37,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"selectedChildId\""
+    },
+    {
+      "file": "src/pages/ModeSelectPage.jsx",
+      "line": 38,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"selectedChildId\""
+    },
+    {
+      "file": "src/pages/ModeSelectPage.jsx",
+      "line": 45,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ModeSelectPage.jsx",
+      "line": 70,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "\"trainingSettings\""
+    },
+    {
+      "file": "src/pages/ModeSelectPage.jsx",
+      "line": 73,
+      "operation": "removeItem",
+      "area": "sessionStorage",
+      "key": "\"trainingSettings\""
+    },
+    {
+      "file": "src/pages/ModeSelectPage.jsx",
+      "line": 161,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ModeSelectPage.jsx",
+      "line": 161,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ModeSelectPage.jsx",
+      "line": 267,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "ALL_RESULTS_KEY"
+    },
+    {
+      "file": "src/pages/RestPage.jsx",
+      "line": 43,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/pages/RestPage.jsx",
+      "line": 44,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/pages/RestPage.jsx",
+      "line": 135,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"restRecords\""
+    },
+    {
+      "file": "src/pages/RestPage.jsx",
+      "line": 137,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"restRecords\""
+    },
+    {
+      "file": "src/pages/ResultPage_ARI.jsx",
+      "line": 43,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_ARI.jsx",
+      "line": 48,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_ARI.jsx",
+      "line": 86,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "processedKey"
+    },
+    {
+      "file": "src/pages/ResultPage_ARI.jsx",
+      "line": 92,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "`pendingHatReward_ARI_${childId}`"
+    },
+    {
+      "file": "src/pages/ResultPage_ARI.jsx",
+      "line": 98,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "scheduleKey"
+    },
+    {
+      "file": "src/pages/ResultPage_ARI.jsx",
+      "line": 106,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "processedKey"
+    },
+    {
+      "file": "src/pages/ResultPage_ARI.jsx",
+      "line": 109,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "scheduleKey"
+    },
+    {
+      "file": "src/pages/ResultPage_ARI.jsx",
+      "line": 126,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "scheduleKey"
+    },
+    {
+      "file": "src/pages/ResultPage_ARI.jsx",
+      "line": 134,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "`pendingHatReward_ARI_${childId}`"
+    },
+    {
+      "file": "src/pages/ResultPage_ARI.jsx",
+      "line": 922,
+      "operation": "removeItem",
+      "area": "sessionStorage",
+      "key": "`pendingHatReward_ARI_${hatReward.childId}`"
+    },
+    {
+      "file": "src/pages/ResultPage_CBT.jsx",
+      "line": 366,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_CBT.jsx",
+      "line": 381,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_DC.jsx",
+      "line": 86,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"userRole\""
+    },
+    {
+      "file": "src/pages/ResultPage_DC.jsx",
+      "line": 87,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"userRole\""
+    },
+    {
+      "file": "src/pages/ResultPage_DC.jsx",
+      "line": 88,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"role\""
+    },
+    {
+      "file": "src/pages/ResultPage_DC.jsx",
+      "line": 89,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"role\""
+    },
+    {
+      "file": "src/pages/ResultPage_DC.jsx",
+      "line": 95,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentUser\""
+    },
+    {
+      "file": "src/pages/ResultPage_DC.jsx",
+      "line": 96,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"currentUser\""
+    },
+    {
+      "file": "src/pages/ResultPage_DC.jsx",
+      "line": 108,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_DC.jsx",
+      "line": 109,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_DCCS.jsx",
+      "line": 184,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_DCCS.jsx",
+      "line": 191,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_DCCS.jsx",
+      "line": 227,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "progressKey"
+    },
+    {
+      "file": "src/pages/ResultPage_DCCS.jsx",
+      "line": 238,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "progressKey"
+    },
+    {
+      "file": "src/pages/ResultPage_DCCS.jsx",
+      "line": 250,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "progressKey"
+    },
+    {
+      "file": "src/pages/ResultPage_DCCS.jsx",
+      "line": 266,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_DCCS.jsx",
+      "line": 266,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_DCCS.jsx",
+      "line": 299,
+      "operation": "removeItem",
+      "area": "sessionStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_DCCS.jsx",
+      "line": 300,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_LB.jsx",
+      "line": 78,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChildId\""
+    },
+    {
+      "file": "src/pages/ResultPage_LB.jsx",
+      "line": 79,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"selectedChildId\""
+    },
+    {
+      "file": "src/pages/ResultPage_LB.jsx",
+      "line": 90,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "storageKey"
+    },
+    {
+      "file": "src/pages/ResultPage_LB.jsx",
+      "line": 119,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "storageKey"
+    },
+    {
+      "file": "src/pages/ResultPage_LB.jsx",
+      "line": 209,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "SESSION_KEY"
+    },
+    {
+      "file": "src/pages/ResultPage_LB.jsx",
+      "line": 927,
+      "operation": "removeItem",
+      "area": "sessionStorage",
+      "key": "SESSION_KEY"
+    },
+    {
+      "file": "src/pages/ResultPage_PM.jsx",
+      "line": 98,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "\"pm_result_source_mode\""
+    },
+    {
+      "file": "src/pages/ResultPage_PM.jsx",
+      "line": 608,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_PM.jsx",
+      "line": 608,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_PM.jsx",
+      "line": 649,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"pm_result_source_mode\""
+    },
+    {
+      "file": "src/pages/ResultPage_PM.jsx",
+      "line": 759,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "handledKey"
+    },
+    {
+      "file": "src/pages/ResultPage_PM.jsx",
+      "line": 767,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "progressKey"
+    },
+    {
+      "file": "src/pages/ResultPage_PM.jsx",
+      "line": 790,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "progressKey"
+    },
+    {
+      "file": "src/pages/ResultPage_PM.jsx",
+      "line": 791,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "handledKey"
+    },
+    {
+      "file": "src/pages/ResultPage_PM.jsx",
+      "line": 825,
+      "operation": "removeItem",
+      "area": "sessionStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_SRT.jsx",
+      "line": 51,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_SRT.jsx",
+      "line": 60,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/ResultPage_SRT.jsx",
+      "line": 71,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "storageKey"
+    },
+    {
+      "file": "src/pages/ResultPage_SRT.jsx",
+      "line": 88,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "storageKey"
+    },
+    {
+      "file": "src/pages/SettingsPage.jsx",
+      "line": 786,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "STORAGE_KEY"
+    },
+    {
+      "file": "src/pages/SettingsPage.jsx",
+      "line": 795,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "STORAGE_KEY"
+    },
+    {
+      "file": "src/pages/SettingsPage.jsx",
+      "line": 813,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/pages/SettingsPage.jsx",
+      "line": 815,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChildId\""
+    },
+    {
+      "file": "src/pages/TestMapPage.jsx",
+      "line": 129,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TestMapPage.jsx",
+      "line": 132,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TestMapPage.jsx",
+      "line": 142,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TestMapPage.jsx",
+      "line": 460,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "STORAGE_KEYS.testFlow"
+    },
+    {
+      "file": "src/pages/TestMapPage.jsx",
+      "line": 461,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "\"currentTestFlow\""
+    },
+    {
+      "file": "src/pages/TestPage_ARI.jsx",
+      "line": 621,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"ariTestResult\""
+    },
+    {
+      "file": "src/pages/TestPage_ARI.jsx",
+      "line": 622,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"latestAriResult\""
+    },
+    {
+      "file": "src/pages/TestPage_ARI.jsx",
+      "line": 623,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"latestAriResultMode\""
+    },
+    {
+      "file": "src/pages/TestPage_ARI.jsx",
+      "line": 624,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"latestAriResultVersion\""
+    },
+    {
+      "file": "src/pages/TestPage_CBT.jsx",
+      "line": 992,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TestPage_CBT.jsx",
+      "line": 1006,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChildId\""
+    },
+    {
+      "file": "src/pages/TestPage_CBT.jsx",
+      "line": 1128,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"cbtTestResult\""
+    },
+    {
+      "file": "src/pages/TestPage_CBT.jsx",
+      "line": 1170,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TestPage_CBT.jsx",
+      "line": 1180,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"ef_test_CBT_completed\""
+    },
+    {
+      "file": "src/pages/TestPage_CBT.jsx",
+      "line": 1182,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`ef_test_CBT_completed_${childId}`"
+    },
+    {
+      "file": "src/pages/TestPage_DCCS.jsx",
+      "line": 708,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "SESSION_KEY"
+    },
+    {
+      "file": "src/pages/TestPage_DCCS.jsx",
+      "line": 709,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "TEST_SESSION_KEY"
+    },
+    {
+      "file": "src/pages/TestPage_DCCS.jsx",
+      "line": 712,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "TEST_STORAGE_KEY"
+    },
+    {
+      "file": "src/pages/TestPage_DCCS.jsx",
+      "line": 713,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "LATEST_TEST_STORAGE_KEY"
+    },
+    {
+      "file": "src/pages/TestPage_DCCS.jsx",
+      "line": 717,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`${TEST_STORAGE_KEY}_${childId}`"
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 126,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 127,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"selectedChild\""
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 128,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 129,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"selectedChild\""
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 138,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChildId\""
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 139,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"selectedChildId\""
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 140,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"currentChildId\""
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 141,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"selectedChildId\""
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 789,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "SESSION_KEY"
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 790,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "\"latestLBTestResult\""
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 792,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "LOCAL_KEY"
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 793,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"latestLBTestResult\""
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 794,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"LB_TEST_RESULT\""
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 797,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`lbTestResult_${childId}`"
+    },
+    {
+      "file": "src/pages/TestPage_LB.jsx",
+      "line": 798,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`latestLBTestResult_${childId}`"
+    },
+    {
+      "file": "src/pages/TestPage_PM.jsx",
+      "line": 173,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/pages/TestPage_PM.jsx",
+      "line": 174,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"selectedChild\""
+    },
+    {
+      "file": "src/pages/TestPage_PM.jsx",
+      "line": 175,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/pages/TestPage_PM.jsx",
+      "line": 176,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"selectedChild\""
+    },
+    {
+      "file": "src/pages/TestPage_PM.jsx",
+      "line": 185,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChildId\""
+    },
+    {
+      "file": "src/pages/TestPage_PM.jsx",
+      "line": 186,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"selectedChildId\""
+    },
+    {
+      "file": "src/pages/TestPage_PM.jsx",
+      "line": 187,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"currentChildId\""
+    },
+    {
+      "file": "src/pages/TestPage_PM.jsx",
+      "line": 188,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"selectedChildId\""
+    },
+    {
+      "file": "src/pages/TestPage_PM.jsx",
+      "line": 358,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "childKey"
+    },
+    {
+      "file": "src/pages/TestPage_PM.jsx",
+      "line": 359,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "childKey"
+    },
+    {
+      "file": "src/pages/TestPage_PM.jsx",
+      "line": 362,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TestPage_PM.jsx",
+      "line": 366,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TestPage_SRT.jsx",
+      "line": 169,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "`srtTestResult_${childId}`"
+    },
+    {
+      "file": "src/pages/TestPage_SRT.jsx",
+      "line": 275,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TestPage_SRT.jsx",
+      "line": 285,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChildId\""
+    },
+    {
+      "file": "src/pages/TestPage_SRT.jsx",
+      "line": 285,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"selectedChildId\""
+    },
+    {
+      "file": "src/pages/TestPage_SRT.jsx",
+      "line": 355,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "resultKey"
+    },
+    {
+      "file": "src/pages/TestPage_SRT.jsx",
+      "line": 356,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"srtTestResult\""
+    },
+    {
+      "file": "src/pages/TrainingMapPage.jsx",
+      "line": 114,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "storageKey"
+    },
+    {
+      "file": "src/pages/TrainingMapPage.jsx",
+      "line": 115,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "storageKey"
+    },
+    {
+      "file": "src/pages/TrainingMapPage.jsx",
+      "line": 121,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/pages/TrainingMapPage.jsx",
+      "line": 122,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/pages/TrainingMapPage.jsx",
+      "line": 123,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"selectedChild\""
+    },
+    {
+      "file": "src/pages/TrainingMapPage.jsx",
+      "line": 124,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"selectedChild\""
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 109,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "ARI_SELECTED_LEVEL_KEY"
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 110,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"selectedTrainingLevel\""
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 114,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "ARI_DIFFICULTY_KEY"
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 115,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"trainingDifficulty\""
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 135,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 150,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 166,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 859,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"ariTrainingResult\""
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 860,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"latestAriResult\""
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 862,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`ariTrainingResult_${childId}`"
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 863,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`latestAriResult_${childId}`"
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 865,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"ariTrainingResult_unassigned\""
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 867,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"latestAriResultMode\""
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 868,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"latestAriResultVersion\""
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 869,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "ARI_DIFFICULTY_KEY"
+    },
+    {
+      "file": "src/pages/TrainingPage_ARI.jsx",
+      "line": 870,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "ARI_SELECTED_LEVEL_KEY"
+    },
+    {
+      "file": "src/pages/TrainingPage_CBT.jsx",
+      "line": 117,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_CBT.jsx",
+      "line": 123,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_CBT.jsx",
+      "line": 139,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_CBT.jsx",
+      "line": 139,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_CBT.jsx",
+      "line": 481,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "STAGE_STARS_STORAGE_KEY"
+    },
+    {
+      "file": "src/pages/TrainingPage_CBT.jsx",
+      "line": 492,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "CBT_TRAINING_HISTORY_KEY"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 148,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 148,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 204,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 209,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 214,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "COMPLETED_LEVELS_STORAGE_KEY"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 217,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "COMPLETED_LEVELS_STORAGE_KEY"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 242,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`ef_game_${stageId}_completed`"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 243,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`ef_game_${stageId}_stars`"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 244,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`ef_game_dccs_level_${level}_completed`"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 245,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`ef_game_dccs_level_${level}_stars`"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 246,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`training_dccs_level_${level}_completed`"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 247,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`training_dccs_level_${level}_stars`"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 248,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`dccs_training_level_${level}_completed`"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 249,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`dccs_training_level_${level}_stars`"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 1659,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "\"DCCS_RESULT\""
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 1660,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "\"DCCS_TRAINING_RESULT\""
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 1661,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"dccsTrainingResult\""
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 1662,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "\"latestDccsTrainingResult\""
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 1665,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`dccsTrainingResult_${currentChildId}`"
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 1955,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "\"DCCS_TRAINING_RESULT\""
+    },
+    {
+      "file": "src/pages/TrainingPage_DCCS.jsx",
+      "line": 1959,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"latestDccsTrainingResult\""
+    },
+    {
+      "file": "src/pages/TrainingPage_LB.jsx",
+      "line": 202,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "storageKey"
+    },
+    {
+      "file": "src/pages/TrainingPage_LB.jsx",
+      "line": 208,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "storageKey"
+    },
+    {
+      "file": "src/pages/TrainingPage_LB.jsx",
+      "line": 216,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_LB.jsx",
+      "line": 227,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_LB.jsx",
+      "line": 237,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"ef_game_training_stage_results\""
+    },
+    {
+      "file": "src/pages/TrainingPage_LB.jsx",
+      "line": 252,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "COMPLETED_LEVELS_STORAGE_KEY"
+    },
+    {
+      "file": "src/pages/TrainingPage_LB.jsx",
+      "line": 267,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "LB_STAGE_STAR_STORAGE_KEY"
+    },
+    {
+      "file": "src/pages/TrainingPage_LB.jsx",
+      "line": 1687,
+      "operation": "removeItem",
+      "area": "sessionStorage",
+      "key": "SESSION_KEY"
+    },
+    {
+      "file": "src/pages/TrainingPage_LB.jsx",
+      "line": 2067,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "SESSION_KEY"
+    },
+    {
+      "file": "src/pages/TrainingPage_PM.jsx",
+      "line": 79,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_SRT.jsx",
+      "line": 87,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_SRT.jsx",
+      "line": 185,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_SRT.jsx",
+      "line": 192,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_SRT.jsx",
+      "line": 196,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_SRT.jsx",
+      "line": 199,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_SRT.jsx",
+      "line": 458,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/pages/TrainingPage_SRT.jsx",
+      "line": 471,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChildId\""
+    },
+    {
+      "file": "src/pages/TrainingPage_SRT.jsx",
+      "line": 871,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`${prefix}_ef_game_${stageId}_completed`"
+    },
+    {
+      "file": "src/pages/TrainingPage_SRT.jsx",
+      "line": 872,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`${prefix}_ef_game_${stageId}_stars`"
+    },
+    {
+      "file": "src/pages/TrainingPage_SRT.jsx",
+      "line": 873,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`${prefix}_training_${GAME_ID}_level_${level}_completed`"
+    },
+    {
+      "file": "src/pages/TrainingPage_SRT.jsx",
+      "line": 874,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`${prefix}_training_${GAME_ID}_level_${level}_stars`"
+    },
+    {
+      "file": "src/pages/TrainingPage_SRT.jsx",
+      "line": 1268,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "getChildStorageKey(\"srtTrainingResult\", currentChild.childId)"
+    },
+    {
+      "file": "src/pages/TrainingPage_SRT.jsx",
+      "line": 1272,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "getChildStorageKey(\"lastSrtTrainingResult\", currentChild.childId)"
+    },
+    {
+      "file": "src/pages/TrainingPage_SRT.jsx",
+      "line": 2042,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "getChildStorageKey(\"srtTrainingResult\", childId)"
+    },
+    {
+      "file": "src/utils/achievementProtocol.js",
+      "line": 50,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "keyFor(childId)"
+    },
+    {
+      "file": "src/utils/achievementProtocol.js",
+      "line": 106,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "keyFor(credit.childId)"
+    },
+    {
+      "file": "src/utils/achievementProtocol.js",
+      "line": 112,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "legacyAchievementKey(childId)"
+    },
+    {
+      "file": "src/utils/achievementProtocol.js",
+      "line": 115,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "legacyAchievementKey(childId)"
+    },
+    {
+      "file": "src/utils/activePatientStorage.js",
+      "line": 24,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/activePatientStorage.js",
+      "line": 58,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "ACTIVE_PATIENT_VERSION_KEY"
+    },
+    {
+      "file": "src/utils/activePatientStorage.js",
+      "line": 59,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "ACTIVE_PATIENT_ID_KEY"
+    },
+    {
+      "file": "src/utils/activePatientStorage.js",
+      "line": 60,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "ACTIVE_PATIENT_KEY"
+    },
+    {
+      "file": "src/utils/activePatientStorage.js",
+      "line": 65,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/activePatientStorage.js",
+      "line": 70,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/activePatientStorage.js",
+      "line": 155,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/ariAssessmentVersion.js",
+      "line": 8,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "storageKey(childId)"
+    },
+    {
+      "file": "src/utils/ariAssessmentVersion.js",
+      "line": 13,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "storageKey(childId)"
+    },
+    {
+      "file": "src/utils/ariAssessmentVersion.js",
+      "line": 20,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/ariAssessmentVersion.js",
+      "line": 26,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/ariScoring.js",
+      "line": 2809,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"latestAriResult\""
+    },
+    {
+      "file": "src/utils/ariScoring.js",
+      "line": 2818,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"ariTestResult\""
+    },
+    {
+      "file": "src/utils/ariScoring.js",
+      "line": 2827,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"ariTrainingResult\""
+    },
+    {
+      "file": "src/utils/cbtScoring.js",
+      "line": 2241,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/cbtScoring.js",
+      "line": 2241,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/cbtScoring.js",
+      "line": 2269,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/clinicalApi.js",
+      "line": 10,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "CLINICAL_API_SUGGESTION_KEY"
+    },
+    {
+      "file": "src/utils/clinicalApi.js",
+      "line": 16,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "CLINICAL_API_SUGGESTION_KEY"
+    },
+    {
+      "file": "src/utils/clinicalApi.js",
+      "line": 31,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "CLINICAL_API_STORAGE_KEY"
+    },
+    {
+      "file": "src/utils/clinicalApi.js",
+      "line": 41,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "CLINICAL_API_STORAGE_KEY"
+    },
+    {
+      "file": "src/utils/clinicalApi.js",
+      "line": 42,
+      "operation": "removeItem",
+      "area": "sessionStorage",
+      "key": "CLINICAL_API_STORAGE_KEY"
+    },
+    {
+      "file": "src/utils/clinicalApi.js",
+      "line": 43,
+      "operation": "removeItem",
+      "area": "sessionStorage",
+      "key": "CLINICAL_API_SUGGESTION_KEY"
+    },
+    {
+      "file": "src/utils/dccsAssessmentVersion.js",
+      "line": 8,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "storageKey(childId)"
+    },
+    {
+      "file": "src/utils/dccsAssessmentVersion.js",
+      "line": 13,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "storageKey(childId)"
+    },
+    {
+      "file": "src/utils/demoClinicalResults.js",
+      "line": 72,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/demoClinicalResults.js",
+      "line": 271,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "ALL_RESULTS_KEY"
+    },
+    {
+      "file": "src/utils/demoClinicalResults.js",
+      "line": 325,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "ALL_RESULTS_KEY"
+    },
+    {
+      "file": "src/utils/demoClinicalResults.js",
+      "line": 328,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "ALL_RESULTS_KEY"
+    },
+    {
+      "file": "src/utils/demoClinicalResults.js",
+      "line": 334,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "unifiedKey"
+    },
+    {
+      "file": "src/utils/demoClinicalResults.js",
+      "line": 335,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "legacyKey"
+    },
+    {
+      "file": "src/utils/demoClinicalResults.js",
+      "line": 338,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "unifiedKey"
+    },
+    {
+      "file": "src/utils/demoClinicalResults.js",
+      "line": 342,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "legacyKey"
+    },
+    {
+      "file": "src/utils/demoClinicalResults.js",
+      "line": 351,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/demoClinicalResults.js",
+      "line": 353,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/economyManager.js",
+      "line": 15,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/utils/economyManager.js",
+      "line": 16,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"childId\""
+    },
+    {
+      "file": "src/utils/economyManager.js",
+      "line": 30,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "economyKey(childId)"
+    },
+    {
+      "file": "src/utils/economyManager.js",
+      "line": 35,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "economyKey(childId)"
+    },
+    {
+      "file": "src/utils/hatRewardScheduler.js",
+      "line": 314,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "getStorageKey(childId)"
+    },
+    {
+      "file": "src/utils/hatRewardScheduler.js",
+      "line": 342,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "getStorageKey(normalizedChildId)"
+    },
+    {
+      "file": "src/utils/hatRewardScheduler.js",
+      "line": 1092,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "getStorageKey(normalizedChildId)"
+    },
+    {
+      "file": "src/utils/lbAssessmentVersion.js",
+      "line": 8,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "storageKey(childId)"
+    },
+    {
+      "file": "src/utils/lbAssessmentVersion.js",
+      "line": 13,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "storageKey(childId)"
+    },
+    {
+      "file": "src/utils/pmScoring.js",
+      "line": 1362,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/pmScoring.js",
+      "line": 1362,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/pmStimulusUsage.js",
+      "line": 10,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "storageKey(childId, mode)"
+    },
+    {
+      "file": "src/utils/pmStimulusUsage.js",
+      "line": 40,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "storageKey(childId, mode)"
+    },
+    {
+      "file": "src/utils/resetTestRecords.js",
+      "line": 47,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resetTestRecords.js",
+      "line": 48,
+      "operation": "removeItem",
+      "area": "sessionStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resetTestRecords.js",
+      "line": 54,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "\"efGameResults\""
+    },
+    {
+      "file": "src/utils/resetTestRecords.js",
+      "line": 67,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "\"efGameResults\""
+    },
+    {
+      "file": "src/utils/resetTestRecords.js",
+      "line": 68,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "\"efGameResults\""
+    },
+    {
+      "file": "src/utils/resetTestRecords.js",
+      "line": 70,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "\"efGameResults\""
+    },
+    {
+      "file": "src/utils/resultStorageRuntime.js",
+      "line": 28,
+      "operation": "getItem",
+      "area": "window.sessionStorage",
+      "key": "\"efGameResultSyncTab\""
+    },
+    {
+      "file": "src/utils/resultStorageRuntime.js",
+      "line": 29,
+      "operation": "setItem",
+      "area": "window.sessionStorage",
+      "key": "\"efGameResultSyncTab\""
+    },
+    {
+      "file": "src/utils/resultStorageRuntime.js",
+      "line": 208,
+      "operation": "setItem",
+      "area": "ownedGameStorage(row.cacheArea)",
+      "key": "row.key"
+    },
+    {
+      "file": "src/utils/resultStorageRuntime.js",
+      "line": 227,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "OWNER_KEY"
+    },
+    {
+      "file": "src/utils/resultStorageRuntime.js",
+      "line": 227,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "VERSION_KEY"
+    },
+    {
+      "file": "src/utils/resultStorageRuntime.js",
+      "line": 231,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultStorageRuntime.js",
+      "line": 287,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultStorageRuntime.js",
+      "line": 288,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "OWNER_KEY"
+    },
+    {
+      "file": "src/utils/resultStorageRuntime.js",
+      "line": 288,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 59,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "MIRROR_OWNER_KEY"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 60,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "MIRROR_VERSION_KEY"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 65,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 78,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "archivedKey"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 82,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "conflictKey"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 83,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "conflictKey"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 85,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "archivedKey"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 86,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "archivedKey"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 87,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 93,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 95,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "restoredKey"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 97,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "restoredKey"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 98,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "restoredKey"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 99,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 101,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "MIRROR_OWNER_KEY"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 102,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "MIRROR_OWNER_KEY"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 103,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "MIRROR_VERSION_KEY"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 112,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "MIRROR_OWNER_KEY"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 112,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "MIRROR_VERSION_KEY"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 149,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 150,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 151,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 165,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "TAB_KEY"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 166,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "TAB_KEY"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 180,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 208,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "MIRROR_OWNER_KEY"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 237,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 238,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 243,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 274,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "`${RESULT_OUTBOX_PREFIX}${result.resultId}`"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 338,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 343,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 368,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "`${RESULT_OUTBOX_PREFIX}${entry.result.resultId}`"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 398,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 402,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 416,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/resultSync.js",
+      "line": 419,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/srtAssessmentVersion.js",
+      "line": 8,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "storageKey(childId)"
+    },
+    {
+      "file": "src/utils/srtAssessmentVersion.js",
+      "line": 14,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "storageKey(childId)"
+    },
+    {
+      "file": "src/utils/srtPracticeProtocol.js",
+      "line": 108,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "`srtPracticeResult_${childId}`"
+    },
+    {
+      "file": "src/utils/srtScoring.js",
+      "line": 2955,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "\"srtTestResult\""
+    },
+    {
+      "file": "src/utils/stickerManager.js",
+      "line": 408,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/stickerManager.js",
+      "line": 434,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "getStorageKey(normalizedChildId)"
+    },
+    {
+      "file": "src/utils/stickerManager.js",
+      "line": 1458,
+      "operation": "removeItem",
+      "area": "localStorage",
+      "key": "getStorageKey(normalizedChildId)"
+    },
+    {
+      "file": "src/utils/storageDiagnostics.js",
+      "line": 11,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/TestFlowManager.js",
+      "line": 154,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/TestFlowManager.js",
+      "line": 386,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "storageKey"
+    },
+    {
+      "file": "src/utils/TestFlowManager.js",
+      "line": 387,
+      "operation": "setItem",
+      "area": "storage",
+      "key": "TEST_FLOW_ACTIVE_CHILD_KEY"
+    },
+    {
+      "file": "src/utils/TestFlowManager.js",
+      "line": 390,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "TEST_FLOW_STORAGE_KEY"
+    },
+    {
+      "file": "src/utils/TestFlowManager.js",
+      "line": 402,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "TEST_FLOW_ACTIVE_CHILD_KEY"
+    },
+    {
+      "file": "src/utils/TestFlowManager.js",
+      "line": 407,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "getTestFlowStorageKey(activeChildId)"
+    },
+    {
+      "file": "src/utils/TestFlowManager.js",
+      "line": 413,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "TEST_FLOW_STORAGE_KEY"
+    },
+    {
+      "file": "src/utils/TestFlowManager.js",
+      "line": 445,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/TestFlowManager.js",
+      "line": 454,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "getTestFlowStorageKey(resolvedChildId)"
+    },
+    {
+      "file": "src/utils/TestFlowManager.js",
+      "line": 455,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "TEST_FLOW_STORAGE_KEY"
+    },
+    {
+      "file": "src/utils/TestFlowManager.js",
+      "line": 457,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "TEST_FLOW_ACTIVE_CHILD_KEY"
+    },
+    {
+      "file": "src/utils/TestFlowManager.js",
+      "line": 458,
+      "operation": "removeItem",
+      "area": "storage",
+      "key": "TEST_FLOW_ACTIVE_CHILD_KEY"
+    },
+    {
+      "file": "src/utils/TestFlowManager.js",
+      "line": 599,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "scopedKey"
+    },
+    {
+      "file": "src/utils/TestFlowManager.js",
+      "line": 608,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/trainingStageProgress.js",
+      "line": 37,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/trainingStageProgress.js",
+      "line": 40,
+      "operation": "setItem",
+      "area": "localStorage",
+      "key": "key"
+    },
+    {
+      "file": "src/utils/trainingStageProgress.js",
+      "line": 48,
+      "operation": "getItem",
+      "area": "localStorage",
+      "key": "keyFor(childId, stageId)"
+    },
+    {
+      "file": "src/utils/useResultAcquisitionIdentity.js",
+      "line": 13,
+      "operation": "getItem",
+      "area": "gameLocalStorage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/utils/useTemporaryTestUnlock.js",
+      "line": 9,
+      "operation": "getItem",
+      "area": "sessionStorage",
+      "key": "STORAGE_KEY"
+    },
+    {
+      "file": "src/utils/useTemporaryTestUnlock.js",
+      "line": 19,
+      "operation": "removeItem",
+      "area": "sessionStorage",
+      "key": "STORAGE_KEY"
+    },
+    {
+      "file": "src/utils/useTemporaryTestUnlock.js",
+      "line": 33,
+      "operation": "setItem",
+      "area": "sessionStorage",
+      "key": "STORAGE_KEY"
+    },
+    {
+      "file": "src/utils/useTrainingAchievementAssignment.js",
+      "line": 11,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "\"currentChild\""
+    },
+    {
+      "file": "src/utils/useTrainingAchievementAssignment.js",
+      "line": 12,
+      "operation": "getItem",
+      "area": "storage",
+      "key": "\"currentChildId\""
+    }
+  ]
+}

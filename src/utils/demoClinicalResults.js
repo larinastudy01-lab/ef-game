@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage } from "../temporaryGameTesting/runtime";
 const ALL_RESULTS_KEY = "efGameResults";
 const MAX_LOCAL_RESULTS = 200;
 const MAX_DEMO_TRIALS_PER_RESULT = 4;
@@ -68,7 +69,7 @@ function safeParse(value, fallback) {
 }
 
 function safeSetJson(key, value) {
-  window.localStorage.setItem(key, JSON.stringify(value));
+  localStorage.setItem(key, JSON.stringify(value));
 }
 
 function getPatientId(patient = {}, fallbackIndex = 0) {
@@ -257,7 +258,7 @@ export function seedClinicianDashboardDemoResults({
   count = 100,
   replaceDemo = true,
 } = {}) {
-  if (typeof window === "undefined" || !window.localStorage) return [];
+  if (typeof window === "undefined" || !localStorage) return [];
 
   if (replaceDemo) {
     clearClinicianDashboardDemoResults();
@@ -267,7 +268,7 @@ export function seedClinicianDashboardDemoResults({
     ? patients
     : [{ id: "demo-patient", nickname: "Demo Child" }];
   const safeCount = clamp(Math.round(Number(count) || 100), 1, MAX_LOCAL_RESULTS);
-  const existingResults = safeParse(window.localStorage.getItem(ALL_RESULTS_KEY), []);
+  const existingResults = safeParse(localStorage.getItem(ALL_RESULTS_KEY), []);
   const keptResults = replaceDemo
     ? existingResults.filter((item) => !item?.__demoSeed)
     : existingResults;
@@ -319,37 +320,37 @@ export function seedClinicianDashboardDemoResults({
 }
 
 export function clearClinicianDashboardDemoResults() {
-  if (typeof window === "undefined" || !window.localStorage) return;
+  if (typeof window === "undefined" || !localStorage) return;
 
-  const existingResults = safeParse(window.localStorage.getItem(ALL_RESULTS_KEY), []);
+  const existingResults = safeParse(localStorage.getItem(ALL_RESULTS_KEY), []);
   if (Array.isArray(existingResults)) {
     const nextResults = existingResults.filter((item) => !item?.__demoSeed);
-    window.localStorage.setItem(ALL_RESULTS_KEY, JSON.stringify(nextResults));
+    localStorage.setItem(ALL_RESULTS_KEY, JSON.stringify(nextResults));
   }
 
   Object.entries(LEGACY_KEYS).forEach(([gameKey, modes]) => {
     Object.entries(modes).forEach(([mode, legacyKey]) => {
       const unifiedKey = `result:${gameKey}:${mode}`;
-      const unifiedValue = safeParse(window.localStorage.getItem(unifiedKey), null);
-      const legacyValue = safeParse(window.localStorage.getItem(legacyKey), null);
+      const unifiedValue = safeParse(localStorage.getItem(unifiedKey), null);
+      const legacyValue = safeParse(localStorage.getItem(legacyKey), null);
 
       if (unifiedValue?.__demoSeed || unifiedValue?.rawResult?.__demoSeed) {
-        window.localStorage.removeItem(unifiedKey);
+        localStorage.removeItem(unifiedKey);
       }
 
       if (legacyValue?.__demoSeed) {
-        window.localStorage.removeItem(legacyKey);
+        localStorage.removeItem(legacyKey);
       }
     });
   });
 
-  for (let index = window.localStorage.length - 1; index >= 0; index -= 1) {
-    const key = window.localStorage.key(index);
+  for (let index = localStorage.length - 1; index >= 0; index -= 1) {
+    const key = localStorage.key(index);
     if (!key || !key.startsWith("result:")) continue;
 
-    const value = safeParse(window.localStorage.getItem(key), null);
+    const value = safeParse(localStorage.getItem(key), null);
     if (value?.__demoSeed || value?.rawResult?.__demoSeed) {
-      window.localStorage.removeItem(key);
+      localStorage.removeItem(key);
     }
   }
 }

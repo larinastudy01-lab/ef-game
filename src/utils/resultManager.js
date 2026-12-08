@@ -4,9 +4,11 @@ import { isTemporaryGameTesting } from "../temporaryGameTesting/runtime";
 import { createBehavioralId } from "../analytics/trials/buildBehavioralHierarchy";
 import { awardTrainingCoins } from "./economyManager";
 import { completeActiveRecommendation } from "../analytics/recommendation/onlineRecommendation";
-import { getAttemptKeys } from "./resultIdentity";
+import { getAttemptKeys, getResultAcquisition, rememberResultAcquisition } from "./resultIdentity";
 import { recordAchievementResult } from "./achievementProtocol";
 import { recordTrainingStageProgress } from "./trainingStageProgress";
+import { afterDurableResultSave, isDurableResultStorageEnabled } from "./resultStorageRuntime";
+import { getResultSyncAccountId } from "./resultSync";
 
 const savedResultObjects = new WeakMap();
 
@@ -473,7 +475,16 @@ export const saveUnifiedResult = ({
   route = null,
   visibleRoles = ["child", "parent"],
   saveLegacy = true,
+  acquisition = null,
 } = {}) => {
+  if (isDurableResultStorageEnabled()) {
+    const identity = acquisition?.current || acquisition || getResultAcquisition(rawResult.resultId);
+    if (identity) {
+      if (identity.complete) rawResult = identity.complete(rawResult);
+      child = identity.child;
+      rawResult = { ...rawResult, syncOwnerId: identity.ownerId, childId: child?.childId || child?.id || rawResult.childId };
+    }
+  }
   const normalized = normalizeGameResult({
     rawResult,
     gameId,
@@ -485,6 +496,14 @@ export const saveUnifiedResult = ({
   });
 
   if (typeof window === "undefined" || isTemporaryGameTesting()) return normalized;
+  if (isDurableResultStorageEnabled() && normalized.rawResult.syncOwnerId === undefined) {
+    normalized.rawResult = { ...normalized.rawResult, syncOwnerId: getResultSyncAccountId() };
+  }
+  if (isDurableResultStorageEnabled() && acquisition) {
+    const identity = acquisition.current || acquisition;
+    identity.recommendation = getResultAcquisition(normalized.resultId)?.recommendation || identity.recommendation;
+    rememberResultAcquisition(normalized.resultId, identity);
+  }
 
   const legacyKey = getLegacyResultKey(
     normalized?.game?.gameId,
@@ -605,8 +624,21 @@ export const saveUnifiedResult = ({
     normalized.rawResult = { ...normalized.rawResult, resultId: normalized.resultId,
       behavioral: normalized.behavioral, syncStatus: "pending" };
     queueAttempted = true;
-    queueGameResult(normalized);
+    const capturedOwner = isDurableResultStorageEnabled() ? normalized.rawResult.syncOwnerId : null;
+    if (isDurableResultStorageEnabled()) queueGameResult(normalized, { recommendation: getResultAcquisition(normalized.resultId)?.recommendation });
+    else queueGameResult(normalized);
     queued = true;
+
+    if (isDurableResultStorageEnabled()) {
+      afterDurableResultSave(() => {
+        // The acquisition is durable even if its UI was closed by sign-out.
+        // Optional display/reward effects must never execute in the next owner.
+        if (!capturedOwner || capturedOwner !== getResultSyncAccountId()) return;
+        finishLocalSave();
+        reportResultStorageRecovered(`cache:${normalized.resultId}`);
+      });
+      return normalized;
+    }
 
     finishLocalSave();
     reportResultStorageRecovered(`cache:${normalized.resultId}`);

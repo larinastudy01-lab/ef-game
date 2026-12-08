@@ -1,3 +1,4 @@
+import { useResultAcquisitionIdentity } from "../utils/useResultAcquisitionIdentity";
 import { useTrainingAchievementAssignment } from "../utils/useTrainingAchievementAssignment";
 import { gameLocalStorage as localStorage } from "../temporaryGameTesting/runtime";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -237,6 +238,7 @@ const objectTypes = {
 
 
 const TrainingPage_SRT = () => {
+  const acquisitionIdentity = useResultAcquisitionIdentity("SRT");
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -443,10 +445,12 @@ const TrainingPage_SRT = () => {
       goldenPurpose: record.targetType === "golden" ? "game_reward" : null,
     }];
     trialRecordsRef.current = nextRecords;
+    acquisitionIdentity.current.checkpoint({ trials: nextRecords });
     setTrialRecords(nextRecords);
   };
 
   const getCurrentChildProfile = () => {
+    if (acquisitionIdentity.current.child) return acquisitionIdentity.current.child;
     try {
       const candidateKeys = ["currentChild", "selectedChild"];
 
@@ -923,6 +927,7 @@ const TrainingPage_SRT = () => {
   };
 
   const startTraining = () => {
+    acquisitionIdentity.current.checkpoint({ trials: [] });
     clearAllTimers();
 
     const currentChild = getCurrentChildProfile();
@@ -1241,6 +1246,7 @@ const TrainingPage_SRT = () => {
 
     try {
       const saveResult = saveUnifiedResult({
+      acquisition: acquisitionIdentity,
         rawResult: resultPayload,
         gameId: "SRT",
         mode: "training",

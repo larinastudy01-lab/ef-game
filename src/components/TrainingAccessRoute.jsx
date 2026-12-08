@@ -1,3 +1,4 @@
+import { gameLocalStorage as localStorage } from "../temporaryGameTesting/runtime";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { assertResultStorageCapacity, getResultSyncState, RESULT_SYNC_EVENT, retryResultStorage } from "../utils/resultSync";
@@ -34,7 +35,7 @@ export default function TrainingAccessRoute({ children }) {
   useEffect(() => {
     const refresh = () => setState(getResultSyncState());
     window.addEventListener(RESULT_SYNC_EVENT, refresh);
-    if (!isTemporaryGameTesting()) { try { assertResultStorageCapacity(); } catch { refresh(); } }
+    if (!isTemporaryGameTesting()) { try { Promise.resolve(assertResultStorageCapacity()).catch(refresh); } catch { refresh(); } }
     return () => window.removeEventListener(RESULT_SYNC_EVENT, refresh);
   }, []);
   if (isTemporaryGameTesting()) return children;
