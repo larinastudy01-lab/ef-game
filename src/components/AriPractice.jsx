@@ -13,7 +13,7 @@ const randomSound = () => Math.random() < 0.5 ? "cat" : "dog";
 
 // This is the practice stage of TestPage_ARI. All answers stay in memory;
 // only its parent can start the existing formal assessment recorder.
-export default function AriPractice({ assessment, onComplete, onReviewStep }) {
+export default function AriPractice({ assessment, onComplete, onReviewStep, playAudio = playAriPracticeAudio, prepareAudio }) {
   const { audio, animals } = assessment;
   const [state, setState] = useState("initializing");
   const [feedback, setFeedback] = useState(null);
@@ -48,7 +48,7 @@ export default function AriPractice({ assessment, onComplete, onReviewStep }) {
       setNarration(isNarration ? nextState : null);
       setSpeaking(false);
       try {
-        await playAriPracticeAudio(source, signal, isNarration ? (playing) => {
+        await playAudio(source, signal, isNarration ? (playing) => {
           if (!signal.aborted) setSpeaking(playing);
         } : undefined);
       } catch {
@@ -66,7 +66,7 @@ export default function AriPractice({ assessment, onComplete, onReviewStep }) {
       setSpeaking(false);
     }
     if (!signal.aborted) done();
-  }, [transition, audio]);
+  }, [transition, audio, playAudio]);
 
   const askQuestion = useCallback((sound, signal) => {
     soundRef.current = sound;
@@ -160,7 +160,9 @@ export default function AriPractice({ assessment, onComplete, onReviewStep }) {
   const recoverAudio = () => {
     if (busy.current || !retry.current) return;
     // Reuse the failed cue and current sound; never create another question.
-    retry.current();
+    const ready = prepareAudio?.();
+    if (ready) ready.then(() => { if (!session.current.signal.aborted) retry.current?.(); }, () => { if (!session.current.signal.aborted) setAudioIssue(true); });
+    else retry.current();
   };
 
   const canAnswer = state === "awaiting_answer" && !replaying && !audioIssue;
@@ -204,11 +206,21 @@ export default function AriPractice({ assessment, onComplete, onReviewStep }) {
           {audioIssue && <button type="button" onClick={recoverAudio}>再播一次</button>}
           {completionReady && <button type="button" className="ari-practice-start" aria-label="開始挑戰" onClick={() => {
             if (busy.current) return;
+            // Invoke synchronously from this click, before any narration awaits.
+            const ready = prepareAudio?.();
+            busy.current = true;
             setCompletionReady(false);
-            runCues([["assessment_intro", audio.assessmentStart]], () => {
+            const begin = () => runCues([["assessment_intro", audio.assessmentStart]], () => {
               session.current.abort();
               onComplete();
             }, session.current.signal);
+            if (ready) ready.then(() => { if (!session.current.signal.aborted) begin(); }, () => {
+              if (session.current.signal.aborted) return;
+              busy.current = false;
+              retry.current = begin;
+              setAudioIssue(true);
+            });
+            else begin();
           }}>
             <img className="ari-practice-start-image" src={start} width="280" height="180" alt="" draggable="false" />
             <img className="ari-practice-guide" src={mouse} alt="提示點擊開始挑戰" aria-hidden="true" draggable="false" />

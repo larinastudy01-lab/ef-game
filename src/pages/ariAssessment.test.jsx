@@ -8,6 +8,7 @@ import { saveUnifiedResult } from "../utils/resultManager";
 
 jest.mock("../utils/useTestAttempt", () => ({ useTestAttempt: jest.fn() }));
 jest.mock("../utils/resultManager", () => ({ saveUnifiedResult: jest.fn() }));
+jest.mock("../utils/ariAudioRuntime", () => jest.requireActual("../testUtils/mockAriAudioRuntime"));
 
 let audios;
 let attempt;
@@ -60,7 +61,7 @@ async function passPractice(assessment) {
     await endCue(audio.correct);
   }
   await endCue(audio.complete);
-  fireEvent.click(screen.getByRole("button", { name: "開始挑戰" }));
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "開始挑戰" })));
   expect(attempt.begin).not.toHaveBeenCalled();
   expect(localStorage.getItem("ariTestLastVersion_a")).toBe(assessment.testVersion === "01" ? "02" : "01");
   await endCue(audio.assessmentStart);

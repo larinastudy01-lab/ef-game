@@ -4,7 +4,10 @@ const assert = require('node:assert/strict');
 const click = (locator) => locator.click();
 const advance = (page, ms) => page.clock.runFor(ms);
 async function skipVideo(page) {
-  await page.locator('video').first().waitFor();
+  const video = page.locator('video').first();
+  // The test clock is paused: allow the ending transition to render before waiting.
+  for (let tick = 0; tick < 2000 && !(await video.isVisible()); tick++) { await advance(page, 50); await page.waitForTimeout(10); }
+  await video.waitFor();
   await click(page.getByRole('button', { name: /^(跳過動畫|跳過步驟說明|跳過說明|跳過)$/ }).first());
 }
 async function resultEntries(page) {

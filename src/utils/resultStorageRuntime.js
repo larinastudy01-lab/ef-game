@@ -1,6 +1,8 @@
 import { acknowledgeResultEntry, commitResultRows, openResultDatabase, payloadFor, persistResultEntry,
-  probeResultDatabase, readResultRows, recordKey, removeResultMirror, resultMetadata, withResultStoreLease } from "./resultStore";
+  probeResultDatabase, readResultRows, recordKey, removeResultMirror, resultMetadata, withResultStoreLease,
+  heartbeatResultEntry, updateResultEntrySyncPhase, applyResultMirrorActionOnce } from "./resultStore";
 import { getResultAcquisition } from "./resultIdentity";
+import { recordReliabilityEvent } from "./reliabilityDiagnostics";
 
 export const RESULT_STORAGE_EVENT = "ef-game-result-storage";
 const OWNER_KEY = "efGameResultMirrorOwner";
@@ -97,6 +99,7 @@ export function enableDurableResultStorage() {
 }
 function recordFailure(error, stage, area) {
   lastError = classifyStorageError(error, area, stage);
+  recordReliabilityEvent({ error, stage, kind: "storage", syncStatus: "STORAGE_FAILED", retryCount: retryFailures });
   retryFailures += 1;
   nextRetryAt = Date.now() + Math.min(300000, 30000 * (2 ** Math.min(retryFailures - 1, 4)));
   emit();
@@ -106,12 +109,14 @@ export function getDurableStorageState() {
     finalSavesPending: jobs.some((job) => job.final), error: lastError, nextRetryAt };
 }
 async function runJobs() {
+  let refresh = false;
   while (jobs.length) {
     const job = jobs[0];
     try {
-      await job.run();
+      const outcome = await job.run();
+      refresh ||= job.refresh;
       jobs.shift();
-      job.resolve();
+      job.resolve(outcome);
       lastError = null;
       retryFailures = 0; nextRetryAt = 0;
       channel?.postMessage({ changed: true });
@@ -123,11 +128,13 @@ async function runJobs() {
       break;
     }
   }
-  if (!jobs.length) await refreshResultStorageView();
+  if (!jobs.length && refresh) {
+    try { await refreshResultStorageView(); } catch (error) { recordFailure(error, "refresh"); }
+  }
   emit();
 }
-function enqueue(run, { stage = "write", final = false } = {}) {
-  const promise = new Promise((resolve, reject) => jobs.push({ run, stage, final, resolve, reject }));
+function enqueue(run, { stage = "write", final = false, refresh = true } = {}) {
+  const promise = new Promise((resolve, reject) => jobs.push({ run, stage, final, refresh, resolve, reject }));
   // Legacy synchronous readers use the view, but durability is never inferred
   // from it: acquisition callers receive this promise and the UI is gated.
   void promise.catch(() => {});
@@ -152,6 +159,14 @@ export async function waitForDurableStorage() {
   if (lastError || jobs.length) throw Object.assign(new Error("Result transaction has not completed"), { code: lastError?.code || "AccountMigrationIncomplete" });
 }
 export const afterDurableResultSave = (run) => enqueue(run, { stage: "completion", final: true });
+export async function applyDurableResultMirrorAction(options) {
+  const result = await applyResultMirrorActionOnce(options);
+  if (options.ownerId === ownerId) {
+    views.localStorage.set(options.key, JSON.stringify(result.value));
+    viewScopes.localStorage.set(options.key, null);
+  }
+  return result;
+}
 export async function refreshResultStorageView() {
   const currentOwner = ownerId, ticket = generation;
   if (!currentOwner) { outbox = []; return; }
@@ -174,12 +189,17 @@ export async function refreshResultStorageView() {
   emit();
 }
 export const readDurableOutbox = () => ready && ownerId ? outbox.filter((entry) => entry.ownerId === ownerId) : [];
+export const heartbeatDurableResult = (entry) => enqueue(() => heartbeatResultEntry(entry), { stage: "heartbeat", refresh: false });
+export async function updateDurableResultSyncPhase(entry, phase, errorCode = null) {
+  try { return await updateResultEntrySyncPhase(entry, phase, errorCode); }
+  catch (error) { recordFailure(error, "sync-metadata"); throw error; }
+}
 export function queueDurableResult(entry, { background = false } = {}) {
   const acquisition = getResultAcquisition(entry.result.resultId);
   const captured = acquisition?.ownerId === entry.ownerId
     && (acquisition.child?.childId || acquisition.child?.id) === entry.result.child?.childId;
   if (entry.ownerId !== ownerId && !captured) throw Object.assign(new Error("Acquisition belongs to a different account"), { code: "AccountIsolationError" });
-  return enqueue(async () => { await persistResultEntry(entry); await refreshResultStorageView(); },
+  return enqueue(async () => { const outcome = await persistResultEntry(entry); await refreshResultStorageView(); return outcome; },
     { stage: "outbox", final: !background && entry.result.session?.status === "completed" });
 }
 export async function acknowledgeDurableResult(entry, syncState) {
@@ -342,7 +362,7 @@ export function ownedGameStorage(area) {
       if (key === "efGameResults" && Array.isArray(parsed)) {
         enqueue(() => commitResultRows(parsed.filter((item) => item?.resultId).map((item) => ({ store: "history",
           record: { ...resultMetadata(item, capturedOwner), id: recordKey(capturedOwner, item.resultId),
-            updatedAt: item.createdAt || item.session?.finishedAt || new Date().toISOString(), keepNewest: true }, value: item }))), { stage: "history" });
+            updatedAt: item.createdAt || item.session?.finishedAt || new Date().toISOString(), completionStatus: item.session?.status, keepNewest: true }, value: item }))), { stage: "history" });
         return;
       }
       const record = { ...resultMetadata(parsed || {}, capturedOwner), id: recordKey(capturedOwner, areaFor(area, key), key, scopeChildId),

@@ -1,4 +1,6 @@
 import { resultDatabaseStatistics } from "./resultStore";
+import { getReliabilityDiagnostics } from "./reliabilityDiagnostics";
+import { getAriAudioDiagnostics } from "./ariAudioDiagnostics";
 import { getDurableStorageState, isEFStorageKey } from "./resultStorageRuntime";
 // Read-only, aggregate diagnostics. Never export keys, answers or identities.
 export async function getStorageDiagnostics() {
@@ -23,6 +25,8 @@ export async function getStorageDiagnostics() {
   const capture = async (read) => { try { return await read(); } catch (error) { return { error: error.name }; } };
   return {
     capturedAt: new Date().toISOString(),
+    reliability: getReliabilityDiagnostics(),
+    audio: getAriAudioDiagnostics(),
     localStorage: await capture(() => measure(window.localStorage)),
     sessionStorage: await capture(() => measure(window.sessionStorage)),
     originEstimate: await capture(() => navigator.storage?.estimate?.() || null),

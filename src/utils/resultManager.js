@@ -3,12 +3,12 @@ import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage 
 import { queueGameResult, reportResultStorageFailure, reportResultStorageRecovered } from "./resultSync";
 import { isTemporaryGameTesting } from "../temporaryGameTesting/runtime";
 import { createBehavioralId } from "../analytics/trials/buildBehavioralHierarchy";
-import { awardTrainingCoins } from "./economyManager";
+import { awardTrainingCoins, calculateCoinReward, normalizeEconomy, COINS_CHANGED_EVENT } from "./economyManager";
 import { completeActiveRecommendation } from "../analytics/recommendation/onlineRecommendation";
 import { getAttemptKeys, getResultAcquisition, rememberResultAcquisition } from "./resultIdentity";
 import { recordAchievementResult } from "./achievementProtocol";
 import { recordTrainingStageProgress } from "./trainingStageProgress";
-import { afterDurableResultSave, isDurableResultStorageEnabled } from "./resultStorageRuntime";
+import { afterDurableResultSave, applyDurableResultMirrorAction, isDurableResultStorageEnabled } from "./resultStorageRuntime";
 import { getResultSyncAccountId } from "./resultSync";
 
 const savedResultObjects = new WeakMap();
@@ -558,7 +558,7 @@ export const saveUnifiedResult = ({
   let queued = false;
   let queueAttempted = false;
   let completionEffectsApplied = false;
-  const finishLocalSave = (syncUpdate) => {
+  const finishLocalSave = (syncUpdate, durableReward) => {
     if (!completionEffectsApplied) {
       if (normalized.session.mode === "training" && normalized.session.status === "completed"
           && normalized.rawResult.completed !== false) {
@@ -577,7 +577,7 @@ export const saveUnifiedResult = ({
 
       if (normalized?.session?.mode === "training" && normalized.session.status === "completed"
           && normalized.rawResult.completed !== false) {
-        const reward = awardTrainingCoins({
+        const reward = durableReward || awardTrainingCoins({
           resultId: normalized.resultId,
           stars: normalized.summary?.stars,
           difficulty: normalized.session?.difficulty,
@@ -592,7 +592,7 @@ export const saveUnifiedResult = ({
 
       completionEffectsApplied = true;
     }
-    if (normalized?.session?.mode === "training") {
+    if (!isDurableResultStorageEnabled() && normalized?.session?.mode === "training") {
       completeActiveRecommendation(normalized).catch((recommendationError) => {
         console.warn("Adaptive recommendation outcome sync failed:", recommendationError);
       });
@@ -631,11 +631,26 @@ export const saveUnifiedResult = ({
     queued = true;
 
     if (isDurableResultStorageEnabled()) {
-      afterDurableResultSave(() => {
+      afterDurableResultSave(async () => {
         // The acquisition is durable even if its UI was closed by sign-out.
         // Optional display/reward effects must never execute in the next owner.
         if (!capturedOwner || capturedOwner !== getResultSyncAccountId()) return;
-        finishLocalSave();
+        let durableReward;
+        if (normalized.session.mode === "training" && normalized.session.status === "completed" && normalized.rawResult.completed !== false) {
+          const childId = normalized.child.childId;
+          const amount = calculateCoinReward({ stars: normalized.summary.stars, difficulty: normalized.session.difficulty });
+          const action = await applyDurableResultMirrorAction({ ownerId: capturedOwner, childId, resultId: normalized.resultId,
+            key: "ef_economy_" + childId,
+            update(previous) {
+              const current = normalizeEconomy(previous);
+              const awarded = !current.rewardedResults.includes(normalized.resultId);
+              return { awarded, amount: awarded ? amount : 0, value: awarded ? normalizeEconomy({ ...current,
+                coins: current.coins + amount, rewardedResults: [...current.rewardedResults, normalized.resultId] }) : current };
+            } });
+          durableReward = { awarded: action.applied && action.awarded, amount: action.amount || 0, economy: normalizeEconomy(action.value) };
+          window.dispatchEvent(new CustomEvent(COINS_CHANGED_EVENT, { detail: durableReward.economy }));
+        }
+        finishLocalSave(undefined, durableReward);
         reportResultStorageRecovered(`cache:${normalized.resultId}`);
       });
       return normalized;

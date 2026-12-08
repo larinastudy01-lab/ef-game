@@ -18,7 +18,7 @@ export const getActiveChildId = () => {
 
 const economyKey = (childId) => `ef_economy_${childId || getActiveChildId()}`;
 
-const normalizeEconomy = (raw) => ({
+export const normalizeEconomy = (raw) => ({
   version: ECONOMY_VERSION,
   coins: Math.max(0, Number(raw?.coins) || 0),
   ownedFurniture: Array.isArray(raw?.ownedFurniture) ? [...new Set(raw.ownedFurniture)] : [],

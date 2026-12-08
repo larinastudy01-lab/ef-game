@@ -12,7 +12,7 @@ export default function ResultSyncStatus() {
     const stop = startResultSync();
     return () => { stop(); window.removeEventListener(RESULT_SYNC_EVENT, refresh); };
   }, []);
-  if (!state.storageError && !state.pending) return null;
+  if (!state.storageError && !state.pending && !state.recommendationPending) return null;
   const storageReason = state.storageErrorKind === "quota" ? "此網站的瀏覽器儲存空間已滿。"
     : state.storageErrorKind === "denied" ? "瀏覽器目前不允許此網站儲存資料。" : "請重試，若持續發生請聯絡管理者。";
   const storageMessage = state.storageErrorSource?.startsWith("cache:")
@@ -28,7 +28,10 @@ export default function ResultSyncStatus() {
   const message = state.storageError
     ? state.storageErrorCode ? (state.storageErrorSource?.startsWith("cache:")
       ? "測驗紀錄已保留，正在更新資料。" : "目前無法完成紀錄保存，請暫停測驗並聯絡管理者。") : storageMessage + storageReason
-    : state.storageErrorCode === "NetworkOffline" ? "測驗紀錄已暫存，連線後將自動同步。"
+    : state.syncErrorCode === "SessionExpired" ? "登入已失效，請重新登入。尚未上傳的測驗紀錄仍保留在此瀏覽器。"
+    : state.syncErrorCode === "DatabaseSyncFailed" ? "測驗紀錄已暫存，雲端同步暫時失敗，系統會自動重試。"
+    : !state.pending && state.recommendationPending ? "測驗紀錄已同步，推薦資料等待更新。"
+    : state.syncErrorCode === "NetworkOffline" ? "測驗紀錄已暫存，連線後將自動同步。"
     : state.initialized ? "測驗紀錄已暫存，連線後將自動同步。"
     : !state.online
       ? `已保留 ${state.pending} 筆紀錄，連線後自動上傳`
@@ -38,13 +41,13 @@ export default function ResultSyncStatus() {
         ? `正在上傳 ${state.pending} 筆紀錄…`
         : `本機有 ${state.pending} 筆紀錄待上傳，系統會自動重試`;
   return <div role={state.storageError ? "alert" : "status"} style={{
-    position: "fixed", bottom: 12, left: 12, zIndex: 10000, maxWidth: "min(420px, calc(100vw - 24px))",
+    position: "fixed", bottom: 12, left: 12, zIndex: 25000, maxWidth: "min(420px, calc(100vw - 24px))",
     padding: "8px 12px", borderRadius: 12, background: state.storageError ? "#fff1f0" : "#fff9e8",
     color: state.storageError ? "#a12622" : "#61431b", boxShadow: "0 2px 10px #0002", fontSize: 14,
   }}>{message}{state.pending > 0 || state.storageError ? "請勿清除瀏覽器資料，以免遺失尚未上傳的紀錄。" : ""}
     {state.storageError && <button type="button" onClick={retry} disabled={retrying}
       style={{ display: "block", marginTop: 8, padding: "4px 10px", cursor: "pointer" }}>{retrying ? "正在重試…" : "重試儲存"}</button>}
-    {state.storageError && <details><summary>家長儲存說明</summary>
+    {(state.storageError || state.syncErrorCode) && <details><summary>家長儲存說明</summary>
       <p>先保持此頁開啟並恢復網路。若持續失敗，請將下方不含個資的儲存資訊提供給管理者。</p>
       <button type="button" onClick={async () => setDiagnostic(await getStorageDiagnostics())}>查看儲存資訊</button>
       {diagnostic && <pre style={{ whiteSpace: "pre-wrap", maxHeight: 200, overflow: "auto" }}>{JSON.stringify(diagnostic, null, 2)}</pre>}

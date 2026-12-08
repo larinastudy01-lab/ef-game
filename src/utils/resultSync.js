@@ -9,8 +9,10 @@ import { observeVerifiedAuth } from "../lib/accessVerification";
 import { acknowledgeDurableResult, classifyStorageError, getDurableStorageState, isDurableResultStorageEnabled,
   isResultStorageReady, probeDurableResultStorage, queueDurableResult, readDurableOutbox,
   RESULT_STORAGE_EVENT, retryDurableStorage, switchDurableResultOwner, isEFStorageKey,
-  migrateLegacyResultStorage, refreshResultStorageView } from "./resultStorageRuntime";
-import { withResultStoreLease } from "./resultStore";
+  migrateLegacyResultStorage, refreshResultStorageView, heartbeatDurableResult, updateDurableResultSyncPhase, waitForDurableStorage } from "./resultStorageRuntime";
+import { withResultStoreLease, readRecommendationJobs, acknowledgeRecommendationJob } from "./resultStore";
+import { recordReliabilityEvent } from "./reliabilityDiagnostics";
+import { isSessionExpiredError } from "../lib/authErrors";
 
 export const RESULT_OUTBOX_PREFIX = "efGameResultOutbox:";
 export const RESULT_SYNC_EVENT = "ef-game-result-sync";
@@ -28,6 +30,8 @@ let worker = null;
 let syncScheduled = null;
 const storageFailures = new Map();
 const retryAfter = new Map();
+const recommendationRetryAfter = new Map();
+let recommendationPending = 0;
 
 function storageErrorKind(error) {
   if (error?.name === "QuotaExceededError" || /quota/i.test(error?.message || "")) return "quota";
@@ -191,6 +195,7 @@ export function readResultOutbox() {
 export function getResultSyncState() {
   if (isDurableResultStorageEnabled()) {
     const durable = getDurableStorageState(), entries = readDurableOutbox();
+    const syncFailed = entries.some(entry => entry.syncPhase === "SYNC_FAILED") || [...retryAfter.values()].some(item => item.ownerId === accountId);
     const failures = currentStorageFailures();
     const [source, failure] = failures[0] || [];
     const error = durable.error || (failure && classifyStorageError(failure.error, "indexedDB", source));
@@ -199,7 +204,11 @@ export function getResultSyncState() {
       storageError: Boolean(error), storageErrorCode: error?.code || null,
       storageErrorKind: error?.code?.includes("QuotaExceeded") ? "quota" : error?.code === "StoragePermissionDenied" ? "denied" : error ? "unknown" : null,
       storageErrorSource: error?.stage === "completion" ? "cache:completion" : error?.stage || source, storageArea: error?.area || null,
-      syncErrorCode: navigator.onLine === false ? "NetworkOffline" : retryAfter.size ? "DatabaseSyncFailed" : null,
+      syncErrorCode: navigator.onLine === false ? "NetworkOffline"
+        : (entries.some(entry => entry.syncErrorCode === "SessionExpired") || [...retryAfter.values()].some(item => item.ownerId === accountId && item.authExpired)) ? "SessionExpired"
+          : syncFailed ? "DatabaseSyncFailed" : null,
+      recommendationPending,
+      lifecycleStatus: error ? "STORAGE_FAILED" : worker ? "SYNCING" : syncFailed ? "SYNC_FAILED" : entries.some(entry => !entry.activeTabId) ? "PENDING_SYNC" : entries.length ? "IN_PROGRESS" : "SYNCED",
       unsafeToContinue: Boolean(error) || Boolean(accountId && !durable.ready),
       durabilityPending: durable.finalSavesPending, pendingWrites: durable.pendingWrites,
       migrationPending: durable.migrating, initialized: durable.initialized };
@@ -263,7 +272,12 @@ export function queueGameResult(result, options = {}) {
   if (isDurableResultStorageEnabled()) {
     const durable = queueDurableResult(entry);
     Object.defineProperty(entry, "durable", { value: durable });
-    void durable.then(() => { storageFailures.delete(`outbox:${result.resultId}`); notify(); scheduleSync(); })
+    void durable.then((outcome) => {
+      if (outcome?.written !== 0) recordReliabilityEvent({ attemptId: result.resultId, game: result.game?.gameId, mode: result.session?.mode,
+        stage: "local.commit", kind: "storage", syncStatus: result.session?.status === "completed" ? "COMPLETED_LOCAL"
+          : result.session?.status === "interrupted" ? "INTERRUPTED" : "IN_PROGRESS" });
+      storageFailures.delete(`outbox:${result.resultId}`); notify(); scheduleSync();
+    })
       .catch((error) => reportResultStorageFailure(error, { source: `outbox:${result.resultId}`, ownerId,
         retry: async () => { await retryDurableStorage(); } }));
     return entry;
@@ -286,6 +300,10 @@ export function queueGameResult(result, options = {}) {
   return entry;
 }
 
+export function heartbeatGameResult(entry) {
+  if (entry && isDurableResultStorageEnabled()) void heartbeatDurableResult(entry).catch(() => {});
+}
+
 export function registerLiveAttempt(resultId) {
   liveAttempts.add(resultId);
   if (navigator.locks?.request) {
@@ -304,6 +322,10 @@ export function unregisterLiveAttempt(resultId) {
 }
 
 export async function recoverInterruptedResults() {
+  if (isDurableResultStorageEnabled()) {
+    const durable = getDurableStorageState();
+    if (durable.error || !durable.ready || durable.pendingWrites) return;
+  }
   const tabId = getResultSyncTabId();
   let locks = null;
   try { if (navigator.locks?.query) locks = await navigator.locks.query(); }
@@ -352,6 +374,9 @@ function markLocalResultSynced(resultId, syncState, syncStatus = "synced") {
 async function uploadPendingResults({ respectBackoff = false } = {}) {
   const ownerId = accountId;
   if (!ownerId || navigator.onLine === false) return;
+  if (isDurableResultStorageEnabled()) {
+    try { await waitForDurableStorage(); } catch { return; }
+  }
   const attempted = new Set();
   while (navigator.onLine !== false && accountId === ownerId) {
     const entry = readResultOutbox().find((candidate) =>
@@ -360,6 +385,7 @@ async function uploadPendingResults({ respectBackoff = false } = {}) {
     );
     if (!entry) break;
     attempted.add(entry.revision);
+    const started = Date.now();
     try {
       if (!entry.ownerId) {
         // An offline initial session may not have resolved an account yet.
@@ -371,6 +397,7 @@ async function uploadPendingResults({ respectBackoff = false } = {}) {
         }
         continue;
       }
+      if (isDurableResultStorageEnabled() && !await updateDurableResultSyncPhase(entry, "SYNCING")) continue;
       const saved = await saveGameResultToCloud(entry.result, { expectedOwnerId: ownerId });
       // Only a verified hierarchy and acknowledged main result are a complete
       // upload. Legacy/partial acknowledgements must retain the durable source.
@@ -388,10 +415,12 @@ async function uploadPendingResults({ respectBackoff = false } = {}) {
       if (accountId !== ownerId) break;
       // Retry the persisted decision even after reload or a display-cache failure.
       // If its outcome is unavailable, retain the full acquisition for retry.
-      if (entry.recommendation) await completeActiveRecommendation(entry.result, entry.recommendation);
+      if (!isDurableResultStorageEnabled() && entry.recommendation) await completeActiveRecommendation(entry.result, entry.recommendation);
       retryAfter.delete(entry.result.resultId);
       if (isDurableResultStorageEnabled()) {
         if (accountId === ownerId) await acknowledgeDurableResult(entry, saved.syncState);
+        recordReliabilityEvent({ attemptId: entry.result.resultId, game: entry.result.game?.gameId, mode: entry.result.session?.mode,
+          stage: "raw.verified", syncStatus: "SYNCED", durationMs: Date.now() - started });
         notify(); continue;
       }
       const key = `${RESULT_OUTBOX_PREFIX}${entry.result.resultId}`;
@@ -404,11 +433,18 @@ async function uploadPendingResults({ respectBackoff = false } = {}) {
       }
     } catch (error) {
       const failures = (retryAfter.get(entry.result.resultId)?.failures || 0) + 1;
-      retryAfter.set(entry.result.resultId, { failures, at: Date.now() + Math.min(300000, RETRY_MS * (2 ** Math.min(failures - 1, 4))) });
+      retryAfter.set(entry.result.resultId, { ownerId, authExpired: isSessionExpiredError(error), failures,
+        at: Date.now() + Math.min(300000, RETRY_MS * (2 ** Math.min(failures - 1, 4))) });
+      recordReliabilityEvent({ attemptId: entry.result.resultId, game: entry.result.game?.gameId, mode: entry.result.session?.mode,
+        stage: "raw.sync", error, kind: isSessionExpiredError(error) ? "auth" : "cloud", syncStatus: "SYNC_FAILED",
+        durationMs: Date.now() - started, retryCount: failures });
+      if (isDurableResultStorageEnabled()) {
+        try { await updateDurableResultSyncPhase(entry, "SYNC_FAILED", isSessionExpiredError(error) ? "SessionExpired" : "DatabaseSyncFailed"); } catch { /* Local failure is reported independently. */ }
+      }
       if (error.syncState) {
         if (isDurableResultStorageEnabled()) {
           const latest = readDurableOutbox().find((record) => record.result.resultId === entry.result.resultId);
-          if (latest?.revision === entry.revision) await queueDurableResult({ ...latest,
+          if (latest?.revision === entry.revision) await queueDurableResult({ ...latest, syncPhase: "SYNC_FAILED", syncErrorCode: isSessionExpiredError(error) ? "SessionExpired" : "DatabaseSyncFailed",
             result: { ...latest.result, syncStatus: "pending", syncState: error.syncState } }, { background: true });
           continue;
         }
@@ -426,20 +462,49 @@ async function uploadPendingResults({ respectBackoff = false } = {}) {
   }
 }
 
+async function syncPendingRecommendations({ respectBackoff = false } = {}) {
+  if (!isDurableResultStorageEnabled() || !accountId || navigator.onLine === false) return;
+  const ownerId = accountId;
+  let jobs;
+  try { jobs = await readRecommendationJobs(ownerId); }
+  catch (error) {
+    reportResultStorageFailure(error, { source: "recommendation-read", ownerId, retry: () => readRecommendationJobs(ownerId) });
+    return;
+  }
+  recommendationPending = jobs.length;
+  for (const job of jobs) {
+    if (accountId !== ownerId || navigator.onLine === false) break;
+    if (respectBackoff && (recommendationRetryAfter.get(job.id)?.at || 0) > Date.now()) continue;
+    const started = Date.now();
+    try {
+      await completeActiveRecommendation(job.result, job.recommendation);
+      if (accountId !== ownerId) break;
+      if (await acknowledgeRecommendationJob(job)) recommendationPending -= 1;
+      recommendationRetryAfter.delete(job.id);
+    } catch (error) {
+      const failures = (recommendationRetryAfter.get(job.id)?.failures || 0) + 1;
+      recommendationRetryAfter.set(job.id, { failures, at: Date.now() + Math.min(300000, RETRY_MS * 2 ** Math.min(failures - 1, 4)) });
+      recordReliabilityEvent({ attemptId: job.resultId, game: job.result.game?.gameId, mode: job.result.session?.mode,
+        stage: "recommendation.sync", error, syncStatus: "SYNC_FAILED", durationMs: Date.now() - started, retryCount: failures });
+    }
+  }
+}
+
 export function flushResultOutbox(options = {}) {
   if (worker) return worker;
   worker = Promise.resolve().then(async () => {
     if (navigator.locks?.request) {
       await navigator.locks.request("ef-game-result-upload", { ifAvailable: true }, async (lock) => {
-        if (lock) await uploadPendingResults(options);
+        if (lock) { await uploadPendingResults(options); await syncPendingRecommendations(options); }
       });
     } else if (isDurableResultStorageEnabled()) {
-      await withResultStoreLease(`upload:${accountId || "signed-out"}`, () => uploadPendingResults(options));
+      await withResultStoreLease(`upload:${accountId || "signed-out"}`, async () => { await uploadPendingResults(options); await syncPendingRecommendations(options); });
     } else {
       await uploadPendingResults(options);
     }
-  }).catch(() => {
-    // Storage or connectivity may disappear while the worker is running.
+  }).catch((error) => {
+    recordReliabilityEvent({ stage: "worker", error, syncStatus: "SYNC_FAILED" });
+    // Individual raw uploads and local storage errors are classified at their source.
   }).finally(async () => {
     worker = null;
     // A verified upload releases its outbox space. Retry failed writes while
@@ -483,6 +548,7 @@ export function startResultSync() {
     if (isDurableResultStorageEnabled()) {
       if (accountId === nextOwnerId && isResultStorageReady(nextOwnerId)) return;
       accountId = nextOwnerId;
+      recommendationPending = 0;
       void switchDurableResultOwner(nextOwnerId).then(() => {
         if (accountId !== nextOwnerId || !isResultStorageReady(nextOwnerId)) return;
         storageFailures.delete("mirrors"); notify(); recoverAndSync();

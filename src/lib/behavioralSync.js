@@ -16,8 +16,9 @@ const isoTimestamp = (value) => {
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
 };
 const checked = async (query) => {
-  const { data, error } = await query;
-  if (error) throw error;
+  const started = Date.now();
+  const { data, error, status } = await query;
+  if (error) throw Object.assign(error, { httpStatus: status, apiPath: query.url?.pathname, requestDurationMs: Date.now() - started });
   return data;
 };
 
@@ -72,15 +73,17 @@ export async function prepareBehavioralHierarchy(client, result) {
 export function reconcileBehavioralTrials(hierarchy, storedRows = []) {
   const usedIds = new Set();
   const sourceKeys = new Set();
+  const byId = new Map(storedRows.map(row => [row.id, row]));
+  const bySource = new Map();
+  storedRows.forEach(row => { if (!bySource.has(row.source_trial_key)) bySource.set(row.source_trial_key, []); bySource.get(row.source_trial_key).push(row); });
   const trials = hierarchy.trials.map((trial) => {
     if (sourceKeys.has(trial.sourceTrialKey)) fail(`duplicate source key ${trial.sourceTrialKey}`);
     sourceKeys.add(trial.sourceTrialKey);
-    let stored = storedRows.find((row) => row.id === trial.trialId)
-      || storedRows.find((row) => row.source_trial_key === trial.sourceTrialKey);
+    let stored = byId.get(trial.trialId) || bySource.get(trial.sourceTrialKey)?.[0];
     if (stored && !sameBehavioralData(stored.raw_data, trial.rawData)) fail(`raw content differs for ${stored.id}`);
     if (!stored && trial.legacySourceTrialKey !== undefined) {
-      stored = storedRows.find((row) => row.source_trial_key === trial.legacySourceTrialKey
-        && sameBehavioralData(row.raw_data, trial.rawData));
+      stored = bySource.get(trial.legacySourceTrialKey)?.find((row) =>
+        sameBehavioralData(row.raw_data, trial.rawData));
     }
     if (stored) {
       if (usedIds.has(stored.id)) fail(`ambiguous legacy identity ${stored.id}`);
@@ -157,9 +160,10 @@ export async function persistVerifiedBehavioralHierarchy(client, prepared, patie
   };
   await checked(client.from("behavioral_sessions").upsert(sessionRow, { onConflict: "id" }));
   await checked(client.from("behavioral_task_sessions").upsert(taskRow, { onConflict: "id" }));
-  const missing = hierarchy.trials.filter((trial) => !existingRows.some((row) => row.id === trial.trialId));
-  if (missing.length) {
-    await checked(client.from("behavioral_trials").upsert(missing.map((trial) => ({
+  const existingIds = new Set(existingRows.map(row => row.id));
+  const missing = hierarchy.trials.filter((trial) => !existingIds.has(trial.trialId));
+  for (let offset = 0; offset < missing.length; offset += PAGE_SIZE) {
+    await checked(client.from("behavioral_trials").upsert(missing.slice(offset, offset + PAGE_SIZE).map((trial) => ({
       id: trial.trialId, task_session_id: task.taskSessionId, source_trial_key: trial.sourceTrialKey,
       trial_index: trial.trialIndex, occurred_at: isoTimestamp(trial.occurredAt),
       raw_data: trial.rawData, raw_schema_version: hierarchy.schemaVersion,
@@ -176,8 +180,10 @@ export async function persistVerifiedBehavioralHierarchy(client, prepared, patie
     // Stage the NEW processing version first. Old versions and all acquisition
     // data remain intact. A failed activation stays pending and is retryable;
     // readers fall back to the durable main payload during the activation gap.
-    await checked(client.from("behavioral_trial_derivations")
-      .upsert(derivedRows.map((row) => ({ ...row, is_current: false })), { onConflict: "trial_id,processing_version" }));
+    for (let offset = 0; offset < derivedRows.length; offset += PAGE_SIZE) {
+      await checked(client.from("behavioral_trial_derivations")
+        .upsert(derivedRows.slice(offset, offset + PAGE_SIZE).map((row) => ({ ...row, is_current: false })), { onConflict: "trial_id,processing_version" }));
+    }
     const staged = await readBehavioralDerivations(client, trialIds);
     if (derivedRows.some((expected) => !matchesFields(staged.find((row) => row.trial_id === expected.trial_id
       && row.processing_version === expected.processing_version), { ...expected, is_current: false }))) fail("staged derivation differs");
@@ -239,6 +245,9 @@ export async function syncGameResult(client, result, user) {
   const previous = await checked(client.from("game_results").select("*").eq("id", result.resultId).maybeSingle());
   if (previous && (previous.patient_id !== patientId || previous.guardian_id !== user.id)) fail("game result ownership differs");
   const prior = previous ? normalizedStoredResult(previous) : null;
+  if (prior?.session?.status === "completed" && result.session?.status !== "completed") {
+    fail("completed acquisition cannot regress to an incomplete state");
+  }
   if (prior?.trials.some((trial, index) => !sameBehavioralData(trial, result.trials?.[index]))) {
     fail("stored raw answers differ; refusing to overwrite acquisition history");
   }

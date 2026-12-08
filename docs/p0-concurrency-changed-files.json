@@ -1,0 +1,69 @@
+{
+  "baseline": "2a096e7000cf42fb6c8e5d5cd0d19acd63544406",
+  "scope": "P0 concurrency, acquisition lifecycle and durable result sync",
+  "excluded": [
+    "pre-existing .gitignore change",
+    "unrelated untracked demos and assets",
+    ".tmp private credentials and browser data",
+    "generated artifacts/build/site"
+  ],
+  "reusedUnmodified": [
+    "src/lib/database.js",
+    "src/lib/accessVerification.js",
+    "src/analytics/recommendation/onlineRecommendation.js",
+    "scripts/p0/sql/02-derivation-binding.draft.sql",
+    "scripts/p0/sql/03-session-source-binding.draft.sql"
+  ],
+  "groups": {
+    "lifecycle": [
+      "src/utils/useTestAttempt.js",
+      "src/utils/useResultAcquisitionIdentity.js",
+      "src/utils/useAttemptLifecycle.js"
+    ],
+    "durability": [
+      "src/utils/resultStore.js",
+      "src/utils/resultStorageRuntime.js",
+      "src/utils/resultManager.js",
+      "src/utils/economyManager.js"
+    ],
+    "sync": [
+      "src/utils/resultSync.js",
+      "src/lib/behavioralSync.js",
+      "src/lib/supabaseClient.js",
+      "src/lib/reliableFetch.js",
+      "src/lib/authErrors.js"
+    ],
+    "diagnostics": [
+      "src/utils/reliabilityDiagnostics.js",
+      "src/utils/storageDiagnostics.js",
+      "src/components/ResultStorageBoundary.jsx",
+      "src/components/ResultSyncStatus.jsx"
+    ],
+    "tests": [
+      "src/utils/useTestAttempt.test.js",
+      "src/components/ResultStorageBoundary.test.jsx",
+      "src/components/ResultSyncStatus.test.jsx",
+      "src/lib/reliableFetch.test.js",
+      "src/utils/reliabilityDiagnostics.test.js"
+    ],
+    "harness": [
+      "scripts/p0-concurrency-browser-entry.js",
+      "scripts/p0-concurrency-browser.cjs",
+      "scripts/p0-concurrency-db.cjs",
+      "scripts/p0-concurrency-matrix.cjs",
+      "scripts/p0-concurrency-rls.cjs",
+      "scripts/p0-concurrency-store-regression.cjs",
+      "scripts/p0-concurrency-ui.cjs",
+      "scripts/p0-concurrency-ui-matrix.cjs",
+      "scripts/p0-concurrency-counts.cjs",
+      "scripts/ef-core-game-drivers.cjs"
+    ],
+    "docs": [
+      "docs/p0-concurrency-report.md",
+      "docs/p0-concurrency-testing.md"
+    ],
+    "isolatedSql": [
+      "scripts/p0/sql/06-error-event-count.draft.sql"
+    ]
+  }
+}

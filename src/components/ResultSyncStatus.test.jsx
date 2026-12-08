@@ -32,3 +32,19 @@ test("a display cache failure explains that the original result is retained", as
   expect(screen.getByRole("alert")).toHaveTextContent("測驗原始紀錄已保留");
   expect(screen.getByRole("alert")).toHaveTextContent("請勿清除瀏覽器資料");
 });
+
+test.each([
+  ["SessionExpired", "\u767b\u5165\u5df2\u5931\u6548"],
+  ["DatabaseSyncFailed", "\u96f2\u7aef\u540c\u6b65\u66ab\u6642\u5931\u6557"],
+])("login expiry is distinct from storage and cloud failure: %s", async (code, message) => {
+  getResultSyncState.mockReturnValue({ pending: 1, storageError: false, initialized: true, syncErrorCode: code });
+  await act(async () => root.render(<ResultSyncStatus />));
+  expect(screen.getByRole("status")).toHaveTextContent(message);
+  expect(screen.queryByRole("alert")).toBeNull();
+});
+
+test("a policy retry does not claim the already synced raw data is unsaved", async () => {
+  getResultSyncState.mockReturnValue({ pending: 0, storageError: false, recommendationPending: 1, initialized: true });
+  await act(async () => root.render(<ResultSyncStatus />));
+  expect(screen.getByRole("status")).toHaveTextContent("\u6e2c\u9a57\u7d00\u9304\u5df2\u540c\u6b65");
+});

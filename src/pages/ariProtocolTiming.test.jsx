@@ -9,6 +9,7 @@ import { useTestAttempt } from "../utils/useTestAttempt";
 
 jest.mock("../utils/resultManager", () => ({ saveUnifiedResult: jest.fn() }));
 jest.mock("../utils/useTestAttempt", () => ({ useTestAttempt: jest.fn() }));
+jest.mock("../utils/ariAudioRuntime", () => jest.requireActual("../testUtils/mockAriAudioRuntime"));
 
 let audios;
 let attempt;
@@ -275,7 +276,7 @@ async function startAssessment() {
     await act(async () => audios.at(-1).onended()); // Correct answer feedback.
   }
   await act(async () => audios.at(-1).onended()); // Completion prompt.
-  fireEvent.click(screen.getByRole("button", { name: "開始挑戰" }));
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "開始挑戰" })));
   expect(attempt.begin).not.toHaveBeenCalled();
   expect(audios.at(-1).src).toBe(cues.assessmentStart);
   await act(async () => audios.at(-1).onended()); // Reminder before timing starts.
@@ -321,7 +322,7 @@ test("assessment retains twenty trials and five seconds, without replay, hints o
 
 test("assessment audio errors interrupt the attempt and never offer a replay", async () => {
   await startAssessment();
-  act(() => currentAnimalAudio().onerror());
+  await act(async () => currentAnimalAudio().onerror());
   expect(attempt.interrupt).toHaveBeenCalledWith("audio_playback_failed");
   expect(screen.queryByRole("button", { name: /重播|重新播放/ })).toBeNull();
   expect(screen.getByRole("button", { name: "返回測驗地圖" })).toBeInTheDocument();

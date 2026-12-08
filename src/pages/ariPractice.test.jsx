@@ -8,6 +8,7 @@ import { saveUnifiedResult } from "../utils/resultManager";
 
 jest.mock("../utils/useTestAttempt", () => ({ useTestAttempt: jest.fn() }));
 jest.mock("../utils/resultManager", () => ({ saveUnifiedResult: jest.fn() }));
+jest.mock("../utils/ariAudioRuntime", () => jest.requireActual("../testUtils/mockAriAudioRuntime"));
 
 let audios;
 let attempt;
@@ -170,7 +171,7 @@ test.each([[0.1, "cat", "dog"], [0.9, "dog", "cat"]])("practice after STEP plays
   expect(startButton.querySelector(".ari-practice-guide")).toHaveAttribute("src", "mouse.webp");
   expect(screen.queryByRole("img", { name: /連續答對/ })).toBeNull();
   expect(screen.queryByText("完成囉！")).toBeNull();
-  fireEvent.click(startButton);
+  await act(async () => fireEvent.click(startButton));
   expect(practice()).toHaveAttribute("data-state", "assessment_intro");
   expect(screen.getByRole("status")).toHaveTextContent("記得喔！要點另一隻動物！");
   expect(attempt.begin).not.toHaveBeenCalled();
@@ -189,8 +190,8 @@ test("replay uses only the current stimulus, blocks overlapping clicks and does 
   const button = screen.getByRole("button", { name: "重播動物聲音" });
   expect(button.querySelector("img")).toHaveAttribute("src", "voice.webp");
   const count = audios.length;
-  fireEvent.click(button);
-  fireEvent.click(button);
+  await act(async () => fireEvent.click(button));
+  await act(async () => fireEvent.click(button));
   fireEvent.click(animal("dog"));
   expect(audios).toHaveLength(count + 1);
   expect(current().src).toBe(cues.cat);
@@ -199,7 +200,7 @@ test("replay uses only the current stimulus, blocks overlapping clicks and does 
   await endCue(cues.cat);
   expect(button).toBeEnabled();
   expect(document.querySelector(".ari-practice-guide").closest("button")).toBe(animal("dog"));
-  fireEvent.click(button);
+  await act(async () => fireEvent.click(button));
   await endCue(cues.cat);
   await answer("dog");
   await openQuestion("dog");
@@ -289,7 +290,7 @@ test.each(["error", "timeout", "rejected"])("failed stimulus (%s) retries the sa
   if (failure === "timeout") await advance(12000);
   expect(animal("dog")).toBeDisabled();
   expect(current().pause).toHaveBeenCalled();
-  fireEvent.click(screen.getByRole("button", { name: "再播一次" }));
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "再播一次" })));
   expect(current().src).toBe(cues.cat);
   await endCue(cues.cat);
   await endCue(cues.answer);
@@ -299,7 +300,7 @@ test.each(["error", "timeout", "rejected"])("failed stimulus (%s) retries the sa
 test("blocked intro can resume from a gesture, and completion failure must be replayed fully", async () => {
   renderPage();
   await act(async () => current().onerror());
-  fireEvent.click(screen.getByRole("button", { name: "再播一次" }));
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "再播一次" })));
   await finishIntro();
   await openQuestion();
   await answer("dog");
@@ -307,7 +308,7 @@ test("blocked intro can resume from a gesture, and completion failure must be re
   await answer("cat");
   await act(async () => current().onerror());
   expect(screen.queryByRole("button", { name: "開始挑戰" })).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "再播一次" }));
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "再播一次" })));
   await endCue(cues.complete);
   expect(screen.getByRole("button", { name: "開始挑戰" })).toBeEnabled();
   expect(attempt.begin).not.toHaveBeenCalled();
@@ -340,7 +341,7 @@ test("the chicken uses both mouth images and stops talking during pauses, buffer
   act(() => current().onplaying());
   await act(async () => current().onerror());
   expect(narrator()).toHaveAttribute("data-speaking", "false");
-  fireEvent.click(screen.getByRole("button", { name: "再播一次" }));
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "再播一次" })));
   expect(narrator()).toHaveAttribute("data-speaking", "false");
   await finishIntro();
   await openQuestion();
@@ -358,7 +359,7 @@ test.each(["correct", "wrong", "retry"])("failed %s narration retries only the f
   await advance(30000);
   expect(animal("dog")).toBeDisabled();
   expect(screen.getByRole("button", { name: "重播動物聲音" })).toBeDisabled();
-  fireEvent.click(screen.getByRole("button", { name: "再播一次" }));
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "再播一次" })));
   await endCue(cues[cue]);
   if (cue === "wrong") await endCue(cues.retry);
   await openQuestion(cue === "correct" ? "dog" : "cat");
@@ -384,15 +385,15 @@ test.each(["error", "timeout", "rejected"])("assessment reminder %s never starts
     });
   }
   const button = screen.getByRole("button", { name: "開始挑戰" });
-  fireEvent.click(button);
-  fireEvent.click(button);
+  await act(async () => fireEvent.click(button));
+  await act(async () => fireEvent.click(button));
   expect(current().src).toBe(cues.assessmentStart);
   if (failure === "error") await act(async () => current().onerror());
   await advance(30000);
   expect(attempt.begin).not.toHaveBeenCalled();
   expect(attempt.checkpoint).not.toHaveBeenCalled();
   expect(screen.queryByTestId("ari-assessment-stage")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "再播一次" }));
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "再播一次" })));
   await endCue(cues.assessmentStart);
   expect(attempt.begin).toHaveBeenCalledTimes(1);
   await advance(500);
@@ -406,7 +407,7 @@ test.each(["intro", "rule", "feedback", "retry_prompt", "replay", "completed", "
     await pass();
     if (phase === "assessment_intro") {
       await endCue(cues.complete);
-      fireEvent.click(screen.getByRole("button", { name: "開始挑戰" }));
+      await act(async () => fireEvent.click(screen.getByRole("button", { name: "開始挑戰" })));
     }
   }
   else if (phase === "rule") {

@@ -1,4 +1,5 @@
 import React from "react";
+jest.mock("../utils/ariAudioRuntime", () => jest.requireActual("../testUtils/mockAriAudioRuntime"));
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import TestPageSRT from "../pages/TestPage_SRT";

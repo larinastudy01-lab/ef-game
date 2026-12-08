@@ -1,3 +1,4 @@
+import { useAttemptLifecycle } from "./useAttemptLifecycle";
 import { useCallback, useEffect, useRef } from "react";
 import { gameLocalStorage } from "../temporaryGameTesting/runtime";
 import { getDurableResultStorageOwner, RESULT_STORAGE_EVENT } from "./resultStorageRuntime";
@@ -24,13 +25,17 @@ export function useResultAcquisitionIdentity(gameId) {
           recorder.checkpoint(raw);
         },
         complete(raw) {
-          if (completed || !isDurableResultStorageEnabled() || isTemporaryGameTesting()) return raw;
+          if (completed) return recorder.complete(raw);
+          if (!isDurableResultStorageEnabled() || isTemporaryGameTesting()) return raw;
           if (!begun) { recorder.begin(child); begun = true; }
           completed = true;
           return recorder.complete(raw);
         },
         heartbeat: () => { if (begun && !completed) recorder.checkpoint(); },
         interrupt: () => { if (begun && !completed) recorder.interrupt("left_training"); },
+        suspend: (reason) => {
+          if (begun && !completed) { recorder.suspend(reason); completed = true; }
+        },
       };
     }
   }, [gameId]);
@@ -38,15 +43,10 @@ export function useResultAcquisitionIdentity(gameId) {
   useEffect(() => {
     if (!isDurableResultStorageEnabled() || isTemporaryGameTesting()) return undefined;
     window.addEventListener(RESULT_STORAGE_EVENT, capture);
-    const interrupt = (event) => { if (event?.persisted) identity.current.heartbeat?.(); else identity.current.interrupt?.(); };
-    const heartbeat = window.setInterval(() => identity.current.heartbeat?.(), 15000);
-    window.addEventListener("pagehide", interrupt);
     return () => {
       window.removeEventListener(RESULT_STORAGE_EVENT, capture);
-      window.removeEventListener("pagehide", interrupt);
-      window.clearInterval(heartbeat);
-      interrupt();
     };
   }, [capture]);
+  useAttemptLifecycle(identity, { enabled: isDurableResultStorageEnabled(), reason: "left_training" });
   return identity;
 }

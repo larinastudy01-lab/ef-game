@@ -4,6 +4,8 @@ export function isSessionExpiredError(error) {
   return ["refresh_token_not_found", "refresh_token_already_used", "session_not_found", "session_expired", "bad_jwt"].includes(error?.code)
     || error?.name === "AuthSessionMissingError"
     || error?.status === 401
+    || error?.httpStatus === 401
+    || ["PGRST301", "PGRST303"].includes(error?.code)
     || /invalid refresh token|refresh token.*(not found|already used)|jwt expired/i.test(error?.message || "");
 }
 
