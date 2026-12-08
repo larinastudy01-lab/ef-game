@@ -11,7 +11,7 @@ function seededRandom(seed) {
   };
 }
 
-export function createPMScatterLayout({ count, width, height, seed = 0, maxSize = 176 }) {
+export function createPMScatterLayout({ count, width, height, seed = 0, maxSize = 220 }) {
   if (!count || width <= 0 || height <= 0) return [];
   const random = seededRandom(seed);
   const padding = Math.min(16, width * 0.025, height * 0.025);

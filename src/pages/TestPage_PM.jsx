@@ -1036,7 +1036,7 @@ export default function TestPage_PM() {
           {phase === "memorize" && currentLevel && (
             <div style={styles.card}>
 
-              <div style={styles.memoryGrid}>
+              <div style={{ ...styles.memoryGrid, "--pm-grid-rows": Math.ceil(currentMemorizeItems.length / 4) }}>
                 {currentMemorizeItems.map((item) => (
                   <div key={item.id} data-memory-id={item.id} style={styles.memoryCard}>
                     <img src={item.image} alt={item.alt} width="162" height="162" loading="lazy" style={styles.memoryImage} />
@@ -1049,7 +1049,7 @@ export default function TestPage_PM() {
           {phase === "answer" && currentLevel && (
             <div style={styles.card} onClick={trackRandomClick}>
 
-              <div style={styles.optionGrid}>
+              <div style={{ ...styles.optionGrid, "--pm-grid-rows": Math.ceil(currentOptions.length / 4) }}>
                 {currentOptions.map((item) => {
                   const isSelected = selectedIds.includes(item.id);
                   return (
@@ -1540,40 +1540,42 @@ const styles = {
 
   memoryGrid: {
     display: "grid",
-    gridTemplateColumns: "repeat(4, minmax(128px, 1fr))",
+    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
     gap: "clamp(10px, 1.5vw, 16px)",
     marginTop: "4px",
     justifyItems: "center",
     alignItems: "center",
   },
 
+  // Enlarge the picture area by about 30%; reserve the submit control and
+  // vertical spacing before dividing the remaining height between rows.
   memoryCard: {
     background: "linear-gradient(180deg, #fffdf4, #fff3cf)",
     border: "4px solid rgba(255, 177, 57, 0.45)",
     borderRadius: "999px",
-    padding: "10px",
+    padding: "6px",
     boxShadow: "0 10px 20px rgba(77, 53, 30, 0.12), inset 0 -4px 0 rgba(233, 179, 91, 0.14)",
-    width: "clamp(120px, 15.2vw, 162px)",
-    height: "clamp(120px, 15.2vw, 162px)",
+    width: "min(100%, clamp(140px, 17.48vw, 194px), calc((100dvh - clamp(80px, 13dvh, 138px) - 150px) / var(--pm-grid-rows, 3)))",
+    height: "auto",
+    aspectRatio: "1",
     boxSizing: "border-box",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    overflow: "hidden",
+    overflow: "visible",
   },
 
   memoryImage: {
     width: "100%",
     height: "100%",
     objectFit: "contain",
-    borderRadius: "999px",
     display: "block",
     pointerEvents: "none",
   },
 
   optionGrid: {
     display: "grid",
-    gridTemplateColumns: "repeat(4, minmax(128px, 1fr))",
+    gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
     gap: "clamp(10px, 1.4vw, 15px)",
     marginTop: "2px",
     marginBottom: "14px",
@@ -1587,18 +1589,19 @@ const styles = {
     userSelect: "none",
     border: "4px solid rgba(255, 177, 57, 0.42)",
     borderRadius: "999px",
-    padding: "10px",
+    padding: "6px",
     background: "linear-gradient(180deg, #fffdf4, #fff3cf)",
     cursor: "pointer",
     boxShadow: "0 10px 20px rgba(77, 53, 30, 0.12), inset 0 -4px 0 rgba(233, 179, 91, 0.14)",
     transition: "transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease",
-    width: "clamp(120px, 15.2vw, 162px)",
-    height: "clamp(120px, 15.2vw, 162px)",
+    width: "min(100%, clamp(140px, 17.48vw, 194px), calc((100dvh - clamp(80px, 13dvh, 138px) - 150px) / var(--pm-grid-rows, 3)))",
+    height: "auto",
+    aspectRatio: "1",
     boxSizing: "border-box",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    overflow: "hidden",
+    overflow: "visible",
   },
 
   optionCardSelected: {
@@ -1612,7 +1615,6 @@ const styles = {
     width: "100%",
     height: "100%",
     objectFit: "contain",
-    borderRadius: "999px",
     display: "block",
     pointerEvents: "none",
   },
@@ -1749,6 +1751,7 @@ const styles = {
 
   sendImageButton: {
     marginTop: "6px",
+    height: "clamp(80px, 13dvh, 138px)",
   },
 
   mainButton: {

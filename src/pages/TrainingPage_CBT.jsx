@@ -9,6 +9,7 @@ import stoneShinyImg from "../asset/CBT/training/stone_shiny.webp";
 import bgImg from "../asset/CBT/CBT_background.webp";
 import introVideo from "../asset/optimized/mp4/CBT_start.mp4";
 import stepVideo from "../asset/optimized/mp4/CBT_step.mp4";
+import endingVideo from "../asset/optimized/mp4/CBT_end.mp4";
 import clickSoundFile from "../asset/Click.mp3";
 import startAvatar from "../asset/CBT_icon.webp";
 import homeStartBtn from "../asset/home/start.webp";
@@ -2444,7 +2445,7 @@ export default function TrainingPage_CBT() {
 
       {phase === "endingVideo" && (
         <VideoOnlyPage
-          videoSrc={introVideo}
+          videoSrc={endingVideo}
           onDone={() => goResultPage(historyRef.current, false)}
           showNext={false}
           stepEndLayout

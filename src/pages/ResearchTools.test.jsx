@@ -75,7 +75,7 @@ test("tab keyboard navigation updates selection and focus", async () => {
 
 test("sidebar uses the game logo and provides six game guides when expanded or collapsed", async () => {
   await renderWorkspace();
-  expect(screen.getByRole("img", { name: "蒐秘密遊戲 Logo" })).toHaveAttribute("src", "/logo192.webp");
+  expect(screen.getByRole("img", { name: "蒐秘蜜遊戲 Logo" })).toHaveAttribute("src", "/logo192.webp");
   expect(screen.queryByRole("button", { name: "開啟既有設定" })).not.toBeInTheDocument();
   const guide = screen.getByRole("region", { name: "遊戲規則與收集資料" });
   expect(guide.querySelectorAll(":scope > details")).toHaveLength(6);

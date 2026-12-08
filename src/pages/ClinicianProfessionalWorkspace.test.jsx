@@ -36,7 +36,7 @@ const openTab = (name) => fireEvent.click(within(screen.getByRole("navigation", 
 
 test("six task summaries remain neutral about low performance and all task/type filters still reach the default eight-column table", async () => {
   await mount();
-  expect(screen.getByRole("heading", { name: "蒐秘密｜專業分析平台" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "蒐秘蜜｜專業分析平台" })).toBeInTheDocument();
   expect(screen.getAllByRole("heading", { level: 4 }).filter((h) => ["松鼠接橡實", "圖片記憶", "跳石橋", "動物聲音辨識", "衣物分類", "幫助迷路的綿羊奶奶"].includes(h.textContent))).toHaveLength(6);
   expect(screen.queryByText("高度關注")).not.toBeInTheDocument(); expect(screen.queryByText("正常追蹤")).not.toBeInTheDocument();
   openTab(/紀錄與比較/);

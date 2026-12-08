@@ -161,7 +161,7 @@ function AppContent() {
   useEffect(() => { captureClinicalApiSuggestion(location.search); }, [location.search]);
 
   useEffect(() => {
-    document.title = "蒐秘密";
+    document.title = "蒐秘蜜";
   }, []);
 
   const audioRef = useRef(null);

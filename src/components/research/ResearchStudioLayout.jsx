@@ -44,7 +44,7 @@ function LayoutContent({ tools, activeTool, children }) {
         {data.excludedCount > 0 && <p className="studio-excluded-note">已排除 {data.excludedCount} 筆非現行任務紀錄；原始資料保留。</p>}
         {data.notices.length > 0 && <ResearchNotice tone="warning"><details><summary>{data.notices.length} 項資料載入提示</summary>{data.notices.map((notice, index) => <p key={index}>{notice}</p>)}<button type="button" onClick={() => setDrawer("quality")}>檢查資料品質</button></details></ResearchNotice>}
         <div id="research-studio-content" tabIndex={-1} className="studio-content">{children}</div>
-        <footer className="studio-footer"><span>蒐秘密｜專業分析平台</span></footer>
+        <footer className="studio-footer"><span>蒐秘蜜｜專業分析平台</span></footer>
       </div>
     </div>
     {drawer === "navigation" && <ResearchDrawer title="研究導覽" onClose={closeDrawer}><ResearchSidebar tools={tools} activeTool={activeTool} onSelect={closeDrawer} onSecondary={secondary} mobile/></ResearchDrawer>}

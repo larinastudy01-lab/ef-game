@@ -3,7 +3,7 @@ import "../../styles/ProfessionalWorkspace.css";
 
 export const RESEARCH_LINKS = [["overview", "研究總覽"], ["statistics", "研究統計"], ["ai", "AI 行為分析"], ["adaptive", "自適應訓練分析"], ["longitudinal", "縱向追蹤"]];
 export function ProfessionalBrand({ collapsed = false }) {
-  return <div className="professional-brand"><img src={`${process.env.PUBLIC_URL}/logo192.webp`} alt="蒐秘密遊戲 Logo" width="40" height="40"/>{!collapsed && <div><strong>蒐秘密｜專業分析平台</strong><small>Clinical &amp; Research Workspace</small></div>}</div>;
+  return <div className="professional-brand"><img src={`${process.env.PUBLIC_URL}/logo192.webp`} alt="蒐秘蜜遊戲 Logo" width="40" height="40"/>{!collapsed && <div><strong>蒐秘蜜｜專業分析平台</strong><small>Clinical &amp; Research Workspace</small></div>}</div>;
 }
 export function ProfessionalClinicalLinks({ active = "", collapsed = false, onSelect }) {
   const navigate = useNavigate();

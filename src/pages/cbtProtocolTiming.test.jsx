@@ -134,17 +134,33 @@ function nextTrainingRound() {
   finishCountdown();
 }
 
-function finishAfterTwoTrainingTimeouts(showMilliseconds) {
+function finishAfterTwoTrainingTimeouts(showMilliseconds, completion = "skip") {
   advance(15000);
   nextTrainingRound();
   playSequence(showMilliseconds);
   advance(15000);
   nextTrainingRound();
   advance(550);
-  fireEvent.click(screen.getByRole("button", { name: "跳過動畫" }));
+  const ending = document.querySelector("video");
+  expect(ending).toHaveAttribute("src", "CBT_end.mp4");
+  expect(ending).toHaveAttribute("autoplay");
+  expect(ending).toHaveAttribute("playsinline");
+  expect(ending).toHaveAttribute("controls");
+  if (completion === "ended") fireEvent.ended(ending);
+  else fireEvent.click(screen.getByRole("button", { name: completion === "next" ? "下一步" : "跳過動畫" }));
   expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
   return saveUnifiedResult.mock.calls[0][0].rawResult;
 }
+
+test.each(["ended", "next"])("CBT ending %s opens the result and preserves completion with one save", (completion) => {
+  startTraining("beginner");
+  playSequence(1000);
+  const result = finishAfterTwoTrainingTimeouts(1000, completion);
+  expect(result.history).toHaveLength(2);
+  expect(screen.getByRole("main", { name: "訓練結果" })).toBeInTheDocument();
+  expect(JSON.parse(localStorage.getItem("ef_game_completed_training_levels"))).toContain("cbt-1");
+  expect(document.querySelector("video")).not.toBeInTheDocument();
+});
 
 test("assessment keeps all nine stone positions fixed and reaches at most seven steps", () => {
   startAssessment();

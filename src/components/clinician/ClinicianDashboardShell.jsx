@@ -12,7 +12,7 @@ export function ClinicianDashboardHeader({ clinicianName, onAddPatient, onRefres
   return (
     <header className="clinician-dashboard-header" style={headerStyle}>
       <div>
-        <h1 style={titleStyle}>蒐秘密｜專業分析平台</h1>
+        <h1 style={titleStyle}>蒐秘蜜｜專業分析平台</h1>
         <p style={subtitleStyle}>Clinical & Research Workspace｜個案工作區</p>
       </div>
       <div className="clinician-dashboard-header-actions" style={headerActionsStyle}>
