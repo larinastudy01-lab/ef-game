@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES } from "../config/taskDisplayNames";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import { queueGameResult, reportResultStorageFailure, reportResultStorageRecovered } from "./resultSync";
 import { isTemporaryGameTesting } from "../temporaryGameTesting/runtime";
@@ -50,7 +51,7 @@ export const GAME_META = {
   },
   ARI: {
     gameId: "ARI",
-    gameName: "蒼蠅注意任務",
+    gameName: TASK_DISPLAY_NAMES.ARI,
     abilityType: "attention",
     abilityLabel: "注意力 / 抑制控制",
   },

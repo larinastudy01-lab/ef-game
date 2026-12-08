@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES } from "../config/taskDisplayNames";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import React, { useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -17,7 +18,7 @@ const TEST_GAMES = [
   {
     gameId: "ARI",
     level: 1,
-    name: "貓狗合唱團",
+    name: TASK_DISPLAY_NAMES.ARI,
     childText: "聽聲音選相反動物",
     route: "/test-ari",
     icon: ariIcon,

@@ -6,6 +6,20 @@ const input = (code, raw) => ({ participantId: "participant-uuid", sessionId: "s
   rawTrials: [{ id: `${code}-trial`, trial_index: 1, source_trial_key: "source-1", raw_data: raw, raw_schema_version: "1.0.0" }],
   trials: [{ is_correct: true, reaction_time_ms: 999, valid_trial: false }] });
 
+test("ARI readable exports use the current name without changing historical names in raw exports", () => {
+  const source = input("ARI", { taskName: "蒼蠅派對任務", isCorrect: true });
+  source.taskSession.task_name = "蒼蠅派對任務";
+  const before = JSON.stringify(source);
+  const rawBefore = rowsToCsv(buildRawTrialRows([source]));
+  const exported = buildReadableResearchExport({ inputs: [source], taskRows: [{ task_code: "ARI", task_name: "蒼蠅派對任務" }] });
+  expect(exported.trials.rows[0].task_name).toBe("貓狗合唱團");
+  expect(exported.files["場次摘要.csv"]).toContain("貓狗合唱團");
+  expect(exported.files["逐題作答資料.csv"]).not.toContain("蒼蠅派對任務");
+  expect(rowsToCsv(buildRawTrialRows([source]))).toBe(rawBefore);
+  expect(rawBefore).toContain("蒼蠅派對任務");
+  expect(JSON.stringify(source)).toBe(before);
+});
+
 test.each([
   ["CBT", { targetSequence: [2, 1], userSequence: [1, 2] }, [2, 1], [1, 2]],
   ["PM", { correctIds: ["p1"], selectedIds: [], responseStatus: "timeout" }, ["p1"], []],

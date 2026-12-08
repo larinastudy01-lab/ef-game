@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES } from "../config/taskDisplayNames";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import React, { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -51,10 +52,10 @@ const GAME_CONFIG = {
     storageKey: "srtTrainingResult",
   },
   ARI: {
-    name: "貓狗合唱團",
+    name: TASK_DISPLAY_NAMES.ARI,
     character: "貓咪與狗狗",
     ability: "inhibition",
-    description: "找到搗亂蒼蠅，幫派對順利開始。",
+    description: "聽聲音，選出相反的動物。",
     route: "/training-ari",
     storageKey: "ariTrainingResult",
   },

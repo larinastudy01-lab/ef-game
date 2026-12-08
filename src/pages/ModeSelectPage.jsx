@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES } from "../config/taskDisplayNames";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import React, { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -100,7 +101,7 @@ const TRAINING_GAME_TITLES = [
   "幫小飛鼠弟弟接住掉落的橡實",
   "找出兔子妹妹遺失的物品",
   "記住跳石橋的密碼幫助鹿先生",
-  "貓狗合唱團",
+  TASK_DISPLAY_NAMES.ARI,
   "幫孔雀小姐的服飾店分類混亂的衣物",
   "引導迷路的綿羊奶奶回家",
 ];

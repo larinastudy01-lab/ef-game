@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES } from "../config/taskDisplayNames";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -27,7 +28,7 @@ const GAME_LABELS = {
   SRT: { name: "橡實反應任務", ability: "抑制控制", story: "幫小松鼠接住橡實" },
   PM: { name: "湖邊圖片記憶", ability: "工作記憶", story: "幫兔子妹妹找回物品" },
   CBT: { name: "石頭小橋記憶", ability: "工作記憶", story: "幫鹿先生通過石頭橋" },
-  ARI: { name: "蒼蠅派對任務", ability: "抑制控制", story: "幫狐狸夫婦趕走蒼蠅" },
+  ARI: { name: TASK_DISPLAY_NAMES.ARI, ability: "抑制控制", story: "聽聲音，選出相反的動物" },
   DCCS: { name: "孔雀服飾分類", ability: "認知彈性", story: "幫孔雀小姐整理服飾店" },
   LB: { name: "幫助迷路的綿羊奶奶", ability: "認知彈性", story: "幫綿羊奶奶照順序找到路" },
   DEFAULT: { name: "森林訓練任務", ability: "綜合能力", story: "波波與皮皮完成森林任務" },

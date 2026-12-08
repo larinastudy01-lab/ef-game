@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES } from "../config/taskDisplayNames";
 import { gameLocalStorage as localStorage, getGameTestingVersion } from "../temporaryGameTesting/runtime";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -533,7 +534,7 @@ export default function TestPage_ARI() {
     const result = testAttempt.complete({
       protocol: ARI_ASSESSMENT_CONFIG,
       promptCount: 0, promptEvents: [], replayCount: 0, replayEvents: [],
-      taskName: "貓狗合唱團",
+      taskName: TASK_DISPLAY_NAMES.ARI,
       taskCode: "ARI",
       taskVersion: TASK_VERSION,
       scoringVersion: ariScoring.scoringVersion || SCORING_VERSION,
@@ -651,7 +652,7 @@ export default function TestPage_ARI() {
         <AriPageStyles />
         <main className="ari-center-shell ari-start-shell">
           <section className="ari-soft-panel ari-start-panel game-start-card-artwork ari-opening-card-artwork" aria-label="開始畫面">
-            <div className="ari-game-title">貓狗合唱團</div>
+            <div className="ari-game-title">{TASK_DISPLAY_NAMES.ARI}</div>
             <div className="ari-start-content">
               <div className="ari-dialog-bubble ari-opening-bubble">仔細聽聲音，選出相反的動物。</div>
               <div className="ari-round-icon ari-start-avatar"><img src={asset.startAvatar} alt="開始角色" draggable="false" /></div>

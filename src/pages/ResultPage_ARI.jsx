@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES } from "../config/taskDisplayNames";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import React, { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -1015,7 +1016,7 @@ export default function ResultPage_ARI() {
         <header className="ari-result-header">
           <p className="ari-mode-tag">{getResultModeText(result.mode)}</p>
           <h1 className="ari-result-main-title">
-            {isTraining ? "相反動物練習完成" : "貓狗合唱團完成"}
+            {`${TASK_DISPLAY_NAMES.ARI}${isTraining ? "練習完成" : "完成"}`}
           </h1>
           <p className="ari-mode-desc">
             {isTraining

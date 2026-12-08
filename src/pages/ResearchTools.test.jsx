@@ -41,14 +41,14 @@ test("five tools share a single main, dataset, theme, and current task catalog",
   expect(screen.getAllByRole("tab")).toHaveLength(5);
   expect(screen.getAllByRole("button", { name: "暗色模式" })).toHaveLength(1);
   const options = within(screen.getByRole("region", { name: "共用分析範圍" })).getByRole("combobox", { name: "任務" }).textContent;
-  expect(options).toContain("動物聲音辨識（ARI）"); expect(options).not.toMatch(/DPT|SSG|SSS|點探測/);
+  expect(options).toContain("貓狗合唱團（ARI）"); expect(options).not.toMatch(/DPT|SSG|SSS|點探測/);
   expect(screen.getByText(/已排除 3 筆非現行任務紀錄/)).toBeInTheDocument();
   await act(async () => fireEvent.click(screen.getByRole("button", { name: "暗色模式" })));
   await choose("任務", "ARI");
   for (const name of ["研究統計", "AI 行為分析", "自適應建議", "縱向追蹤", "研究總覽"]) await tab(name);
   expect(screen.getByRole("main")).toHaveAttribute("data-research-theme", "dark");
   expect(screen.getByRole("combobox", { name: "任務" })).toHaveValue("ARI");
-  expect(screen.getByRole("region", { name: "資料摘要" })).toHaveTextContent("動物聲音辨識（ARI）");
+  expect(screen.getByRole("region", { name: "資料摘要" })).toHaveTextContent("貓狗合唱團（ARI）");
   expect(container.textContent).not.toMatch(/DPT|SSG|SSS|點探測|removed-policy/);
   expect(getMyProfile).toHaveBeenCalledTimes(1); expect(getResearchFeatureInputsFromCloud).toHaveBeenCalledTimes(1);
   expect(loadRecommendationHistory).toHaveBeenCalledTimes(1); expect(getResearchExperimentHistory).toHaveBeenCalledTimes(1);

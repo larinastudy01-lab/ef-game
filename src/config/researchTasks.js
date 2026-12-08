@@ -1,8 +1,9 @@
+import { TASK_DISPLAY_NAMES } from "./taskDisplayNames";
 import { TASK_CODES, normalizeTaskCode } from "../analytics/trials/constants";
 
 export const RESEARCH_TASKS = TASK_CODES;
 export const RESEARCH_TASK_NAMES = Object.freeze({
-  CBT: "石頭記憶", PM: "圖片記憶", SRT: "反應抑制", ARI: "貓狗反向",
+  CBT: "石頭記憶", PM: "圖片記憶", SRT: "反應抑制", ARI: TASK_DISPLAY_NAMES.ARI,
   LB: "幫助迷路的綿羊奶奶", DCCS: "物品規則分類",
 });
 export const researchTaskLabel = (code) => RESEARCH_TASK_NAMES[code] ? `${RESEARCH_TASK_NAMES[code]}（${code}）` : "未提供現行任務";

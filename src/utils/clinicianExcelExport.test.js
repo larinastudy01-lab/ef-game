@@ -1,6 +1,19 @@
 import ExcelJS from "exceljs";
 import { createRecordWorkbook, flattenJson } from "./clinicianExcelExport";
 
+test.each(["test", "training"])("ARI %s XLSX uses the current readable name and preserves raw acquisition names", async (type) => {
+  const record = { id: "ari-history", gameKey: "ARI", gameName: "蒼蠅派對任務", type,
+    raw: { game_name: "蒼蠅派對任務", payload: { game: { gameId: "ARI", gameName: "蒼蠅派對任務" } } }, trials: [] };
+  const before = JSON.stringify(record);
+  const workbook = createRecordWorkbook({ patientName: "fixture", records: [record], formatDate: value => value });
+  const restored = new ExcelJS.Workbook();
+  await restored.xlsx.load(await workbook.xlsx.writeBuffer());
+  expect(restored.getWorksheet("紀錄摘要").getCell("D2").value).toBe("貓狗合唱團");
+  expect(restored.getWorksheet("紀錄摘要").getCell("E2").value).toBe("ARI");
+  expect(restored.getWorksheet("原始資料").getColumn(7).values.filter(value => value === "蒼蠅派對任務")).toHaveLength(2);
+  expect(JSON.stringify(record)).toBe(before);
+});
+
 test("JSON flattening preserves nested arrays, empty values and long strings", () => {
   const rows = flattenJson({ answers: [false, 0, null, {}, []], text: "字".repeat(33000) });
   expect(rows.slice(0, 5).map((row) => row[3])).toEqual([false, 0, "", "{}", "[]"]);

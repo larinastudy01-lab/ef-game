@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES } from "../config/taskDisplayNames";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import React, {
   useCallback,
@@ -54,7 +55,7 @@ const CATEGORY_OPTIONS = [
   { id: "SRT", label: "SRT" },
   { id: "PM", label: "PM" },
   { id: "CBT", label: "CBT" },
-  { id: "ARI", label: "ARI" },
+  { id: "ARI", label: TASK_DISPLAY_NAMES.ARI },
   { id: "DCCS", label: "DCCS" },
   { id: "LB", label: "幫助迷路的綿羊奶奶" },
 ];
@@ -204,7 +205,7 @@ const LEGACY_ACHIEVEMENTS = [
     id: "ari_opposite_master",
     name: "聲音反轉家",
     category: "ARI",
-    categoryLabel: "ARI 貓狗聲音抑制",
+    categoryLabel: `ARI ${TASK_DISPLAY_NAMES.ARI}`,
     description: "累積依照聲音正確選擇相反動物",
     thresholds: [10, 30, 80, 160, 320],
     unit: "題",
@@ -214,7 +215,7 @@ const LEGACY_ACHIEVEMENTS = [
     id: "ari_inhibition_master",
     name: "抑制小高手",
     category: "ARI",
-    categoryLabel: "ARI 貓狗聲音抑制",
+    categoryLabel: `ARI ${TASK_DISPLAY_NAMES.ARI}`,
     description: "完成零搶答、零同動物錯誤且正確率達 80% 的訓練",
     thresholds: [1, 3, 8, 15, 30],
     unit: "次",
@@ -1302,7 +1303,7 @@ const FLOATING_NAV_ITEMS = [
   { id: "SRT", label: "SRT 橡實注意力", shortLabel: "SRT", iconSrc: srtGameIcon },
   { id: "PM", label: "PM 圖片記憶", shortLabel: "PM", iconSrc: pmGameIcon },
   { id: "CBT", label: "CBT 石頭路記憶", shortLabel: "CBT", iconSrc: cbtGameIcon },
-  { id: "ARI", label: "ARI 貓狗聲音", shortLabel: "ARI", iconSrc: ariGameIcon },
+  { id: "ARI", label: `ARI ${TASK_DISPLAY_NAMES.ARI}`, shortLabel: "ARI", iconSrc: ariGameIcon },
   { id: "DCCS", label: "DCCS 衣物分類", shortLabel: "DCCS", iconSrc: dccsGameIcon },
   { id: "LB", label: "幫助迷路的綿羊奶奶", shortLabel: "LB", iconSrc: lbGameIcon },
   { id: "stickers", label: "一般貼紙", shortLabel: "貼紙", icon: "🎀" },

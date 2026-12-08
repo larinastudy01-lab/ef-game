@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES, getTaskDisplayName } from "../config/taskDisplayNames";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getMyPatients, getResultsByPatientFromCloud } from "../lib/database";
@@ -10,7 +11,7 @@ const GAME_NAMES = {
   SRT: "松鼠反應遊戲",
   PM: "圖片記憶遊戲",
   CBT: "路徑記憶遊戲",
-  ARI: "相反指令遊戲",
+  ARI: TASK_DISPLAY_NAMES.ARI,
   LB: "連結氣球遊戲",
   DCCS: "規則切換遊戲",
 };
@@ -27,7 +28,7 @@ const normalizeResult = (row) => {
   return {
     id: row?.id || payload?.resultId || `${gameId}-${finishedAt}`,
     gameId,
-    gameName: row?.game_name || payload?.game?.gameName || GAME_NAMES[gameId] || gameId,
+    gameName: getTaskDisplayName(gameId, row?.game_name || payload?.game?.gameName || GAME_NAMES[gameId] || gameId),
     mode: row?.mode || payload?.session?.mode || "test",
     completionStatus: getResultCompletionStatus(row),
     totalTrials: toNumber(row?.total_trials ?? payload?.summary?.totalTrials),

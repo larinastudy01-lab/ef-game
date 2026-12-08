@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES } from "../config/taskDisplayNames";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 /**
  * src/utils/TestFlowManager.js
@@ -37,7 +38,7 @@ const FALLBACK_TEST_FLOW_GAMES = [
   },
   {
     gameId: "ARI",
-    name: "蒼蠅注意任務",
+    name: TASK_DISPLAY_NAMES.ARI,
     ability: "抑制控制",
     route: "/test-ari",
     resultKeys: ["ariTestResult"],

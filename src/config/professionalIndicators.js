@@ -1,9 +1,10 @@
+import { TASK_DISPLAY_NAMES } from "./taskDisplayNames";
 // Presentation definitions only. Never used to change task scoring or progression.
 export const PROFESSIONAL_TASKS = {
   SRT: { name: "松鼠接橡實", construct: "持續注意與反應抑制相關行為", core: "命中率", limitation: "整體正確率不等同抑制能力；Go 與 No-Go 分開計算。" },
   PM: { name: "圖片記憶", construct: "視覺工作記憶", core: "各負荷表現", limitation: "不同負荷不可視為等價；最高答對負荷不是穩定記憶廣度或記憶年齡。" },
   CBT: { name: "跳石橋", construct: "視空間序列記憶", core: "最大正確廣度", limitation: "依既有正式連錯兩次停止規則；不同長度的整體正確率不可直接比較。" },
-  ARI: { name: "動物聲音辨識", construct: "聽覺規則選擇與反應控制", core: "依聲音條件正確率", limitation: "依 soundAnimal／stimulusAnimalLabels 呈現實際動物；cat／dog 僅是舊計分角色，缺少動物欄位時不推定刺激。" },
+  ARI: { name: TASK_DISPLAY_NAMES.ARI, construct: "聽覺規則選擇與反應控制", core: "依聲音條件正確率", limitation: "依 soundAnimal／stimulusAnimalLabels 呈現實際動物；cat／dog 僅是舊計分角色，缺少動物欄位時不推定刺激。" },
   DCCS: { name: "衣物分類", construct: "規則切換與認知彈性", core: "各規則階段正確率", limitation: "一般錯誤不等同固著；僅使用明確舊規則干擾標記。" },
   LB: { name: "幫助迷路的綿羊奶奶", construct: "順序操作與規則遵循", core: "各規則正確率", limitation: "規劃能力指標尚未驗證；未記錄計畫步數時不推算完成比例。" },
 };

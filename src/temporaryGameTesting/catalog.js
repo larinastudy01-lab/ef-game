@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES } from "../config/taskDisplayNames";
 import { SRT_DIFFICULTY_ORDER, SRT_TRAINING_SETTINGS } from "../utils/srtProtocol";
 import { PM_DIFFICULTY_ORDER, PM_TRAINING_CONFIG } from "../utils/pmProtocol";
 import { CBT_DIFFICULTY_ORDER, CBT_TRAINING_CONFIG } from "../utils/cbtProtocol";
@@ -30,7 +31,7 @@ export const GAME_TESTING_CATALOG = [
   { id: "CBT", name: "石頭記憶", description: "觀察並重現石頭路線", slug: "cbt",
     versions: assessmentVersions(CBT_ASSESSMENT_VERSIONS),
     levels: protocolLevels(CBT_DIFFICULTY_ORDER, CBT_TRAINING_CONFIG) },
-  { id: "ARI", name: "貓狗反向", description: "聽聲音，選出相反的動物", slug: "ari",
+  { id: "ARI", name: TASK_DISPLAY_NAMES.ARI, description: "聽聲音，選出相反的動物", slug: "ari",
     versions: assessmentVersions(ARI_ASSESSMENT_VERSIONS),
     levels: protocolLevels(ARI_DIFFICULTY_ORDER, ARI_TRAINING_CONFIG) },
   { id: "LB", name: "幫助迷路的綿羊奶奶", description: "順序、顏色交替與規則切換", slug: "linking-balloons",

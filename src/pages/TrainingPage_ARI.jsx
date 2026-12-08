@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES } from "../config/taskDisplayNames";
 import { useResultAcquisitionIdentity } from "../utils/useResultAcquisitionIdentity";
 import { ARI_PROTOCOL_VERSION, ARI_TRAINING_CONFIG, normalizeAriDifficulty } from "../utils/ariProtocol";
 import { useTrainingAchievementAssignment } from "../utils/useTrainingAchievementAssignment";
@@ -758,7 +759,7 @@ export default function TrainingPage_ARI() {
       consecutiveErrorHintCount: promptEventsRef.current.filter((event) => event.reason === "consecutive_errors").length,
       replayEvents: [...replayEventsRef.current], replayCount: replayEventsRef.current.length,
       technicalEvents: [...technicalEventsRef.current],
-      taskName: "貓狗合唱團",
+      taskName: TASK_DISPLAY_NAMES.ARI,
       taskCode: "ARI",
       taskVersion: TASK_VERSION,
       taskRule: "catSoundSelectDog_dogSoundSelectCat",
@@ -909,7 +910,7 @@ export default function TrainingPage_ARI() {
         <AriPageStyles />
         <main className="ari-center-shell ari-start-shell">
           <section className="ari-soft-panel ari-start-panel game-start-card-artwork ari-opening-card-artwork" aria-label="開始畫面">
-            <div className="ari-game-title">貓狗合唱團</div>
+            <div className="ari-game-title">{TASK_DISPLAY_NAMES.ARI}</div>
             <div className="ari-start-content">
               <div className="ari-dialog-bubble ari-opening-bubble">仔細聽聲音，選出相反的動物。</div>
               <div className="ari-round-icon ari-start-avatar"><img src={asset.startAvatar} alt="開始角色" draggable="false" /></div>

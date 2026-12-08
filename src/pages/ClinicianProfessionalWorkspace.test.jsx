@@ -9,7 +9,7 @@ jest.mock("../lib/supabaseClient", () => ({ supabase: { auth: { getSession: jest
 let owner, authCallback, saveNote;
 const patientRows = [{ id: "p1", nickname: "個案甲" }, { id: "p2", nickname: "個案乙" }];
 const gameRows = ["SRT", "PM", "CBT", "ARI", "DCCS", "LB"].map((game_id, index) => ({
-  id: `r${index}`, patient_id: "p1", game_id, mode: "test", difficulty: "normal", created_at: "2026-11-01",
+  id: `r${index}`, patient_id: "p1", game_id, game_name: game_id === "ARI" ? "蒼蠅派對任務" : undefined, mode: "test", difficulty: "normal", created_at: "2026-11-01",
   payload: { session: { status: "completed", mode: "test", difficulty: "normal" }, rawResult: { protocolVersion: "fixture-v1" },
     trials: [{ isCorrect: false, reactionTime: 500, targetType: "normal", action: "miss", memorySpan: 3 }] },
 }));
@@ -37,10 +37,13 @@ const openTab = (name) => fireEvent.click(within(screen.getByRole("navigation", 
 test("six task summaries remain neutral about low performance and all task/type filters still reach the default eight-column table", async () => {
   await mount();
   expect(screen.getByRole("heading", { name: "蒐秘蜜｜專業分析平台" })).toBeInTheDocument();
-  expect(screen.getAllByRole("heading", { level: 4 }).filter((h) => ["松鼠接橡實", "圖片記憶", "跳石橋", "動物聲音辨識", "衣物分類", "幫助迷路的綿羊奶奶"].includes(h.textContent))).toHaveLength(6);
+  expect(screen.getAllByRole("heading", { level: 4 }).filter((h) => ["松鼠接橡實", "圖片記憶", "跳石橋", "貓狗合唱團", "衣物分類", "幫助迷路的綿羊奶奶"].includes(h.textContent))).toHaveLength(6);
   expect(screen.queryByText("高度關注")).not.toBeInTheDocument(); expect(screen.queryByText("正常追蹤")).not.toBeInTheDocument();
   openTab(/紀錄與比較/);
   const table = screen.getByRole("table"); expect(within(table).getAllByRole("columnheader")).toHaveLength(8);
+  expect(within(table).getByText("貓狗合唱團")).toBeVisible();
+  expect(within(table).queryByText("蒼蠅派對任務")).not.toBeInTheDocument();
+  expect(gameRows.find(row => row.game_id === "ARI").game_name).toBe("蒼蠅派對任務");
   expect(within(table).getAllByRole("row")).toHaveLength(7);
   fireEvent.click(screen.getByRole("button", { name: /全選篩選結果/ }));
   expect(within(table).getAllByRole("checkbox").every((item) => item.checked)).toBe(true);

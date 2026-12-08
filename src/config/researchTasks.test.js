@@ -6,7 +6,7 @@ test("research accepts only the six current tasks and never relabels retired pro
   const result = prepareResearchInputs(records);
   expect(result.excludedCount).toBe(4);
   expect(result.inputs.map((item) => item.taskSession.task_code)).toEqual(RESEARCH_TASKS);
-  expect(result.inputs.find((item) => item.taskSession.task_code === "ARI").taskSession.task_name).toBe("貓狗反向");
+  expect(result.inputs.find((item) => item.taskSession.task_code === "ARI").taskSession.task_name).toBe("貓狗合唱團");
   expect(result.inputs[0].rawTrials[0]).toBe(raw);
   expect(records[0].taskSession.task_name).toBeUndefined();
   expect(RESEARCH_TASK_NAMES.ARI).not.toMatch(/點探測|Sound.Symbol/i);

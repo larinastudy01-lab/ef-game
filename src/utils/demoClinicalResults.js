@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES } from "../config/taskDisplayNames";
 import { gameLocalStorage as localStorage } from "../temporaryGameTesting/runtime";
 const ALL_RESULTS_KEY = "efGameResults";
 const MAX_LOCAL_RESULTS = 200;
@@ -20,7 +21,7 @@ const GAME_META = {
     difficulties: ["easy1", "easy2", "normal1", "normal2", "hard1"],
   },
   ARI: {
-    gameName: "動物聲音辨識",
+    gameName: TASK_DISPLAY_NAMES.ARI,
     abilityLabel: "選擇性注意 / 抑制控制",
     difficulties: ["easy", "normal", "hard"],
   },

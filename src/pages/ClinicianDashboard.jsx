@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES, getTaskDisplayName } from "../config/taskDisplayNames";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import { getVerifiedUser, getVerifiedProfile } from "../lib/accessVerification";
 import { largestComparableCount, ObservationResults } from "../components/professional/ObservationResults";
@@ -48,7 +49,7 @@ const GAME_NAME_MAP = {
   SRT: "松鼠接橡實",
   PM: "圖片記憶",
   CBT: "跳石橋",
-  ARI: "動物聲音辨識",
+  ARI: TASK_DISPLAY_NAMES.ARI,
   DCCS: "衣物分類",
   LB: "幫助迷路的綿羊奶奶",
 };
@@ -288,6 +289,7 @@ function normalizeRecordFilterGameKey(value, record = {}) {
     "圖片記憶": "PM",
     "跳石橋": "CBT",
     "動物聲音辨識": "ARI",
+    [TASK_DISPLAY_NAMES.ARI]: "ARI",
     "衣物分類": "DCCS",
     "綿羊回家": "LB",
     "數字門牌": "LB",
@@ -1180,7 +1182,7 @@ function ClinicianDashboard() {
       patientId: firstDefined(item.patient_id, item.patientId, item.child_id, item.childId, item.payload?.child?.childId, item.payload?.child?.id, item.config?.patientId, item.config?.patient_id, ""),
       type,
       gameKey,
-      gameName: (item.game_name || item.gameName || item.payload?.game?.gameName || GAME_NAME_MAP[gameKey] || gameKey || "未分類")
+      gameName: getTaskDisplayName(gameKey, item.game_name || item.gameName || item.payload?.game?.gameName || GAME_NAME_MAP[gameKey] || gameKey || "未分類")
         + (isCompletedResult(item) ? "" : "（未完成）"),
       completionStatus: getResultCompletionStatus(item),
       ability: item.ability || item.training_ability || item.trainingAbility || ABILITY_BY_GAME[gameKey] || "未分類能力",

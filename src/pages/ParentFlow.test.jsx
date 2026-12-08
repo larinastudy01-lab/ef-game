@@ -121,6 +121,25 @@ test("a cloud outage shows this child's local records with an explicit notice", 
   expect(getResultsByChild).toHaveBeenCalledWith("synthetic-child-a");
 });
 
+test.each(["test", "training"])("historical ARI %s names display by code without changing cloud or local records", async (mode) => {
+  const cloud = { ...result("ari-cloud", mode, 80), game_id: "ARI", game_name: "蒼蠅派對任務" };
+  const local = { resultId: "ari-local", game: { gameId: "ARI", gameName: "蒼蠅派對任務" }, session: { mode, status: "completed" } };
+  getResultsByPatientFromCloud.mockResolvedValue([cloud]);
+  getResultsByChild.mockReturnValue([local]);
+  const before = JSON.stringify([cloud, local]);
+  openResults();
+  await screen.findByLabelText("孩子");
+  fireEvent.click(screen.getByRole("button", { name: mode === "test" ? "測驗" : "訓練" }));
+  expect(await screen.findByRole("heading", { name: "貓狗合唱團" })).toBeVisible();
+  expect(screen.queryByText("蒼蠅派對任務")).not.toBeInTheDocument();
+  // Select the next child with no cloud results to exercise the local fallback too.
+  getResultsByPatientFromCloud.mockResolvedValue([]);
+  fireEvent.change(screen.getByLabelText("孩子"), { target: { value: "synthetic-child-b" } });
+  await waitFor(() => expect(getResultsByChild).toHaveBeenCalledWith("synthetic-child-b"));
+  expect(await screen.findByRole("heading", { name: "貓狗合唱團" })).toBeVisible();
+  expect(JSON.stringify([cloud, local])).toBe(before);
+});
+
 test("an older child request cannot replace the newly selected child's records", async () => {
   let finishFirst;
   getResultsByPatientFromCloud.mockImplementation(id => id === "synthetic-child-a"

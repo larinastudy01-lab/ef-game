@@ -1,3 +1,4 @@
+import { TASK_DISPLAY_NAMES } from "../config/taskDisplayNames";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
 import React, { useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -30,7 +31,7 @@ const GAME_LABELS = {
   SRT: { name: "SRT 橡實反應任務", ability: "抑制控制" },
   PM: { name: "PM 圖片記憶任務", ability: "工作記憶" },
   CBT: { name: "CBT 石頭路徑記憶", ability: "工作記憶" },
-  ARI: { name: "ARI 蒼蠅干擾任務", ability: "抑制控制" },
+  ARI: { name: `ARI ${TASK_DISPLAY_NAMES.ARI}`, ability: "抑制控制" },
   DCCS: { name: "DCCS 規則分類任務", ability: "認知彈性" },
   LB: { name: "幫助迷路的綿羊奶奶", ability: "認知彈性" },
   DEFAULT: { name: "森林認知任務", ability: "綜合能力" },
