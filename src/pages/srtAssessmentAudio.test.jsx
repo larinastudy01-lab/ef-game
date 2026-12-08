@@ -1,3 +1,4 @@
+import "../testSupport/srtPresentationFixture";
 import React from "react";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
@@ -82,7 +83,7 @@ test("rules finish before timing starts; responses use training click feedback w
   expect(audios.every((audio) => audio.pause.mock.calls.length === 1)).toBe(true);
   await advance(3020);
   fireEvent.click(screen.getByRole("button", { name: "好葡萄" }));
-  expect(screen.queryByTestId("srt-stimulus")).not.toBeInTheDocument();
+  expect(screen.getByTestId("srt-stimulus")).toBeInTheDocument(); // Full presentation despite an early response.
   expect(document.querySelector(".srt-neutral-touch-ripple")).toBeInTheDocument();
   expect(clickAudios).toHaveLength(1);
   expect(clickAudios[0].play).toHaveBeenCalledTimes(1);

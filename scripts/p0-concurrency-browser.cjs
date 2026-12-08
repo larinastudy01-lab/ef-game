@@ -94,7 +94,9 @@ async function bundle() {
     resolve: { extensions: ['.js', '.jsx', '.json'] },
     output: { path: path.join(work, 'bundle'), filename: 'audit.js' },
     module: { rules: [{ test: /\.[jt]sx?$/, exclude: /node_modules/, use: { loader: require.resolve('babel-loader'), options: { babelrc: false, configFile: false,
-      presets: [['@babel/preset-env', { targets: { chrome: '119' } }], ['@babel/preset-react', { runtime: 'automatic' }]] } } }, { test: /\.(webp|png|mp4|mp3|ttf)$/, type: 'asset/resource' }] },
+      presets: [['@babel/preset-env', { targets: { chrome: '119' } }], ['@babel/preset-react', { runtime: 'automatic' }]] } } },
+      { test: /\.css$/, use: [require.resolve('style-loader'), require.resolve('css-loader')] },
+      { test: /\.(webp|png|mp4|mp3|ttf)$/, type: 'asset/resource' }] },
     plugins: [new webpack.DefinePlugin({ 'process.env': JSON.stringify({ NODE_ENV: 'development', REACT_APP_SUPABASE_URL: origin,
       REACT_APP_SUPABASE_ANON_KEY: sign(c, { role: 'anon' }) }) })] };
   if(process.env.EF_P0_BASELINE_REF)conf.module.rules.unshift({test:/\.[jt]sx?$/,include:path.join(root,'src'),enforce:'pre',use:path.join(__dirname,'p0-integrity-baseline-loader.cjs')});

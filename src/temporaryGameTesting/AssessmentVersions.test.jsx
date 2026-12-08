@@ -1,3 +1,4 @@
+import "../testSupport/srtPresentationFixture";
 import React from "react";
 jest.mock("../utils/ariAudioRuntime", () => jest.requireActual("../testUtils/mockAriAudioRuntime"));
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";

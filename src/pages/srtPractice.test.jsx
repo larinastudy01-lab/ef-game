@@ -1,3 +1,4 @@
+import "../testSupport/srtPresentationFixture";
 import React from "react";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";

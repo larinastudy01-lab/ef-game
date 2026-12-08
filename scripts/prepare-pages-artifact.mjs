@@ -10,9 +10,15 @@ try { await access(artifact); throw Error('Refusing to overwrite an existing Pag
 const script=html.match(/<script[^>]+src="([^"]+main.[^"]+.js)"/)?.[1];
 if(!script || !script.startsWith('/ef-game/site/')) throw Error('Main bundle not found');
 const bundle=await readFile(path.join(build,script.slice('/ef-game/site/'.length)));
-await writeFile(path.join(build,'version.json'),JSON.stringify({commit,base:'/ef-game/site',main:script,mainSha256:createHash('sha256').update(bundle).digest('hex')},null,2)+'\n');
+const {version:appVersion}=JSON.parse(await readFile(path.join(root,'package.json'),'utf8'));
+const reportName='EF_FOREST_COMPLETE_RESEARCH_AND_TECHNICAL_REPORT.md';
+const report=await readFile(path.join(root,'docs',reportName));
+const documentation={path:`/ef-game/site/docs/${reportName}`,sha256:createHash('sha256').update(report).digest('hex')};
+await writeFile(path.join(build,'version.json'),JSON.stringify({commit,appVersion,base:'/ef-game/site',main:script,mainSha256:createHash('sha256').update(bundle).digest('hex'),documentation},null,2)+'\n');
 await mkdir(path.join(artifact,'site'),{recursive:true});
 await cp(build,path.join(artifact,'site'),{recursive:true});
+await mkdir(path.join(artifact,'site','docs'),{recursive:true});
+await writeFile(path.join(artifact,'site','docs',reportName),report);
 await cp(path.join(root,'index.html'),path.join(artifact,'index.html'));
 // GitHub Pages returns root 404.html for all deep links. Keep /site routes in
 // the SPA; move historical root deep links to the canonical basename first.

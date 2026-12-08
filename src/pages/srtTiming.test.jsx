@@ -1,3 +1,4 @@
+import "../testSupport/srtPresentationFixture";
 import React from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
@@ -81,19 +82,20 @@ test.each(["01", "02"].flatMap((version) => ["ended", "跳過動畫", "下一步
   expect(screen.getByTestId("srt-game-area")).toBeInTheDocument();
 });
 
-test.each([0, 0.25, 0.99])("assessment presents only the two requested stimuli at 3:1, with 500ms windows (random %s)", (random) => {
+test.each([0, 0.25, 0.99])("assessment presents only the two requested stimuli at 3:1, with 1200ms windows (random %s)", (random) => {
   Math.random.mockReturnValue(random);
   startTest();
-  const interval = random < 0.5 ? 1000 : 3000;
+  const interval = random < 0.5 ? 2000 : 3000;
   const stimulusTypes = [];
   for (let index = 0; index < 12; index += 1) {
-    advance(index === 0 ? interval + 20 : interval - 500 + 20);
+    for (let wait = 0; !acorn() && wait < 400; wait++) advance(10);
+    advance(20); // Commit and onset frame.
     const stimulus = acorn();
     expect(stimulus).toBeInTheDocument();
     stimulusTypes.push(stimulus.getAttribute("alt"));
     expect(stimulus.getAttribute("src")).toBe(stimulus.getAttribute("alt") === "壞葡萄" ? "Grape_bad.webp" : "Grape_good.webp");
     // Never advance the next onset just because the response window expires.
-    advance(500);
+    advance(1200);
     expect(acorn()).toBeNull();
   }
   expect(stimulusTypes.filter((type) => type === "好葡萄")).toHaveLength(9);
@@ -103,29 +105,25 @@ test.each([0, 0.25, 0.99])("assessment presents only the two requested stimuli a
   }
   const records = useTestAttempt().checkpoint.mock.calls.at(-1)[0].trials;
   expect(records).toHaveLength(12);
-  expect(records.every((record) => record.visibleTimeMs === 500)).toBe(true);
+  expect(records.every((record) => record.visibleTimeMs === 1200 && record.trialValidity === "valid")).toBe(true);
+  expect(records.slice(1).every(record => record.stimulusIntervalMs >= interval && record.stimulusIntervalMs <= interval + 16)).toBe(true);
   expect(records.filter((record) => record.targetType === "normal").every((record) => record.action === "miss")).toBe(true);
   expect(records.filter((record) => record.targetType === "rotten").every((record) => record.action === "correctAvoid")).toBe(true);
 });
 
-test.each([0, 0.99])("assessment random %s keeps 500ms stimuli and finishes at exactly eight minutes", (random) => {
+test.each([0, 0.99])("assessment random %s keeps 1200ms stimuli and finishes at exactly eight minutes", (random) => {
   Math.random.mockReturnValue(random);
-  let onset = null;
-  const requestFrame = window.requestAnimationFrame;
-  jest.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => requestFrame((time) => {
-    onset = performance.now();
-    callback(time);
-  }));
   startTest();
   const startedAt = performance.now();
-  advance((random < 0.5 ? 1000 : 3000) + 20);
+  advance((random < 0.5 ? 2000 : 3000) + 20);
+  const onset = useTestAttempt().checkpoint.mock.calls.at(-1)[0].trials[0].stimulusOnsetMs;
   expect(onset).not.toBeNull();
-  advance(499 - (performance.now() - onset));
+  advance(1199 - (performance.now() - onset));
   expect(acorn()).toBeInTheDocument();
   advance(1);
   expect(acorn()).toBeNull();
   expect(useTestAttempt().checkpoint.mock.calls.at(-1)[0].trials[0]).toMatchObject({
-    visibleTimeMs: 500, action: "miss", targetType: "normal", timeout: true,
+    visibleTimeMs: 1200, action: "miss", targetType: "normal", timeout: true,
   });
   advance(480000 - (performance.now() - startedAt) - 1);
   expect(saveUnifiedResult).not.toHaveBeenCalled();
@@ -134,11 +132,11 @@ test.each([0, 0.99])("assessment random %s keeps 500ms stimuli and finishes at e
   expect(saveUnifiedResult.mock.calls[0][0].rawResult).toMatchObject({
     durationMs: 480000,
     plannedDurationMs: 480000,
-    maxTrials: 481,
+    maxTrials: 241,
     completionReason: "time_up",
     protocol: {
-      version: "2.2.0", testVersion: "01", stimulusSetId: "test01", stimulusName: "葡萄",
-      visibleTimeMs: 500, stimulusIntervalsMs: [1000, 3000],
+      version: "3.0.0-pilot.1", testVersion: "01", stimulusSetId: "test01", stimulusName: "葡萄",
+      visibleTimeMs: 1200, responseWindowMs: 1200, stimulusIntervalsMs: [2000, 3000],
       normalRate: 0.75, rottenRate: 0.25, targetToNonTargetRatio: [3, 1],
     },
   });
@@ -219,7 +217,7 @@ test.each([[0.01, 1000], [0.25, 1500], [0.45, 2000], [0.65, 2500]])(
   }
 );
 
-test.each(["01", "02"].flatMap((version) => [[version, 0, 1000], [version, 0.99, 3000]]))("assessment %s random %s uses %sms onsets, independent of hit time", (version, random, interval) => {
+test.each(["01", "02"].flatMap((version) => [[version, 0, 2000], [version, 0.99, 3000]]))("assessment %s random %s uses %sms onsets, independent of hit time", (version, random, interval) => {
   Math.random.mockReturnValue(random);
   if (version === "02") localStorage.setItem("srtTestLastVersion_child-srt", "01");
   startTest();
@@ -236,9 +234,11 @@ test.each(["01", "02"].flatMap((version) => [[version, 0, 1000], [version, 0.99,
     trials: [expect.objectContaining({ action: "hit", itemSizePx: 177, falseClickCount: 0 })],
     behaviorRecords: [],
   });
-  advance(interval - 240);
+  expect(acorn()).toBeInTheDocument(); // Presentation lasts the full window after a hit.
+  advance(1000);
   expect(acorn()).toBeNull();
-  advance(80);
+  for (let wait = 0; !acorn() && wait < 400; wait++) advance(10);
+  advance(20);
   expect(acorn()).not.toBeNull();
   fireEvent.click(acorn());
   const secondTrial = useTestAttempt().checkpoint.mock.calls.at(-1)[0].trials[1];
@@ -254,6 +254,69 @@ test("assessment records clicks during the empty gap", () => {
   }));
 });
 
+test("initial local checkpoint time cannot extend the eight-minute deadline", () => {
+  useTestAttempt().checkpoint.mockImplementationOnce(() => jest.advanceTimersByTime(50));
+  startTest(); advance(479949);
+  expect(saveUnifiedResult).not.toHaveBeenCalled();
+  advance(1);
+  expect(saveUnifiedResult.mock.calls[0][0].rawResult.durationMs).toBe(480000);
+});
+
+test.each(["01", "02"])("formal %s uses actual onset RT, locks duplicate answers and closes at 1200ms", version => {
+  if (version === "02") localStorage.setItem("srtTestLastVersion_child-srt", "01");
+  startTest(); advance(3020);
+  const pending = useTestAttempt().checkpoint.mock.calls.at(-1)[0].trials[0];
+  expect(pending).toMatchObject({ trialValidity: "pending_window", stimulusOffsetMs: null, isCorrect: null, completed: false });
+  advance(1199 - (performance.now() - pending.stimulusOnsetMs));
+  const target = screen.getByTestId("srt-target");
+  fireEvent.click(target); fireEvent.click(target);
+  const response = useTestAttempt().checkpoint.mock.calls.at(-1)[0].trials;
+  expect(response).toHaveLength(1);
+  expect(useTestAttempt().checkpoint.mock.calls.at(-1)[0].behaviorRecords).toHaveLength(1);
+  expect(response[0]).toMatchObject({ action: "hit", reactionTime: 1199, stimulusId: pending.stimulusId });
+  expect(acorn()).toBeVisible();
+  advance(1); expect(acorn()).toBeNull();
+  const final = useTestAttempt().checkpoint.mock.calls.at(-1)[0].trials[0];
+  expect(final.stimulusOffsetMs - final.stimulusOnsetMs).toBe(1200);
+  expect(final).toMatchObject({ trialValidity: "valid", completed: true });
+  fireEvent.click(target); // Detached previous-Trial event cannot answer the next Trial.
+  advance(1820);
+  expect(useTestAttempt().checkpoint.mock.calls.at(-1)[0].trials[1]).toMatchObject({ action: "pending", isCorrect: null });
+});
+
+test.each(["hidden", "render", "frame-gap"])("formal technical %s retains acquisition without an omission or completion score", failure => {
+  startTest();
+  if (failure === "render") jest.spyOn(HTMLImageElement.prototype, "complete", "get").mockReturnValue(false);
+  advance(3020);
+  if (failure === "hidden") {
+    jest.spyOn(document, "hidden", "get").mockReturnValue(true);
+    fireEvent(document, new Event("visibilitychange"));
+  }
+  if (failure === "frame-gap") {
+    jest.spyOn(performance, "now").mockReturnValue(performance.now() + 500);
+    advance(20);
+  }
+  const raw = saveUnifiedResult.mock.calls[0][0].rawResult;
+  expect(raw.status).toBe("interrupted");
+  expect(raw.completed).toBe(false); expect(raw.score).toBeNull();
+  expect(raw.completionReason).toMatch(/^technical_/);
+  expect(raw.trials).toHaveLength(1);
+  expect(raw.trials[0]).toMatchObject({ action: "technicalInvalid", isCorrect: null, timeout: false, missed: false, invalidResponse: true, completed: false });
+  expect(raw.errorCount).toBe(0); expect(raw.scoring.summary.totalTrials).not.toBeGreaterThan(0);
+});
+
+test("a gesture begun on the previous stimulus cannot answer the next stimulus", () => {
+  startTest(); advance(3020);
+  fireEvent.pointerDown(screen.getByTestId("srt-target"));
+  advance(3000);
+  const next = screen.getByTestId("srt-target");
+  expect(next).toHaveAttribute("data-trial-index", "2");
+  fireEvent.click(next, { detail: 1 });
+  expect(useTestAttempt().checkpoint.mock.calls.at(-1)[0].trials[1].action).toBe("pending");
+  fireEvent.pointerDown(next); fireEvent.click(next, { detail: 1 });
+  expect(useTestAttempt().checkpoint.mock.calls.at(-1)[0].trials[1].action).toBe("hit");
+});
+
 test("formal starts alternate 01 → 02 → 01 across visits, while training leaves the sequence alone", () => {
   const attempt = useTestAttempt();
   for (const [version, good, bad, name] of [
@@ -263,7 +326,7 @@ test("formal starts alternate 01 → 02 → 01 across visits, while training lea
   ]) {
     startTest();
     expect(localStorage.getItem("srtTestLastVersion_child-srt")).toBe(version);
-    expect(attempt.checkpoint).toHaveBeenLastCalledWith({ testVersion: version, stimulusSetId: `test${version}`, stimulusName: name });
+    expect(attempt.checkpoint).toHaveBeenLastCalledWith(expect.objectContaining({ testVersion: version, stimulusSetId: `test${version}`, stimulusName: name, protocolVersion: "3.0.0-pilot.1" }));
     for (let index = 0; index < 4; index += 1) {
       advance(3020);
       expect(acorn()).toHaveAttribute("src", index === 3 ? bad : good);

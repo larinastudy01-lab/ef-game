@@ -1,5 +1,6 @@
 import { gameLocalStorage as localStorage, getGameTestingVersion } from "../temporaryGameTesting/runtime";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import bgImg from "../asset/SRT/SRT_background.webp";
@@ -25,7 +26,8 @@ import useSrtClickSound from "../utils/useSrtClickSound";
 import { calculateSrtScore } from "../utils/srtScoring";
 import { saveUnifiedResult } from "../utils/resultManager";
 import { useTestAttempt } from "../utils/useTestAttempt";
-import { SRT_TEST_PROTOCOL_VERSION, SRT_TEST_INTERVALS, SRT_TEST_VISIBLE_TIME, SRT_TEST_TYPE_BLOCK, pickSrtInterval } from "../utils/srtProtocol";
+import { SRT_TEST_PROTOCOL_VERSION, SRT_TEST_INTERVALS, SRT_TEST_VISIBLE_TIME, SRT_TEST_RESPONSE_WINDOW, SRT_TEST_TYPE_BLOCK, pickSrtInterval } from "../utils/srtProtocol";
+import { prepareSrtAssessmentImages, srtResponseIsInWindow, getSrtPresentationValidity, SRT_FRAME_GAP_LIMIT_MS } from "../utils/srtAssessmentPresentation";
 import { SRT_ASSESSMENT_INTRO_CUES } from "../config/srtAudioConfig";
 import { getSrtAssessmentVersion, SRT_ASSESSMENT_VERSIONS } from "../config/srtAssessmentConfig";
 import { getNextSrtTestVersion, markSrtTestVersionUsed } from "../utils/srtAssessmentVersion";
@@ -61,6 +63,7 @@ export default function TestPage_SRT() {
   const [idleFlashId, setIdleFlashId] = useState(null);
   const [finalResult, setFinalResult] = useState(null);
   const [assessmentAudioError, setAssessmentAudioError] = useState(false);
+  const [assessmentImageError, setAssessmentImageError] = useState(false);
   const [assessmentIntroCue, setAssessmentIntroCue] = useState(null);
 
   const phaseRef = useRef("start");
@@ -95,6 +98,10 @@ export default function TestPage_SRT() {
   const spawnAnimationFrameRef = useRef(null);
   const assessmentAudioRef = useRef(null);
   const tutorialVideoRef = useRef(null);
+  const stimulusNodeRef = useRef(null);
+  const testDeadlineRef = useRef(null);
+  const frameMonitorRef = useRef(null);
+  const pointerTrialRef = useRef(null);
 
   useEffect(() => {
     const video = tutorialVideoRef.current;
@@ -115,6 +122,8 @@ export default function TestPage_SRT() {
     if (idleCheckRef.current) clearInterval(idleCheckRef.current);
     if (idleFlashTimeoutRef.current) clearTimeout(idleFlashTimeoutRef.current);
     if (spawnAnimationFrameRef.current) cancelAnimationFrame(spawnAnimationFrameRef.current);
+    if (frameMonitorRef.current) cancelAnimationFrame(frameMonitorRef.current);
+    frameMonitorRef.current = null;
 
     itemTimeoutRef.current = null;
     nextTrialTimeoutRef.current = null;
@@ -158,6 +167,7 @@ export default function TestPage_SRT() {
     targetQueueRef.current = [];
     recentTargetTypesRef.current = [];
     finishingRef.current = false;
+    pointerTrialRef.current = null;
     testStartedAtRef.current = null;
     completionReasonRef.current = "time_up";
   };
@@ -171,16 +181,25 @@ export default function TestPage_SRT() {
 
   const addTrialRecord = (record) => {
     const targetItem = currentItemRef.current;
-    const nextRecords = [...trialRecordsRef.current, {
-      ...record,
+    const nextRecord = {
       testVersion: assessment.testVersion,
       stimulusSetId: assessment.stimulusSetId,
       stimulusOnsetMs: targetItem?.stimulusOnsetMs ?? null,
       stimulusIntervalMs: targetItem?.stimulusIntervalMs ?? null,
       nextStimulusIntervalMs: targetItem?.nextStimulusIntervalMs ?? null,
       visibleTimeMs: ITEM_VISIBLE_TIME,
+      protocolVersion: SRT_TEST_PROTOCOL_VERSION,
+      responseWindowMs: SRT_TEST_RESPONSE_WINDOW,
+      stimulusId: targetItem?.id ?? null,
+      stimulusOffsetMs: targetItem?.stimulusOffsetMs ?? null,
+      trialValidity: targetItem?.stimulusOffsetMs == null ? "pending_window" : "valid",
+      completed: targetItem?.stimulusOffsetMs != null,
+      ...record,
       itemSizePx: itemSize,
-    }];
+    };
+    const exists = trialRecordsRef.current.some(row => row.stimulusId === nextRecord.stimulusId);
+    const nextRecords = exists ? trialRecordsRef.current.map(row => row.stimulusId === nextRecord.stimulusId ? nextRecord : row)
+      : [...trialRecordsRef.current, nextRecord];
     trialRecordsRef.current = nextRecords;
     testAttempt.checkpoint({ trials: nextRecords, behaviorRecords: behaviorRecordsRef.current, promptEvents: promptEventsRef.current });
     setTrialRecords(nextRecords);
@@ -476,6 +495,12 @@ export default function TestPage_SRT() {
     }
 
     finishingRef.current = true;
+    if (currentItemRef.current) {
+      const validity = getSrtPresentationValidity(currentItemRef.current, performance.now(), SRT_TEST_RESPONSE_WINDOW);
+      if (completionReason === "time_up" && !validity) handleMissedTrial(currentItemRef.current);
+      else closePresentation(currentItemRef.current, completionReason === "time_up" ? (validity === "technical_frame_gap" ? validity : "truncated_at_deadline") : completionReason);
+      if (completionReason === "time_up" && validity === "technical_frame_gap") completionReason = "technical_frame_gap";
+    }
     completionReasonRef.current = completionReason;
     clearAllTimers();
     setItem(null);
@@ -487,28 +512,37 @@ export default function TestPage_SRT() {
     clearCurrentPrompt();
 
     const records = trialRecordsRef.current;
+    const validRecords = records.filter(record => record.trialValidity === "valid");
     const allRecords = [...records, ...behaviorRecordsRef.current];
-    const scoring = calculateSrtScore(allRecords, { mode: "test", promptCount: promptEventsRef.current.length });
-    const aiAnalysis = buildSrtAiResult(records, scoring);
+    const scoring = calculateSrtScore([...validRecords, ...behaviorRecordsRef.current], { mode: "test", promptCount: promptEventsRef.current.length });
+    const aiAnalysis = buildSrtAiResult(validRecords, scoring);
     const finishedAtMs = Date.now();
     const startedAtMs = testStartedAtRef.current || finishedAtMs;
     const durationMs = Math.max(0, finishedAtMs - startedAtMs);
     const startedAt = new Date(startedAtMs).toISOString();
     const finishedAt = new Date(finishedAtMs).toISOString();
 
-    const dataQuality = buildDataQuality(records, completionReason);
+    const dataQuality = buildDataQuality(validRecords, completionReason);
+    dataQuality.technicalInvalidTrialCount = records.length - validRecords.length;
+    if (dataQuality.technicalInvalidTrialCount) dataQuality.warnings.push("技術性無效試次未納入計分");
 
     const resultId = `SRT-${childProfile.childId}-${finishedAtMs}`;
     const resultPayload = testAttempt.complete({
       resultId,
       schemaVersion: "1.0.0",
       ...assessmentMetadata,
+      protocolVersion: SRT_TEST_PROTOCOL_VERSION,
       protocol: {
         version: SRT_TEST_PROTOCOL_VERSION,
         ...assessmentMetadata,
         intervalDefinition: "stimulus_onset_to_onset",
         stimulusIntervalsMs: SRT_TEST_INTERVALS,
         visibleTimeMs: ITEM_VISIBLE_TIME,
+        responseWindowMs: SRT_TEST_RESPONSE_WINDOW,
+        timingClock: "performance.now; DOM commit followed by requestAnimationFrame (paint proxy)",
+        frameGapLimitMs: SRT_FRAME_GAP_LIMIT_MS,
+        finalTrialRule: "do_not_start_without_full_window; retain_truncated_as_invalid",
+        validationStatus: "pending_pilot_validation",
         itemSizePx: itemSize,
         goldenPurpose: "not_used_in_assessment",
         normalRate: 0.75,
@@ -530,15 +564,16 @@ export default function TestPage_SRT() {
       durationMs,
       plannedDurationMs: TEST_DURATION_MS,
       completionReason,
-      status: completionReason === "aborted" ? "aborted" : "completed",
+      status: completionReason === "time_up" ? "completed" : "interrupted",
+      completed: completionReason === "time_up",
       totalTrials: records.length,
       maxTrials: MAX_TRIALS,
       promptEvents: promptEventsRef.current,
       promptCount: promptEventsRef.current.length,
-      correctCount: records.filter((record) => record.isCorrect === true).length,
-      errorCount: records.filter((record) => record.isCorrect !== true).length,
-      score: scoring?.totalScore ?? 0,
-      stars: scoring?.stars ?? 0,
+      correctCount: validRecords.filter((record) => record.isCorrect === true).length,
+      errorCount: validRecords.filter((record) => record.isCorrect === false).length,
+      score: completionReason === "time_up" ? scoring?.totalScore ?? 0 : null,
+      stars: completionReason === "time_up" ? scoring?.stars ?? 0 : 0,
       accuracy:
         scoring?.summary?.accuracyPercent ??
         scoring?.parentMetrics?.accuracy ??
@@ -572,7 +607,7 @@ export default function TestPage_SRT() {
     setGamePhase("result");
     const audioController = new AbortController();
     assessmentAudioRef.current = audioController;
-    void playSrtCue("assessmentComplete", assessment.audio, audioController.signal);
+    if (completionReason === "time_up") void playSrtCue("assessmentComplete", assessment.audio, audioController.signal);
 
     try {
       await saveUnifiedResult({
@@ -626,7 +661,12 @@ export default function TestPage_SRT() {
 
     const controller = new AbortController();
     assessmentAudioRef.current = controller;
+    // Start downloading/decoding concurrently with the existing introduction.
+    const imagesReady = prepareSrtAssessmentImages(assessment.stimuli, controller.signal);
+    // Attach a handler immediately, even while the spoken introduction is playing.
+    const imageOutcome = imagesReady ? Promise.resolve(imagesReady).then(() => true, () => false) : null;
     setAssessmentAudioError(false);
+    setAssessmentImageError(false);
     setGamePhase("assessmentIntro");
     for (const event of SRT_ASSESSMENT_INTRO_CUES) {
       setAssessmentIntroCue(event);
@@ -638,12 +678,24 @@ export default function TestPage_SRT() {
         return;
       }
     }
+    if (imageOutcome && !(await imageOutcome)) {
+      if (controller.signal.aborted) return;
+      assessmentAudioRef.current = null;
+      setAssessmentAudioError(true);
+      setAssessmentImageError(true);
+      return;
+    }
+    if (controller.signal.aborted) return;
     assessmentAudioRef.current = null;
     markSrtTestVersionUsed(childProfile.childId, assessment.testVersion);
     resetTest();
     testStartedAtRef.current = Date.now();
+    testDeadlineRef.current = performance.now() + TEST_DURATION_MS;
     testAttempt.begin(childProfile);
-    testAttempt.checkpoint(assessmentMetadata);
+    testAttempt.checkpoint({ ...assessmentMetadata, protocolVersion: SRT_TEST_PROTOCOL_VERSION,
+      protocol: { version: SRT_TEST_PROTOCOL_VERSION, ...assessmentMetadata, visibleTimeMs: ITEM_VISIBLE_TIME,
+        responseWindowMs: SRT_TEST_RESPONSE_WINDOW, stimulusIntervalsMs: SRT_TEST_INTERVALS,
+        intervalDefinition: "stimulus_onset_to_onset", validationStatus: "pending_pilot_validation" } });
     setShowDetailedResult(false);
 
     setGamePhase("playing");
@@ -651,7 +703,7 @@ export default function TestPage_SRT() {
     testTimerRef.current = setTimeout(() => {
       completionReasonRef.current = "time_up";
       finishTest("time_up");
-    }, TEST_DURATION_MS);
+    }, Math.max(0, testDeadlineRef.current - performance.now()));
 
     idleCheckRef.current = setInterval(() => {
       if (phaseRef.current !== "playing") return;
@@ -670,11 +722,13 @@ export default function TestPage_SRT() {
   const spawnTrial = () => {
     if (phaseRef.current !== "playing") return;
     if (finishingRef.current) return;
+    if (testDeadlineRef.current - performance.now() < SRT_TEST_RESPONSE_WINDOW) return;
     touchFeedbackRef.current?.clear();
 
-    if (currentItemRef.current && !trialLockedRef.current) {
+    if (currentItemRef.current) {
       handleMissedTrial(currentItemRef.current);
     }
+    if (finishingRef.current || phaseRef.current !== "playing") return;
 
     if (itemTimeoutRef.current) {
       clearTimeout(itemTimeoutRef.current);
@@ -700,6 +754,7 @@ export default function TestPage_SRT() {
 
     const newItem = {
       id: `${Date.now()}-${nextTrial}`,
+      committedRequestAt: performance.now(),
       trialIndex: nextTrial,
       x: position.x,
       y: position.y,
@@ -721,34 +776,93 @@ export default function TestPage_SRT() {
     currentItemRef.current = newItem;
     spawnTimeRef.current = null;
 
-    setItem(newItem);
+    // This timer must commit its image before requesting the onset frame.
+    flushSync(() => setItem(newItem));
 
+  };
+
+  // A timer can run before React commits. Open the response window only after
+  // the decoded image is in the DOM; rAF is a presentation proxy, not proof of
+  // physical display timing on an iPad.
+  useLayoutEffect(() => {
+    if (!item || phase !== "playing") return;
+    const newItem = item;
     spawnAnimationFrameRef.current = requestAnimationFrame(() => {
       spawnAnimationFrameRef.current = null;
       if (phaseRef.current !== "playing") return;
       if (!currentItemRef.current || currentItemRef.current.id !== newItem.id) return;
       if (trialLockedRef.current) return;
+      const image = stimulusNodeRef.current;
+      if (!image?.complete || !image.naturalWidth || document.hidden || performance.now() - newItem.committedRequestAt > SRT_FRAME_GAP_LIMIT_MS) {
+        void finishTest("technical_render_failure"); return;
+      }
+      if (testDeadlineRef.current - performance.now() < SRT_TEST_RESPONSE_WINDOW) {
+        closePresentation(newItem, "not_presented_at_deadline");
+        currentItemRef.current = null; setItem(null); return;
+      }
 
+      image.style.visibility = "visible";
       spawnTimeRef.current = performance.now();
-      newItem.stimulusOnsetMs = Math.round(spawnTimeRef.current);
+      newItem.stimulusOnsetMs = spawnTimeRef.current;
       newItem.stimulusIntervalMs = previousOnsetRef.current === null
         ? null : Math.round(spawnTimeRef.current - previousOnsetRef.current);
       previousOnsetRef.current = spawnTimeRef.current;
       newItem.nextStimulusIntervalMs = getRandomDelay();
+      newItem.lastFrameAt = spawnTimeRef.current;
+      addTrialRecord({ trialIndex: newItem.trialIndex, targetType: newItem.targetType, action: "pending",
+        isCorrect: null, reactionTime: null, timeout: false, missed: false, responseStatus: "unfinished", administered: true });
+      const monitorFrame = () => {
+        if (currentItemRef.current?.id !== newItem.id) return;
+        const now = performance.now();
+        if (now - newItem.lastFrameAt > SRT_FRAME_GAP_LIMIT_MS || document.hidden) {
+          void finishTest("technical_frame_gap"); return;
+        }
+        newItem.lastFrameAt = now;
+        frameMonitorRef.current = requestAnimationFrame(monitorFrame);
+      };
+      frameMonitorRef.current = requestAnimationFrame(monitorFrame);
 
       itemTimeoutRef.current = setTimeout(() => {
         handleMissedTrial(newItem);
-      }, ITEM_VISIBLE_TIME);
-      scheduleNextTrial(newItem.nextStimulusIntervalMs);
+      }, Math.max(0, ITEM_VISIBLE_TIME - (performance.now() - spawnTimeRef.current)));
+      scheduleNextTrial(Math.max(0, newItem.nextStimulusIntervalMs - (performance.now() - spawnTimeRef.current)));
     });
+    return () => { if (spawnAnimationFrameRef.current) cancelAnimationFrame(spawnAnimationFrameRef.current); };
+    // Only a new committed stimulus may open a window; ordinary rerenders do not.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [item?.id, phase]);
+
+  const closePresentation = (targetItem, invalidReason = null) => {
+    if (targetItem.presentationClosed) return targetItem.invalidReason;
+    const now = performance.now();
+    const reason = invalidReason || getSrtPresentationValidity(targetItem, now, SRT_TEST_RESPONSE_WINDOW);
+    if (stimulusNodeRef.current) stimulusNodeRef.current.style.visibility = "hidden";
+    targetItem.stimulusOffsetMs = Number.isFinite(targetItem.stimulusOnsetMs) ? now : null;
+    targetItem.presentationClosed = true;
+    targetItem.invalidReason = reason;
+    if (frameMonitorRef.current) cancelAnimationFrame(frameMonitorRef.current);
+    frameMonitorRef.current = null;
+    const existing = trialRecordsRef.current.find(record => record.stimulusId === targetItem.id);
+    const timing = { stimulusOffsetMs: targetItem.stimulusOffsetMs, trialValidity: reason || "valid", completed: !reason };
+    const invalid = reason ? { observedResponse: existing || null, action: "technicalInvalid", trainingAction: "technicalInvalid",
+      isCorrect: null, timeout: false, missed: false, reactionTime: null, invalidResponse: true, completed: false,
+      responseStatus: "unfinished", administered: Number.isFinite(targetItem.stimulusOnsetMs), ...timing } : timing;
+    if (existing && (reason || existing.action !== "pending")) {
+      trialRecordsRef.current = trialRecordsRef.current.map(record => record.stimulusId === targetItem.id ? { ...record, ...invalid } : record);
+      setTrialRecords(trialRecordsRef.current);
+      testAttempt.checkpoint({ trials: trialRecordsRef.current, behaviorRecords: behaviorRecordsRef.current, promptEvents: promptEventsRef.current });
+    } else if (!existing && reason) addTrialRecord({ trialIndex: targetItem.trialIndex, targetType: targetItem.targetType, ...invalid });
+    return reason;
   };
 
   const handleMissedTrial = (targetItem) => {
     if (phaseRef.current !== "playing") return;
     if (!targetItem) return;
-    if (trialLockedRef.current) return;
 
     if (currentItemRef.current && targetItem.id !== currentItemRef.current.id) return;
+    const alreadyAnswered = trialLockedRef.current;
+    const invalidReason = closePresentation(targetItem);
+    if (invalidReason && invalidReason.startsWith("technical_")) { void finishTest(invalidReason); return; }
 
     trialLockedRef.current = true;
     itemTimeoutRef.current = null;
@@ -758,7 +872,7 @@ export default function TestPage_SRT() {
     const assistType = promptTypeRef.current;
     const assistShownAt = promptShownAtRef.current;
 
-    addTrialRecord({
+    if (!alreadyAnswered && !invalidReason) addTrialRecord({
       trialIndex: targetItem.trialIndex,
       isCorrect: isNoGo,
       reactionTime: null,
@@ -805,15 +919,17 @@ export default function TestPage_SRT() {
     if (!targetItem) return;
     if (!currentItemRef.current) return;
     if (targetItem.id !== currentItemRef.current.id) return;
-    if (trialLockedRef.current) return;
+    if (event.detail > 0 && pointerTrialRef.current && pointerTrialRef.current !== targetItem.id) return;
+    if (trialLockedRef.current) {
+      // Previously the answered image disappeared, so subsequent physical taps
+      // reached the background. Keep that behavior while holding the image.
+      handleGameAreaClick(event); return;
+    }
 
     if (typeof spawnTimeRef.current !== "number") return;
+    if (!srtResponseIsInWindow(spawnTimeRef.current, performance.now(), event.timeStamp, SRT_TEST_RESPONSE_WINDOW)) return;
 
     trialLockedRef.current = true;
-    if (itemTimeoutRef.current) {
-      clearTimeout(itemTimeoutRef.current);
-      itemTimeoutRef.current = null;
-    }
 
     const reactionTime = Math.round(performance.now() - spawnTimeRef.current);
     playClickSound();
@@ -858,9 +974,8 @@ export default function TestPage_SRT() {
 
     lastActionTimeRef.current = Date.now();
 
-    setItem(null);
-    currentItemRef.current = null;
-    spawnTimeRef.current = null;
+    // Keep the original stimulus visible for the full 1,200 ms; lock further
+    // answers exactly as before. The deadline finalizes its presentation data.
     falseClickInCurrentTrialRef.current = false;
     falseClickCountInCurrentTrialRef.current = 0;
     repeatedClickCountInCurrentTrialRef.current = 0;
@@ -870,12 +985,12 @@ export default function TestPage_SRT() {
 
   };
 
-  const handleGameAreaClick = () => {
+  const handleGameAreaClick = (event) => {
     if (phaseRef.current !== "playing") return;
 
     lastActionTimeRef.current = Date.now();
 
-    if (!currentItemRef.current) {
+    if (!currentItemRef.current || trialLockedRef.current) {
       behaviorRecordsRef.current.push({
         ...assessmentMetadata,
         trialIndex: `BG-${behaviorRecordsRef.current.length + 1}`,
@@ -892,6 +1007,7 @@ export default function TestPage_SRT() {
     }
 
     if (trialLockedRef.current) return;
+    if (!srtResponseIsInWindow(spawnTimeRef.current, performance.now(), event.timeStamp, SRT_TEST_RESPONSE_WINDOW)) return;
 
     const now = performance.now();
     falseClickInCurrentTrialRef.current = true;
@@ -903,6 +1019,15 @@ export default function TestPage_SRT() {
 
     lastBlankClickTimeRef.current = now;
   };
+
+  useEffect(() => {
+    if (phase !== "playing") return;
+    const onVisibility = () => { if (document.hidden) void finishTest("technical_backgrounded"); };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+    // The running attempt is read through refs; rerenders must not restart timers.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
 
   const score = useMemo(() => trialRecords.filter((record) => record.action === "hit").length, [trialRecords]);
 
@@ -1033,7 +1158,7 @@ export default function TestPage_SRT() {
                 </li>
               </ol>
               <p className="srt-intro-prompt" role="status">
-                {assessmentAudioError ? "再聽一次，準備好就開始囉！" : assessment.prompts[assessmentIntroCue]}
+                {assessmentImageError ? "圖片尚未準備完成，請重新載入後再開始。" : assessmentAudioError ? "再聽一次，準備好就開始囉！" : assessment.prompts[assessmentIntroCue]}
               </p>
               {assessmentAudioError && (
                 <button type="button" className="srt-intro-replay" onClick={startTest} aria-label="重新播放語音">
@@ -1049,8 +1174,9 @@ export default function TestPage_SRT() {
 
       {phase === "playing" && (
         <main className="srt-play-page" data-mode="assessment">
-          <div data-testid="srt-game-area" className={`srt-test-game-area ${idleFlashId ? "srt-idle-flash" : ""}`} onClick={(event) => {
-            handleGameAreaClick();
+          <div data-testid="srt-game-area" className={`srt-test-game-area ${idleFlashId ? "srt-idle-flash" : ""}`}
+            onPointerDownCapture={() => { pointerTrialRef.current = currentItemRef.current?.id || "background"; }} onClick={(event) => {
+            handleGameAreaClick(event);
             touchFeedbackRef.current?.showAt(event.clientX, event.clientY);
           }}>
             {item && (
@@ -1067,6 +1193,7 @@ export default function TestPage_SRT() {
                 }}
               >
                 <img
+                  ref={stimulusNodeRef}
                   src={item.img}
                   width={item.intrinsicWidth}
                   height={item.intrinsicHeight}
@@ -1074,7 +1201,7 @@ export default function TestPage_SRT() {
                   draggable={false}
                   className="srt-test-item"
                   data-testid="srt-stimulus"
-                  style={{ width: `${itemSize}px` }}
+                  style={{ width: `${itemSize}px`, visibility: "hidden" }}
                 />
               </button>
             )}
@@ -1095,7 +1222,7 @@ export default function TestPage_SRT() {
 
           <section className="srt-soft-panel srt-result-panel game-result-card-artwork srt-summary-card-artwork" aria-label="測驗結果">
             <div className="srt-start-content srt-result-content">
-              <div className="srt-dialog-bubble">完成了！你有很認真看森林喔。</div>
+              <div className="srt-dialog-bubble">{finalResult?.status === "interrupted" ? "本次評測因技術問題中斷，已保留紀錄，請返回森林重新開始。" : "完成了！你有很認真看森林喔。"}</div>
                 <div className="srt-round-icon srt-result-icon">
                   <img src={resultIcon} width={512} height={512} loading="lazy" alt="SRT 關卡圖示" />
                 </div>

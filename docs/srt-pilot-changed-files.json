@@ -1,0 +1,31 @@
+{
+  "base": "b6c4a41b1d743716c9d4f5c7928cea99d92cf1e4",
+  "count": 25,
+  "files": [
+    "CHANGELOG.md",
+    "docs/srt-pilot-changed-files.json",
+    "docs/srt-pilot-protocol.md",
+    "package-lock.json",
+    "package.json",
+    "scripts/p0-concurrency-browser.cjs",
+    "scripts/srt-pilot-browser-entry.js",
+    "scripts/srt-pilot-browser.cjs",
+    "scripts/srt-pilot-lint.cjs",
+    "scripts/srt-pilot-protected.cjs",
+    "scripts/srt-pilot-report.cjs",
+    "src/config/appVersion.js",
+    "src/pages/TestPage_SRT.jsx",
+    "src/pages/srtAssessmentAudio.test.jsx",
+    "src/pages/srtNeutralTouch.test.jsx",
+    "src/pages/srtPractice.test.jsx",
+    "src/pages/srtTiming.test.jsx",
+    "src/temporaryGameTesting/AssessmentVersions.test.jsx",
+    "src/testSupport/srtPresentationFixture.js",
+    "src/utils/ariAudioDiagnostics.test.js",
+    "src/utils/srtAssessmentCompatibility.test.jsx",
+    "src/utils/srtAssessmentPresentation.js",
+    "src/utils/srtAssessmentPresentation.test.js",
+    "src/utils/srtProtocol.js",
+    "src/utils/srtScoring.js"
+  ]
+}

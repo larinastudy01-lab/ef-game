@@ -1,3 +1,4 @@
+import "../testSupport/srtPresentationFixture";
 import React, { Profiler } from "react";
 import { createHash } from "crypto";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
@@ -55,7 +56,7 @@ test("background feedback adds no game renders or records and item feedback is s
   advance(20);
   expect(commits).toHaveBeenCalledTimes(initialCommits);
   expect(animate).toHaveBeenCalledTimes(1);
-  advance(1000);
+  advance(2000);
   const before = performance.now();
   const frameCount = window.requestAnimationFrame.mock.calls.length;
   order.length = 0;
@@ -74,7 +75,7 @@ test("background feedback adds no game renders or records and item feedback is s
 
 test("starting the next Trial cancels an active ripple instead of waiting for it", () => {
   start(true);
-  advance(1950); // First item has already disappeared; next onset is near 2016 ms.
+  advance(3950); // First item has disappeared; second onset is near 4016 ms.
   fireEvent.click(screen.getByTestId("srt-game-area"), { clientX: 40, clientY: 50 });
   advance(20);
   const active = animate.mock.results.at(-1).value;

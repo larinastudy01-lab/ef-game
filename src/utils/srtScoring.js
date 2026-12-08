@@ -225,6 +225,10 @@ function isTrialRecord(record) {
     return false;
   }
 
+  // New formal protocols retain technical/pending acquisitions for audit only.
+  // Legacy records and daily training have no trialValidity and keep their rules.
+  if (record.trialValidity && record.trialValidity !== "valid") return false;
+
   return (
     TRIAL_TARGET_TYPES.has(record.targetType) ||
     TRIAL_ACTIONS.has(record.trainingAction)

@@ -1,5 +1,6 @@
 import { getAriAudioDiagnostics, recordAriAudioDiagnostic } from "./ariAudioDiagnostics";
 import { recordReliabilityEvent } from "./reliabilityDiagnostics";
+import { APP_VERSION } from "../config/appVersion";
 test("diagnostics alias identifiers, normalize errors and exclude secrets/answers/URLs", () => {
   const originalRandom = jest.spyOn(Math, "random");
   const event = recordAriAudioDiagnostic({ sessionId: "child-sensitive_ARI_test", trialIndex: 3, assetId: "test01_cat",
@@ -12,7 +13,7 @@ test("diagnostics alias identifiers, normalize errors and exclude secrets/answer
   expect(originalRandom).not.toHaveBeenCalled(); originalRandom.mockRestore();
   const sync = recordReliabilityEvent({ sessionId: "child-sensitive_ARI_test", stage: "raw.sync" });
   expect(sync.deviceId).toBe(event.deviceId); expect(sync.sessionId).toBe(event.sessionId);
-  expect(event.appVersion).toBe("0.1.2");
+  expect(event.appVersion).toBe(APP_VERSION);
 });
 test("a full local storage cannot turn diagnostics into an audio failure", () => {
   const spy = jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new DOMException("Full", "QuotaExceededError"); });

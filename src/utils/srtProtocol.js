@@ -1,9 +1,10 @@
 // Intervals are stimulus onset-to-onset times, independent of response speed.
 export const SRT_PROTOCOL_VERSION = "2.0.0";
-export const SRT_TEST_PROTOCOL_VERSION = "2.2.0";
+export const SRT_TEST_PROTOCOL_VERSION = "3.0.0-pilot.1";
 export const SRT_ITEM_SIZE = 118;
-export const SRT_TEST_INTERVALS = [1000, 3000];
-export const SRT_TEST_VISIBLE_TIME = 500;
+export const SRT_TEST_INTERVALS = [2000, 3000];
+export const SRT_TEST_VISIBLE_TIME = 1200;
+export const SRT_TEST_RESPONSE_WINDOW = 1200;
 export const SRT_TEST_TYPE_BLOCK = ["normal", "normal", "normal", "rotten"];
 export const SRT_VARIABLE_INTERVALS = [1000, 1500, 2000, 2500, 3000];
 export const SRT_DIFFICULTY_ORDER = ["beginner", "easy", "medium", "hard", "expert"];
