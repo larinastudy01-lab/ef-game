@@ -196,7 +196,7 @@ test("failed and unauthenticated uploads remain pending while other records succ
   queueGameResult(result("no-session"));
   queueGameResult(result("success"));
   saveGameResultToCloud.mockImplementation(async (record) => {
-    if (record.resultId === "failed") throw new Error("Network failure");
+    if (record.resultId === "failed") throw new TypeError("Failed to fetch");
     return record.resultId === "no-session" ? null : acknowledged(record);
   });
   await flushResultOutbox();
@@ -369,7 +369,7 @@ test.each([
 });
 
 test("partial failure state survives restart without clearing raw answers", async () => {
-  const error = Object.assign(new Error("Research network failure"), {
+  const error = Object.assign(new Error("Research network failure"), { httpStatus: 503,
     syncState: { gameResult: "saved", researchHierarchy: "pending", expectedTrialCount: 1, verifiedTrialCount: null },
   });
   saveGameResultToCloud.mockRejectedValue(error);

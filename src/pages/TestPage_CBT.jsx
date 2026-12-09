@@ -34,6 +34,7 @@ import CBTReadyCountdown from "../components/CBTReadyCountdown";
 import CBTPractice from "../components/CBTPractice";
 import { CBT_ASSESSMENT_LAYOUT, createCBTAssessmentBlocks } from "../utils/cbtAssessmentLayout";
 import { CBT_ASSESSMENT_VERSIONS } from "../config/cbtAssessmentConfig";
+import { createCBTPracticeAudioPlayer } from "../utils/cbtPracticeAudio";
 import "../styles/TestStepVideo.css";
 
 // 仍保留內部作答時間上限，但不在幼兒畫面顯示壓力式倒數。
@@ -1010,6 +1011,8 @@ function getCurrentChildId() {
 }
 
 export default function TestPage_CBT() {
+  const narration = useMemo(() => createCBTPracticeAudioPlayer(), []);
+  useEffect(() => () => narration.dispose(), [narration]);
   const navigate = useNavigate();
   const { search } = useLocation();
   const testingVersion = getGameTestingVersion(search, Object.keys(CBT_ASSESSMENT_VERSIONS));
@@ -1084,6 +1087,9 @@ export default function TestPage_CBT() {
     clickAudioRef.current = new Audio(clickSoundFile);
 
     return () => {
+      clickAudioRef.current?.pause();
+      clickAudioRef.current?.removeAttribute?.("src");
+      clickAudioRef.current?.load?.();
       clickAudioRef.current = null;
     };
   }, []);
@@ -1936,7 +1942,7 @@ export default function TestPage_CBT() {
             imgSrc={homeStartBtn}
             imgAlt="開始遊戲"
             ariaLabel="開始遊戲"
-            onClick={() => setPhase("tutorialVideo")}
+            onClick={() => { void narration.unlockFromGesture(); setPhase("tutorialVideo"); }}
             variant="start"
           />
         </main>
@@ -1950,14 +1956,14 @@ export default function TestPage_CBT() {
       )}
 
       {phase === "practice" && (
-        <CBTPractice Board={CBTBoard} blocks={practiceBlocks} onComplete={() => setPhase("readyCountdown")} assessment={assessment} />
+        <CBTPractice Board={CBTBoard} blocks={practiceBlocks} onComplete={() => setPhase("readyCountdown")} assessment={assessment} audioPlayer={narration} />
       )}
 
       {phase === "readyCountdown" && <CBTReadyCountdown onComplete={startFormalTest} />}
 
       {(phase === "show" || phase === "answerCue" || phase === "answer") && (
         <div className="cbt-card cbt-card--wide cbt-test-card">
-          <CBTAssessmentStage cue={phase === "answerCue"} onCueComplete={openFormalResponse} answerAudio={assessment?.audio.answer}>
+          <CBTAssessmentStage cue={phase === "answerCue"} onCueComplete={openFormalResponse} answerAudio={assessment?.audio.answer} audioPlayer={narration}>
           <CBTBoard
             assessment={assessment}
             blocks={blocks}
@@ -2051,10 +2057,18 @@ export default function TestPage_CBT() {
 
 
 function VideoOnlyPage({ videoSrc, onDone, showNext = true }) {
+  const video = useRef(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const element = video.current;
+    return () => { element?.pause(); element?.removeAttribute("src"); element?.load(); };
+  }, []);
   return (
     <main className="cbt-video-only-card game-start-card-artwork cbt-video-card-artwork test-video-card" aria-label="影片">
       <div className="cbt-video-wrapper test-step-video-frame test-video-frame">
         <video
+          ref={video}
+          onError={() => setFailed(true)}
           src={videoSrc}
           autoPlay
           muted
@@ -2064,6 +2078,8 @@ function VideoOnlyPage({ videoSrc, onDone, showNext = true }) {
           onEnded={onDone}
         />
       </div>
+
+      {failed && <p role="alert">影片載入失敗。<button type="button" onClick={() => { setFailed(false); video.current.src = videoSrc; video.current.load(); }}>重試影片</button></p>}
 
       <div className="cbt-video-actions test-video-actions">
         <GuidedImageButton

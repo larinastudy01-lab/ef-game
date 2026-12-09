@@ -24,7 +24,9 @@ let attempt;
 beforeEach(() => {
   jest.useFakeTimers();
   jest.clearAllMocks();
-  window.HTMLMediaElement.prototype.play.mockResolvedValue(undefined);
+  window.HTMLMediaElement.prototype.play.mockImplementation(function () {
+    return this.src.startsWith("data:audio/") ? undefined : Promise.resolve();
+  });
   localStorage.clear();
   localStorage.setItem("currentChild", JSON.stringify({ childId: "child-cbt", name: "測試" }));
   attempt = { begin: jest.fn(), checkpoint: jest.fn(), complete: jest.fn((result) => result) };

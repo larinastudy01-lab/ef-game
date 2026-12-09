@@ -41,7 +41,7 @@ beforeEach(() => {
   jest.spyOn(window, "Audio").mockImplementation((src) => {
     const audio = document.createElement("audio");
     audio.src = src;
-    audio.play = jest.fn().mockResolvedValue(undefined);
+    audio.play = jest.fn(() => audio.src.startsWith("data:audio/") ? undefined : Promise.resolve());
     audio.pause = jest.fn();
     audios.push(audio);
     return audio;

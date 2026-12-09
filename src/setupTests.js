@@ -16,3 +16,7 @@ Object.defineProperty(window.HTMLMediaElement.prototype, "pause", {
   configurable: true,
   value: jest.fn(),
 });
+Object.defineProperty(window.HTMLMediaElement.prototype, "load", {
+  configurable: true,
+  value: jest.fn(),
+});

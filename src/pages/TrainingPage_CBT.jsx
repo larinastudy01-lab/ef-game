@@ -1,7 +1,7 @@
 import { useResultAcquisitionIdentity } from "../utils/useResultAcquisitionIdentity";
 import { useTrainingAchievementAssignment } from "../utils/useTrainingAchievementAssignment";
 import { gameLocalStorage as localStorage, gameSessionStorage as sessionStorage } from "../temporaryGameTesting/runtime";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 import stoneImg from "../asset/CBT/training/stone.webp";
@@ -32,6 +32,7 @@ import { CBT_TRAINING_CONFIG, CBT_DIFFICULTY_ORDER, normalizeCBTDifficulty,
 import { CBTEnvironment } from "../components/CBTPhaseCue";
 import CBTAssessmentStage from "../components/CBTAssessmentStage";
 import CBTReadyCountdown from "../components/CBTReadyCountdown";
+import { createCBTPracticeAudioPlayer } from "../utils/cbtPracticeAudio";
 import "../styles/TestStepVideo.css";
 
 const GAP_SPEED = 260;
@@ -1447,6 +1448,8 @@ const cbtTrainingTouchCss = `
 `;
 
 export default function TrainingPage_CBT() {
+  const narration = useMemo(() => createCBTPracticeAudioPlayer(), []);
+  useEffect(() => () => narration.dispose(), [narration]);
   const acquisitionIdentity = useResultAcquisitionIdentity("CBT");
   const navigate = useNavigate();
   const location = useLocation();
@@ -1545,6 +1548,9 @@ export default function TrainingPage_CBT() {
     clickAudioRef.current = new Audio(clickSoundFile);
 
     return () => {
+      clickAudioRef.current?.pause();
+      clickAudioRef.current?.removeAttribute?.("src");
+      clickAudioRef.current?.load?.();
       clickAudioRef.current = null;
     };
   }, []);
@@ -2383,7 +2389,7 @@ export default function TrainingPage_CBT() {
             imgSrc={homeStartBtn}
             imgAlt="開始練習"
             ariaLabel="開始練習"
-            onClick={() => setPhase("intro")}
+            onClick={() => { void narration.unlockFromGesture(); setPhase("intro"); }}
             showMouse
             variant="start"
           />
@@ -2412,7 +2418,7 @@ export default function TrainingPage_CBT() {
           <div style={{ height: config.environment ? 84 : 0 }}>
             <CBTEnvironment visible={phase === "show" && config.environment} />
           </div>
-          <CBTAssessmentStage cue={phase === "answerCue"} onCueComplete={openTrainingResponse} layout={TRAINING_LAYOUT}>
+          <CBTAssessmentStage cue={phase === "answerCue"} onCueComplete={openTrainingResponse} layout={TRAINING_LAYOUT} audioPlayer={narration}>
             <CBTBoard
               blocks={blocks}
               phase={phase}
@@ -2510,10 +2516,18 @@ export default function TrainingPage_CBT() {
 }
 
 function VideoOnlyPage({ videoSrc, onDone, showNext = true, stepEndLayout = false }) {
+  const video = useRef(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const element = video.current;
+    return () => { element?.pause(); element?.removeAttribute("src"); element?.load(); };
+  }, []);
   return (
     <main className="cbt-video-only-card game-start-card-artwork cbt-video-card-artwork test-video-card" aria-label="影片">
       <div className="cbt-video-wrapper test-video-frame">
         <video
+          ref={video}
+          onError={() => setFailed(true)}
           src={videoSrc}
           autoPlay
           muted
@@ -2523,6 +2537,8 @@ function VideoOnlyPage({ videoSrc, onDone, showNext = true, stepEndLayout = fals
           onEnded={onDone}
         />
       </div>
+
+      {failed && <p role="alert">影片載入失敗。<button type="button" onClick={() => { setFailed(false); video.current.src = videoSrc; video.current.load(); }}>重試影片</button></p>}
 
       <div className="cbt-video-actions test-video-actions">
         <GuidedImageButton

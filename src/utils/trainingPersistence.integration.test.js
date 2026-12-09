@@ -87,7 +87,7 @@ describe.each(games)("%s real training persistence pipeline", (gameId) => {
     const key = `${RESULT_OUTBOX_PREFIX}${result.resultId}`;
     const source = localStorage.getItem(key);
     online(true);
-    saveGameResultToCloud.mockRejectedValueOnce(new Error("Synthetic network interruption"));
+    saveGameResultToCloud.mockRejectedValueOnce(new TypeError("Failed to fetch"));
     await flushResultOutbox();
     expect(JSON.parse(localStorage.getItem(key)).result).toEqual(JSON.parse(source).result);
     saveGameResultToCloud.mockResolvedValueOnce({ ...acknowledged(result), syncState: {
@@ -214,7 +214,7 @@ describe.each(games)("%s real training persistence pipeline", (gameId) => {
   test("a failed recommendation outcome retains the verified acquisition until outcome retry succeeds", async () => {
     const decision = { recommendationId: "synthetic-decision", trainingStageId: stageId };
     readActiveRecommendation.mockReturnValue(decision);
-    completeActiveRecommendation.mockRejectedValue(new Error("Synthetic outcome unavailable"));
+    completeActiveRecommendation.mockRejectedValue({ httpStatus: 503 });
     const result = save(gameId);
     const key = `${RESULT_OUTBOX_PREFIX}${result.resultId}`;
     const source = localStorage.getItem(key);

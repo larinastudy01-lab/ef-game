@@ -240,6 +240,16 @@ const atRevision = (query, payload) => payload?.syncState?.revision
   ? query.eq("payload->syncState->>revision", payload.syncState.revision)
   : query.is("payload->syncState->>revision", null);
 
+// A zero-row compare-and-set means another upload won the race. PostgREST's
+// single() reports 406/PGRST116; this is recoverable, unlike a raw-data mismatch.
+const checkedResultWrite = async (query) => {
+  try { return await checked(query); }
+  catch (error) {
+    if (error.code === "PGRST116") error.code = "SyncWriteConflict";
+    throw error;
+  }
+};
+
 export async function syncGameResult(client, result, user) {
   if (!result.resultId) fail("stable resultId is required");
   const patientId = result.child?.childId || result.child?.id || result.patient_id || result.patientId;
@@ -285,7 +295,7 @@ export async function syncGameResult(client, result, user) {
     const write = previous
       ? atRevision(client.from("game_results").update(row).eq("id", row.id).eq("guardian_id", user.id), previous.payload)
       : client.from("game_results").insert([row]);
-    const main = await checked(write.select("*").single());
+    const main = await checkedResultWrite(write.select("*").single());
     if (main?.id !== row.id || !sameBehavioralData(main.payload, row.payload)) fail("game result content not acknowledged");
     syncState = { ...syncState, gameResult: "saved" };
     const prepared = await prepareBehavioralHierarchy(client, normalized);
@@ -294,7 +304,7 @@ export async function syncGameResult(client, result, user) {
       taskSessionId: hierarchy.taskSession.taskSessionId, trialIds: hierarchy.trials.map((trial) => trial.trialId) } };
     const verifiedState = { gameResult: "saved", researchHierarchy: "verified", ...hierarchy.verification, revision: syncState.revision };
     const payload = withSyncState(normalized, verifiedState, "synced");
-    const completed = await checked(atRevision(client.from("game_results").update({ payload })
+    const completed = await checkedResultWrite(atRevision(client.from("game_results").update({ payload })
       .eq("id", result.resultId).eq("guardian_id", user.id), main.payload).select("*").single());
     if (completed?.id !== row.id || !sameBehavioralData(completed.payload, payload)) fail("final game result not acknowledged");
     return { ...completed, syncState: verifiedState };

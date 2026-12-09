@@ -20,7 +20,7 @@ function createPracticeSequence(previous = []) {
   return pairs[Math.floor(Math.random() * pairs.length)];
 }
 
-export default function CBTPractice({ Board, blocks, onComplete, assessment }) {
+export default function CBTPractice({ Board, blocks, onComplete, assessment, audioPlayer }) {
   const stepImage = assessment?.stepImage || stepStoneImage;
   const [phase, setPhase] = useState("INTRO");
   const [round, setRound] = useState(0);
@@ -44,7 +44,8 @@ export default function CBTPractice({ Board, blocks, onComplete, assessment }) {
   const enteredRef = useRef(false);
   const replayRef = useRef(null);
   const timersRef = useRef(new Set());
-  const audio = useMemo(() => createCBTPracticeAudioPlayer(assessment?.audio), [assessment]);
+  const audio = useMemo(() => audioPlayer || createCBTPracticeAudioPlayer(assessment?.audio), [assessment, audioPlayer]);
+  useEffect(() => () => { if (!audioPlayer) audio.dispose(); }, [audio, audioPlayer]);
   const transition = useCallback((next) => { phaseRef.current = next; setPhase(next); }, []);
   const schedule = useCallback((callback, delay) => {
     const timer = setTimeout(() => { timersRef.current.delete(timer); callback(); }, delay);
@@ -100,7 +101,7 @@ export default function CBTPractice({ Board, blocks, onComplete, assessment }) {
           onWaiting: () => setVoiceState("loading"),
           onBlocked: setVoiceState,
           onEnded: () => { setVoiceState("idle"); onEnded(); },
-        });
+        }, assessment?.audio?.[cue]);
       };
       replayRef.current = play;
       play();
@@ -137,7 +138,7 @@ export default function CBTPractice({ Board, blocks, onComplete, assessment }) {
       narrate("passed", () => setCompletionReady(true));
     }
     return () => { replayRef.current = null; clearTimers(); audio.stop(); };
-  }, [phase, round, audio, schedule, clearTimers, transition, finishResponse]);
+  }, [phase, round, audio, assessment, schedule, clearTimers, transition, finishResponse]);
 
   const handleTap = (index) => {
     if (phaseRef.current !== "WAIT_RESPONSE" || submittedRef.current) return;
@@ -169,9 +170,10 @@ export default function CBTPractice({ Board, blocks, onComplete, assessment }) {
             onBlockClick={handleTap} disabled={phase !== "WAIT_RESPONSE"} />}
         </div>
         <aside className="cbt-practice-narrator-slot" aria-label="旁白角色區">
-          {blocked ? <button type="button" className="cbt-practice-narrator-retry"
-            aria-label="點擊播放語音提示" title="點一下小雞播放提示"
-            onClick={() => { if (phaseRef.current === phase) replayRef.current?.(); }}>{narrator}</button> : narrator}
+          {hasNarration ? <button type="button" className="cbt-practice-narrator-retry"
+            aria-label={blocked ? "點擊播放語音提示" : "重聽語音提示"} title={blocked ? "點一下啟用語音" : "重聽提示"}
+            onClick={() => { if (phaseRef.current === phase) { void audio.unlockFromGesture(); replayRef.current?.(); } }}>{narrator}
+            {blocked && <span>點一下啟用語音</span>}</button> : narrator}
         </aside>
       </div>
       {completed && <footer className="cbt-practice-footer">

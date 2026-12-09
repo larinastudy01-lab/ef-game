@@ -4,15 +4,19 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { enableDurableResultStorage } from './utils/resultStorageRuntime';
+import AppErrorBoundary from './components/AppErrorBoundary';
+import { retireLegacyWorkers } from './utils/pageRecovery';
 
 enableDurableResultStorage();
+void retireLegacyWorkers();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <AppErrorBoundary><App /></AppErrorBoundary>
   </React.StrictMode>
 );
+window.efAppStarted = true;
 
 // If you want to start measuring performance in your app, pass a function
 // to log results (for example: reportWebVitals(console.log))

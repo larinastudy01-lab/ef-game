@@ -7,13 +7,14 @@ import "../styles/CBTPractice.css";
 import "../styles/CBTAssessmentStage.css";
 
 export const CBT_ASSESSMENT_ANSWER_AUDIO = answerVoice;
-export default function CBTAssessmentStage({ children, cue, onCueComplete, answerAudio = answerVoice, layout = CBT_ASSESSMENT_LAYOUT }) {
+export default function CBTAssessmentStage({ children, cue, onCueComplete, answerAudio = answerVoice, layout = CBT_ASSESSMENT_LAYOUT, audioPlayer }) {
   const frameRef = useRef(null);
   const completeRef = useRef(onCueComplete);
   completeRef.current = onCueComplete;
   const [scale, setScale] = useState(1);
   const [voiceState, setVoiceState] = useState("idle");
-  const audio = useMemo(() => createCBTPracticeAudioPlayer({ answer: answerAudio }), [answerAudio]);
+  const audio = useMemo(() => audioPlayer || createCBTPracticeAudioPlayer({ answer: answerAudio }), [answerAudio, audioPlayer]);
+  useEffect(() => () => { if (!audioPlayer) audio.dispose(); }, [audio, audioPlayer]);
   const play = useCallback(() => {
     setVoiceState("loading");
     audio.play("answer", {
@@ -21,8 +22,8 @@ export default function CBTAssessmentStage({ children, cue, onCueComplete, answe
       onWaiting: () => setVoiceState("loading"),
       onBlocked: setVoiceState,
       onEnded: () => { setVoiceState("idle"); completeRef.current(); },
-    });
-  }, [audio]);
+    }, answerAudio);
+  }, [audio, answerAudio]);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -49,10 +50,12 @@ export default function CBTAssessmentStage({ children, cue, onCueComplete, answe
     <div className="cbt-assessment-board-frame" ref={frameRef}
       style={{ height: layout.height * scale, "--cbt-assessment-board-scale": scale }}>{children}</div>
     <aside className="cbt-assessment-narrator-slot" aria-label="旁白角色區">
-      {cue && (blocked ? <button type="button" className="cbt-assessment-audio-retry"
-        aria-label="播放作答提示" title="點一下小雞播放提示" onClick={play}>
-        <CBTNarrator speaking={false} />
-      </button> : <CBTNarrator speaking={voiceState === "speaking"} />)}
+      {cue && <button type="button" className="cbt-assessment-audio-retry"
+        aria-label={blocked ? "播放作答提示" : "重聽作答提示"} title={blocked ? "點一下啟用語音" : "重聽提示"}
+        onClick={() => { void audio.unlockFromGesture(); play(); }}>
+        <CBTNarrator speaking={voiceState === "speaking"} />
+        {blocked && <span>點一下啟用語音</span>}
+      </button>}
     </aside>
   </div>;
 }

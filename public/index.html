@@ -6,6 +6,32 @@
     }); %>
     <meta charset="utf-8" />
     <meta name="ef-build" content="%REACT_APP_GIT_COMMIT%" />
+    <script>
+      // Still available when stale HTML references a deleted main bundle.
+      window.efShowStartupError = function (type) {
+        var recovery = document.getElementById("ef-startup-recovery");
+        if (recovery) recovery.hidden = false;
+        try {
+          sessionStorage.setItem("ef-game:runtime-errors:v1", JSON.stringify([{
+            type: type, at: new Date().toISOString(), route: "/startup", name: "StartupLoadError",
+            build: document.querySelector('meta[name="ef-build"]').content, frames: []
+          }]));
+        } catch (ignored) {}
+      };
+      window.addEventListener("error", function (event) {
+        if (!window.efAppStarted && ((event.target && event.target.tagName === "SCRIPT" && event.target.src) || event.error)) {
+          window.efShowStartupError(event.error ? "runtime" : "resource");
+        }
+      }, true);
+      window.addEventListener("unhandledrejection", function () {
+        if (!window.efAppStarted) window.efShowStartupError("promise");
+      });
+      window.efReloadStartup = function () {
+        var url = new URL(window.location.href);
+        url.searchParams.set("_ef_reload", String(Date.now()));
+        window.location.replace(url.href);
+      };
+    </script>
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
@@ -63,7 +89,12 @@
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+    <div id="root"><p role="status">正在載入蒐秘蜜…</p></div>
+    <div id="ef-startup-recovery" hidden style="position:fixed;inset:0;z-index:30000;background:#fff8ee;padding:10vh 24px;text-align:center;color:#61431b">
+      <h1>頁面資源載入失敗</h1>
+      <p>請重新載入。此操作會保留裝置上的暫存紀錄，請勿清除瀏覽器資料。</p>
+      <button type="button" onclick="window.efReloadStartup()">重新載入</button>
+    </div>
     <!--
       This HTML file is a template.
       If you open it directly in the browser, you will see an empty page.

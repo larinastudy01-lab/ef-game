@@ -31,8 +31,12 @@ beforeEach(() => {
   nextPlayError = null;
   jest.spyOn(Math, "random").mockReturnValue(0.2);
   jest.spyOn(global, "Audio").mockImplementation((src) => {
-    const audio = { src, duration: 4, pause: jest.fn(), onended: null, onplaying: null,
+    const audio = { src, duration: 4, playedSources: [], pause: jest.fn(), onended: null, onplaying: null,
       play: jest.fn(() => {
+        audio.playedSources.push(audio.src);
+        // Protocol tests start with audio permission already resolved; the
+        // asynchronous gesture/permission race is covered in cbtPracticeAudio.test.
+        if (audio.src?.startsWith("data:audio/")) return undefined;
         const error = nextPlayError;
         nextPlayError = null;
         return error ? Promise.reject(error) : Promise.resolve();
@@ -64,9 +68,11 @@ function endVoice(cue) {
   expect(narrator().querySelector(".cbt-narrator-closed")).toHaveAttribute("src", "chicken01.webp");
   act(() => audio.onplaying());
   expect(narrator()).toHaveAttribute("data-speaking", "true");
-  act(() => audio.onended());
+  const ended = audio.onended;
+  act(() => ended());
   expect(audio.pause).toHaveBeenCalled();
-  expect(audio.onended).toBeNull();
+  // The shared element may already own the next cue after a phase transition.
+  expect(audio.onended).not.toBe(ended);
 }
 function showSequence() {
   phase("SHOW_SEQUENCE");
@@ -478,7 +484,7 @@ test.each(["NotAllowedError", "NetworkError"])("a %s offers an explicit click to
   expect(previous.pause).toHaveBeenCalled();
   expect(previous.onended).toBeNull();
   expect(screen.getByRole("button", { name: "點擊播放語音提示" }).contains(narrator())).toBe(true);
-  expect(practice().textContent).toBe("");
+  expect(practice().textContent).toBe("點一下啟用語音");
   advance(20000);
   phase("INTRO");
   expect(lit()).toBe(-1);
@@ -524,7 +530,7 @@ test("the passed button counts down before formal stones and records only formal
   const trials = attempt.checkpoint.mock.calls.flatMap(([payload]) => payload.trials || []);
   expect(trials).toHaveLength(1);
   expect(trials[0].trialIndex).toBe(1);
-  expect(audios.filter((audio) => Object.values(cues).includes(audio.src))).toHaveLength(6);
+  expect(audios.flatMap(audio => audio.playedSources).filter(src => Object.values(cues).includes(src))).toHaveLength(6);
 });
 
 test("formal narration uses the voice folder, shows a chicken without text, then starts a full fifteen seconds", () => {
@@ -655,8 +661,8 @@ test.each(["INTRO", "SHOW_SEQUENCE", "YOUR_TURN", "WAIT_RESPONSE", "LANDING", "F
 test("StrictMode cancels its first setup before the active practice flow", () => {
   start("ended", true);
   const intros = audios.filter((audio) => audio.src === cues.intro);
-  expect(intros).toHaveLength(2);
+  expect(intros).toHaveLength(1);
   expect(intros[0].pause).toHaveBeenCalled();
-  expect(intros[0].onended).toBeNull();
+  expect(intros[0].onended).toEqual(expect.any(Function));
   pass();
 });

@@ -155,6 +155,7 @@ export async function persistResultEntry(entry) {
     retryClass: entry.retryClass || null, nextRetryAt: entry.nextRetryAt || null,
     serverRetryAt: entry.serverRetryAt || null,
     lastAttemptAt: entry.lastAttemptAt || null, lastErrorCode: entry.lastErrorCode || null, lastHttpStatus: entry.lastHttpStatus || null,
+    failureKind: entry.failureKind || null,
     completionStatus: result.session?.status, keepNewest: true };
   const rows = ["outbox", "pending"].map((store) => ({ store, record: metadata, value: result }));
   if (result.session?.status === "interrupted") rows.push({ store: "interrupted", record: metadata, value: result });

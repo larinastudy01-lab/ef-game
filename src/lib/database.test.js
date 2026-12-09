@@ -14,7 +14,7 @@ jest.mock("./supabaseClient", () => ({
 }));
 import { resetVerifiedAccess } from "./accessVerification";
 let store;
-const networkError = () => ({ data: null, error: new Error("Network interrupted") });
+const networkError = () => ({ data: null, error: Object.assign(new Error("Network interrupted"), { code: "NetworkUnavailable", httpStatus: 0 }), status: 0 });
 beforeEach(() => {
   resetVerifiedAccess();
   jest.clearAllMocks();
@@ -190,6 +190,17 @@ test("compare-and-set refuses to overwrite a concurrent main-result update", asy
   });
   await expect(saveGameResultToCloud(behavioralResult())).rejects.toThrow("Expected one row");
   expect(store.tables.game_results[0].payload.concurrentMarker).toBe("newer-checkpoint");
+});
+
+test("PostgREST zero-row CAS acknowledgement is retriable without weakening raw-data validation", async () => {
+  await saveGameResultToCloud(behavioralResult());
+  store.once("game_results", "update", () => ({ data: null,
+    error: { code: "PGRST116", message: "The result contains 0 rows" }, status: 406 }));
+  await expect(saveGameResultToCloud(behavioralResult())).rejects.toMatchObject({ code: "SyncWriteConflict", httpStatus: 406 });
+  const completed = await saveGameResultToCloud(behavioralResult());
+  expect(completed.syncState.researchHierarchy).toBe("verified");
+  expect(store.tables.game_results).toHaveLength(1);
+  expect(store.tables.behavioral_trials).toHaveLength(20);
 });
 
 test("legacy revision adoption cannot overwrite a concurrent first adoption", async () => {

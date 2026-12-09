@@ -35,7 +35,7 @@ test("a display cache failure explains that the original result is retained", as
 
 test.each([
   ["SessionExpired", "\u767b\u5165\u5df2\u5931\u6548"],
-  ["DatabaseSyncFailed", "\u96f2\u7aef\u540c\u6b65\u66ab\u6642\u5931\u6557"],
+  ["DatabaseSyncFailed", "目前連線不穩，紀錄已暫存於此裝置，恢復連線後將自動重試。"],
 ])("login expiry is distinct from storage and cloud failure: %s", async (code, message) => {
   getResultSyncState.mockReturnValue({ pending: 1, storageError: false, initialized: true, syncErrorCode: code });
   await act(async () => root.render(<ResultSyncStatus />));
@@ -58,4 +58,22 @@ test("initialized state cannot mask an active upload, and child task screens rem
   getResultSyncState.mockReturnValue(failed);
   await act(async () => root.render(<ResultSyncStatus quiet key="storage-failure" />));
   expect(screen.getByRole("alert")).toBeInTheDocument();
+});
+
+test("transient and permanent notifications can be dismissed without changing the queue", async () => {
+  getResultSyncState.mockReturnValue({ pending: 1, online: true, signedIn: true, permanentFailed: 1 });
+  await act(async () => root.render(<ResultSyncStatus />));
+  expect(screen.getByRole("status")).toHaveTextContent("紀錄尚未完成同步，請聯絡管理者協助處理。");
+  fireEvent.click(screen.getByRole("button", { name: "關閉同步通知" }));
+  await act(async () => {});
+  expect(screen.queryByRole("status")).toBeNull();
+  expect(getResultSyncState().pending).toBe(1);
+});
+test("success is shown only after cloud confirmation and with no outstanding acquisition", async () => {
+  getResultSyncState.mockReturnValue({ pending: 0, active: 0, lastConfirmedAt: "2026-12-09T00:00:00Z" });
+  await act(async () => root.render(<ResultSyncStatus />));
+  expect(screen.getByRole("status")).toHaveTextContent("紀錄已成功儲存。");
+  getResultSyncState.mockReturnValue({ pending: 1, online: true, signedIn: true, lastConfirmedAt: "2026-12-09T00:00:00Z" });
+  await act(async () => window.dispatchEvent(new Event("test-result-sync")));
+  expect(screen.getByRole("status")).not.toHaveTextContent("紀錄已成功儲存。");
 });

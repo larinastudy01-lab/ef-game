@@ -2,6 +2,8 @@ import { resultDatabaseStatistics } from "./resultStore";
 import { getReliabilityDiagnostics, getReliabilityStatistics } from "./reliabilityDiagnostics";
 import { getAriAudioDiagnostics } from "./ariAudioDiagnostics";
 import { getDurableStorageState, isEFStorageKey } from "./resultStorageRuntime";
+import { getResultSyncState } from "./resultSync";
+import { getRuntimeDiagnostics } from "./runtimeDiagnostics";
 // Read-only, aggregate diagnostics. Never export keys, answers or identities.
 export async function getStorageDiagnostics() {
   const measure = (storage) => {
@@ -34,6 +36,8 @@ export async function getStorageDiagnostics() {
     indexedDBCount: await capture(async () => (await window.indexedDB?.databases?.())?.length ?? null),
     indexedDB: getDurableStorageState().enabled ? await capture(resultDatabaseStatistics) : null,
     migration: getDurableStorageState(),
+    sync: getResultSyncState(),
+    runtime: getRuntimeDiagnostics(),
     cacheCount: await capture(async () => window.caches ? (await window.caches.keys()).length : null),
     serviceWorkerCount: await capture(async () => navigator.serviceWorker
       ? (await navigator.serviceWorker.getRegistrations()).length : null),

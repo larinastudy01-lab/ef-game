@@ -14,6 +14,7 @@ import { withResultStoreLease, readRecommendationJobs, acknowledgeRecommendation
 import { canRetrySync, planSyncRetry } from "./syncRetryPolicy";
 import { recordReliabilityEvent } from "./reliabilityDiagnostics";
 import { isSessionExpiredError } from "../lib/authErrors";
+import { recordRuntimeError } from "./runtimeDiagnostics";
 
 export const RESULT_OUTBOX_PREFIX = "efGameResultOutbox:";
 export const RESULT_SYNC_EVENT = "ef-game-result-sync";
@@ -31,7 +32,6 @@ let worker = null;
 let syncScheduled = null;
 let retryTimer = null;
 const storageFailures = new Map();
-const retryAfter = new Map();
 const recommendationRetryAfter = new Map();
 let recommendationPending = 0;
 let lastConfirmedAt = null;
@@ -207,7 +207,7 @@ export function readResultOutbox() {
 export function getResultSyncState() {
   if (isDurableResultStorageEnabled()) {
     const durable = getDurableStorageState(), entries = readDurableOutbox();
-    const syncFailed = entries.some(entry => entry.syncPhase === "SYNC_FAILED") || [...retryAfter.values()].some(item => item.ownerId === accountId);
+    const syncFailed = entries.some(entry => entry.syncPhase === "SYNC_FAILED");
     const failures = currentStorageFailures();
     const [source, failure] = failures[0] || [];
     const error = durable.error || (failure && classifyStorageError(failure.error, "indexedDB", source));
@@ -217,10 +217,13 @@ export function getResultSyncState() {
       storageErrorKind: error?.code?.includes("QuotaExceeded") ? "quota" : error?.code === "StoragePermissionDenied" ? "denied" : error ? "unknown" : null,
       storageErrorSource: error?.stage === "completion" ? "cache:completion" : error?.stage || source, storageArea: error?.area || null,
       syncErrorCode: navigator.onLine === false ? "NetworkOffline"
-        : (entries.some(entry => entry.syncErrorCode === "SessionExpired") || [...retryAfter.values()].some(item => item.ownerId === accountId && item.authExpired)) ? "SessionExpired"
+        : entries.some(entry => entry.syncErrorCode === "SessionExpired") ? "SessionExpired"
           : syncFailed ? "DatabaseSyncFailed" : null,
       recommendationPending,
       permanentFailed: entries.filter(entry => entry.retryClass === "permanent_failed").length,
+      retryExhausted: entries.filter(entry => entry.retryClass === "retry_exhausted").length,
+      unexpectedFailed: entries.filter(entry => entry.retryClass === "unexpected_failed").length,
+      syncFailures: syncFailureSummary(entries),
       retryCount: Math.max(0, ...entries.map(entry => entry.retryCount || 0)),
       nextRetryAt: entries.some(entry => entry.nextRetryAt) ? Math.min(...entries.filter(entry => entry.nextRetryAt).map(entry => entry.nextRetryAt)) : null,
       lastConfirmedAt: durable.lastConfirmedAt || lastConfirmedAt,
@@ -243,6 +246,9 @@ export function getResultSyncState() {
       syncErrorCode: entries.some(entry => entry.syncErrorCode === "SessionExpired") ? "SessionExpired"
         : entries.some(entry => entry.syncPhase === "SYNC_FAILED") ? "DatabaseSyncFailed" : null,
       permanentFailed: entries.filter(entry => entry.retryClass === "permanent_failed").length, lastConfirmedAt,
+      retryExhausted: entries.filter(entry => entry.retryClass === "retry_exhausted").length,
+      unexpectedFailed: entries.filter(entry => entry.retryClass === "unexpected_failed").length,
+      syncFailures: syncFailureSummary(entries),
       storageError: failures.length > 0,
       storageErrorKind: failure ? storageErrorKind(failure.error) : null,
       storageErrorSource,
@@ -252,6 +258,15 @@ export function getResultSyncState() {
     return { pending: 0, active: 0, online: navigator.onLine !== false, syncing: false, storageError: true,
       storageErrorKind: storageErrorKind(error), storageErrorSource: "read", unsafeToContinue: true };
   }
+}
+
+// No payloads, account/child IDs or server messages in developer diagnostics.
+function syncFailureSummary(entries) {
+  return entries.filter(entry => entry.syncPhase === "SYNC_FAILED").map(entry => ({
+    retryClass: entry.retryClass, failureKind: entry.failureKind || null,
+    code: entry.lastErrorCode || entry.syncErrorCode || null, httpStatus: entry.lastHttpStatus || null,
+    retryCount: entry.retryCount || 0, lastAttemptAt: entry.lastAttemptAt || null, nextRetryAt: entry.nextRetryAt || null,
+  }));
 }
 
 function notify() {
@@ -436,7 +451,6 @@ async function uploadPendingResults({ respectBackoff = false } = {}) {
       // Retry the persisted decision even after reload or a display-cache failure.
       // If its outcome is unavailable, retain the full acquisition for retry.
       if (!isDurableResultStorageEnabled() && entry.recommendation) await completeActiveRecommendation(entry.result, entry.recommendation);
-      retryAfter.delete(entry.result.resultId);
       if (isDurableResultStorageEnabled()) {
         if (accountId === ownerId && await acknowledgeDurableResult(entry, saved.syncState)) lastConfirmedAt = new Date().toISOString();
         recordReliabilityEvent({ attemptId: entry.result.resultId, resultId: entry.result.resultId, sessionId: entry.result.behavioral?.sessionId, game: entry.result.game?.gameId, mode: entry.result.session?.mode,
@@ -454,9 +468,9 @@ async function uploadPendingResults({ respectBackoff = false } = {}) {
       }
     } catch (error) {
       const retry = planSyncRetry(isSessionExpiredError(error) ? { ...error, code: "SessionExpired" } : error, entry);
+      if (retry.failureKind === "runtime") recordRuntimeError(error, "runtime");
       const expired = retry.retryClass === "auth_required" || isSessionExpiredError(error);
       const code = expired ? "SessionExpired" : "DatabaseSyncFailed";
-      retryAfter.set(entry.result.resultId, { ownerId, authExpired: expired });
       recordReliabilityEvent({ attemptId: entry.result.resultId, resultId: entry.result.resultId, sessionId: entry.result.behavioral?.sessionId, game: entry.result.game?.gameId, mode: entry.result.session?.mode,
         stage: "raw.sync", error, kind: isSessionExpiredError(error) ? "auth" : "cloud", syncStatus: "SYNC_FAILED",
         durationMs: Date.now() - started, retryCount: retry.retryCount, failureCode: retry.lastErrorCode, queueLength: readResultOutbox().length });
@@ -558,12 +572,11 @@ export async function retryPendingResults({ authOnly = false } = {}) {
   const ownerId = accountId;
   for (const entry of readResultOutbox()) {
     if (entry.ownerId !== ownerId || entry.activeTabId || (authOnly && entry.retryClass !== "auth_required")) continue;
-    await persistSyncMetadata(entry, "PENDING_SYNC", null, { retryClass: null, nextRetryAt: entry.serverRetryAt || null });
-    retryAfter.delete(entry.result.resultId);
+    await persistSyncMetadata(entry, "PENDING_SYNC", null, { retryClass: null, retryCount: 0, nextRetryAt: entry.serverRetryAt || null });
   }
   if (isDurableResultStorageEnabled() && ownerId) {
     for (const job of await readRecommendationJobs(ownerId)) {
-      if (!authOnly || job.retryClass === "auth_required") await updateRecommendationRetry(job, { retryClass: null, nextRetryAt: job.serverRetryAt || null });
+      if (!authOnly || job.retryClass === "auth_required") await updateRecommendationRetry(job, { retryClass: null, retryCount: 0, nextRetryAt: job.serverRetryAt || null });
     }
   }
   notify();
@@ -573,9 +586,18 @@ export async function retryPendingResults({ authOnly = false } = {}) {
 
 export function startResultSync() {
   let legacyRefresh;
-  const recoverAndSync = () => {
+  const recoverAndSync = (event) => {
     if (isDurableResultStorageEnabled() && getDurableStorageState().migrating) return;
-    void retryResultStorage({ automatic: true }).then(recoverInterruptedResults).then(() => {
+    void retryResultStorage({ automatic: true }).then(async () => {
+      // A real offline -> online transition starts a new bounded recovery batch.
+      // Focus, visibility and periodic checks never reset an exhausted budget.
+      if (event?.type === "online") for (const entry of readResultOutbox()) {
+        if (entry.ownerId === accountId && entry.retryClass === "retry_exhausted") {
+          await persistSyncMetadata(entry, "PENDING_SYNC", null, { retryClass: null, retryCount: 0, nextRetryAt: entry.serverRetryAt || null });
+        }
+      }
+      await recoverInterruptedResults();
+    }).then(() => {
       storageFailures.delete("recovery");
     }).catch((error) => { reportResultStorageFailure(error, { source: "recovery", retry: recoverInterruptedResults }); }).finally(() => {
       notify(); scheduleSync();
