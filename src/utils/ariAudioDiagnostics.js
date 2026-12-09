@@ -23,6 +23,9 @@ const messages = {
   PlaybackInterrupted: "Audio stopped before completion",
   BackgroundInterruption: "Assessment moved to background",
   InvalidStateError: "Audio runtime is not ready",
+  ImageLoadError: "Required image failed to load",
+  ImageDecodeError: "Required image failed to decode",
+  ImageTimeoutError: "Required image readiness timed out",
 };
 export function recordAriAudioDiagnostic(input = {}) {
   // Persist only this runtime's allowlisted events, never reserialize arbitrary stored input.
@@ -35,6 +38,7 @@ export function recordAriAudioDiagnostic(input = {}) {
     trialIndex: number(input.trialIndex), game: "ARI", mode: input.mode === "training" ? "training" : "test",
     assetId: /^[a-z0-9_-]{1,40}$/.test(input.assetId || "") ? input.assetId : null,
     stage: /^[a-z_]{1,40}$/.test(input.stage || "") ? input.stage : "unknown",
+    resourceState: ["loading", "ready", "playing", "completed", "error"].includes(input.resourceState) ? input.resourceState : null,
     audioContextState: ["running", "suspended", "interrupted", "closed"].includes(input.contextState) ? input.contextState : "uninitialized",
     loadDurationMs: number(input.loadDurationMs), playRequestedAt: number(input.playRequestedAt), playbackStartedAt: number(input.playbackStartedAt),
     durationMs: number(input.durationMs), retryCount: number(input.retryCount || 0), httpStatus: number(input.httpStatus),

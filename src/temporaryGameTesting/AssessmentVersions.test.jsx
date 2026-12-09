@@ -1,3 +1,4 @@
+jest.mock("../utils/useAriResources", () => jest.requireActual("../testUtils/mockAriResources"));
 import "../testSupport/srtPresentationFixture";
 import React from "react";
 jest.mock("../utils/ariAudioRuntime", () => jest.requireActual("../testUtils/mockAriAudioRuntime"));

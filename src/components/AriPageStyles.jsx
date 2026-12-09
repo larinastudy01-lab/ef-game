@@ -11,7 +11,7 @@ const ariPageCss = `
   padding: 0;
   font-family: "jf-openhuninn", "Fredoka", "Nunito", "Noto Sans TC", sans-serif;
   text-align: center;
-  overflow: hidden;
+  overflow: visible;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1345,6 +1345,7 @@ const ariPageCss = `
   outline: 0;
   border-radius: 0;
   background: transparent;
+  overflow: visible;
   box-shadow: none;
   opacity: .72;
   cursor: default;

@@ -1,6 +1,6 @@
 import { recordAriAudioDiagnostic } from "./ariAudioDiagnostics";
 
-export const ARI_AUDIO_RUNTIME_VERSION = "1.0.0";
+export const ARI_AUDIO_RUNTIME_VERSION = "1.1.0";
 export const ARI_AUDIO_CACHE = "ef-game:ari-audio:v1";
 // A silent PCM frame unlocks this exact media element in the user's click handler.
 const SILENCE = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQIAAAAAAA==";
@@ -14,6 +14,14 @@ export function createAriAudioRuntime({ assets = {}, mode = "test", diagnostic =
   let audio, context, disposed = false, unlocked = false, unlocking, active, generation = 0;
   const entries = new Map(), controllers = new Set(), objectURLs = new Set();
   let identity = {};
+  let pinned = new Set();
+  const trim = (keep) => {
+    for (const [src, entry] of entries) {
+      if (entries.size <= 6) break;
+      if (!entry.ready || pinned.has(src) || active?.src === src || src === keep) continue;
+      URL.revokeObjectURL(entry.url); objectURLs.delete(entry.url); entries.delete(src);
+    }
+  };
   const log = (stage, detail = {}) => {
     try { diagnostic({ ...identity, mode, stage, contextState: context?.state, ...detail }); } catch { /* Telemetry must never affect a trial. */ }
   };
@@ -68,14 +76,14 @@ export function createAriAudioRuntime({ assets = {}, mode = "test", diagnostic =
       const started = now();
       const decoder = context;
       let cache;
-      try { cache = await window.caches?.open(ARI_AUDIO_CACHE); } catch { /* Private mode: memory cache still works. */ }
+      try { cache = await bounded(Promise.resolve(window.caches?.open(ARI_AUDIO_CACHE)), 2000); } catch { /* Private mode: memory cache still works. */ }
       for (let retryCount = 0; retryCount < 3; retryCount += 1) {
         const controller = new AbortController();
         controllers.add(controller);
         try {
           if (disposed) throw errorOf("AbortError");
           let response;
-          if (retryCount === 0 && cache) { try { response = await cache.match(src); } catch { /* Fall through to fetch. */ } }
+          if (retryCount === 0 && cache) { try { response = await bounded(cache.match(src), 2000); } catch { /* Fall through to fetch. */ } }
           response ||= await bounded(fetch(src, { signal: controller.signal, credentials: "same-origin" }), 15000, () => controller.abort());
           const httpStatus = response.status;
           const mime = (response.headers.get("content-type") || "").split(";")[0];
@@ -114,18 +122,23 @@ export function createAriAudioRuntime({ assets = {}, mode = "test", diagnostic =
       return null;
     })();
     entries.set(src, task);
-    task.then(entry => { if (!disposed) entries.set(src, entry); }, () => { if (entries.get(src) === task) entries.delete(src); });
+    task.then(entry => { if (!disposed) { entries.set(src, entry); trim(src); } }, () => { if (entries.get(src) === task) entries.delete(src); });
     return task;
   }
   function prepareFromGesture(sources) {
+    pinned = new Set(sources);
     const permission = unlockFromGesture();
     return Promise.all([permission, ...sources.map(load)]);
   }
   async function prepare(sources) {
-    if (!unlocked) throw errorOf("NotAllowedError");
+    // Fast skip/next can beat the gesture's native play Promise. Wait for that
+    // activation instead of misclassifying a still-unlocking player as blocked.
+    if (unlocking) await unlocking;
+    if (!unlocked || context?.state !== "running") throw errorOf("NotAllowedError");
+    pinned = new Set(sources);
     await Promise.all(sources.map(load));
   }
-  function play(src, { signal, onPlaying, onPlayback, trialIndex, maxStartRetries = 2 } = {}) {
+  function play(src, { signal, onPlaying, onPlayback, trialIndex, maxStartRetries = 2, loop = false, volume = 1 } = {}) {
     stop();
     const token = generation;
     let cancelled = false, cancelCurrent;
@@ -154,7 +167,7 @@ export function createAriAudioRuntime({ assets = {}, mode = "test", diagnostic =
         finish(cancelledError());
       };
       cancelCurrent = abort;
-      active = { token, cancel: abort };
+      active = { token, src, cancel: abort };
       const fail = (error) => {
         if (settled) return;
         // Even if 'playing' was delayed, a progressed media clock precludes replay.
@@ -176,6 +189,8 @@ export function createAriAudioRuntime({ assets = {}, mode = "test", diagnostic =
         const failure = error => { if (thisStart === startVersion) fail(error); };
         requestedAt = now();
         audio.src = entry.url;
+        audio.loop = loop;
+        audio.volume = volume;
         audio.currentTime = 0;
         audio.onplaying = () => {
           if (settled) return;
@@ -191,7 +206,7 @@ export function createAriAudioRuntime({ assets = {}, mode = "test", diagnostic =
           onPlaying?.();
           onPlayback?.(true);
           log("playing", { assetId: assetId(src), trialIndex, retryCount, playRequestedAt: requestedAt, playbackStartedAt: now() });
-          timer = window.setTimeout(() => failure(errorOf("TimeoutError")), entry.duration * 1000 + 4000);
+          if (!loop) timer = window.setTimeout(() => failure(errorOf("TimeoutError")), entry.duration * 1000 + 4000);
         };
         audio.onended = () => started ? finish() : failure(errorOf("PlaybackInterrupted"));
         audio.onerror = () => failure(errorOf(({ 1: "AbortError", 2: "NetworkError", 3: "EncodingError", 4: "NotSupportedError" })[audio.error?.code] || "NotSupportedError"));
@@ -214,12 +229,14 @@ export function createAriAudioRuntime({ assets = {}, mode = "test", diagnostic =
   }
   return {
     prepareFromGesture, prepare, play, stop,
+    isReady: sources => unlocked && context?.state === "running" && sources.every(src => entries.get(src)?.ready),
     setIdentity: value => { identity = value; },
     diagnostic: log,
     dispose() {
       disposed = true; stop(); controllers.forEach(controller => controller.abort());
       objectURLs.forEach(url => URL.revokeObjectURL(url)); objectURLs.clear(); entries.clear();
       if (context && context.state !== "closed") void context.close().catch(() => {});
+      if (audio) { audio.pause(); audio.removeAttribute?.("src"); audio.load?.(); }
       audio = null;
     },
   };

@@ -7,6 +7,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "../styles/GamePage_ARI.css";
 import AriPageStyles from "../components/AriPageStyles";
+import { createAriAudioRuntime } from "../utils/ariAudioRuntime";
+import { useAriResources } from "../utils/useAriResources";
 import "../styles/ARITraining.css";
 
 import { analyzePerformance } from "../ai/performanceAnalyzer";
@@ -276,11 +278,15 @@ export default function TrainingPage_ARI() {
   const [isReplaying, setIsReplaying] = useState(false);
   const [trialRecords, setTrialRecords] = useState([]);
   const [pendingResult, setPendingResult] = useState(null);
+  const [resourceState, setResourceState] = useState("loading");
+  const resources = useAriResources();
+  const stageRef = useRef(null), mountedRef = useRef(true);
+  const runtimeRef = useRef(null), noiseRuntimeRef = useRef(null);
+  const preparationRef = useRef(0);
+  const runtime = () => (runtimeRef.current ||= createAriAudioRuntime({ mode: "training", assets: { [catSound]: "training_cat", [dogSound]: "training_dog" } }));
+  const noiseRuntime = () => (noiseRuntimeRef.current ||= createAriAudioRuntime({ mode: "training", assets: { [interferenceSound]: "training_interference" } }));
 
   const timeoutRefs = useRef([]);
-  const audioRef = useRef(null);
-  const replayAudioRef = useRef(null);
-  const noiseAudioRef = useRef(null);
   const answerActiveRef = useRef(false);
   const countdownRef = useRef(null);
   const hintedTrialRef = useRef(false);
@@ -315,27 +321,34 @@ export default function TrainingPage_ARI() {
   }
 
   function stopAudio() {
-    if (!audioRef.current) return;
-    audioRef.current.pause();
-    audioRef.current.currentTime = 0;
-    audioRef.current.onplaying = null;
-    audioRef.current.onerror = null;
-    audioRef.current = null;
+    runtimeRef.current?.stop();
   }
 
   function clearCurrentTimer() {
+    preparationRef.current += 1;
     timeoutRefs.current.forEach(window.clearTimeout);
     timeoutRefs.current = [];
     stopAudio();
+    resources.cancel();
     clearInterval(countdownRef.current);
     answerActiveRef.current = false;
-    [replayAudioRef, noiseAudioRef].forEach((ref) => {
-      if (ref.current) { ref.current.onplaying = null; ref.current.onended = null; ref.current.onerror = null; ref.current.pause(); ref.current = null; }
-    });
+    noiseRuntimeRef.current?.stop();
     replayingRef.current = false;
   }
 
   useEffect(() => () => clearCurrentTimer(), []); // eslint-disable-line react-hooks/exhaustive-deps -- unmount-only cleanup reads refs
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      void Promise.resolve().then(() => {
+        if (!mountedRef.current) {
+          runtimeRef.current?.dispose(); runtimeRef.current = null;
+          noiseRuntimeRef.current?.dispose(); noiseRuntimeRef.current = null;
+        }
+      });
+    };
+  }, []);
 
   function resetTestState() {
     clearCurrentTimer();
@@ -366,6 +379,9 @@ export default function TrainingPage_ARI() {
 
   function handleStart() {
     resetTestState();
+    // Safari activation must prime the exact elements reused by later timers.
+    void runtime().prepareFromGesture([catSound, dogSound]).catch(() => {});
+    if (difficulty.interference) void noiseRuntime().prepareFromGesture([interferenceSound]).catch(() => {});
     setPhase("introVideo");
   }
 
@@ -396,6 +412,7 @@ export default function TrainingPage_ARI() {
 
   function startTrial(index) {
     clearCurrentTimer();
+    const preparation = preparationRef.current;
     answeredRef.current = false;
     probeStartTimeRef.current = null;
     setCanAnswer(false);
@@ -407,7 +424,16 @@ export default function TrainingPage_ARI() {
     setFeedbackTarget(null);
     setIsPreparingSound(true);
     audioFallbackRef.current = false;
-    addTimeout(() => playTrialSound(index), difficulty.preSoundDelay);
+    setResourceState("loading");
+    resources.prepare([asset.background, asset.cat, asset.dog, ...(difficulty.hintLevel === "direct" ? [asset.mouseGuideImg] : [])], stageRef.current, () => {
+      const ready = () => {
+        if (!mountedRef.current || finishingRef.current || trialIndexRef.current !== index || preparation !== preparationRef.current) return;
+        setResourceState("ready");
+        addTimeout(() => playTrialSound(index), difficulty.preSoundDelay);
+      };
+      if (runtime().isReady([catSound, dogSound]) && (!difficulty.interference || noiseRuntime().isReady([interferenceSound]))) ready();
+      else void Promise.all([runtime().prepare([catSound, dogSound]), ...(difficulty.interference ? [noiseRuntime().prepare([interferenceSound])] : [])]).then(ready, error => handleAudioPlaybackFailure(index, error));
+    }, error => handleAudioPlaybackFailure(index, error));
   }
 
   function showAnswerHint(index, reason) {
@@ -425,6 +451,7 @@ export default function TrainingPage_ARI() {
   function openAnswerWindow(index) {
     if (answeredRef.current || trialIndexRef.current !== index || answerActiveRef.current) return;
     probeStartTimeRef.current = performance.now();
+    setResourceState("playing");
     answerActiveRef.current = true;
     setIsPreparingSound(false);
     setAudioError(false);
@@ -441,47 +468,32 @@ export default function TrainingPage_ARI() {
       setRemainingSeconds(Math.max(0, Math.ceil((difficulty.answerTimeLimit - (performance.now() - probeStartTimeRef.current)) / 1000)));
     }, 200);
     if (difficulty.interference) {
-      const noise = new Audio(interferenceSound);
-      noise.loop = true;
-      noise.volume = difficulty.interferenceVolume;
-      noiseAudioRef.current = noise;
-      noise.play().catch(() => {
-        if (noiseAudioRef.current !== noise) return;
-        technicalEventsRef.current.push({ trialIndex: index + 1, type: "interference_playback_failed", timestamp: new Date().toISOString() });
+      void noiseRuntime().play(interferenceSound, { loop: true, volume: difficulty.interferenceVolume, trialIndex: index + 1 }).catch(error => {
+        if (!error.cancelled && mountedRef.current) handleAudioPlaybackFailure(index, error);
       });
     }
   }
 
-  function handleAudioPlaybackFailure(index) {
-    if (answeredRef.current || trialIndexRef.current !== index) return;
-    technicalEventsRef.current.push({ trialIndex: index + 1, type: "stimulus_playback_failed", timestamp: new Date().toISOString() });
-    if (answerActiveRef.current) {
-      finishTraining(trialRecordsRef.current, { reason: "audio_error" });
-      return;
-    }
-    stopAudio();
+  function handleAudioPlaybackFailure(index, error = new DOMException("Playback failed", "PlaybackInterrupted")) {
+    if (finishingRef.current || trialIndexRef.current !== index) return;
+    technicalEventsRef.current.push({ trialIndex: index + 1, type: /Image/.test(error.name) ? "image_rendering_failed" : "stimulus_playback_failed", errorName: error.name, stimulusStarted: Number.isFinite(probeStartTimeRef.current), timestamp: new Date().toISOString() });
+    runtime().diagnostic("resource_failed", { trialIndex: index + 1, resourceState: "error", error });
+    clearCurrentTimer();
+    setResourceState("error");
     setIsPreparingSound(false);
     setAudioError(true);
     setCanAnswer(false);
+    acquisitionIdentity.current.checkpoint({ trials: trialRecordsRef.current, resourceDiagnostics: technicalEventsRef.current });
   }
 
   function playTrialSound(index, isRetry = false) {
     const trial = trials[index];
     if (!trial || answeredRef.current || trialIndexRef.current !== index) return;
     stopAudio();
-    const audio = new Audio(trial.soundSrc);
-    audio.preload = "auto";
-    audioRef.current = audio;
-    audio.onplaying = () => {
-      if (audioRef.current !== audio) return;
-      audio.onplaying = null;
+    void runtime().play(trial.soundSrc, { trialIndex: index + 1, onPlaying: () => {
       if (isRetry) replayEventsRef.current.push({ trialIndex: index + 1, reason: "audio_retry", elapsedMs: null, timestamp: new Date().toISOString() });
       openAnswerWindow(index);
-    };
-    const fail = () => { if (audioRef.current === audio) handleAudioPlaybackFailure(index); };
-    audio.onerror = fail;
-    audio.play().catch(fail);
-    addTimeout(() => { if (!answerActiveRef.current) fail(); }, 4000);
+    } }).catch(error => { if (!error.cancelled && mountedRef.current) handleAudioPlaybackFailure(index, error); });
   }
 
   function replayCurrentSound() {
@@ -489,37 +501,35 @@ export default function TrainingPage_ARI() {
     const index = trialIndexRef.current;
     if (!answerActiveRef.current) {
       if (!audioError) return;
+      if (Number.isFinite(probeStartTimeRef.current)) return; // Never restart a partially presented trial.
       setAudioError(false);
       setIsPreparingSound(true);
-      playTrialSound(index, true);
+      const unlocked = runtime().prepareFromGesture([catSound, dogSound]);
+      const noiseUnlocked = difficulty.interference ? noiseRuntime().prepareFromGesture([interferenceSound]) : Promise.resolve();
+      void Promise.all([unlocked, noiseUnlocked]).then(() => { if (mountedRef.current) startTrial(index); }, error => handleAudioPlaybackFailure(index, error));
       return;
     }
     if (performance.now() - probeStartTimeRef.current >= difficulty.answerTimeLimit) { handleTimeout(index); return; }
     stopAudio();
     replayingRef.current = true;
     setIsReplaying(true);
-    const replay = new Audio(trials[index].soundSrc);
-    replayAudioRef.current = replay;
-    replay.onplaying = () => {
-      if (replayAudioRef.current !== replay) return;
-      replay.onplaying = null;
+    void runtime().play(trials[index].soundSrc, { onPlaying: () => {
       replayEventsRef.current.push({ trialIndex: index + 1, reason: "replay", elapsedMs: Math.round(performance.now() - probeStartTimeRef.current), timestamp: new Date().toISOString() });
-    };
-    const stopReplay = () => {
-      if (replayAudioRef.current !== replay) return;
-      replay.onplaying = null; replay.onended = null; replay.onerror = null;
-      replay.pause(); replayAudioRef.current = null;
-      replayingRef.current = false; setIsReplaying(false);
-    };
-    replay.onended = stopReplay;
-    const fail = () => {
-      if (replayAudioRef.current !== replay) return;
+    } }).catch(error => {
+      if (error.cancelled || !mountedRef.current) return;
       technicalEventsRef.current.push({ trialIndex: index + 1, type: "replay_playback_failed", timestamp: new Date().toISOString() });
-      stopReplay();
-    };
-    replay.onerror = fail;
-    replay.play().catch(fail);
+    }).finally(() => { if (mountedRef.current) { replayingRef.current = false; setIsReplaying(false); } });
   }
+
+  useEffect(() => {
+    const hidden = () => {
+      if (document.visibilityState === "hidden" && phase === "playing" && !finishingRef.current && !answeredRef.current) {
+        handleAudioPlaybackFailure(trialIndexRef.current, new DOMException("Background interruption", "BackgroundInterruption"));
+      }
+    };
+    document.addEventListener("visibilitychange", hidden);
+    return () => document.removeEventListener("visibilitychange", hidden);
+  });
 
   function buildRecord({ trial, selectedTarget, selectedPosition, reactionTime, timeout }) {
     const targetCorrect = !timeout && selectedTarget === trial.correctTarget;
@@ -589,6 +599,7 @@ export default function TrainingPage_ARI() {
     acquisitionIdentity.current.checkpoint({ trials: updated });
     setTrialRecords(updated);
     setCanAnswer(false);
+    setResourceState("completed");
     setHintType(null);
     setFeedbackTarget(record.isCorrect ? selectedTarget : null);
     addTimeout(() => goNextTrial(updated, index), FEEDBACK_TIME);
@@ -607,6 +618,7 @@ export default function TrainingPage_ARI() {
     acquisitionIdentity.current.checkpoint({ trials: updated });
     setTrialRecords(updated);
     setCanAnswer(false);
+    setResourceState("completed");
     setHintType(null);
     setFeedbackTarget(null);
     addTimeout(() => goNextTrial(updated, index), FEEDBACK_TIME);
@@ -1007,25 +1019,25 @@ export default function TrainingPage_ARI() {
     <div className="ari-page ari-page--soft ari-page--training" style={{ "--ari-bg": `url(${asset.background})` }}>
       <AriPageStyles />
       <div className="ari-container">
-        <div className="ari-stage" onPointerDownCapture={handleStagePointerDown} data-testid="ari-training-stage" data-difficulty={difficultyKey} data-can-answer={canAnswer} data-trial={trialIndex + 1}>
+        <div ref={stageRef} className="ari-stage" onPointerDownCapture={handleStagePointerDown} data-resource-state={resourceState} data-testid="ari-training-stage" data-difficulty={difficultyKey} data-can-answer={canAnswer} data-trial={trialIndex + 1}>
           <div className={audioError ? "ari-listen-status" : "ari-assessment-status"} aria-live="polite">
-            {audioError ? "聲音沒有成功播放" : isPreparingSound ? "請準備聽聲音" : canAnswer ? "請選擇相反的動物" : "請稍候"}
+            {audioError ? "圖片或聲音尚未準備完成" : isPreparingSound ? "請準備聽聲音" : canAnswer ? "請選擇相反的動物" : "請稍候"}
             {canAnswer && <span className="ari-answer-countdown" role="timer" aria-label="作答剩餘時間">{difficulty.label} · 剩餘 {remainingSeconds} 秒</span>}
           </div>
           <div className="ari-animal-choice-row" aria-label="選擇動物">
             <button type="button" className={`ari-animal-choice ${canAnswer ? "is-clickable" : ""} ${hintType === "direct" && leftTarget === currentTrial?.correctTarget ? "is-direct-hint" : ""} ${feedbackTarget === leftTarget ? "is-feedback" : ""}`} onClick={() => handleAnswer(leftTarget, "left")} data-answer-zone="true" aria-disabled={!canAnswer} disabled={!canAnswer}>
-              <img loading="lazy" src={leftTarget === "cat" ? asset.cat : asset.dog} alt={leftTarget === "cat" ? "貓咪" : "狗狗"} draggable="false" />
+              <img loading="eager" decoding="async" src={leftTarget === "cat" ? asset.cat : asset.dog} alt={leftTarget === "cat" ? "貓咪" : "狗狗"} draggable="false" onError={() => { if (resourceState !== "loading") handleAudioPlaybackFailure(trialIndexRef.current, new DOMException("Image failed", "ImageLoadError")); }} />
               {hintType === "direct" && leftTarget === currentTrial?.correctTarget && <img className="ari-answer-mouse" src={asset.mouseGuideImg} alt="MOUSE 提示正確動物" draggable="false" />}
             </button>
             <button type="button" className={`ari-animal-choice ${canAnswer ? "is-clickable" : ""} ${hintType === "direct" && rightTarget === currentTrial?.correctTarget ? "is-direct-hint" : ""} ${feedbackTarget === rightTarget ? "is-feedback" : ""}`} onClick={() => handleAnswer(rightTarget, "right")} data-answer-zone="true" aria-disabled={!canAnswer} disabled={!canAnswer}>
-              <img loading="lazy" src={rightTarget === "cat" ? asset.cat : asset.dog} alt={rightTarget === "cat" ? "貓咪" : "狗狗"} draggable="false" />
+              <img loading="eager" decoding="async" src={rightTarget === "cat" ? asset.cat : asset.dog} alt={rightTarget === "cat" ? "貓咪" : "狗狗"} draggable="false" onError={() => { if (resourceState !== "loading") handleAudioPlaybackFailure(trialIndexRef.current, new DOMException("Image failed", "ImageLoadError")); }} />
               {hintType === "direct" && rightTarget === currentTrial?.correctTarget && <img className="ari-answer-mouse" src={asset.mouseGuideImg} alt="MOUSE 提示正確動物" draggable="false" />}
             </button>
           </div>
           {difficulty.allowReplay && <button type="button" className="ari-replay-voice" data-replay-control="true" onClick={replayCurrentSound} disabled={(!canAnswer && !audioError) || isReplaying} aria-label="重播動物聲音">
             <img src={replayIcon} alt="" draggable="false" />
           </button>}
-          {audioError && <button type="button" className="ari-retry-audio" onClick={() => finishTraining(trialRecordsRef.current, { reason: "audio_error" })}>結束本次訓練</button>}
+          {audioError && <button type="button" className="ari-retry-audio" onClick={() => { acquisitionIdentity.current.suspend?.("resource_failure"); navigate(FOREST_ROUTE); }}>結束本次訓練</button>}
         </div>
       </div>
     </div>

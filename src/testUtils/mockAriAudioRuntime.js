@@ -7,8 +7,9 @@ export function createAriAudioRuntime() {
   const stop = () => active?.abort();
   return {
     prepareFromGesture: () => Promise.resolve(), prepare: () => Promise.resolve(),
+    isReady: () => true,
     setIdentity: () => {}, diagnostic: () => {}, stop, dispose: stop,
-    play(src, { signal, onPlaying, onPlayback } = {}) {
+    play(src, { signal, onPlaying, onPlayback, loop, volume } = {}) {
       stop();
       const controller = new AbortController();
       active = controller;
@@ -18,7 +19,7 @@ export function createAriAudioRuntime() {
       return playAriPracticeAudio(src, controller.signal, playing => {
         onPlayback?.(playing);
         if (playing) onPlaying?.();
-      }).catch(error => {
+      }, { loop, volume }).catch(error => {
         if (controller.signal.aborted) error.cancelled = true;
         throw error;
       }).finally(() => signal?.removeEventListener("abort", abort));

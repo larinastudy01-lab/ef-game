@@ -1,3 +1,4 @@
+jest.mock("../utils/useAriResources", () => jest.requireActual("../testUtils/mockAriResources"));
 import React, { StrictMode } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";

@@ -1,3 +1,4 @@
+jest.mock("../utils/useAriResources", () => jest.requireActual("../testUtils/mockAriResources"));
 import React from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
@@ -234,19 +235,15 @@ test.each(["beginner", "easy"])("%s replays through voice.webp without restartin
   expect(result().records[0].replayEvents[0]).toMatchObject({ elapsedMs: 2000, reason: "replay" });
 });
 
-test("failed sound never reveals the answer; restricted levels end as an interrupted technical attempt", () => {
+test("failed sound never reveals the answer or generates a cognitive score", async () => {
   start("hard");
-  act(() => currentAnimalAudio().onerror());
+  await act(async () => currentAnimalAudio().onerror());
   expect(mouse()).toBeNull();
   expect(screen.queryByRole("button", { name: "重播動物聲音" })).toBeNull();
   expect(stage()).toHaveAttribute("data-can-answer", "false");
   fireEvent.click(screen.getByRole("button", { name: "結束本次訓練" }));
-  expect(result()).toMatchObject({ completed: false, status: "interrupted", finishReason: "audio_error", promptCount: 0 });
-  expect(result().technicalEvents).toHaveLength(1);
-  expect(document.querySelector("video")).toHaveAttribute("src", "ARI_end.mp4");
-  fireEvent.click(screen.getByRole("button", { name: "跳過動畫" }));
-  expect(screen.getByRole("region", { name: "測驗結果" })).toBeInTheDocument();
-  expect(saveUnifiedResult).toHaveBeenCalledTimes(1);
+  expect(saveUnifiedResult).not.toHaveBeenCalled();
+  expect(document.querySelector("video")).toBeNull();
 });
 
 test("leaving training cancels animal/replay/noise sounds and later timers", () => {

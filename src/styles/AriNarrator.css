@@ -1,22 +1,27 @@
 .ari-narrator {
-  display: grid;
-  grid-template-areas: "frame";
+  position: relative;
+  display: block;
   width: 100%;
   aspect-ratio: 5 / 4;
   min-width: 0;
   min-height: 0;
   pointer-events: none;
+  overflow: visible;
   filter: drop-shadow(0 8px 6px rgba(71, 57, 20, .16));
 }
 
 .ari-narrator-frame {
-  grid-area: frame;
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   min-width: 0;
   min-height: 0;
   object-fit: contain;
+  object-position: center;
+  max-width: none;
+  max-height: none;
 }
 
 .ari-narrator-open { opacity: 0; }

@@ -3,6 +3,9 @@ import mouse from "../asset/mouse.webp";
 import voice from "../asset/voice.webp";
 import start from "../asset/home/start.webp";
 import AriNarrator from "./AriNarrator";
+import chicken from "../asset/chicken.webp";
+import chickenClosed from "../asset/chicken01.webp";
+import { useAriResources } from "../utils/useAriResources";
 import { playAriPracticeAudio, waitForAriPractice } from "../utils/ariPracticeAudio";
 import "../styles/ARIPractice.css";
 
@@ -13,7 +16,7 @@ const randomSound = () => Math.random() < 0.5 ? "cat" : "dog";
 
 // This is the practice stage of TestPage_ARI. All answers stay in memory;
 // only its parent can start the existing formal assessment recorder.
-export default function AriPractice({ assessment, onComplete, onReviewStep, playAudio = playAriPracticeAudio, prepareAudio }) {
+export default function AriPractice({ assessment, onComplete, onReviewStep, playAudio = playAriPracticeAudio, prepareAudio, background }) {
   const { audio, animals } = assessment;
   const [state, setState] = useState("initializing");
   const [feedback, setFeedback] = useState(null);
@@ -30,6 +33,11 @@ export default function AriPractice({ assessment, onComplete, onReviewStep, play
   const streakRef = useRef(0);
   const failedRounds = useRef(0);
   const records = useRef([]);
+  const resources = useAriResources();
+  const sceneRef = useRef(null);
+  const [resourceState, setResourceState] = useState("loading");
+  const imagesReady = useRef(false);
+  const prepareImages = resources.prepare;
 
   const transition = useCallback((next) => {
     stateRef.current = next;
@@ -48,9 +56,13 @@ export default function AriPractice({ assessment, onComplete, onReviewStep, play
       setNarration(isNarration ? nextState : null);
       setSpeaking(false);
       try {
-        await playAudio(source, signal, isNarration ? (playing) => {
-          if (!signal.aborted) setSpeaking(playing);
-        } : undefined);
+        setResourceState("loading");
+        await playAudio(source, signal, (playing) => {
+          if (!signal.aborted) {
+            setResourceState(playing ? "playing" : "ready");
+            if (isNarration) setSpeaking(playing);
+          }
+        });
       } catch {
         if (signal.aborted) return;
         setNarration(null);
@@ -59,13 +71,14 @@ export default function AriPractice({ assessment, onComplete, onReviewStep, play
         setReplaying(false);
         retry.current = () => playSequence(cues.slice(index), done, signal);
         setAudioIssue(true);
+        setResourceState("error");
         return;
       }
       if (signal.aborted) return;
       setNarration(null);
       setSpeaking(false);
     }
-    if (!signal.aborted) done();
+    if (!signal.aborted) { setResourceState("completed"); done(); }
   }, [transition, audio, playAudio]);
 
   const askQuestion = useCallback((sound, signal) => {
@@ -97,13 +110,23 @@ export default function AriPractice({ assessment, onComplete, onReviewStep, play
     setReplaying(false);
     setCompletionReady(false);
     transition("initializing");
-    runCues([
-      ["intro", audio.intro],
-      ["rule", audio.rule],
-    ], () => {
-      askQuestion(randomSound(), controller.signal);
-    }, controller.signal);
-  }, [askQuestion, runCues, transition, audio]);
+    setResourceState("loading");
+    imagesReady.current = false;
+    prepareImages([background, chicken, chickenClosed, mouse, ...Object.values(animals).map(animal => animal.image)], sceneRef.current, () => {
+      if (controller.signal.aborted) return;
+      imagesReady.current = true;
+      setResourceState("ready");
+      runCues([["intro", audio.intro], ["rule", audio.rule]], () => {
+        askQuestion(randomSound(), controller.signal);
+      }, controller.signal);
+    }, () => {
+      if (controller.signal.aborted) return;
+      busy.current = false;
+      retry.current = startPractice;
+      setAudioIssue(true);
+      setResourceState("error");
+    });
+  }, [askQuestion, runCues, transition, audio, animals, background, prepareImages]);
 
   useEffect(() => {
     startPractice();
@@ -182,7 +205,12 @@ export default function AriPractice({ assessment, onComplete, onReviewStep, play
     feedback === "wrong" ? "哎呀！要點另一隻動物！" : canAnswer ? "換你選囉" : "仔細聽一聽";
 
   return (
-    <main className={`ari-practice${solo ? "" : " ari-practice--with-animals"}`} data-testid="ari-practice" data-state={state} data-can-answer={canAnswer} data-test-version={assessment.testVersion} data-stimulus-set={assessment.stimulusSetId} aria-label="動物聲音試玩">
+    <main ref={sceneRef} className={`ari-practice${solo ? "" : " ari-practice--with-animals"}`} data-resource-state={resourceState} data-testid="ari-practice" data-state={state} data-can-answer={canAnswer} data-test-version={assessment.testVersion} data-stimulus-set={assessment.stimulusSetId} aria-label="動物聲音試玩" onErrorCapture={event => {
+      if (event.target.tagName !== "IMG" || !imagesReady.current) return;
+      session.current?.abort(); resources.cancel(); busy.current = true;
+      setSpeaking(false); setAudioIssue(true); setResourceState("error");
+      transition("assistance_required");
+    }}>
       <h1 className="ari-practice-sr-only">請選擇相反的動物</h1>
       <p className="ari-practice-sr-only" role="status">{message}</p>
       <div className="ari-practice-scene" data-narrator-layout={solo ? "center" : narratorEvent ? "beside" : "animals"}>

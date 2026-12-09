@@ -11,7 +11,7 @@ export const ARI_PRACTICE_AUDIO = {
 
 // Resolve only after ended. A blocked/missing/stalled recording is retried by
 // the practice UI, never silently skipped (especially the stimulus/completion).
-export function playAriPracticeAudio(src, signal, onPlayback) {
+export function playAriPracticeAudio(src, signal, onPlayback, { loop = false, volume = 1 } = {}) {
   return new Promise((resolve, reject) => {
     if (signal.aborted) { reject(new DOMException("Cancelled", "AbortError")); return; }
     let audio;
@@ -36,13 +36,15 @@ export function playAriPracticeAudio(src, signal, onPlayback) {
     const abort = () => finish(new DOMException("Cancelled", "AbortError"));
     const fail = () => finish(new Error("ARI practice recording could not finish"));
     audio.preload = "auto";
+    audio.loop = loop;
+    audio.volume = volume;
     audio.onended = () => finish();
     audio.onerror = fail;
     audio.onplaying = () => {
       onPlayback?.(true);
       window.clearTimeout(timer);
       const durationMs = Number.isFinite(audio.duration) ? audio.duration * 1000 : 11000;
-      timer = window.setTimeout(fail, Math.max(4000, durationMs + 4000));
+      if (!loop) timer = window.setTimeout(fail, Math.max(4000, durationMs + 4000));
     };
     audio.onpause = () => onPlayback?.(false);
     audio.onwaiting = () => onPlayback?.(false);

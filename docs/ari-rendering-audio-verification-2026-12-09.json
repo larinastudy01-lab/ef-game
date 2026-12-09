@@ -1,0 +1,729 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Taipei",
+  "generatedAt": "2026-12-09T15:52:18.387756+00:00",
+  "baseline": "8d0d1388a08e098413c4cb375dfe962b2dd07db6",
+  "acceptanceStatus": "BLOCKED_PHYSICAL_IPAD_VALIDATION",
+  "productionDataWrites": 0,
+  "fullRegression": {
+    "status": "PASS",
+    "suites": 142,
+    "tests": 1185,
+    "snapshots": 4,
+    "note": "Full regression before final focused changes; counts are not added to later overlapping subsets"
+  },
+  "finalAriRegression": {
+    "status": "PASS",
+    "suites": 9,
+    "tests": 105
+  },
+  "finalImageSubset": {
+    "status": "PASS",
+    "suites": 1,
+    "tests": 6,
+    "note": "Includes final native image decode-error classification and one added test; overlaps previous subset"
+  },
+  "build": {
+    "status": "PASS",
+    "strictCI": true,
+    "publicUrl": "/ef-game/site",
+    "sizeMiB": 256.58,
+    "assetImports": "PASS",
+    "deploymentCheck": "PASS",
+    "whitespace": "PASS"
+  },
+  "protectedSourceDiff": {
+    "status": "PASS",
+    "changed": false,
+    "paths": [
+      "src/config",
+      "src/analytics",
+      "src/ai",
+      "src/api",
+      "src/asset",
+      "src/utils/ariProtocol.js",
+      "src/utils/ariScoring.js",
+      "src/utils/cbtPracticeAudio.js",
+      "public/service-worker.js",
+      "public/sw.js"
+    ]
+  },
+  "nativeBrowser": {
+    "environment": "Windows Edge native APIs, isolated synthetic gameTesting memory",
+    "results": [
+      {
+        "name": "20-formal-and-20-training-entry-exit-memory",
+        "status": "PASS",
+        "evidence": {
+          "entriesPerMode": 20,
+          "samples": [
+            {
+              "cycle": 1,
+              "usedSize": 4680984,
+              "totalSize": 5906432,
+              "embedderHeapUsedSize": 2060128,
+              "backingStorageSize": 879320,
+              "audioObjects": 3,
+              "activeAudio": 0,
+              "contexts": 0,
+              "blobs": 0
+            },
+            {
+              "cycle": 10,
+              "usedSize": 5415420,
+              "totalSize": 6168576,
+              "embedderHeapUsedSize": 1865176,
+              "backingStorageSize": 879691,
+              "audioObjects": 30,
+              "activeAudio": 0,
+              "contexts": 0,
+              "blobs": 0
+            },
+            {
+              "cycle": 20,
+              "usedSize": 5542752,
+              "totalSize": 6168576,
+              "embedderHeapUsedSize": 2013448,
+              "backingStorageSize": 879691,
+              "audioObjects": 60,
+              "activeAudio": 0,
+              "contexts": 0,
+              "blobs": 0
+            }
+          ],
+          "pageErrors": []
+        }
+      },
+      {
+        "name": "slow-network-no-early-stimulus-or-answer",
+        "status": "PASS",
+        "evidence": {
+          "delayedImageRequests": 4,
+          "earlyAudio": false
+        }
+      },
+      {
+        "name": "slow-audio-training-waits-for-decode",
+        "status": "PASS",
+        "evidence": {
+          "delayedAudioRequests": 1,
+          "earlyAnswer": false
+        }
+      },
+      {
+        "name": "missing-image-finite-retry-no-answer",
+        "status": "PASS",
+        "evidence": {
+          "failedRequests": 4,
+          "answerOpened": false
+        }
+      },
+      {
+        "name": "missing-audio-finite-retry-no-answer",
+        "status": "PASS",
+        "evidence": {
+          "failedRequests": 6,
+          "answerOpened": false
+        }
+      },
+      {
+        "name": "portrait-landscape-all-six-animals-and-chicken-native-audio",
+        "status": "PASS",
+        "evidence": {
+          "completedFormalRounds": 4,
+          "completedFormalTrials": 80,
+          "rows": [
+            {
+              "viewport": {
+                "width": 1024,
+                "height": 768
+              },
+              "version": "01",
+              "scene": "narrator",
+              "art": [
+                {
+                  "src": "chicken.48b48e6c29f66cdae3a1.webp",
+                  "box": {
+                    "left": 318.1101529628331,
+                    "top": 226.32820717917252,
+                    "right": 704.5816751402524,
+                    "bottom": 670.5334907521037
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1024,
+                "height": 768
+              },
+              "version": "01",
+              "scene": "animals",
+              "art": [
+                {
+                  "src": "pig.b2020fa9563854c0ee72.webp",
+                  "box": {
+                    "left": 114.12291234439832,
+                    "top": 141.8752009854772,
+                    "right": 447.8564834024897,
+                    "bottom": 633.6930951763486
+                  }
+                },
+                {
+                  "src": "sheep.d62bbd6ef2b822e28ace.webp",
+                  "box": {
+                    "left": 573.3104642116182,
+                    "top": 127.70993905601661,
+                    "right": 925.1755705394191,
+                    "bottom": 637.6593685165975
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1024,
+                "height": 768
+              },
+              "version": "01",
+              "scene": "animals",
+              "art": [
+                {
+                  "src": "pig.b2020fa9563854c0ee72.webp",
+                  "box": {
+                    "left": 114.12291234439832,
+                    "top": 141.8752009854772,
+                    "right": 447.8564834024897,
+                    "bottom": 633.6930951763486
+                  }
+                },
+                {
+                  "src": "sheep.d62bbd6ef2b822e28ace.webp",
+                  "box": {
+                    "left": 573.3104642116182,
+                    "top": 127.70993905601661,
+                    "right": 925.1755705394191,
+                    "bottom": 637.6593685165975
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1024,
+                "height": 768
+              },
+              "version": "01",
+              "scene": "formal",
+              "art": [
+                {
+                  "src": "pig.b2020fa9563854c0ee72.webp",
+                  "box": {
+                    "left": 139.04819761410792,
+                    "top": 258.06193594398337,
+                    "right": 397.6598288381743,
+                    "bottom": 639.1738135373444
+                  }
+                },
+                {
+                  "src": "sheep.d62bbd6ef2b822e28ace.webp",
+                  "box": {
+                    "left": 624.1292012448133,
+                    "top": 247.08521135892116,
+                    "right": 896.7910399377594,
+                    "bottom": 642.2472964211618
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1024,
+                "height": 768
+              },
+              "version": "02",
+              "scene": "narrator",
+              "art": [
+                {
+                  "src": "chicken.48b48e6c29f66cdae3a1.webp",
+                  "box": {
+                    "left": 318.1101529628331,
+                    "top": 226.32820717917252,
+                    "right": 704.5816751402524,
+                    "bottom": 670.5334907521037
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1024,
+                "height": 768
+              },
+              "version": "02",
+              "scene": "animals",
+              "art": [
+                {
+                  "src": "cow.3368698d04c49ed7ed9d.webp",
+                  "box": {
+                    "left": 90.32527230290455,
+                    "top": 130.54299144190873,
+                    "right": 458.05547199170127,
+                    "bottom": 638.2259789937759
+                  }
+                },
+                {
+                  "src": "monkey.7081ac9fc50808beec82.webp",
+                  "box": {
+                    "left": 578.409958506224,
+                    "top": 106.17874092323652,
+                    "right": 922.342518153527,
+                    "bottom": 637.6593685165975
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1024,
+                "height": 768
+              },
+              "version": "02",
+              "scene": "animals",
+              "art": [
+                {
+                  "src": "cow.3368698d04c49ed7ed9d.webp",
+                  "box": {
+                    "left": 90.32527230290455,
+                    "top": 130.54299144190873,
+                    "right": 458.05547199170127,
+                    "bottom": 638.2259789937759
+                  }
+                },
+                {
+                  "src": "monkey.7081ac9fc50808beec82.webp",
+                  "box": {
+                    "left": 578.409958506224,
+                    "top": 106.17874092323652,
+                    "right": 922.342518153527,
+                    "bottom": 637.6593685165975
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1024,
+                "height": 768
+              },
+              "version": "02",
+              "scene": "formal",
+              "art": [
+                {
+                  "src": "cow.3368698d04c49ed7ed9d.webp",
+                  "box": {
+                    "left": 120.60730031120335,
+                    "top": 249.2805562759336,
+                    "right": 405.56307053941913,
+                    "bottom": 642.6863654045643
+                  }
+                },
+                {
+                  "src": "monkey.7081ac9fc50808beec82.webp",
+                  "box": {
+                    "left": 628.0808220954357,
+                    "top": 230.40058998962655,
+                    "right": 894.5956950207469,
+                    "bottom": 642.2472964211618
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1024,
+                "height": 768
+              },
+              "scene": "training",
+              "art": [
+                {
+                  "src": "cat.fca63c016ab9fbd1817e.webp",
+                  "box": {
+                    "left": 139.9259033203125,
+                    "top": 270.857177734375,
+                    "right": 384.5328369140625,
+                    "bottom": 654.79150390625
+                  }
+                },
+                {
+                  "src": "dog.8657ff3bd9ced0f1476e.webp",
+                  "box": {
+                    "left": 635.6435546875,
+                    "top": 253.833251953125,
+                    "right": 880.25048828125,
+                    "bottom": 655.6875
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "version": "01",
+              "scene": "narrator",
+              "art": [
+                {
+                  "src": "chicken.48b48e6c29f66cdae3a1.webp",
+                  "box": {
+                    "left": 165.8734659887798,
+                    "top": 326.6086627805049,
+                    "right": 600.6723571178121,
+                    "bottom": 826.3607884817671
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "version": "01",
+              "scene": "animals",
+              "art": [
+                {
+                  "src": "pig.b2020fa9563854c0ee72.webp",
+                  "box": {
+                    "left": 62.35169865145224,
+                    "top": 313.8975752074689,
+                    "right": 353.29264782157674,
+                    "bottom": 742.6526581950208
+                  }
+                },
+                {
+                  "src": "sheep.d62bbd6ef2b822e28ace.webp",
+                  "box": {
+                    "left": 412.213744813278,
+                    "top": 301.5363589211618,
+                    "right": 718.9774377593361,
+                    "bottom": 746.1214211618258
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "version": "01",
+              "scene": "animals",
+              "art": [
+                {
+                  "src": "pig.b2020fa9563854c0ee72.webp",
+                  "box": {
+                    "left": 62.35169865145224,
+                    "top": 313.8975752074689,
+                    "right": 353.29264782157674,
+                    "bottom": 742.6526581950208
+                  }
+                },
+                {
+                  "src": "sheep.d62bbd6ef2b822e28ace.webp",
+                  "box": {
+                    "left": 412.213744813278,
+                    "top": 301.5363589211618,
+                    "right": 718.9774377593361,
+                    "bottom": 746.1214211618258
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "version": "01",
+              "scene": "formal",
+              "art": [
+                {
+                  "src": "sheep.d62bbd6ef2b822e28ace.webp",
+                  "box": {
+                    "left": 133.77864979787483,
+                    "top": 390.0069075588369,
+                    "right": 336.52902935550424,
+                    "bottom": 683.8480373525026
+                  }
+                },
+                {
+                  "src": "pig.b2020fa9563854c0ee72.webp",
+                  "box": {
+                    "left": 440.257773599585,
+                    "top": 398.16916116421646,
+                    "right": 632.5604685423284,
+                    "bottom": 681.5626063429963
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "version": "02",
+              "scene": "narrator",
+              "art": [
+                {
+                  "src": "chicken01.837bed1500b8320d164b.webp",
+                  "box": {
+                    "left": 158.77119540998217,
+                    "top": 317.2579378342246,
+                    "right": 605.7789104278074,
+                    "bottom": 826.856589795009
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "version": "02",
+              "scene": "animals",
+              "art": [
+                {
+                  "src": "cow.3368698d04c49ed7ed9d.webp",
+                  "box": {
+                    "left": 41.605484958506196,
+                    "top": 304.0184258298755,
+                    "right": 362.18388226141076,
+                    "bottom": 746.6043179460581
+                  }
+                },
+                {
+                  "src": "monkey.7081ac9fc50808beec82.webp",
+                  "box": {
+                    "left": 416.65959543568465,
+                    "top": 282.76498962655603,
+                    "right": 716.507520746888,
+                    "bottom": 746.1214211618258
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "version": "02",
+              "scene": "animals",
+              "art": [
+                {
+                  "src": "cow.3368698d04c49ed7ed9d.webp",
+                  "box": {
+                    "left": 41.605484958506196,
+                    "top": 304.0184258298755,
+                    "right": 362.18388226141076,
+                    "bottom": 746.6043179460581
+                  }
+                },
+                {
+                  "src": "monkey.7081ac9fc50808beec82.webp",
+                  "box": {
+                    "left": 416.65959543568465,
+                    "top": 282.76498962655603,
+                    "right": 716.507520746888,
+                    "bottom": 746.1214211618258
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "version": "02",
+              "scene": "formal",
+              "art": [
+                {
+                  "src": "monkey.7081ac9fc50808beec82.webp",
+                  "box": {
+                    "left": 136.71706109581152,
+                    "top": 377.60028207865986,
+                    "right": 334.89657863442824,
+                    "bottom": 683.8480373525026
+                  }
+                },
+                {
+                  "src": "cow.3368698d04c49ed7ed9d.webp",
+                  "box": {
+                    "left": 426.5451875425473,
+                    "top": 391.6393582799128,
+                    "right": 638.4372911382018,
+                    "bottom": 684.1745274967177
+                  }
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 768,
+                "height": 1024
+              },
+              "scene": "training",
+              "art": [
+                {
+                  "src": "cat.fca63c016ab9fbd1817e.webp",
+                  "box": {
+                    "left": 146.83920422196388,
+                    "top": 407.68560856580734,
+                    "right": 328.72548416256905,
+                    "bottom": 693.1737805604935
+                  }
+                },
+                {
+                  "src": "dog.8657ff3bd9ced0f1476e.webp",
+                  "box": {
+                    "left": 436.4145333766937,
+                    "top": 395.02685648202896,
+                    "right": 618.3008133172989,
+                    "bottom": 693.840030670166
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "training-two-complete-native-rounds-with-interference",
+        "status": "PASS",
+        "evidence": {
+          "rounds": 2,
+          "completedTrials": 24,
+          "interference": true,
+          "nativeAudio": true
+        }
+      }
+    ],
+    "completedFormalRounds": 4,
+    "completedFormalTrials": 80,
+    "completedTrainingRounds": 2,
+    "completedTrainingTrials": 24
+  },
+  "sharedBrowser": {
+    "environment": "desktop Edge Chromium",
+    "results": [
+      {
+        "name": "main-bundle-404-has-startup-recovery",
+        "status": "PASS",
+        "evidence": {
+          "blank": false,
+          "automaticReloads": 0
+        }
+      },
+      {
+        "name": "lazy-chunk-404-has-recovery",
+        "status": "PASS",
+        "evidence": {
+          "blank": false,
+          "explicitReload": true
+        }
+      },
+      {
+        "name": "unhandled-promise-classified-as-runtime",
+        "status": "PASS",
+        "evidence": {
+          "privacyChecked": true,
+          "events": [
+            {
+              "type": "promise",
+              "at": "2026-12-09T15:23:06.103Z",
+              "version": "0.2.0",
+              "build": "local",
+              "route": "/",
+              "name": "TypeError",
+              "frames": [],
+              "mediaErrorCode": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "legacy-worker-retired-with-cache-and-IDB-preserved",
+        "status": "PASS",
+        "evidence": {
+          "controlled": false,
+          "cache": true,
+          "db": true
+        }
+      },
+      {
+        "name": "CBT-entry-reentry-and-rapid-exit-use-gesture-primed-audio",
+        "status": "PASS",
+        "evidence": {
+          "entries": 2,
+          "gesturePrimed": true,
+          "autoVoice": true,
+          "afterExitActive": 0,
+          "voiceCount": 1,
+          "environment": "desktop Chromium, not iPad Safari"
+        }
+      }
+    ]
+  },
+  "blocked": [
+    {
+      "name": "Physical iPad Safari portrait/landscape, background, lockscreen, hardware mute and low-memory recovery",
+      "status": "BLOCKED",
+      "reason": "No physical iPad or Safari connected"
+    },
+    {
+      "name": "Four iPads with four different accounts concurrently",
+      "status": "BLOCKED",
+      "reason": "No four physical devices or test accounts connected"
+    }
+  ],
+  "limitations": [
+    "Original desktop CSS did not reproduce the reported Chicken-head-only rendering; Safari GPU/OS memory causation remains unconfirmed",
+    "Original research Trial rows, scoring functions and stimuli are unchanged; technical metadata is stored separately",
+    "No new scoring/exclusion/retest policy implemented; proposal requires researcher confirmation",
+    "Earlier failed audit logs retained locally; harness initialization, original audio duration over 30s and same-route result-screen navigation were corrected before final native verification"
+  ],
+  "sourceSha256": {
+    "src/components/AriNarrator.jsx": "f8e4e33b68c7c6ca0cf4eb5f81a405e46b5a89a519207bf5444c6a866dc1f997",
+    "src/components/AriPageStyles.jsx": "93275f4ae669aed41804876cf07191c2e4b9ef98b7a2ea0915794a483bad8651",
+    "src/components/AriPractice.jsx": "53f6bc0b39e30f971200cc968c811e5327e3e20f3b4a3e13fe3f7392e3d219f4",
+    "src/pages/TestPage_ARI.jsx": "f653d233529fd88455bcf091740ae226b4aed300af09b09c22704fe3271f737e",
+    "src/pages/TrainingPage_ARI.jsx": "bdd2ec8b42cfcf256b9782aeb95ab905e477ae1de1e204ded34dcf4f4a0d9e9e",
+    "src/pages/ariAssessment.test.jsx": "4d969e8b6cfeaecfbc9fa8cb8ab2b587dd4b3e1f6baa6a0615b2c099f81dcd5a",
+    "src/pages/ariAudioReliability.test.jsx": "62c0406fba18276a26beffc2bbcec1eea2eb2282397d4810ce08ec9df5e20422",
+    "src/pages/ariPractice.test.jsx": "fdc1d28926bfe39aba559c9d93689d096ae27b262f369ae65ff3c03da8703f99",
+    "src/pages/ariProtocolTiming.test.jsx": "993c6986d37501060dfa06ac662baa89a924679ce665e9471bf275f3517f2dc9",
+    "src/pages/ariResourceReliability.test.jsx": "4d15b9ea129b87faca92f3947396317b573b3d3f147b76dc28741698d1605fd3",
+    "src/styles/ARIPractice.css": "8745d8e4090ca6c36cba8958c0586b1e31c998556d4ad47690a48772a1fb007c",
+    "src/styles/AriNarrator.css": "791fd2aa5deee013188559f830f15dfaa6ed4872b2b1d4c8d5a854419c0f856e",
+    "src/temporaryGameTesting/AssessmentVersions.test.jsx": "17ae9a6ad611a056dfe6092455139737601e97b3f86ea36e59eae2711542354c",
+    "src/testUtils/mockAriAudioRuntime.js": "e2472383ccdeff6dbf8c79743d5b87d60c9f54db83ed8c577f282e036543548b",
+    "src/testUtils/mockAriResources.js": "35a7fece1bcf67b35216b2bcf44b896487d4be39976039362b3dca70fa7bdf9d",
+    "src/utils/ariAudioDiagnostics.js": "265a206de5c9bf80722c16a65502c39ec2a9d2a0e543e69e5a04259b64c09c42",
+    "src/utils/ariAudioRuntime.js": "4f7693b983bc3fd77717ab3c4fb9ec673b5315ba6d008e3f31cbb0fcc7cbf97e",
+    "src/utils/ariAudioRuntime.test.js": "4307b0b0cff0d0da1392b335025bfc6274fb11078e6846a4be3befe70b5e5a17",
+    "src/utils/ariPracticeAudio.js": "9689e32febaffa1eb160b2ed4ff08f71b7b623c1df8b89d4f9c39279b4f193ec",
+    "src/utils/ariImageRuntime.js": "33a4f57ae434fcd69410fb28271a55a5553c1a3a4658084daca2671710a67278",
+    "src/utils/ariImageRuntime.test.js": "3aa0d9e35b8d1a0861374a3037ce93b0e7e3699e0079834ef7da1671bb16d72d",
+    "src/utils/useAriResources.js": "5862cb10c2501ac816c5368ee0916b5ded0e98d87c0e8050401699b7227b298b",
+    "scripts/ari-rendering-before.cjs": "05dfe79509842ffe30891d9a44422a5e042e35968653daa558147f6d3e5fc85b",
+    "scripts/ari-resources-browser.cjs": "a92589fe4e947584ce12d7d0e9a7be86050c9ca0de9c5d38a0844a50b11741e8",
+    "docs/ari-rendering-audio-repair-2026-12-09.md": "f14dd2e46bcf613f974a57a6a5e32499f7204a5fd156c9f2547232e8a8a2dd8c"
+  },
+  "deploymentExpectedUrl": "https://larinastudy01-lab.github.io/ef-game/site/",
+  "sourceHashEncoding": "UTF-8 with LF line endings"
+}

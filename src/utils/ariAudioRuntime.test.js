@@ -8,6 +8,14 @@ beforeEach(() => {
 });
 afterEach(() => { runtime.dispose(); native.restore(); jest.restoreAllMocks(); jest.useRealTimers(); });
 const prepare = () => runtime.prepareFromGesture(["pig.mp3", "sheep.mp3"]);
+test("fast next waits for the pending gesture activation instead of reporting NotAllowed", async () => {
+  const first = prepare();
+  // The context is created synchronously by the gesture, but resume/play and
+  // asset decoding have not completed yet.
+  const ready = runtime.prepare(["pig.mp3"]);
+  let settled = false; void ready.then(() => { settled = true; });
+  expect(settled).toBe(false); await first; await ready; expect(settled).toBe(true);
+});
 test("activation calls resume and play within the gesture; preload awaits real decode", async () => {
   const ready = prepare();
   expect(native.contexts[0].resume).toHaveBeenCalledTimes(1);

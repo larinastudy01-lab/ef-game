@@ -15,6 +15,7 @@ import { ARI_ASSESSMENT_CONFIG } from "../utils/ariProtocol";
 import AriPractice from "../components/AriPractice";
 import AriPageStyles from "../components/AriPageStyles";
 import { createAriAudioRuntime } from "../utils/ariAudioRuntime";
+import { useAriResources } from "../utils/useAriResources";
 import { downloadAriAudioDiagnostics } from "../utils/ariAudioDiagnostics";
 import { isDurableResultStorageEnabled, waitForDurableStorage } from "../utils/resultStorageRuntime";
 import { ARI_ASSESSMENT_VERSIONS, getAriAssessmentVersion } from "../config/ariAssessmentConfig";
@@ -204,6 +205,9 @@ export default function TestPage_ARI() {
   const [pendingResult, setPendingResult] = useState(null);
   const [resultAudioIssue, setResultAudioIssue] = useState(false);
   const [resultAudioRetry, setResultAudioRetry] = useState(0);
+  const [resourceState, setResourceState] = useState("loading");
+  const resources = useAriResources();
+  const stageRef = useRef(null);
 
   const timeoutRefs = useRef([]);
   const audioRuntimeRef = useRef(null);
@@ -311,7 +315,10 @@ export default function TestPage_ARI() {
     setAudioPreparationError(false);
     setPhase("audioReady");
     try {
-      await audioRuntime().prepare(Object.values(assessment.animals).map(animal => animal.sound));
+      await Promise.all([
+        audioRuntime().prepare(Object.values(assessment.animals).map(animal => animal.sound)),
+        new Promise((resolve, reject) => resources.prepare([asset.background, ...Object.values(assessment.animals).map(animal => animal.image)], null, resolve, reject)),
+      ]);
     } catch (error) {
       if (audioMountedRef.current) setAudioPreparationError(true);
       audioRuntimeRef.current?.diagnostic("preparation_failed", { error });
@@ -354,7 +361,15 @@ export default function TestPage_ARI() {
     setAudioResumeNeeded(false);
     audioRecoveryCountRef.current = 0;
     setIsPreparingSound(true);
-    addTimeout(() => playTrialSound(index), PRE_SOUND_DELAY);
+    setResourceState("loading");
+    audioRuntime().diagnostic("resources_loading", { trialIndex: index + 1, resourceState: "loading" });
+    resources.prepare([asset.background, ...Object.values(assessment.animals).map(animal => animal.image)], stageRef.current, () => {
+      if (finishingRef.current || trialIndexRef.current !== index) return;
+      setResourceState("ready");
+      audioRuntime().diagnostic("resources_ready", { trialIndex: index + 1, resourceState: "ready" });
+      // Loading is outside the unchanged 500ms preparation / playing-event RT.
+      addTimeout(() => playTrialSound(index), PRE_SOUND_DELAY);
+    }, error => interruptForAudio(index, error));
   }
 
   function playTrialSound(index) {
@@ -363,6 +378,7 @@ export default function TestPage_ARI() {
     void audioRuntime().play(trial.soundSrc, { trialIndex: index + 1, onPlaying: () => {
       if (answeredRef.current || trialIndexRef.current !== index || Number.isFinite(probeStartTimeRef.current)) return;
       probeStartTimeRef.current = performance.now();
+      setResourceState("playing");
       setIsPreparingSound(false);
       setAudioError(false);
       setCanAnswer(true);
@@ -370,7 +386,7 @@ export default function TestPage_ARI() {
         if (!answeredRef.current && trialIndexRef.current === index) handleTimeout(index);
       }, ANSWER_TIME_LIMIT);
     } }).catch(error => {
-      if (error.cancelled || !audioMountedRef.current || trialIndexRef.current !== index || answeredRef.current || finishingRef.current) return;
+      if (error.cancelled || !audioMountedRef.current || trialIndexRef.current !== index || finishingRef.current) return;
       if (!error.partiallyPlayed && error.name === "NotAllowedError" && audioRecoveryCountRef.current < 2) {
         clearCurrentTimer();
         setIsPreparingSound(false);
@@ -385,18 +401,21 @@ export default function TestPage_ARI() {
   function interruptForAudio(index, error) {
       if (finishingRef.current) return;
       clearCurrentTimer();
+      resources.cancel();
+      setResourceState("error");
       finishingRef.current = true;
       setIsPreparingSound(false);
       setCanAnswer(false);
       setAudioResumeNeeded(false);
       setAudioError(true);
       const partiallyPlayed = Boolean(error.partiallyPlayed || Number.isFinite(probeStartTimeRef.current));
-      const reason = error.name === "BackgroundInterruption" ? "audio_background_interruption" : partiallyPlayed ? "audio_partial_playback" : "audio_playback_failed";
+      const imageFailure = /Image/.test(error.name);
+      const reason = imageFailure ? "image_rendering_failed" : error.name === "BackgroundInterruption" ? "audio_background_interruption" : partiallyPlayed ? "audio_partial_playback" : "audio_playback_failed";
       try {
-        testAttempt.checkpoint({ trials: trialRecordsRef.current, audioPlaybackFailure: {
+        testAttempt.checkpoint({ trials: trialRecordsRef.current, ...(imageFailure ? { resourceDiagnostics: [{ type: "image", trialIndex: index + 1, stage: "error", errorName: error.name, stimulusStarted: partiallyPlayed, timestamp: new Date().toISOString() }] } : { audioPlaybackFailure: {
         trialIndex: index + 1, technicalInvalid: true, partiallyPlayed, errorName: error.name,
         retryCount: error.retryCount || audioRecoveryCountRef.current, timestamp: new Date().toISOString(),
-        } });
+        } }) });
         testAttempt.interrupt(reason);
       } catch {
         audioRuntime().diagnostic("interruption_save_failed", { storageResult: "failed", interruptionReason: reason });
@@ -486,6 +505,7 @@ export default function TestPage_ARI() {
     testAttempt.checkpoint({ trials: updated });
     setTrialRecords(updated);
     setCanAnswer(false);
+    setResourceState("completed");
     addTimeout(() => goNextTrial(updated, index), FEEDBACK_TIME);
   }
 
@@ -501,6 +521,7 @@ export default function TestPage_ARI() {
     testAttempt.checkpoint({ trials: updated });
     setTrialRecords(updated);
     setCanAnswer(false);
+    setResourceState("completed");
     addTimeout(() => goNextTrial(updated, index), FEEDBACK_TIME);
   }
 
@@ -760,7 +781,7 @@ export default function TestPage_ARI() {
     return (
       <div className="ari-page ari-page--soft ari-page--practice" style={{ "--ari-bg": `url(${asset.background})` }}>
         <AriPageStyles />
-        <AriPractice assessment={assessment} onComplete={startTest} onReviewStep={() => setPhase("teaching")} playAudio={playPracticeAudio} prepareAudio={prepareAudio} />
+        <AriPractice assessment={assessment} background={asset.background} onComplete={startTest} onReviewStep={() => setPhase("teaching")} playAudio={playPracticeAudio} prepareAudio={prepareAudio} />
       </div>
     );
   }
@@ -769,7 +790,7 @@ export default function TestPage_ARI() {
     return <div className="ari-page ari-page--soft" style={{ "--ari-bg": `url(${asset.background})` }}>
       <AriPageStyles />
       <main className="ari-center-shell"><section className="ari-soft-panel" aria-label="音訊準備">
-        <p role="status">{audioPreparationError ? "聲音尚未準備完成，請點擊啟用聲音後再開始。" : "正在準備聲音，請稍候。"}</p>
+        <p role="status">{audioPreparationError ? "圖片或聲音尚未準備完成，請重試後再開始。" : "正在準備圖片與聲音，請稍候。"}</p>
         {audioPreparationError && <button type="button" className="ari-forest-button" onClick={() => {
           setAudioPreparationError(false);
           void prepareAudio().then(startTest, () => { if (audioMountedRef.current) setAudioPreparationError(true); });
@@ -846,16 +867,16 @@ export default function TestPage_ARI() {
     <div className="ari-page ari-page--soft" style={{ "--ari-bg": `url(${asset.background})` }}>
       <AriPageStyles />
       <div className="ari-container">
-        <div className="ari-stage" onPointerDownCapture={handleStagePointerDown} data-testid="ari-assessment-stage" data-trial={trialIndex + 1} data-can-answer={canAnswer} data-test-version={assessment.testVersion} data-stimulus-set={assessment.stimulusSetId}>
+        <div ref={stageRef} className="ari-stage" onPointerDownCapture={handleStagePointerDown} data-resource-state={resourceState} data-testid="ari-assessment-stage" data-trial={trialIndex + 1} data-can-answer={canAnswer} data-test-version={assessment.testVersion} data-stimulus-set={assessment.stimulusSetId}>
           <div className={audioError ? "ari-listen-status" : "ari-assessment-status"} aria-live="polite">
-            {audioError ? "聲音未能播放，本次評測已技術性中斷，未產生完成成績，請返回測驗地圖。" : audioResumeNeeded ? "聲音尚未開始，請點擊啟用聲音。" : isPreparingSound ? "請準備聽聲音" : canAnswer ? "請選擇相反的動物" : "請稍候"}
+            {audioError ? "圖片或聲音異常，本次評測已技術性中斷，未產生完成成績，請返回測驗地圖。" : audioResumeNeeded ? "聲音尚未開始，請點擊啟用聲音。" : isPreparingSound ? "請準備聽聲音" : canAnswer ? "請選擇相反的動物" : "請稍候"}
           </div>
           <div className="ari-animal-choice-row" aria-label="選擇動物">
             <button type="button" className={`ari-animal-choice ${canAnswer ? "is-clickable" : ""}`} onClick={() => handleAnswer(leftTarget, "left")} data-answer-zone="true" aria-disabled={!canAnswer} disabled={!canAnswer}>
-              <img loading="lazy" src={assessment.animals[leftTarget].image} alt={assessment.animals[leftTarget].label} draggable="false" />
+              <img loading="eager" decoding="async" src={assessment.animals[leftTarget].image} alt={assessment.animals[leftTarget].label} draggable="false" onError={() => { if (resourceState !== "loading") interruptForAudio(trialIndexRef.current, new DOMException("Image failed", "ImageLoadError")); }} />
             </button>
             <button type="button" className={`ari-animal-choice ${canAnswer ? "is-clickable" : ""}`} onClick={() => handleAnswer(rightTarget, "right")} data-answer-zone="true" aria-disabled={!canAnswer} disabled={!canAnswer}>
-              <img loading="lazy" src={assessment.animals[rightTarget].image} alt={assessment.animals[rightTarget].label} draggable="false" />
+              <img loading="eager" decoding="async" src={assessment.animals[rightTarget].image} alt={assessment.animals[rightTarget].label} draggable="false" onError={() => { if (resourceState !== "loading") interruptForAudio(trialIndexRef.current, new DOMException("Image failed", "ImageLoadError")); }} />
             </button>
           </div>
           {audioError && <>

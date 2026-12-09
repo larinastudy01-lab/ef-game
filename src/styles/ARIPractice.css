@@ -25,7 +25,7 @@
 .ari-practice--with-animals {
   padding: var(--ari-practice-inset) var(--ari-practice-inset)
     calc(var(--ari-replay-size) + max(var(--ari-practice-inset), env(safe-area-inset-bottom)) + 12px);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .ari-practice-sr-only {
